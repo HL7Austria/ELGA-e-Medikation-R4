@@ -1,6 +1,6 @@
 {% include styleheader.md %}
 
-### Übersicht der Relevanten Ressourcen
+### Übersicht der relevanten Ressourcen
 
 Die folgende Abbildung veranschaulicht den Aufbau der e-Medikation und das Zusammenspiel der verwendeten FHIR-Ressourcen.
 
@@ -10,6 +10,8 @@ Die Fachanwendung persistiert ausschließlich die einzelnen FHIR-Ressourcen. His
 
 <br>
 [![diagram](Uebersicht_e_Medikation_Ressourcen.svg){: style="width: 100%"}](Uebersicht_e_Medikation_Ressourcen.svg)
+
+Die Angaben *v.1* und *v.2* in der Abbildung sind Beispiele für gespeicherte Ressourcenversionen. Sie sind keine Werte von `meta.versionId`. Zur Verwendung versionierter Referenzen siehe [Versionierte Referenzen](#versionierte-referenzen).
 
 
  
@@ -44,18 +46,18 @@ Die tatsächliche Ausgabe eines Arzneimittels wird mit einer *Durchgeführte Abg
 ### Fachliche Designentscheidungen
 
 #### Abhängigkeit von Planeintrag und Geplanter Abgabe
-Gemäß Fachkonzept müssen Arzneimittel und Dosierung einer *Geplanten Abgabe* zum Zeitpunkt ihrer Erstellung mit dem zugehörigen Planeintrag identisch sein (siehe [Sub_UC_eMed_04_01](Sub_UC_eMed_04.html#sub_uc_emed_04_01---geplante-abgabe-erstellen-prescription-write)). Dies umfasst insbesondere das verordnete Arzneimittel einschließlich seiner PZN, beziehungsweise die dokumentierten Wirkstoffe, sowie die Dosierungsangaben. Enthält der Planeintrag nur Wirkstoffe, muss der Planeintrag zuvor angepasst und ein Präparat ausgewählt werden, bevor eine *Geplante Abgabe* erstellt werden kann.
+Gemäß Fachkonzept müssen Arzneimittel und Dosierung einer *Geplanten Abgabe* zum Zeitpunkt ihrer Erstellung mit dem zugehörigen Planeintrag identisch sein (siehe [Sub_UC_eMed_04_01](Sub_UC_eMed_04.html#sub_uc_emed_04_01---geplante-abgabe-erstellen-prescription-write)). Dies umfasst insbesondere das verordnete Arzneimittel einschließlich seiner PZN beziehungsweise die magistrale Zubereitung sowie die Dosierungsangaben. Enthält der Planeintrag nur Wirkstoffe, muss der Planeintrag zuvor angepasst und ein Präparat ausgewählt werden, bevor eine *Geplante Abgabe* erstellt werden kann.
 
 Ziel dieser Vorgabe ist es, die Erstellung einer *Geplanten Abgabe* verbindlich mit der Aktualisierung des Medikationsplans zu verknüpfen. Der verordnende GDA soll die vorgesehene Medikation nicht ausschließlich in der *Geplanten Abgabe* dokumentieren, sondern erforderliche Änderungen auch im zugehörigen Planeintrag vornehmen. Der Medikationsplan soll dadurch die zum Zeitpunkt der Verordnung vorgesehene Medikation widerspiegeln. Eine neue *Geplante Abgabe* kann somit nicht auf Grundlage eines inhaltlich abweichenden Planeintrags erstellt werden.
 
-Die Übereinstimmung wird ausschließlich zum Zeitpunkt der Erstellung der *Geplanten Abgabe* gefordert. Eine spätere Änderung des Planeintrags macht eine bereits erstellte *Geplante Abgabe* nicht automatisch ungültig. Da `basedOn` unversioniert ist, verweist diese Referenz auf den jeweils aktuellen Zustand des Planeintrags und hält nicht fest, welche Planeintragsversion bei der Erstellung der *Geplanten Abgabe* zugrunde lag.
+Die Übereinstimmung wird ausschließlich zum Zeitpunkt der Erstellung der *Geplanten Abgabe* gefordert. Eine spätere Änderung des Planeintrags macht eine bereits erstellte *Geplante Abgabe* nicht automatisch ungültig. Arzneimittel und Dosierung sind in der *Geplanten Abgabe* selbst dokumentiert und bleiben dabei unverändert. Da `basedOn` unversioniert ist, verweist diese Referenz auf den jeweils aktuellen Zustand des Planeintrags und hält nicht fest, welche Planeintragsversion bei der Erstellung der *Geplanten Abgabe* zugrunde lag.
 
 
 **Vergleichsumfang**
 
 | Element | Vergleich |
 |---|---|
-| Arzneimittel (`medication`) | identisch |
+| Arzneimittel (`medication`) | identisch, bei Arzneimitteln mit PZN einschließlich der PZN. Ob das Arzneimittel als Conditional Reference oder als contained Medication vorliegt, ist unerheblich. |
 | Dosierung (`dosageInstruction`) | identisch |
 | Einnahmezeitraum (`effectiveDosePeriod`) | nicht identisch; Im Planeintrag kann der Beginn in der Vergangenheit liegen (z.B. bei Nacherfassung oder Dauermedikation seit Monaten). |
 | Status, Kategorie, Ersteller, `dispenseRequest.*` | nicht vergleichbar |
@@ -199,11 +201,11 @@ Es ist daher zu entscheiden, ob für diese unterschiedlichen Verwendungszwecke e
 
 Bei schreibenden Operationen übermittelt der Client Ressourcen, die durch die zentrale Fachanwendung vor der Persistierung ergänzt und aufbereitet werden. Insbesondere werden serverseitig verwaltete Elemente wie meta.versionId, meta.lastUpdated und die gemäß IG zu erzeugende Narrative (Resource.text) durch die Fachanwendung gesetzt beziehungsweise erzeugt. Die erfolgreiche Schreibantwort enthält hingegen die Ressourcen in ihrem tatsächlich persistierten Zustand einschließlich der serverseitigen Ergänzungen.
 
-Für die Eingabe ist noch festzulegen, ob diese serverseitig verwalteten Elemente ausdrücklich ausgeschlossen werden sollen oder ob bereits vorhandene Werte übermittelt werden dürfen, vom Server jedoch ignoriert beziehungsweise ersetzt werden. Diese Unterscheidung ist insbesondere für Clients relevant, die zuvor gelesene Ressourcen als Grundlage eines nachfolgenden Schreibvorgangs verwenden.
+Vom Client übermittelte Werte für `meta.versionId` und `meta.lastUpdated` werden ignoriert (siehe [Versionierung](#versionierung) und [ID-Management](#id-management)). Für `Resource.text` ist noch festzulegen, ob das Element in der Eingabe ausgeschlossen werden soll oder ob ein vorhandener Wert übermittelt werden darf, vom Server jedoch ignoriert beziehungsweise ersetzt wird. Diese Unterscheidung ist insbesondere für Clients relevant, die zuvor gelesene Ressourcen als Grundlage eines nachfolgenden Schreibvorgangs verwenden.
 
 Auch die Darstellung von Referenzen unterscheidet sich zwischen Eingabe und Ausgabe:
 
-- Logische Referenzen über Reference.identifier, beispielsweise auf Patient oder Practitioner, werden beim Schreiben durch die Fachanwendung aufgelöst und durch Referenzen auf die tatsächlich zugeordneten Ressourcen ersetzt.
+- Logische Referenzen über Reference.identifier, beispielsweise auf Patient oder Practitioner, werden beim Schreiben durch die Fachanwendung aufgelöst und um Referenzen auf die tatsächlich zugeordneten Ressourcen (`Reference.reference`) ergänzt. Der übermittelte `Reference.identifier` bleibt unverändert erhalten (siehe [Informationen über GDA und Patienten](#informationen-über-gda-und-patienten)).
 - Die für Medication vorgesehenen Conditional References (PZN+Displayname) werden serverseitig aufgelöst. Die Medication wird anschließend als enthaltene Ressource (contained) abgebildet. Diese Darstellung wird dann beim Lesen ausgeliefert.
 
 Die für die Eingabe zulässige Darstellung ist damit nicht in allen Fällen mit der persistierten und zurückgegebenen Darstellung identisch.
@@ -239,7 +241,7 @@ Zur Diskussion steht, ob die Festlegung auf ein Bundle vom Typ *searchset* zusam
 <div class="note-to-balloters">
 <ul>
 <li>Sind getrennte Ressourcenprofile für die Eingabe schreibender Operationen und die Rückgabe persistierter Ressourcen erforderlich oder reichen gemeinsame Profile mit operationsspezifischen Regeln aus?</li>
-<li>Sollen serverseitig verwaltete Elemente wie <code>meta.versionId</code>, <code>meta.lastUpdated</code> und <code>Resource.text</code> in Schreibanfragen ausgeschlossen werden, oder sollen vorhandene Werte akzeptiert und serverseitig ignoriert beziehungsweise ersetzt werden?</li>
+<li>Soll <code>Resource.text</code> in Schreibanfragen ausgeschlossen werden, oder sollen vorhandene Werte akzeptiert und serverseitig ignoriert beziehungsweise ersetzt werden?</li>
 <li>Benötigt die transformierte Ausgabe von <code>$plan-read</code> eigene Ressourcenprofile, oder reichen ein spezifisches Bundle-Profil und die dokumentierte Transformationslogik aus?</li>
 <li>Sollen für weitere lesende Interaktionen wie z.B. <code>$history-search</code> und  <code>GET [base]/MedicationDispense</code> eigene Ausgabe-Bundle-Profile definiert werden, die über die Festlegung von <code>Bundle.type = searchset</code> hinausgehen?</li>
 </ul>
@@ -248,7 +250,7 @@ Zur Diskussion steht, ob die Festlegung auf ein Bundle vom Typ *searchset* zusam
 
 #### Versionierung
 
-Die Fachanwendung speichert alle e-Medikation-Ressourcen versioniert: den Medikationsplan (*List*), die Planeinträge und *Geplanten Abgaben* (*MedicationRequest*) sowie die *Durchgeführten Abgaben* (*MedicationDispense*). Sie unterstützt damit die vollständige Versionierung gemäß [Support for Versions](https://hl7.org/fhir/R4/http.html#versions): `meta.versionId` wird gepflegt und frühere Versionen sind für MedicationRequests und für die List Ressource über $history abrufbar (siehe [Transaktionen](interactions.html)). Enthaltene Ressourcen (*contained*), wie die *Medication*, werden gemeinsam mit der sie enthaltenden Ressource versioniert.
+Die Fachanwendung speichert alle e-Medikation-Ressourcen versioniert: den Medikationsplan (*List*), die Planeinträge und *Geplanten Abgaben* (*MedicationRequest*) sowie die *Durchgeführten Abgaben* (*MedicationDispense*). Sie unterstützt damit die vollständige Versionierung gemäß [Support for Versions](https://hl7.org/fhir/R4/http.html#versions): `meta.versionId` wird gepflegt und frühere Versionen sind für Planeinträge und für die List Ressource über $history-search abrufbar (siehe [Transaktionen](interactions.html)). Enthaltene Ressourcen (*contained*), wie die *Medication*, werden gemeinsam mit der sie enthaltenden Ressource versioniert.
 
 Historische Versionen können von GDAs nicht bearbeitet werden. Änderungen erfolgen immer auf Basis der aktuellen Version (siehe [Sub_UC_eMed_02](Sub_UC_eMed_02.html)). Ausgenommen davon ist das Löschen auf Veranlassung von ELGA-Teilnehmer:innen (siehe [Löschen und Stornieren von versionierten Ressourcen](#löschen-und-stornieren-von-versionierten-ressourcen)).
 
@@ -266,7 +268,7 @@ Die `meta.versionId` wird ausschließlich von der Fachanwendung vergeben. Vom Cl
 
 Der Basisstandard erlaubt dem Server, die Versionskennung in beliebiger Form zu erzeugen, solange sie dem Datentyp *id* entspricht und innerhalb der Versionen derselben Ressource eindeutig ist (siehe [Managing Resource Contention](https://hl7.org/fhir/R4/http.html#concurrency)). Clients DÜRFEN die `meta.versionId` daher nur als opake Kennung verwenden und keine Reihenfolge oder Anzahl von Versionen daraus ableiten. Die zeitliche Reihenfolge der Versionen ergibt sich aus den jeweiligen Datumselementen der Ressourcen.
 
-Die aktuelle Version einer Ressource wird über [read](https://hl7.org/fhir/R4/http.html#read) bzw. für den Medikationsplan über [$plan-read](OperationDefinition-at-elga-emed-operation-plan-read.html) ermittelt. Historische Medikationsplanversionen sind inhaltlich nicht als solche gekennzeichnet, da `List.status` fix *current* ist. Ob eine abgerufene Version die aktuelle ist, kann nur durch Vergleich mit der aktuellen Version festgestellt werden.
+Die aktuelle Version einer Ressource wird über [read](https://hl7.org/fhir/R4/http.html#read) bzw. für den Medikationsplan über [$plan-read](OperationDefinition-at-elga-emed-operation-plan-read.html) ermittelt. Historische Medikationsplanversionen sind inhaltlich nicht als solche gekennzeichnet, da `List.status` fix *current* ist. Ob eine über die historische Suche abgerufene Version die aktuelle ist, kann nur durch Vergleich mit der aktuellen Version festgestellt werden.
 
 <div class="dragon" markdown="1">
 <div class="note-to-balloters">
@@ -293,7 +295,7 @@ Eine Referenz kann [versionsspezifisch](https://hl7.org/fhir/R4/references.html#
 
 **Erzeugung der versionierten Referenzen im Medikationsplan**
 
-Bei der Verarbeitung einer [Transaction](https://hl7.org/fhir/R4/http.html#trules) ersetzt der Server Referenzen auf neu angelegte Ressourcen (*urn:uuid*) durch die vergebenen Ressourcen-IDs. Bereits versionsspezifische Referenzen bleiben versionsspezifisch. Unversionierte Referenzen werden im jedoch nicht in versionierte Referenzen umgewandelt.
+Bei der Verarbeitung einer [Transaction](https://hl7.org/fhir/R4/http.html#trules) ersetzt der Server Referenzen auf neu angelegte Ressourcen (*urn:uuid*) durch die vergebenen Ressourcen-IDs. Bereits versionsspezifische Referenzen bleiben versionsspezifisch. Unversionierte Referenzen werden jedoch nicht in versionierte Referenzen umgewandelt.
 
 Der Client kennt die Version eines neuen oder geänderten Planeintrags erst nach dem Plan-Write. Daher wird im [Medikationsplan-Transaction-Bundle](StructureDefinition-at-elga-emed-bundle-medikationsplantx.html) jede Referenz in `List.entry.item` verpflichtend mit der Extension [resolve-as-version-specific](https://hl7.org/fhir/extensions/StructureDefinition-resolve-as-version-specific.html) (`valueBoolean = true`) gekennzeichnet. Die Extension stammt aus dem FHIR Extensions Pack und ist auch für R4 anwendbar. Die Fachanwendung ersetzt die gekennzeichneten Referenzen durch versionierte Referenzen auf jene Planeintragsversion, die nach Abschluss der Transaktion aktuell ist:
 
@@ -345,7 +347,7 @@ Referenzen auf Patient, Practitioner, PractitionerRole und Organization sind nic
 
 Die logische ID (`Resource.id`) aller persistierten Ressourcen wird ausschließlich von der Fachanwendung vergeben. Sie bleibt über alle Versionen einer Ressource unverändert und ist bei der Auslieferung durch die Fachanwendung immer befüllt.
 
-Die Ressourcen werden in Transaction Bundles übermittelt. Dabei gelten die [Transaction Processing Rules](https://hl7.org/fhir/R4/http.html#trules) sowie die Regeln zur [Auflösung von Referenzen in Bundles](https://hl7.org/fhir/R4/bundle.html#references):
+Schreibzugriffe erfolgen über Custom Operations (z.B. `POST [base]/List/$plan-write`). Die Ressourcen werden dabei in einem Transaction Bundle als Eingabeparameter übermittelt. `POST` und `PUT` bezeichnen in diesem Abschnitt die Methode des einzelnen Bundle-Eintrags (`Bundle.entry.request.method`), nicht den HTTP-Aufruf. Für die Einträge gelten die [Transaction Processing Rules](https://hl7.org/fhir/R4/http.html#trules) sowie die Regeln zur [Auflösung von Referenzen in Bundles](https://hl7.org/fhir/R4/bundle.html#references):
 
 | | Neue Ressource (POST) | Bestehende Ressource ändern (PUT) |
 |---|---|---|
@@ -360,26 +362,26 @@ Neue Ressourcen erhalten im Transaction Bundle eine temporäre *urn:uuid* als `f
 
 **Bestehende Ressourcen (PUT)**
 
-Bei einer Änderung referenzieren `fullUrl` und `request.url` die bestehende Ressource über ihre logische ID. Diese ist dem Client aus dem vorangegangenen Lesezugriff bekannt, z.B. aus dem Medikationsplan-Bundle des [$plan-read](OperationDefinition-at-elga-emed-operation-plan-read.html). Die Ressource erhält eine neue `meta.versionId`, sofern sich ihr Inhalt geändert hat (siehe [Versionierung](#versionierung)). Gemäß [update](https://hl7.org/fhir/R4/http.html#update) MUSS die Operation abgelehnt werden, wenn `Resource.id` fehlt oder von der ID in `request.url` abweicht.
+Bei einer Änderung referenzieren `fullUrl` und `request.url` die bestehende Ressource über ihre logische ID. Diese ist dem Client aus dem vorangegangenen Lesezugriff bekannt, z.B. aus dem Medikationsplan-Bundle des [$plan-read](OperationDefinition-at-elga-emed-operation-plan-read.html). Die Ressource erhält eine neue `meta.versionId`, sofern sich ihr Inhalt geändert hat (siehe [Versionierung](#versionierung)). Für diese Einträge gelten die Regeln der FHIR-Interaktion [update](https://hl7.org/fhir/R4/http.html#update): Fehlt `Resource.id` oder weicht sie von der ID in `request.url` ab, MUSS die Fachanwendung den gesamten Aufruf der Operation (z.B. `$plan-write`) ablehnen. Es werden keine Teiländerungen gespeichert.
 
 Das Anlegen von Ressourcen mit einer vom Client festgelegten ID über PUT ([Update as Create](https://hl7.org/fhir/R4/http.html#upsert)) ist nicht vorgesehen. Ein PUT auf eine nicht vorhandene Ressource wird abgelehnt.
 
 Für die einzelnen Ressourcen ergibt sich daraus:
 
-- **Medikationsplan** (*List*): Pro ELGA-Teilnehmer existiert genau eine Medikationsplan *List*-Ressource (`List.code = http://snomed.info/sct#736378000`). Diese wird von der Fachanwendung angelegt (*List.emptyReason = notstarted*). Clients ändern den Medikationsplan daher immer über PUT.
+- **Medikationsplan** (*List*): Pro ELGA-Teilnehmer existiert genau eine Medikationsplan *List*-Ressource (`List.code = http://snomed.info/sct#736378000`). Diese wird von der Fachanwendung angelegt (*List.emptyReason = notstarted*). Clients ändern den Medikationsplan daher ausschließlich über [$plan-write](OperationDefinition-at-elga-emed-operation-plan-write.html) (`POST [base]/List/$plan-write`). Im übermittelten [Medikationsplan-Transaction-Bundle](StructureDefinition-at-elga-emed-bundle-medikationsplantx.html) hat der *List*-Eintrag `request.method = PUT`.
 - **Planeinträge**: neue Planeinträge über POST, geänderte und zu entfernende Planeinträge über PUT im [Medikationsplan-Transaction-Bundle](StructureDefinition-at-elga-emed-bundle-medikationsplantx.html).
 - ***Geplante Abgaben* und *Durchgeführte Abgaben***: neue Abgaben über POST im jeweiligen Transaction Bundle. Spätere Änderungen erfolgen über eigene Operations auf die bestehende Ressource (z.B. [$prescription-discard](OperationDefinition-at-elga-emed-operation-prescription-discard.html)).
 
 **Response**
 
-Die Response auf ein Transaction Bundle ist ein Bundle vom Typ *transaction-response*. Für jede Ressource enthält [Bundle.entry.response](https://hl7.org/fhir/R4/bundle-definitions.html#Bundle.entry.response):
+Die schreibende Operation (z.B. `$plan-write`) liefert eine *Parameters*-Ressource (siehe [Parameters Out $plan-write](StructureDefinition-at-elga-emed-parameters-out-plan-write.html)). Bei Erfolg enthält sie im Parameter `medikationsplan` (bei `$prescription-write` `geplanteAbgaben`, bei `$dispense-write` `durchgefuehrteAbgaben`) ein Bundle vom Typ *transaction-response* und optional Hinweise im Parameter `operationOutcome`. Im Fehlerfall enthält sie nur `operationOutcome`. Für jede Ressource im Response-Bundle enthält [Bundle.entry.response](https://hl7.org/fhir/R4/bundle-definitions.html#Bundle.entry.response):
 
 - `status`: *201* bei neu angelegten, *200* bei geänderten Ressourcen,
 - `location`: die versionierte URL der persistierten Version (`[base]/[type]/[id]/_history/[vid]`),
 <!-- - `etag`: die Versionskennung als Weak ETag (z.B. `W/"[vid]"`),-->
 - `lastModified`: der Speicherzeitpunkt.
 
-Ein Beispiel zeigt das [plan-write Response Bundle](Bundle-At-Emed-Journey-01-02-Bundle-plan-write-response.html).
+Ein Beispiel zeigen die [$plan-write Response](Parameters-At-Emed-Journey-01-02-Parameters-Out-Plan-Write.html) und das darin enthaltene [plan-write Response Bundle](Bundle-At-Emed-Journey-01-02-Bundle-plan-write-response.html).
 
 <div class="dragon" markdown="1">
 <div class="note-to-balloters">
@@ -391,11 +393,11 @@ Ein Beispiel zeigt das [plan-write Response Bundle](Bundle-At-Emed-Journey-01-02
 
 #### Optimistisches Locking mit ETags
 
-Der Basisstandard beschreibt unter [Managing Resource Contention](https://hl7.org/fhir/R4/http.html#concurrency) ein Verfahren, um gleichzeitige Schreibinteraktionen zu verhindern: Der Server liefert mit einer Ressource einen ETag. Bei einem Update sendet der Client diesen Wert im Header `If-Match` zurück. Weicht er von der aktuellen Version ab, lehnt der Server das Update ab (*Optimistic Locking*).
+Der Basisstandard beschreibt unter [Managing Resource Contention](https://hl7.org/fhir/R4/http.html#concurrency) ein Verfahren, um gleichzeitige Schreibinteraktionen zu verhindern: Der Server liefert beim Abruf einer Ressource deren ETag im HTTP-Response-Header `ETag`. Bei einem Update sendet der Client diesen Wert im Header `If-Match` zurück. Weicht er von der aktuellen Version ab, lehnt der Server das Update ab (*Optimistic Locking*).
 
 **Anwendung auf den Medikationsplan**
 
-In der e-Medikation schützt der ETag den Medikationsplan als Ganzes. Er bezieht sich auf die aktuelle persistierte Version der *List*-Ressource. Planeinträge können nur gemeinsam mit dem Medikationsplan über Plan-Write geändert werden und jeder Plan-Write erzeugt eine neue *List*-Version. Der ETag der *List* erkennt damit auch zwischenzeitliche Änderungen an den Planeinträgen.
+In der e-Medikation schützt der ETag den Medikationsplan als Ganzes. Er bezieht sich auf die aktuelle persistierte Version der *List*-Ressource. Planeinträge können nur gemeinsam mit dem Medikationsplan über Plan-Write geändert werden und jeder Plan-Write erzeugt eine neue *List*-Version. Der ETag der *List* erkennt damit auch zwischenzeitliche Änderungen an den Planeinträgen. Für einzelne Planeinträge wird kein eigener ETag übermittelt. Transaction Bundles mit geänderten Planeinträgen zeigen die Beispiele [Journey 05-01](Bundle-At-Emed-Journey-05-01-Bundle-Medikationsplan-Tx.html) und [Journey 06-02](Bundle-At-Emed-Journey-06-02-Bundle-Medikationsplan-Tx.html). Der ETag ist darin nicht enthalten, da er im HTTP-Header übertragen wird.
 
 Der Ablauf ist in [Sub_UC_eMed_01_01](Sub_UC_eMed_01.html#sub_uc_emed_01_01---aktuellen-medikationsplan-lesen-plan-read) und [Sub_UC_eMed_02_01](Sub_UC_eMed_02.html#sub_uc_emed_02_01---medikationsplan-schreiben-plan-write) beschrieben:
 
@@ -406,7 +408,13 @@ Der Ablauf ist in [Sub_UC_eMed_01_01](Sub_UC_eMed_01.html#sub_uc_emed_01_01---ak
     - Stimmen sie nicht überein, wird der Schreibvorgang mit einem OperationOutcome abgelehnt. Der Client muss den Medikationsplan erneut mittels $plan-read abrufen und seine Änderungen auf Basis der aktuellen Version durchführen.
     - Fehlt der Header `If-Match`, wird der Schreibvorgang ebenfalls abgelehnt.
 
-Abweichend vom Basisstandard wird der ETag hier für das Ergebnis einer Operation (Plan-Read) geliefert und bezieht sich auf die darin enthaltene *List*-Ressource. Im Basisstandard wird für Ressourcen in einem Bundle kein gemeinsamer ETag geliefert, sondern `Bundle.request.ifMatch` und `Bundle.response.etag` verwendet. Zu beachten ist außerdem, dass die bei $plan-read ausgelieferte *List* transformiert ist (siehe [Automatische Statusänderungen](#automatische-statusänderungen-der-beim-plan-read-ausgelieferten-ressourcen)). Der ETag bezieht sich dennoch auf die persistierte Version.
+Das Diagramm zeigt den Konfliktfall, wenn zwei GDA denselben Medikationsplan gleichzeitig bearbeiten:
+
+[![overview](plantuml/interaction_planwrite_error.svg){: .mx-auto style="width:55%;"}](plantuml/interaction_planwrite_error.svg)
+
+Bleibt die Antwort auf ein *$plan-write* aus, stellt der Client den Ausgang über ein erneutes *$plan-read* fest. Wurde der Medikationsplan gespeichert, gibt es eine neue *List*-Version mit neuem ETag. Ein wiederholtes *$plan-write* mit dem alten ETag wird dann abgelehnt, sodass neue Planeinträge nicht doppelt angelegt werden.
+
+Abweichend vom Basisstandard wird der ETag hier für das Ergebnis einer Operation (Plan-Read) geliefert und bezieht sich auf die darin enthaltene *List*-Ressource. Im Basisstandard wird für Ressourcen in einem Bundle kein gemeinsamer ETag geliefert, sondern `Bundle.entry.request.ifMatch` und `Bundle.entry.response.etag` verwendet. Zu beachten ist außerdem, dass die bei $plan-read ausgelieferte *List* transformiert ist (siehe [Automatische Statusänderungen](#automatische-statusänderungen-der-beim-plan-read-ausgelieferten-ressourcen)). Der ETag bezieht sich dennoch auf die persistierte Version.
 
 **Wert des ETags**
 
@@ -434,9 +442,9 @@ Stammdaten zu Gesundheitsdiensteanbietern (GDA) und Patienten werden ausschließ
 - **GDA:** OID des GDA laut GDA-Index (GDA-I)
 - **Patient:** bereichsspezifisches Personenkennzeichen Gesundheit (bPK-GH)
 
-Die e-Medikation-Fachanwendung löst diese Identifier gegen den GDA-I bzw. den Zentralen Patientenindex (ZPI) auf. Bei Bedarf legt sie die zugehörigen Ressourcen an und ergänzt die logischen Referenzen um Referenzen auf diese Ressourcen (`Reference.reference`). Die übermittelten logischen Referenzen (`Reference.identifier`) dürfen dabei nicht ersetzt werden, sondern bleiben unverändert erhalten. Beim Abruf von Daten enthalten die Ressourcen daher sowohl die logischen als auch die aufgelösten Referenzen.
+Die e-Medikation-Fachanwendung löst diese Identifier gegen den GDA-I bzw. den Zentralen Patientenindex (ZPI) auf. Bei Bedarf legt sie die zugehörigen Ressourcen an und ergänzt die logischen Referenzen um Referenzen auf diese Ressourcen (`Reference.reference`). Die übermittelten logischen Referenzen (`Reference.identifier`) dürfen dabei nicht ersetzt werden, sondern bleiben unverändert erhalten. Beim Abruf von Daten enthalten die Ressourcen daher sowohl die logischen als auch die aufgelösten Referenzen. Die referenzierten Ressourcen (Patient und GDA) sind im [Medikationsplan-Bundle](StructureDefinition-at-elga-emed-bundle-medikationsplan.html) des *$plan-read* enthalten. Die Response schreibender Operations enthält nur die Referenzen, nicht die referenzierten Stammdaten-Ressourcen.
 
-Bei Referenzen, die auf mehrere Ressourcentypen verweisen können (z. B. `requester`, `performer` oder `List.source`), ergibt sich aus dem jewiligen `Reference.identifer.system`, ob es sich um eine OID oder ein bPK-GH handelt. Die e-Medikation-Fachanwendung kann daraus den Identifier eindeutig zuordnen. Verweise auf Einträge (`List.entry.item`) sind hingegen immer Referenzen auf bereits in der e-Medikation-Fachanwendung gespeicherte Ressourcen (`Reference.reference`) oder Ressourcen, welche im TransactionBundle mitgeliefert werden.
+Bei Referenzen, die auf mehrere Ressourcentypen verweisen können (z. B. `requester`, `performer` oder `List.source`), ergibt sich aus dem jeweiligen `Reference.identifier.system`, ob es sich um eine OID oder ein bPK-GH handelt. Die e-Medikation-Fachanwendung kann daraus den Identifier eindeutig zuordnen. Verweise auf Einträge (`List.entry.item`) sind hingegen immer Referenzen auf bereits in der e-Medikation-Fachanwendung gespeicherte Ressourcen (`Reference.reference`) oder Ressourcen, welche im TransactionBundle mitgeliefert werden.
 
 <div class="dragon" markdown="1">
 <div class="note-to-balloters" markdown="1">
@@ -491,9 +499,13 @@ Dieser Abschnitt beschreibt die zur Diskussion stehenden Konzepte für das Lösc
 </div>
 
 <br>
+<div class="hinweisbox" markdown="1">
+**GDA können Einträge nur stornieren, nicht löschen. Löschen können ausschließlich ELGA-Teilnehmer:innen und deren Vertretungen.**
+</div>
+
 Das fachliche Stornieren durch einen GDA ist vom Löschen auf Veranlassung von ELGA-Teilnehmer:innen zu unterscheiden.
 
-Beim Stornieren wird ein fachlicher Sachverhalt zurückgenommen beziehungsweise als nicht mehr gültig gekennzeichnet. Die betroffenen Ressourcen bleiben erhalten und es wird nur der *status* geändert, sodass die ursprüngliche Dokumentation und die nachfolgende Stornierung nachvollziehbar bleiben. Die konkrete Abbildung erfolgt entsprechend den für die jeweilige Ressource festgelegten Status- und Workflowregeln.
+Beim Stornieren wird ein fachlicher Sachverhalt zurückgenommen beziehungsweise als nicht mehr gültig gekennzeichnet. Die betroffenen Ressourcen bleiben erhalten. Geändert werden der *status* und die im jeweiligen Use Case angeführten Elemente (z.B. das Datum der Stornierung), sodass die ursprüngliche Dokumentation und die nachfolgende Stornierung nachvollziehbar bleiben. Die konkrete Abbildung erfolgt entsprechend den für die jeweilige Ressource festgelegten Status- und Workflowregeln.
 
 Das Löschen auf Veranlassung von ELGA-Teilnehmer:innen verfolgt hingegen das Ziel, die betroffenen Inhalte dauerhaft aus dem verfügbaren Datenbestand einschließlich der jeweils betroffenen Historie zu entfernen. Eine reine Statusänderung oder das Ausblenden aus dem aktuellen Medikationsplan reicht dafür nicht aus.
 

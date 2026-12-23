@@ -15,7 +15,7 @@ Der lesende Zugriff umfasst:
 * die Suche und den Abruf (History-Search): 
   * historischer Medikationsplanversionen ([Plan-History-Search](Sub_UC_eMed_01.html#sub_uc_emed_01_03_01---historische-medikationsplanversionen-suchen-plan-history-search))
   * historischer Planeintragsversionen ([Planentry-History-Search](Sub_UC_eMed_01.html#sub_uc_emed_01_03_02---historische-planeintragsversionen-suchen-planentry-history-search))
-  * Verzeichnis historischer Medikationsplanversionen ([Plan-History-Directory-Search](Sub_UC_eMed_01.html#sub_uc_emed_01_03_03---verzeichnis-der-medikationspanversionen-lesen-plan-history-directory-search))
+  * Verzeichnis historischer Medikationsplanversionen ([Plan-History-Directory-Search](Sub_UC_eMed_01.html#sub_uc_emed_01_03_03---verzeichnis-der-medikationsplanversionen-lesen-plan-history-directory-search))
 
 <div class="hinweisbox">
 ℹ️ Die fachlichen Anforderungen dieses Use Cases werden im  <a href="https://dev.elga.gv.at/apis/emed/use-cases/assets/pdfs/UC_eMed_01%20Medikationsplan%20lesen.pdf">UC_eMed_01 Medikationsplan lesen</a> beschrieben.<br> 
@@ -62,7 +62,7 @@ B) **Es existiert ein Medikationsplan mit Planeinträgen**:
 * Folgende Transformationen werden durchgeführt (siehe [Status des List.entry.flags im Medikationsplan](workflowmanagement.html#status-des-listentryflags-im-medikationsplan)):
   * Neue oder geänderte Planeinträge (*List.entry.flag = new* oder *changed*) werden auf ***unchanged*** gesetzt.
   * Stornierte und beendete Planeinträge mit *List.entry.flag = **removed*** werden aus dem Medikationsplan **entfernt**.
-  * Planeinträge mit **abgelaufenem Behandlungszeitraum** werden mit *List.entry.flag = removed* gekennzeichnet und werden mit **ausgeliefert**, um dem GDA die Möglichkeit zu geben, das Arzneimittel weiterzuverordnen. Anderenfalls nimmt der GDA zur Kenntnis, dass der Planeintrag mit seinem nächsten Schreibvorgang entfernt wird. 
+  * Planeinträge mit **abgelaufenem Behandlungszeitraum** werden mit *List.entry.flag = removed* gekennzeichnet und werden mit **ausgeliefert**, um dem GDA die Möglichkeit zu geben, das Arzneimittel weiterzuverordnen. Wird das Arzneimittel nicht weiterverordnet, muss der GDA den Planeintrag beim nächsten Plan-Write als abgelaufen beenden (*status = stopped*, *statusReason = abgl*, siehe [Sub_UC_eMed_02_09 - Abgelaufenen Planeintrag weiterverordnen oder beenden](Sub_UC_eMed_02.html#sub_uc_emed_02_09---abgelaufenen-planeintrag-weiterverordnen-oder-beenden)). Beim darauffolgenden Plan-Read ist er nicht mehr enthalten. 
   * Sind nach der Transformation keine Planeinträge mehr vorhanden, wird *List.emptyReason = nilknown* gesetzt.
 
 C) **Es existiert ein leerer Medikationsplan** (mit einem [List.emptyReason](ValueSet-at-elga-emed-valueset-listemptyreason-vs.html)).
@@ -129,9 +129,9 @@ Die gefundenen Planeinträge können als Ausgangspunkt für weitere Abfragen ver
 
 1. Der Client führt einen **GET**-Request auf den Planentry-Search-Endpunkt mit den gewünschten Suchparametern aus (*MedicationRequest* mit *category = "Planeintrag"*).
 2. Die Fachanwendung ermittelt anhand der Suchparameter die passenden Medikationsplaneinträge.
-4. Die Fachanwendung liefert die Suchergebnisse als Bundle vom Typ *searchset* zurück.
-6. Werden keine passenden Medikationsplaneinträge gefunden, enthält das zurückgelieferte Searchset Bundle keine Einträge.
-7. Im Fehlerfall wird ein entsprechender *OperationOutcome* zurückgegeben.
+3. Die Fachanwendung liefert die Suchergebnisse als Bundle vom Typ *searchset* zurück.
+4. Werden keine passenden Medikationsplaneinträge gefunden, enthält das zurückgelieferte Searchset Bundle keine Einträge.
+5. Im Fehlerfall wird ein entsprechender *OperationOutcome* zurückgegeben.
 
 
 <br>
@@ -141,7 +141,7 @@ Die gefundenen Planeinträge können als Ausgangspunkt für weitere Abfragen ver
 
 ### Sub_UC_eMed_01_03 Suche und den Abruf historischer Versionen (History-Search)
 
-Diese umfasst die Suche und den Abruf historischer Medikationsplan- und Planeintragsversionen und eine Verzeichnissuche der Medikationspanversionen. Die History-Search ermöglicht die Suche und den Abruf gespeicherter Versionen des Medikationsplans und seiner Planeinträge. Dabei werden drei Abfragen unterschieden:
+Diese umfasst die Suche und den Abruf historischer Medikationsplan- und Planeintragsversionen und eine Verzeichnissuche der Medikationsplanversionen. Die History-Search ermöglicht die Suche und den Abruf gespeicherter Versionen des Medikationsplans und seiner Planeinträge. Dabei werden drei Abfragen unterschieden:
 
 - Plan-History-Search liefert Medikationsplanversionen einschließlich der jeweils referenzierten Ressourcenversionen.
 
@@ -157,16 +157,16 @@ Bei der *Plan-History-Search* löst die Fachanwendung historische Versionen des 
 
 Bei der *Plan-History-Search* erfolgt **keine Änderung** der Medikationspläne durch die Fachanwendung. Insbesondere werden keine Inhalte, Statusinformationen oder Kennzeichnungen (Flags) verändert. Der Zugriff dient ausschließlich der Anzeige bzw. Informationsabfrage persistierter historischer Medikationsplanversionen.
 
-##### Inputparameter
+#### Suchparameter
 
 Der Abruf erfolgt mittels POST [$history-search](Sub_UC_eMed_01.html#custom-operations-1) auf den *List*-Ressourcen-Endpunkt unter Angabe geeigneter Inputparameter:
 
 * **Zeitraum der Erfassung** von Medikationsplanversionen
 * **Medikation** (PZN, Arzneimittelname oder Wirkstoff)
-* **Einnahmezeitraum** einer Medikation
+* **Einnahmezeitraum** (*extension:effectiveDosePeriod*) eines im Plan enthaltenen [Planeintrags](StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html)
 * **Planeintragsid ohne Version**: Abrufen aller Medikationsplanversionen, die diesen Planeintrag enthalten
 * **Planeintragsid mit Version**: Abrufen der Medikationsplanversionen, die genau diese Planeintragsversion enthalten.
-* **StatusReason eines im Plan einthaltenen Planeintrags**: Abrufen aller Planversionen, mit Planeinträgen mit bestimmtem [statusReason](ValueSet-at-elga-emed-valueset-planeintrag-statusreason-vs.html).
+* **StatusReason eines im Plan enthaltenen Planeintrags**: Abrufen aller Planversionen, mit Planeinträgen mit bestimmtem [statusReason](ValueSet-at-elga-emed-valueset-planeintrag-statusreason-vs.html).
 <!-- * Erstellender GDA? Todo akl 2.10. -->
 
 <div class="dragon">
@@ -180,11 +180,11 @@ Ballot-Feedback: Gibt es zusätzliche Suchparameter die unterstützt werden soll
 
 *Planentry-History-Search* ermöglicht den Zugriff auf historische Versionen von Medikationsplaneinträgen und somit die Nachverfolgung von Änderungen, beispielsweise hinsichtlich Präparat, Dosierung oder Einnahmeanweisung.
 
-#### Inputparameter
+#### Suchparameter
 
 Der Abruf erfolgt mittels POST [$history-search](Sub_UC_eMed_01.html#custom-operations-1) auf den *MedicationRequest*-Ressourcen-Endpunkt unter Angabe geeigneter Inputparameter:
 
-* *MedicationRequest.category* = "Planteintrag"
+* *MedicationRequest.category* = "Planeintrag"
 * **Medikation** (PZN, Arzneimittelname oder Wirkstoff)
 * **Einnahmezeitraum**
 * **Erstellungszeitpunkt**
@@ -199,7 +199,7 @@ Ballot-Feedback: Gibt es zusätzliche Suchparameter die unterstützt werden soll
 </div>
 <br> 
 
-Die gefundenen Planeinträge können als Ausgangspunkt für weitere Abfragen verwendet werden, um jene Ressourcen zu ermittelnt, die genau auf diese Planeintragsversion referenzieren:
+Die gefundenen Planeinträge können als Ausgangspunkt für weitere Abfragen verwendet werden, um jene Ressourcen zu ermitteln, die genau auf diese Planeintragsversion referenzieren:
 
 <!-- * *Geplante Abgaben* ([Prescription-Search](Sub_UC_eMed_03.html#sub_uc_emed_03_01---geplante-abgaben-lesen-prescription-search)) 
 * *Durchgeführte Abgaben* ([Dispense-Search](Sub_UC_eMed_03.html#sub_uc_emed_03_02---durchgeführte-abgaben-lesen-dispense-search))  -->
@@ -208,7 +208,7 @@ Die gefundenen Planeinträge können als Ausgangspunkt für weitere Abfragen ver
 * die zugehörigen Medikationsplanversionen ([Plan-History-Search](Sub_UC_eMed_01.html#sub_uc_emed_01_03_01---historische-medikationsplanversionen-suchen-plan-history-search))
 
 
-#### Sub_UC_eMed_01_03_03 - Verzeichnis der Medikationspanversionen lesen (Plan-History-Directory-Search)
+#### Sub_UC_eMed_01_03_03 - Verzeichnis der Medikationsplanversionen lesen (Plan-History-Directory-Search)
 
 Plan-History-Directory-Search ermöglicht die Suche nach Medikationsplanversionen und liefert ein Verzeichnis der gefundenen Versionen. Im Unterschied zur Plan-History-Search enthält das zurückgegebene searchset-Bundle ausschließlich die jeweiligen List-Ressourcen, ohne die darin referenzierten Ressourcen mitzuliefern. Die List-Ressourcen werden unverändert ausgeliefert.
 

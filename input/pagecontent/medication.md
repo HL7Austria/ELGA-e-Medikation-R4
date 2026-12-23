@@ -2,7 +2,7 @@
 ### Medikation mit PZN
 Arzneispezialitäten, die in der ASP-Liste mit einer Pharmazentralnummer (PZN) gelistet sind, werden mit dem Profil [AT ELGA e-Medikation Medication Profil für die Standardmedikation mit PZN](StructureDefinition-at-elga-emed-medication-standard-medikation.html) abgebildet. Das Arzneimittel wird über `Medication.code` identifiziert, wobei genau ein Coding aus dem CodeSystem `https://termgit.elga.gv.at/CodeSystem/asp-liste` mit der PZN angegeben werden muss.
 
-Die weiteren Angaben wie Darreichungsform (`form`), Packungsgröße (`amount`) sowie die enthaltenen Wirkstoffe inklusive Stärke (`ingredient`) werden anhand der PZN von der Fachanwendung aus der ASP-Liste abgeleitet und bei lesenden Zugriffen in der contained Medication-Ressource bereitgestellt. Wirkstoffe werden dabei ausschließlich codiert angegeben.
+Die weiteren Angaben wie Darreichungsform (`form`), Packungsgröße (`amount`) sowie die enthaltenen Wirkstoffe inklusive Stärke (`ingredient`) werden beim Schreiben anhand der PZN von der Fachanwendung aus der aktuellen ASP-Liste abgeleitet, als contained Medication-Ressource gemeinsam mit der enthaltenden Ressource gespeichert und versioniert (siehe [Versionierung](design_choices.html#versionierung)) und bei lesenden Zugriffen in dieser Form bereitgestellt. Wirkstoffe werden dabei ausschließlich codiert angegeben.
 
 Das Profil wird in Planeintrag, Geplanter Abgabe und Durchgeführter Abgabe verwendet. Ein Beispiel ist unter [Beispiel Medikation Ramipril](Medication-at-emed-journey-medication-ramipril.html) verfügbar.
 
@@ -11,14 +11,14 @@ Das Profil wird in Planeintrag, Geplanter Abgabe und Durchgeführter Abgabe verw
 Für die Referenzierung von Arzneimitteln mit PZN wird abhängig von der Art des Zugriffs zwischen einer Conditional Reference bei schreibenden Zugriffen und einer enthaltenen (contained) Medication-Ressource bei lesenden Zugriffen unterschieden.
 
 
-Die Pharmazentralnummer (PZN) dient dabei als eindeutiger fachlicher Identifikator für das Arzneimittel. Zusätzlich kann die Bezeichnung des Arzneimittels als display-Wert angegeben werden. Dieser unterstützt insbesondere die fachliche Plausibilisierung und erleichtert es, das ausgewählte Arzneimittel nachzuvollziehen. Die Fachanwendung verwaltet die aktuelle ASP-Liste und kann anhand der PZN jederzeit die aktuellen Informationen zur Medication-Ressource ableiten.
+Die Pharmazentralnummer (PZN) dient dabei als eindeutiger fachlicher Identifikator für das Arzneimittel. Zusätzlich kann die Bezeichnung des Arzneimittels als display-Wert angegeben werden. Dieser unterstützt insbesondere die fachliche Plausibilisierung und erleichtert es, das ausgewählte Arzneimittel nachzuvollziehen. Die Fachanwendung verwaltet die aktuelle ASP-Liste und leitet beim Schreiben anhand der PZN die zu diesem Zeitpunkt aktuellen Informationen zur Medication-Ressource ab.
 
 Magistrale Zubereitungen hingegen werden immer als contained Medication-Ressource mitgegeben.
 
 
 #### Medication Referenz für schreibende Zugriffe
 
-Beim Erstellen oder Aktualisieren von Ressourcen, die auf ein Arzneimittel verweisen, insbesondere MedicationRequest und MedicationDispense, wird die Medication über eine Conditional Reference referenziert.
+Beim Erstellen oder Aktualisieren von Ressourcen, die auf ein Arzneimittel verweisen, insbesondere MedicationRequest und MedicationDispense, wird die Medication über eine [Conditional Reference](https://hl7.org/fhir/R4/http.html#trules) referenziert. Das ist eine Referenz mit einem Suchausdruck anstelle einer Ressourcen-ID, die von der Fachanwendung bei der Verarbeitung des Transaction Bundles aufgelöst wird.
 
 Die Referenz erfolgt anhand der PZN, beispielsweise:
 

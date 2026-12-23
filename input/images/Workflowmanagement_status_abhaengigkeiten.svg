@@ -564,7 +564,7 @@
      class="label"
      x="599"
      y="383"
-     id="text34">absetzen</text>
+     id="text34">beenden</text>
   <path
      class="transition"
      d="M 929,328 757.08914,435.09709"
@@ -574,7 +574,7 @@
      class="label"
      x="859.95227"
      y="381.14651"
-     id="text35">absetzen</text>
+     id="text35">beenden</text>
   <path
      class="transition"
      d="M 969,328 V 430.69506"
@@ -1618,7 +1618,7 @@
        x="1103.6207"
        y="1003.7718"
        id="text73-6"
-       style="font-size:13px;font-family:Arial, Helvetica, sans-serif;fill:#202C33">List –Medikationsplan</text>
+       style="font-size:13px;font-family:Arial, Helvetica, sans-serif;fill:#202C33">List – Medikationsplan</text>
   </g>
   <path
      class="transition"
@@ -1626,4 +1626,9 @@
      id="path63-3"
      style="fill:none;stroke:#527783;stroke-width:1.6;marker-end:url(#arrowBlue);stroke-opacity:1"
      sodipodi:nodetypes="cc" />
+  <g id="flag_abgelaufen">
+    <path d="M 236,547 V 505" style="fill:none;stroke:#527783;stroke-width:1.6;marker-end:url(#arrow-5-7-3)" />
+    <text style="font-size:12px;font-family:Arial, Helvetica, sans-serif;fill:#202C33"><tspan x="106" y="521">beenden, stornieren</tspan><tspan x="106" y="535">oder abgelaufen</tspan></text>
+    <text style="font-size:12px;font-family:Arial, Helvetica, sans-serif;fill:#202C33"><tspan x="244" y="521">abgelaufenen Planeintrag</tspan><tspan x="244" y="535">weiterverordnen</tspan></text>
+  </g>
 </svg>

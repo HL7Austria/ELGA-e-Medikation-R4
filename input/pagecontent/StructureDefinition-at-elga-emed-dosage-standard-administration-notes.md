@@ -193,7 +193,7 @@ timing
 </p>
 
 <ul>
-<li><code>Dosage.timing.repeat.frequency / period / periodUnit</code> = <code>1 / 1 / m</code></li>
+<li><code>Dosage.timing.repeat.frequency / period / periodUnit</code> = <code>1 / 1 / mo</code></li>
 <li><code>Dosage.timing.repeat.extension:timing-dayOfMonth.valuePositiveInt</code> = <code>1</code></li>
 <li><code>Dosage.timing.repeat.when</code> = <code>MORN</code> (morgens)</li>
 </ul>
@@ -209,7 +209,7 @@ timing
   repeat
     frequency: 1
     period: 1
-    periodUnit: m
+        periodUnit: mo
     extension: timing-dayOfMonth
       valuePositiveInt: 1
     when: MORN (morgens)</code></pre>
@@ -224,7 +224,7 @@ timing
     "repeat": {
       "frequency": 1,
       "period": 1,
-      "periodUnit": "m",
+      "periodUnit": "mo",
       "extension": [
         {
         "url": "http://hl7.org/fhir/StructureDefinition/timing-dayOfMonth",
@@ -290,7 +290,7 @@ timing
   doseAndRate
     doseQuantity
       value: 2
-      system: https://termgit.elga.gv.at/CodeSystem/ucum
+      system: http://unitsofmeasure.org
       code: {Stueck}
       unit: Tablette
 
@@ -310,7 +310,7 @@ Dosage [1]
   doseAndRate
     doseQuantity
       value: 1
-      system: https://termgit.elga.gv.at/CodeSystem/ucum
+      system: http://unitsofmeasure.org
       code: {Stueck}
       unit: Tablette</code></pre>
 </div>
@@ -324,7 +324,7 @@ Dosage [1]
     "sequence": 1,
     "extension": [
       {
-        "url": "[canonical]/StructureDefinition/at-elga-emed-dosage-category",
+        "url": "[canonical]/StructureDefinition/at-elga-emed-extension-dosage-category",
         "valueCodeableConcept": {
           "coding": [
             {
@@ -347,7 +347,7 @@ Dosage [1]
       {
         "doseQuantity": {
           "value": 2,
-          "system": "https://termgit.elga.gv.at/CodeSystem/ucum",
+          "system": "http://unitsofmeasure.org",
           "code": "{Stueck}",
           "unit": "Tablette"
         }
@@ -358,7 +358,7 @@ Dosage [1]
     "sequence": 1,
     "extension": [
       {
-        "url": "[canonical]/StructureDefinition/at-elga-emed-dosage-category",
+        "url": "[canonical]/StructureDefinition/at-elga-emed-extension-dosage-category",
         "valueCodeableConcept": {
           "coding": [
             {
@@ -381,7 +381,7 @@ Dosage [1]
       {
         "doseQuantity": {
           "value": 1,
-          "system": "https://termgit.elga.gv.at/CodeSystem/ucum",
+          "system": "http://unitsofmeasure.org",
           "code": "{Stueck}",
           "unit": "Tablette"
         }
@@ -531,7 +531,7 @@ Dosage [1]
     <code>1-0-0-0 täglich um 07:00</code> oder
     <code>1-0-0-0 täglich um 17:00</code>: Exakte Uhrzeiten dürfen in diesem Schema nicht über
     <code>timeOfDay</code> angegeben werden. Es kann ausschließlich eine
-    zulässige Tageszeit, beispielsweise <code>MORN</code>, ausgedrückt werden. Für genau Uhrzeit muss das Uhrzeiten Dosierungsschema verwendet werden.
+    zulässige Tageszeit, beispielsweise <code>MORN</code>, ausgedrückt werden. Dosierungen mit genauer Uhrzeit sind derzeit als Freitextdosierung zu übermitteln.
   </li>
   <li>
     <code>1-0-0-1 zweimal täglich alle zwei Tage, montags und freitags</code>:
@@ -548,7 +548,7 @@ Dosage [1]
   </li>
   <li>
     <code>1-1-1-1 alle 2 Stunden</code>: Dieses Profil ist für
-    Tageszeitenschemata vorgesehen und nicht für stündliche Intervalle. Dosierschemata mit Zeitintervallen sind in diesem Profil TBD LINK definiert.
+    Tageszeitenschemata vorgesehen und nicht für stündliche Intervalle. Dosierungen mit Zeitintervallen sind derzeit als Freitextdosierung zu übermitteln.
   </li>
   <li>
     <code>Alle 2 Wochen: Mo 1-0-0-1, Fr 1-0-0-0</code> als einzelner
@@ -571,7 +571,7 @@ Dosage [1]
 
 <div class="dragon" markdown="1">
 <p class="note-to-balloters">
-Der finale Algorithmus für die Generierung der menschenlesbaren Textdarstellungen dieses Dosierschemas wird noch erarbeitet und im nächsten Ballot zur Verfügung gestellt. Feedback aus der Community ist erwünscht. Konkret wurden bisher nur Elemente aus <code>timing.repeat</code> und <code>doseAndRate</code> in die Textdarstellung aufgenommen. Weitere relevante Elemente (z.B. <code>site</code>, <code>route</code>, <code>method</code>, <code>additionalInstruction</code>,<code>timing.repeat.bounsPeriod[x],...</code>) werden bis zum nächsten Ballot finalisiert.
+Der finale Algorithmus für die Generierung der menschenlesbaren Textdarstellungen dieses Dosierschemas wird noch erarbeitet und im nächsten Ballot zur Verfügung gestellt. Feedback aus der Community ist erwünscht. Konkret wurden bisher nur Elemente aus <code>timing.repeat</code> und <code>doseAndRate</code> in die Textdarstellung aufgenommen. Weitere relevante Elemente (z.B. <code>site</code>, <code>route</code>, <code>method</code>, <code>additionalInstruction</code>,<code>timing.repeat.bounds[x]</code>, ...) werden bis zum nächsten Ballot finalisiert.
 </p>
 </div>
 <br>

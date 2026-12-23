@@ -1,78 +1,14 @@
 @startuml
 
-title Patient Journey – e-Medikation
-'!option handwritten true
+title Journey-02: Abgabe in der Apotheke (Teil 1)
 
-skinparam borderColor #000000
-skinparam backgroundColor #f5f5f5
-skinparam shadowing false
-skinparam roundCorner 10
-skinparam defaultFontName "Arial"
-skinparam defaultFontSize 14
-skinparam defaultFontColor #000000
-
-skinparam HyperlinkColor #0000EE
-skinparam HyperlinkUnderline false
-
-skinparam BoxPadding 20
-skinparam BoxBorderColor #555555
-
-skinparam note {
-  BackgroundColor #e0e5f0-#d1d9e6
-  BorderColor #8b95a5
-  BorderThickness 1
-  RoundCorner 0
-  Padding 6
-  FontColor #111827
-  Shadowing false
-}
-
-skinparam sequence {
-  ParticipantBorderColor #555555
-  ParticipantBackgroundColor #ffffff
-  ParticipantFontColor #000000
-  ParticipantFontSize 14
-  ParticipantPadding 20
-  ArrowColor #111827
-  ArrowThickness 1
-  ArrowFontColor #000000
-  ArrowFontSize 13
-  GroupBorderColor #111827
-  GroupBackgroundColor #eef2ff
-  GroupBorderThickness 2
-}
-
-!define COLOR_GDA_1    #15608280
-!define COLOR_GDA_2    #96607D80
-!define COLOR_GDA_3    #beaf3c80
-!define COLOR_PATIENT  #196B2480
-!define COLOR_APO      #0F9ED590
-!define COLOR_EMED_FA  #e97232bd
-!define COLOR_OK       #0F9ED525
-!define COLOR_ERROR    #E9713235
-
-' !define COLOR_GDA_1_BOX    #15608280
-' !define COLOR_GDA_2_BOX    #96607D80
-' !define COLOR_PATIENT_BOX  #196B2480
-' !define COLOR_APO_BOX      #0F9ED590
-' !define COLOR_EMED_FA_BOX  #e97232bd
+!include _style.iuml
 
 actor Patient as "Anton Mustermann" COLOR_PATIENT
-actor Arzt_2 as "Dr. Hausärztin" COLOR_GDA_1
-' actor Arzt_2 as "Dr. Krankenhaus" COLOR_GDA_2
-' actor Arzt_3 as "Dr. Urlaubsvertretung" COLOR_GDA_3
 actor Apotheke as "Amadeus Apotheke" COLOR_APO
 participant eMed_FA as "e-Medikation" COLOR_EMED_FA
 
-
-' !define GROUP_ARZT          #96607D30
-' !define GROUP_APO           #0F9ED530
-' !define GROUP_KH           #beaf3c30
-' !define GROUP_PAT           #196B2430
-
-
 autonumber
-
 
 group GROUP_APO 28.2.2026 · Abgabe in der Apotheke (Besorgerprozess Teil 1)
 
@@ -81,30 +17,29 @@ group GROUP_APO 28.2.2026 · Abgabe in der Apotheke (Besorgerprozess Teil 1)
   activate Apotheke COLOR_APO
   Apotheke -> eMed_FA: aktuellen Medikationsplan abrufen:\n$plan-read 
   activate eMed_FA COLOR_EMED_FA  
-  eMed_FA -> Apotheke: Medikationsplan mit 2 Planeinträgen\n(Ramipril + Dexpanthenol-Salbe)
+  eMed_FA --> Apotheke: Medikationsplan mit 2 Planeinträgen\n(Ramipril + Dexpanthenol-Salbe)
   deactivate eMed_FA
   Apotheke -> eMed_FA: offene Geplante Abgaben abrufen:\nPrescription-Search (status=active)
   activate eMed_FA COLOR_EMED_FA 
-  eMed_FA -> Apotheke: 2 Geplante Abgaben\n(Ramipril + Dexpanthenol-Salbe)
+  eMed_FA --> Apotheke: 2 Geplante Abgaben\n(Ramipril + Dexpanthenol-Salbe)
   deactivate eMed_FA
   Apotheke -> eMed_FA: Durchgeführte Abgaben abrufen:\nDispense-Search
   activate eMed_FA COLOR_EMED_FA 
-  eMed_FA -> Apotheke: leeres Ergebnis
+  eMed_FA --> Apotheke: leeres Ergebnis
   deactivate eMed_FA
 
-  Apotheke -> Apotheke: Durchgeführte Abgabe\nfür Ramipril erstellen\n(Vollständge Abgabe)
+  Apotheke -> Apotheke: Durchgeführte Abgabe\nfür Ramipril erstellen\n(Vollständige Abgabe)
   Apotheke -> Patient: Ramipril aushändigen
   Apotheke -> Apotheke: Durchgeführte Abgabe\nfür Dexpanthenol-Salbe erstellen\n(Besorgerprozess)
-  Apotheke -> eMed_FA: Durchgeführte Abgaben\nspeichern
+  Apotheke -> eMed_FA: Durchgeführte Abgaben speichern:\n$dispense-write
   activate eMed_FA COLOR_EMED_FA
   eMed_FA -> eMed_FA: Geplante Abgabe\nRamipril\nabgeschlossen
-  eMed_FA -> Apotheke: Durchgeführte Abgaben
+  eMed_FA --> Apotheke: persistierte Durchgeführte Abgaben
   deactivate eMed_FA
   Apotheke -> Patient: Abholzettel für\nDexpanthenol-Salbe aushändigen 
   deactivate Apotheke
   deactivate Patient
 
 end
-
 
 @enduml

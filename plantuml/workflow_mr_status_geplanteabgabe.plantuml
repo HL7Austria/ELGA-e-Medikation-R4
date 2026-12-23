@@ -1,15 +1,22 @@
-@startuml
+@startuml workflow_mr_status_geplanteabgabe
 title MedicationRequest.status (Geplante Abgabe)
+!include _style_status.iuml
 
-(*) --> [offen] active
-active --> [Geplante\nAbgabe\nabgelaufen\n(automatisch)] stopped
-active --> [alle\nmöglichen\nEinlösungen\ndurchgeführt\n(automatisch)] completed
-active --> [Geplante\nAbgabe\nstornieren] entered-in-error
-active --> [alle\nmöglichen\nEinlösungen\nLeerabgaben\n(automatisch)] cancelled
-completed --> [letzte\nDurchgeführte\nAbgabe\nstorniert\n(automatisch)] active
-cancelled --> [letzte\ngecancellte\nDurchgeführte\nAbgabe\nstorniert\n(automatisch)] active
-stopped --> (*)
-"entered-in-error" --> (*)
-completed --> (*)
-cancelled --> (*)
+state active OFFEN
+state completed ENDE
+state cancelled ENDE
+state stopped ENDE
+state "entered-in-error" as eie ENDE
+
+[*] --> active : Geplante Abgabe erstellen
+active --> eie : stornieren
+active -[AUTO]-> stopped : Einlösezeitraum\nabgelaufen
+active -[AUTO]-> completed : alle möglichen\nEinlösungen erfolgt
+active -[AUTO]-> cancelled : alle möglichen\nEinlösungen sind\nLeerabgaben
+completed -[AUTO]-> active : letzte\nDurchgeführte Abgabe\nstorniert
+cancelled -[AUTO]-> active : letzte\nLeerabgabe\nstorniert
+eie --> [*]
+stopped --> [*]
+completed --> [*]
+cancelled --> [*]
 @enduml

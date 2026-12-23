@@ -1,0 +1,1572 @@
+{
+ "1": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Die Sprach- und Namenskonvention ist nicht festgelegt.",
+  "vorschlag": "Deutsche Anzeigetexte für alle Codes, language in jedem CodeSystem setzen. Codes, Ids und URLs nicht mehr umbenennen."
+ },
+ "2": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Fußnoten zur Tabelle der Rezeptarten richtig zugeordnet. Die Seite Workflowmanagement sagt jetzt klar: stopped setzt die Fachanwendung automatisch, sobald der Einlösezeitraum überschritten ist. Maßgeblich ist der Gültigkeitszeitraum der Geplanten Abgabe, nicht der Einnahmezeitraum.",
+  "vorschlag": "Im IG ergänzen, wann die Fachanwendung den Wechsel ausführt (beim Abruf oder zeitgesteuert), damit Suchen nach status=active verlässlich sind."
+ },
+ "3": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Die Dokumentation der Einnahme gehört nicht zum beschriebenen Umfang. #133 stellt das im Profil klar.",
+  "vorschlag": "Im Kapitel „Nicht im Umfang“ einen Satz dazu aufnehmen."
+ },
+ "4": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Antwort genügt)",
+  "text": "Die PZN ist der maßgebliche Identifikator, das Profil verlangt genau ein Coding aus der ASP-Liste.",
+  "vorschlag": "Diese Begründung auf der Seite Medikation ergänzen."
+ },
+ "5": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Die Benennung der drei Begriffe ist nicht entschieden (gemeinsam mit #150 und #184).",
+  "vorschlag": "Ein Glossar mit Planeintrag, Geplante Abgabe, Durchgeführte Abgabe, Verordnung und Rezept anlegen. Das hilft unabhängig von der endgültigen Benennung."
+ },
+ "6": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Umfang der Verantwortung und Bedeutung von unchanged sind nicht festgelegt.",
+  "vorschlag": "unchanged heißt „gesehen, keine Änderung“ und überträgt keine Verantwortung für den Eintrag. In einem eigenen Abschnitt beschreiben."
+ },
+ "7": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Wer beim Ablaufen als verantwortlich gilt, ist nicht festgelegt (gemeinsam mit #180 und #214).",
+  "vorschlag": "requester beim ursprünglichen Verordner belassen. Wer den Ablauf bestätigt, steht in List.source."
+ },
+ "8": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Die Bedeutung von reportedBoolean = true ist nicht festgelegt.",
+  "vorschlag": "Als „berichtet, nicht angeordnet“ definieren. requester ist dann der erfassende GDA."
+ },
+ "9": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Der Ersatz für nilknown ist nicht festgelegt.",
+  "vorschlag": "Siehe Vorschlag bei #173."
+ },
+ "10": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Falschen Link auf das ValueSet und Tippfehler korrigiert. Die Bedeutung von stopped (vereint completed und stopped) bleibt unverändert, weil sie festgelegt ist.",
+  "vorschlag": "completed nicht zusätzlich einführen. Der Unterschied ist über statusReason (abgl = abgelaufen) bereits erkennbar; das könnte in der Fußnote ausdrücklich stehen."
+ },
+ "11": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Versionierte oder unversionierte Referenz ist im IG als offene Frage geführt. Es gilt der unversionierte Verweis (Klarstellung bei #131). Auch die Warnung bei offenen Geplanten Abgaben ist nicht festgelegt.",
+  "vorschlag": "basedOn unversioniert belassen und die zugrunde liegende Version zusätzlich in einer Extension festhalten. So bleiben Suche und Anzeige des aktuellen Zustands einfach."
+ },
+ "12": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Kategorien, Regeln und Textalgorithmus sind noch in Ausarbeitung.",
+  "vorschlag": "Die vier Testfälle aus dem Kommentar als feste Beispielressourcen übernehmen und jede neue Kategorie daran prüfen."
+ },
+ "13": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Widerspruch zum Beginn des Einnahmezeitraums beseitigt: Der Beginn darf in der Vergangenheit liegen. Ob abgeschlossene Therapien in den Medikationsplan gehören, ist nicht entschieden und wurde nicht geändert.",
+  "vorschlag": "Den Plan auf aktuelle Medikation beschränken und das im Umfang ausdrücklich sagen."
+ },
+ "14": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "In den Ausgabeprofilen richtiggestellt, welche Elemente ignoriert und gemeldet werden: jene ohne Must-Support-Kennzeichnung. Die festgelegte Stufe information bleibt.",
+  "vorschlag": "Für dosisrelevante Elemente (z.B. modifierExtension, asNeeded, maxDose) statt des Hinweises eine Ablehnung vorsehen und diese Elemente taxativ auflisten."
+ },
+ "15": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Eine Bewilligung als Voraussetzung kennt der IG nicht. Der Begriff stammt aus dem fachlichen Use Case.",
+  "vorschlag": "Im IG „verordnete Medikation“ durch „einzunehmende Medikation“ ersetzen, sobald #8 geklärt ist."
+ },
+ "16": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Umstellungsgrund und Verknüpfung mit dem ersetzten Eintrag sind nicht festgelegt. Die übrigen Punkte deckt der IG bereits ab.",
+  "vorschlag": "Für den Ersatz MedicationRequest.priorPrescription prüfen. Das Element gibt es in FHIR R4 bereits."
+ },
+ "17": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Das Mapping der Bestandsdaten ist nicht festgelegt.",
+  "vorschlag": "Bestandsdaten nicht automatisch in Planeinträge umwandeln, sondern dem GDA als Vorlage anzeigen."
+ },
+ "18": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Antwort genügt)",
+  "text": "Der IG sieht keine teilweise Auslieferung vor, $plan-read liefert immer den gesamten aktuellen Plan.",
+  "vorschlag": ""
+ },
+ "19": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Widerspruch bei der Medication in der Durchgeführten Abgabe behoben: Die Einschränkung auf contained wurde entfernt, weil der Request laut IG eine Conditional Reference verwendet. Eigene Profile für Ein- und Ausgabe wurden nicht angelegt, weil das nicht entschieden ist.",
+  "vorschlag": "Eigene Eingabeprofile nur dort anlegen, wo sich die Kardinalität wirklich unterscheidet (medication, id, renderedDosageInstruction, meta)."
+ },
+ "20": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Tippfehler im zitierten Absatz korrigiert. Die Frage, ob versionierte Referenzen abgelehnt werden, ist offen und unverändert.",
+  "vorschlag": "Akzeptieren, wenn die Referenz auf die aktuelle Version zeigt, sonst ablehnen. Das erspart Clients das Umschreiben unveränderter Einträge aus dem Plan-Read."
+ },
+ "21": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Ob Resource.id beim POST ignoriert oder verboten wird, ist offen.",
+  "vorschlag": "Ignorieren. Das entspricht dem Verhalten im FHIR-Standard bei create."
+ },
+ "22": {
+  "status": "nicht",
+  "titel": "Nicht geändert (zurückgestellt)",
+  "text": "Der Kommentar betrifft das Löschen. Das Löschkonzept ist noch nicht festgelegt und wurde deshalb nicht überarbeitet.",
+  "vorschlag": ""
+ },
+ "23": {
+  "status": "nicht",
+  "titel": "Nicht geändert (zurückgestellt)",
+  "text": "Der Kommentar betrifft das Löschen. Das Löschkonzept ist noch nicht festgelegt und wurde deshalb nicht überarbeitet.",
+  "vorschlag": ""
+ },
+ "24": {
+  "status": "nicht",
+  "titel": "Nicht geändert (zurückgestellt)",
+  "text": "Der Kommentar betrifft das Löschen. Das Löschkonzept ist noch nicht festgelegt und wurde deshalb nicht überarbeitet.",
+  "vorschlag": ""
+ },
+ "25": {
+  "status": "nicht",
+  "titel": "Nicht geändert (zurückgestellt)",
+  "text": "Der Kommentar betrifft das Löschen. Das Löschkonzept ist noch nicht festgelegt und wurde deshalb nicht überarbeitet.",
+  "vorschlag": ""
+ },
+ "26": {
+  "status": "nicht",
+  "titel": "Nicht geändert (zurückgestellt)",
+  "text": "Der Kommentar betrifft das Löschen. Das Löschkonzept ist noch nicht festgelegt und wurde deshalb nicht überarbeitet.",
+  "vorschlag": ""
+ },
+ "27": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Die Frage nach aufbereitetem oder persistiertem Zustand ist offen. Der Kommentar unterstützt den aktuellen Stand.",
+  "vorschlag": "Beim aufbereiteten Zustand bleiben und den Originalzustand über $history-search anbieten."
+ },
+ "28": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Die Sprachen der generierten Texte sind nicht festgelegt.",
+  "vorschlag": "Texte aus den strukturierten Angaben je Sprache erzeugen, vom GDA erfassten Freitext nie übersetzen."
+ },
+ "29": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Bezeichnung auf der Startseite wie vorgeschlagen ersetzt.",
+  "vorschlag": ""
+ },
+ "30": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Eine Begründung für die Abweichung von IHE MPD ist nirgends dokumentiert.",
+  "vorschlag": "Eine kurze Vergleichstabelle (Ressource, Profil, Unterschied, Grund) in die Designentscheidungen aufnehmen."
+ },
+ "31": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Die Referenz in der Response bleibt. Im Text steht jetzt, dass die Ressourcen im Bundle des Plan-Read enthalten sind. Zusätzlich falsche OID im Request-Beispiel korrigiert.",
+  "vorschlag": ""
+ },
+ "32": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Beschluss umgesetzt: Legende im Diagramm heißt „Betrifft:“, die Tabellenspalte „Betrifft“. Diagramm neu erzeugt.",
+  "vorschlag": ""
+ },
+ "33": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Beschluss umgesetzt: „Patientenkontext“ auf der Seite Transaktionen und gleichlautend in Umfang und Inhalt.",
+  "vorschlag": ""
+ },
+ "34": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Ob Obligations eingesetzt werden, ist offen (gemeinsam mit #19).",
+  "vorschlag": "Must Support beibehalten und Obligations zunächst an einem Profil erproben, z.B. am Planeintrag."
+ },
+ "35": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Wie OperationDefinitions Anfrage und Antwort beschreiben, ist im IG offen.",
+  "vorschlag": "Die Out-Parameter in den OperationDefinitions so benennen wie in den Parameters-Profilen. Dann passen beide zusammen, ohne die Antwort zu ändern."
+ },
+ "36": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Beschluss umgesetzt: Neun Operationen haben auf ihrer Seite je ein Beispiel für Request und Response und einen Link auf die Patient Journey. Jedes Beispiel liegt in einer eigenen .md-Datei. Die Patient Journey bindet diese Dateien für die Beispiele aus Journey-01 ebenfalls ein. Fehlende Beispiele wurden ergänzt für $dispense-write, $dispense-discard, $prescription-discard, $reference-plan und $groupidentifier-search. $history-search, $history-delete und $planentry-delete sind noch nicht spezifiziert und haben daher kein Beispiel.",
+  "vorschlag": "Die drei neuen Beispiele zu Storno und nachträglicher Referenz in die Patient Journey aufnehmen, sobald das Team dafür Schritte festlegt."
+ },
+ "37": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Hinweis ergänzt, warum die Schritte im Beispiel stehen und welche davon hier nichts Neues liefern. Die Schritte bleiben, weil sie den vollständigen Abruf zeigen.",
+  "vorschlag": ""
+ },
+ "38": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Falsche und doppelte Titel in Artefakten korrigiert und die Übersicht in Umfang und Inhalt an die tatsächlichen Gruppen angepasst. Die Sprachwahl ist offen und unverändert.",
+  "vorschlag": "Titel und Beschreibungen durchgehend deutsch, technische Namen (id, name, url) durchgehend englisch oder in der FHIR-Schreibweise."
+ },
+ "39": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Fehler in den vorhandenen Beispielen korrigiert (OIDs, Datumswerte, Dosierungstexte, Arzneimittelname) und die Diagramme von Journey-01 bis 07 angeglichen. Request- und Response-Tabs für Journey-02 bis 07 und die Schritte nach Journey-07 fehlen weiterhin.",
+  "vorschlag": "Als Nächstes die Bundles zu Journey-04 (drei Abrufe) ergänzen, sie lassen sich aus vorhandenen Ressourcen zusammenstellen."
+ },
+ "40": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Klammer bei den Geplanten Abgaben gestrichen, bei den Durchgeführten Abgaben „(mit und ohne Bezug zu einem Planeintrag)“ ergänzt.",
+  "vorschlag": ""
+ },
+ "41": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Vorgeschlagenen Text mit korrigierter Grammatik übernommen.",
+  "vorschlag": ""
+ },
+ "42": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Welche ELGA-Farben gelten, ist im Repo nicht dokumentiert. Die Diagramme verwenden aber jetzt einheitliche Farben je Akteur.",
+  "vorschlag": "Die Farben stehen jetzt zentral in plantuml/_style.iuml und können dort an einer Stelle auf ELGA-Farben umgestellt werden."
+ },
+ "43": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Die fachlichen Begründungen für gestrichene Elemente fehlen und wurden nicht erfunden.",
+  "vorschlag": "Elemente ohne Begründung in einer Liste sammeln und im Team in einem Durchgang abarbeiten."
+ },
+ "44": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Satz im Hintergrundkapitel eingeschränkt und auf die Regel in den Designentscheidungen verwiesen. Stammdaten werden nicht versioniert.",
+  "vorschlag": ""
+ },
+ "45": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Der Seitentitel ist nicht festgelegt.",
+  "vorschlag": "„ELGA e-Medikation“ als Titel, der Menüeintrag „Home“ bleibt."
+ },
+ "46": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Welche Daten in die Patient Summary einfließen, ist nicht festgelegt.",
+  "vorschlag": "Aktive und pausierte Planeinträge aus dem aufbereiteten Plan-Read verwenden."
+ },
+ "47": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Überschrift auf „Übersicht der relevanten Ressourcen“ geändert und weitere Tippfehler auf den genannten Seiten korrigiert.",
+  "vorschlag": ""
+ },
+ "48": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Ob die Transaction Bundles umbenannt werden, ist nicht entschieden.",
+  "vorschlag": "Nur die Titel vereinheitlichen, Ids und URLs belassen."
+ },
+ "49": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Kleinschreibung umgesetzt.",
+  "vorschlag": ""
+ },
+ "50": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Diagramm UC_eMed_02_02 korrigiert: Der Aktivitätsbalken läuft jetzt durch den Plan-Write-Block. Alle Sequenzdiagramme verwenden außerdem denselben Stil, Antworten sind einheitlich strichliert.",
+  "vorschlag": ""
+ },
+ "51": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Die Darstellung der Autor:innen ist nicht festgelegt.",
+  "vorschlag": "Eine gemeinsame Liste mit Rollenangabe."
+ },
+ "52": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Kommentare im Beispiel ergänzt, „reaktiverten“ korrigiert und klargestellt, dass die Begründung beim Pausieren verpflichtend ist.",
+  "vorschlag": ""
+ },
+ "53": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Doppelten Satz gestrichen und „Groupldentifier“ (kleines L) korrigiert.",
+  "vorschlag": ""
+ },
+ "54": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Wer Redaktion, Projektleitung und Koordination war, geht aus dem Repo nicht hervor.",
+  "vorschlag": ""
+ },
+ "55": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Sub_UC_eMed_01 und $plan-read an Sub_UC_eMed_02_09 angeglichen: Der GDA muss einen abgelaufenen Planeintrag beim nächsten Plan-Write beenden (stopped, abgl), wenn er ihn nicht weiterverordnet.",
+  "vorschlag": ""
+ },
+ "56": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Beide Überschriften heißen jetzt „Suchparameter“ und stehen auf derselben Ebene.",
+  "vorschlag": ""
+ },
+ "57": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Kommentar zurückgezogen)",
+  "text": "Der Kommentar wurde laut Excel nach Rücksprache zurückgezogen.",
+  "vorschlag": ""
+ },
+ "58": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Beschreibung im ValueSet und im CodeSystem korrigiert.",
+  "vorschlag": ""
+ },
+ "59": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Antwort genügt)",
+  "text": "Gemeint ist die Conditional Reference aus FHIR R4. Der Begriff ist jetzt verlinkt (#78).",
+  "vorschlag": ""
+ },
+ "60": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "„ersetzt“ durch „ergänzt“ ersetzt und auf das Kapitel „Informationen über GDA und Patienten“ verwiesen. Im Beispiel Journey-07-03 steht jetzt die richtige Ärztin.",
+  "vorschlag": ""
+ },
+ "61": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Regel für meta.versionId und meta.lastUpdated vereinheitlicht: Mitgesendete Werte werden ignoriert. Der Umgang mit Resource.text ist offen und unverändert.",
+  "vorschlag": "Mitgesendetes Resource.text ignorieren und ersetzen. Dann können Clients gelesene Ressourcen ohne Umbau zurückschreiben."
+ },
+ "62": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Satz klargestellt: Er meint Versionen aus einer historischen Suche. $plan-read liefert immer die aktuelle Version.",
+  "vorschlag": ""
+ },
+ "63": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Die Extension ist als Designentscheidung festgelegt und bleibt.",
+  "vorschlag": ""
+ },
+ "64": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Am Beginn des Abschnitts wird jetzt erklärt: Aufgerufen wird eine Operation (POST), PUT oder POST steht je Eintrag in Bundle.entry.request. Ablehnungssatz angepasst.",
+  "vorschlag": ""
+ },
+ "65": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Satz klargestellt: Änderung über $plan-write, der List-Eintrag im Bundle hat request.method = PUT.",
+  "vorschlag": ""
+ },
+ "66": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Absatz klargestellt: Gemeint ist die Response der schreibenden Operation, eine Parameters-Ressource mit dem Transaction-Response Bundle.",
+  "vorschlag": ""
+ },
+ "67": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "„im HTTP-Response-Header“ ergänzt.",
+  "vorschlag": ""
+ },
+ "68": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Zwei falsche Elementpfade korrigiert. Der ETag bleibt wie festgelegt im HTTP-Header.",
+  "vorschlag": "Beim HTTP-Header bleiben. Er wirkt auf den ganzen Aufruf und entspricht der Festlegung, dass der Plan als Ganzes geschützt wird."
+ },
+ "69": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Einleitungssatz zur Tabelle ergänzt und die Tabelle von zehn auf sechs Spalten verkleinert. Der gleichbleibende Hinweis zum Planeintrag steht jetzt einmal darüber.",
+  "vorschlag": ""
+ },
+ "70": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Text klargestellt und die Zeile „_history“ aus der Abbildung entfernt. Historische Versionen werden mit $history-search abgefragt.",
+  "vorschlag": ""
+ },
+ "71": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Ob ref() über FHIR-Verkettung oder eigene Suchparameter umgesetzt wird, ist nicht festgelegt.",
+  "vorschlag": "Unter der Abbildung ergänzen: „ref() bedeutet, dass auch nach den Kriterien der genannten Ressource gesucht werden kann.“"
+ },
+ "72": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Vorgeschlagenen Wortlaut übernommen (mit MÜSSEN).",
+  "vorschlag": ""
+ },
+ "73": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Elementname doseQuantity im Spaltenkopf aller drei Tabellen ergänzt.",
+  "vorschlag": ""
+ },
+ "74": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Die schemaübergreifenden Regeln sind im IG noch als nicht endgültig gekennzeichnet.",
+  "vorschlag": "Die Regel „boundsPeriod liegt innerhalb von effectiveDosePeriod“ als Erstes als Invariante umsetzen, sie ist unstrittig."
+ },
+ "75": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Voller Elementpfad bei der ersten Nennung ergänzt.",
+  "vorschlag": ""
+ },
+ "76": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Bezeichnung in der Grafik boundsRange.png auf effectiveDosePeriod korrigiert, ebenso die Schreibweise in den Überschriften.",
+  "vorschlag": "Die drei Grafiken zu den Zeitangaben als SVG mit Quelldatei ablegen. Für die PNG gibt es im Repo keine Quelle, daher wurde das Bild direkt bearbeitet."
+ },
+ "77": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Nur Tippfehler korrigiert. Antwort: Dosage.text beschreibt eine einzelne Anweisung, renderedDosageInstruction die gesamte Dosierung. Bei nur einer Anweisung ist der Inhalt gleich.",
+  "vorschlag": ""
+ },
+ "78": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Begriff Conditional Reference beim ersten Vorkommen auf den FHIR-Standard verlinkt. Antwort: Gemeint ist eine Referenz mit Suchausdruck, die der Server auflöst.",
+  "vorschlag": ""
+ },
+ "79": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Der Vorschlag widerspricht einer Festlegung: Der Stand wird über den ETag im HTTP-Header geprüft.",
+  "vorschlag": "meta.versionId als Wert des ETags empfehlen. Dann stimmen beide Angaben überein und die Festlegung bleibt bestehen."
+ },
+ "80": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Präzisiert, dass der Einnahmezeitraum des Planeintrags gemeint ist (extension:effectiveDosePeriod).",
+  "vorschlag": ""
+ },
+ "81": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Ob und wie der GDA die Verträglichkeit prüfen muss, ist rechtlich zu klären. Sprachliche Klarstellung siehe #227.",
+  "vorschlag": ""
+ },
+ "82": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Antwort genügt)",
+  "text": "Der IG spricht durchgängig von Status, daher bleibt „Statusdiagramm“.",
+  "vorschlag": ""
+ },
+ "83": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Wie vorgeschlagen geändert und die gleichartigen Stellen in Sub_UC_eMed_03 angeglichen. Außerdem Nummerierung der Ablaufschritte korrigiert.",
+  "vorschlag": ""
+ },
+ "84": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Antwort genügt)",
+  "text": "Es gibt dafür keine Invariante, weil der Planeintrag im Transaction Bundle nicht enthalten ist. Der Abgleich gehört in die Business-Logik von $prescription-write.",
+  "vorschlag": ""
+ },
+ "85": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Ablauf in Sub_UC_eMed_04_03 um den Schritt ergänzt, wie der GDA die id der Geplanten Abgabe ermittelt.",
+  "vorschlag": ""
+ },
+ "86": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Wie vorgeschlagen präzisiert.",
+  "vorschlag": ""
+ },
+ "87": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Wie vorgeschlagen geändert.",
+  "vorschlag": ""
+ },
+ "88": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Ob $reference-plan bei vorhandener Geplanter Abgabe zulässig ist, ist nicht festgelegt.",
+  "vorschlag": "Bei vorhandener Geplanter Abgabe ablehnen, weil der Bezug zum Planeintrag dort schon feststeht."
+ },
+ "89": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Wofür List.source verantwortlich ist, ist nicht festgelegt.",
+  "vorschlag": "Definieren als „GDA, der diese Planversion gespeichert hat“."
+ },
+ "90": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Zuerst ist die Bedeutung von „zur Kenntnis genommen“ zu klären (#6).",
+  "vorschlag": "Keinen zusätzlichen Code einführen, unchanged genügt mit klarer Definition."
+ },
+ "91": {
+  "status": "nicht",
+  "titel": "Nicht geändert (zurückgestellt)",
+  "text": "Der Kommentar betrifft das Löschen. Das Löschkonzept ist noch nicht festgelegt und wurde deshalb nicht überarbeitet.",
+  "vorschlag": ""
+ },
+ "92": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Ob Bedarfsmedikation acute oder continuous ist, ist nicht festgelegt.",
+  "vorschlag": "Beides zulassen: Bedarf steht in der Dosierung, courseOfTherapyType beschreibt nur die Therapiedauer."
+ },
+ "93": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Beispiel für Bedarfsmedikation im Tageszeitenschema ergänzt (AtEmedExampleDosageStandardBedarf).",
+  "vorschlag": ""
+ },
+ "94": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Der Abschnitt steht in keiner Quelldatei des IG, sondern wird vermutlich vom IG Publisher bzw. Template erzeugt.",
+  "vorschlag": "Mit den Verantwortlichen des Templates klären, ob er ausgeblendet werden kann."
+ },
+ "95": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "v.1 und v.2 unter der Grafik erklärt: Beispiele für gespeicherte Ressourcenversionen. In der Grafik außerdem die Kardinalität von performer auf 1..* korrigiert.",
+  "vorschlag": "Die Versionsangaben aus der Grafik entfernen. Sie werden für das Verständnis der Ressourcen nicht gebraucht."
+ },
+ "96": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Tippfehler im Einleitungssatz korrigiert. Die Bedeutung der Farben ist nirgends dokumentiert, daher wurde keine Legende ergänzt.",
+  "vorschlag": "Vermutlich kennzeichnet Grau die übergreifenden Use Cases UC_eMed_00.x. Wenn das stimmt, genügt ein Satz unter der Grafik."
+ },
+ "97": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Welche Elemente aus e-Diagnose übernommen werden, ist nicht festgelegt.",
+  "vorschlag": ""
+ },
+ "98": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Übergangszeitraum und Umgang mit Mischbestand sind nicht festgelegt.",
+  "vorschlag": "Ein eigenes Migrationsdokument anlegen und im IG darauf verweisen."
+ },
+ "99": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Im Text steht jetzt ausdrücklich, dass derzeit nur standard und freitext zulässig sind und alle anderen Schemata als Freitext übermittelt werden.",
+  "vorschlag": ""
+ },
+ "100": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Widersprüchlichen Dosierungstext im Abgabe-Beispiel und Tippfehler in den Notes korrigiert. Der Textalgorithmus ist noch nicht festgelegt.",
+  "vorschlag": "Den Algorithmus zusammen mit Testfällen veröffentlichen (Eingabe als JSON, erwarteter Text), damit alle Systeme dasselbe Ergebnis prüfen können."
+ },
+ "101": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Ergänzt, was bei $plan-write gilt: Bleibt die Antwort aus, zeigt ein neues Plan-Read den Stand. Eine Wiederholung mit altem ETag wird abgelehnt. Dazu das Diagramm zum Konfliktfall eingebunden. HTTP-Status und Fehlercode sind offen.",
+  "vorschlag": "412 Precondition Failed bei veraltetem ETag und 428 Precondition Required bei fehlendem If-Match verwenden."
+ },
+ "102": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Ablauf in Sub_UC_eMed_04_01 verknüpft: Planeintrag mit $plan-write ändern, danach verweist die Geplante Abgabe über basedOn darauf. Mit Link auf Sub_UC_eMed_02_03 und Journey-07.",
+  "vorschlag": ""
+ },
+ "103": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Welche Varianten A, B und C verpflichtend zu unterstützen sind, ist nicht festgelegt. Der Teil zum Löschen ist zurückgestellt.",
+  "vorschlag": "Die Fachanwendung unterstützt alle drei Varianten, die GDA-Software mindestens eine."
+ },
+ "104": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Antwort genügt)",
+  "text": "Der Grund ist beim Beenden und Pausieren verpflichtend. Ohne bekannten Grund steht der Code ka („keine Aussage“) zur Verfügung.",
+  "vorschlag": ""
+ },
+ "105": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Status der drei ValueSets auf active gesetzt.",
+  "vorschlag": ""
+ },
+ "106": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Antwort genügt)",
+  "text": "Der Vorschlag widerspricht dem festgelegten Aufbau: Der Medikationsplan referenziert nur Planeinträge, Geplante Abgaben entstehen auf deren Basis.",
+  "vorschlag": ""
+ },
+ "107": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Gemeinsam mit #239 umgesetzt: m durch mo ersetzt.",
+  "vorschlag": ""
+ },
+ "108": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Der endgültige Namensraum ist nicht festgelegt.",
+  "vorschlag": "Siehe Vorschlag bei #115."
+ },
+ "109": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Abgebrochene Beschreibung des OperationOutcome-Profils vervollständigt. Der Fehlerkatalog ist noch nicht festgelegt.",
+  "vorschlag": "Vorschlag zum Fehlerkatalog siehe #233."
+ },
+ "110": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Die in den Use Cases festgelegten Regeln stehen jetzt auf den Seiten der Operationen. Offene Punkte bleiben als „wird noch erarbeitet“ gekennzeichnet. Für $history-search, $history-delete und $planentry-delete gibt es noch keine OperationDefinition.",
+  "vorschlag": ""
+ },
+ "111": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Antwort genügt)",
+  "text": "Der Kommentar betrifft die verlinkte ELGA-Seite. Der IG nennt keine Rechte je Berufsgruppe.",
+  "vorschlag": ""
+ },
+ "112": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Gemeinsam mit #202 umgesetzt: 1..1 ist richtig, die Kardinalität ist jetzt im Profil so festgelegt.",
+  "vorschlag": ""
+ },
+ "113": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Unvollständigen Kurztext zum Freitext bei „other“ korrigiert. Die Codeliste wurde nicht geändert.",
+  "vorschlag": "Den Anzeigetext von sintol um „Unverträglichkeit“ ergänzen, statt einen neuen Code einzuführen."
+ },
+ "114": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Der Umgang mit mitgesendetem Resource.text und renderedDosageInstruction ist nicht festgelegt. Für meta gilt die vereinheitlichte Regel aus #61.",
+  "vorschlag": "Alle serverseitig erzeugten Elemente gleich behandeln: ignorieren und ersetzen."
+ },
+ "115": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Der endgültige Namensraum muss von der zuständigen Stelle kommen.",
+  "vorschlag": "Nach Vergabe genügt die Änderung des Alias $sys-eMed-groupIdentifier in ALIAS.fsh. system und value dann verpflichtend machen."
+ },
+ "116": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Gemeinsam mit #239 umgesetzt: Der Prüffall aus dem Kommentar erfüllt jetzt die korrigierten Invarianten. Ob mo im ValueSet auf termgit enthalten ist, wurde nicht geprüft.",
+  "vorschlag": ""
+ },
+ "117": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Der Fehlerkatalog ist nicht festgelegt (#233).",
+  "vorschlag": "Die Bindung bis dahin auf extensible lockern."
+ },
+ "118": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Beschreibung der Invariante präzisiert, Regel unverändert.",
+  "vorschlag": "subject.identifier mit system und value verpflichtend machen. Dann kann die Invariante jeden Planeintrag prüfen."
+ },
+ "119": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "AT Core 2.1.0 ist nicht als Paket veröffentlicht, die letzte veröffentlichte Version ist 2.0.0. Der IG baut derzeit mit einem Stand von 2.1.0, daher blieb „current“ stehen.",
+  "vorschlag": "Vor dem Release auf 2.1.0 fixieren, sobald das Paket auf packages.fhir.org verfügbar ist."
+ },
+ "120": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Invarianten in sechs Parameters-Profilen an ihre Beschreibung angeglichen: Ergebnis und Fehler (error/fatal) gemeinsam sind ungültig.",
+  "vorschlag": ""
+ },
+ "121": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Ob ein Bundle mehrere Rezepte enthalten darf, ist nicht festgelegt (gemeinsam mit #244).",
+  "vorschlag": "Genau ein Rezept je Bundle, die Invariante um die Gleichheit von system und value erweitern. Im Beispiel Journey-07-03 außerdem einen eigenen GroupIdentifier verwenden: Derzeit steht dort derselbe Wert wie in Journey-01-03."
+ },
+ "122": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Kurztext von timing und Seite Dosierungen klargestellt: Der Client befüllt entweder timing oder text. Bei strukturierter Dosierung erzeugt die Fachanwendung den Text.",
+  "vorschlag": "Mitgesendeten Text bei strukturierter Dosierung ignorieren und als information melden, wie bei Elementen ohne Must Support."
+ },
+ "123": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Binding von performer.function korrigiert, damit es für beide Slices gilt. Die Kardinalität von dispenseGDA bleibt unverändert.",
+  "vorschlag": "dispenseGDA auf 1..1 setzen. Jede gespeicherte Abgabe hat laut Use Case einen verantwortlichen GDA."
+ },
+ "124": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Beschreibung von quantity verweist jetzt auf die bestehende Regel zur Menge 0.",
+  "vorschlag": "Ein Beispiel für die Leerabgabe ergänzen, sobald die Bedeutung von whenHandedOver geklärt ist (#179)."
+ },
+ "125": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Kurztext ergänzt: Die Menge ist die Anzahl der Packungen. Einheit, Codesystem und verpflichtende Unterfelder sind offen.",
+  "vorschlag": "value, unit, system und code verpflichtend machen und einen gemeinsamen Code für „Packung“ in Geplanter und Durchgeführter Abgabe verwenden."
+ },
+ "126": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Einschränkung auf contained im Profil der Durchgeführten Abgabe entfernt und das Request-Beispiel in Journey-02-01 auf eine Conditional Reference umgestellt. Wie die Form je Zugriff geprüft wird, ist offen.",
+  "vorschlag": "Die Form mit einer Invariante im Transaction Bundle und im Response Bundle prüfen, statt eigene Profile anzulegen."
+ },
+ "127": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Die drei festgelegten Eingabefälle von $reference-plan stehen jetzt in der OperationDefinition. Offen sind: kein Parameter und remove-reference = false.",
+  "vorschlag": "Genau einen der beiden Parameter verlangen und remove-reference nur mit true zulassen, sonst ablehnen."
+ },
+ "128": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "In der Beschreibung von $plan-read auf die Lösungsarchitektur verwiesen, wie schon auf der Seite Transaktionen.",
+  "vorschlag": ""
+ },
+ "129": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Auf den Seiten von $plan-write und Transaction Bundle steht jetzt, dass der ETag im Header If-Match verpflichtend ist. Der Fall „ETag fehlt“ ist im Use Case ergänzt, der Konfliktfall als Diagramm.",
+  "vorschlag": ""
+ },
+ "130": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Wie eine Wiederholung bei $prescription-write und $dispense-write erkannt wird, ist nicht festgelegt. Bei $plan-write wird ein zweiter Aufruf mit demselben ETag abgelehnt.",
+  "vorschlag": "Der Client sendet je Eintrag eine eindeutige Kennung, z.B. die urn:uuid aus fullUrl. Die Fachanwendung liefert bei Wiederholung das ursprüngliche Ergebnis."
+ },
+ "131": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Geltenden Stand klargestellt: Eine spätere Dosisänderung im Planeintrag ändert die Geplante Abgabe nicht. basedOn führt immer zur aktuellen Version.",
+  "vorschlag": "Zusätzlich zur unversionierten Referenz die Version des Planeintrags beim Erstellen festhalten. Vorschlag siehe #11."
+ },
+ "132": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Ob Verlegung, Pflege und Rückfragen in den IG aufgenommen werden, ist fachlich zu entscheiden.",
+  "vorschlag": ""
+ },
+ "133": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "In der Einleitung des Profils klargestellt: Die Durchgeführte Abgabe dokumentiert die Abgabe, nicht die Einnahme.",
+  "vorschlag": ""
+ },
+ "134": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Die Bedeutung von reportedBoolean ist nicht festgelegt (#8).",
+  "vorschlag": "Danach ein Beispiel mit reportedBoolean = true ergänzen."
+ },
+ "135": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "In der Beschreibung der Extension steht jetzt, was der Boolean nicht aussagt, mit Verweis auf UC_eMed_06 und die Lösungsarchitektur.",
+  "vorschlag": ""
+ },
+ "136": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Beispiel für Bedarfsmedikation als Freitext mit Auslöser ergänzt und im Text klargestellt, was strukturiert möglich ist.",
+  "vorschlag": "Den Bedarfsgrund später über asNeededCodeableConcept abbilden, sobald ein ValueSet feststeht."
+ },
+ "137": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Verweise in den Notes auf nicht vorhandene Schemata durch die Freitext-Regel ersetzt.",
+  "vorschlag": ""
+ },
+ "138": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Beispiel mit zwei aufeinanderfolgenden Dosierungsphasen ergänzt (AtEmedExampleDosageStandardSequenzen) und einen missverständlichen Halbsatz korrigiert.",
+  "vorschlag": ""
+ },
+ "139": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Einheitensystem in den Notes auf http://unitsofmeasure.org vereinheitlicht. Eine Berechnungsbasis (z.B. mg/kg) ist nicht vorgesehen.",
+  "vorschlag": "Die berechnete Dosis strukturiert und die Berechnungsbasis vorerst in patientInstruction oder note dokumentieren."
+ },
+ "140": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Ob Präparate ohne PZN abgebildet werden, ist nicht festgelegt (gemeinsam mit #258).",
+  "vorschlag": "Siehe Vorschlag bei #258."
+ },
+ "141": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Tippfehler auf der Seite und im Profil der List korrigiert. Die Bedeutung leerer Antworten ist offen (#173).",
+  "vorschlag": "Siehe Vorschlag bei #173."
+ },
+ "142": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Im Umfang klargestellt, dass aus den Rollenangaben keine Berechtigung folgt.",
+  "vorschlag": ""
+ },
+ "143": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Die Zuordnung zu EHDS-Spezifikationen ist nicht festgelegt.",
+  "vorschlag": "Die Vergleichstabelle aus #30 um eine Spalte zum EHDS erweitern."
+ },
+ "144": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Der Umgang mit Personen ohne bPK ist mit der Architektur zu klären.",
+  "vorschlag": ""
+ },
+ "145": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Welche Suchkombinationen unterstützt werden, ist nicht festgelegt.",
+  "vorschlag": "Kombinationen aus Status und PZN nur auf MedicationRequest anbieten, weil die Suche dort eindeutig ist."
+ },
+ "146": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Workflowmanagement stellt jetzt an einer Stelle dar, was Pausieren, Beenden und Stornieren im Plan und in der Historie bewirken, und dass Geplante Abgaben dadurch nicht geändert werden. Der Teil zum Entfernen durch ELGA-Teilnehmer gehört zum Löschkonzept und ist nicht enthalten.",
+  "vorschlag": ""
+ },
+ "147": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Operationsname und recorded im Beispiel korrigiert, sichtbare TODO-Texte in Beispielen ersetzt und Begründung im Profil der Durchgeführten Abgabe richtiggestellt. Die Begründungen zu site.text, route.text und method.text fehlen, weil sie nirgends dokumentiert sind.",
+  "vorschlag": "Mögliche Begründung: „Angabe erfolgt codiert, ein zusätzlicher Freitext könnte dem Code widersprechen.“ Das müsste das Team bestätigen."
+ },
+ "148": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "In welchem Element der Freitext zu „other“ steht, ist noch offen.",
+  "vorschlag": "Bei statusReason.text bleiben und eine Invariante ergänzen: Ist der Code other vorhanden, muss text befüllt sein."
+ },
+ "149": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Was Must Support für Clients bedeutet, ist nicht festgelegt.",
+  "vorschlag": "Eine Tabelle mit den Pflichten je Rolle (erfassen, senden, anzeigen) ergänzen."
+ },
+ "150": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Gleiches Thema wie #5. Die Benennung der drei Begriffe ist nicht entschieden (gemeinsam mit #150 und #184).",
+  "vorschlag": "Siehe Vorschlag bei #5.",
+  "haupt": 5
+ },
+ "151": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Gleiches Thema wie #6. Umfang der Verantwortung und Bedeutung von unchanged sind nicht festgelegt.",
+  "vorschlag": "Siehe Vorschlag bei #6.",
+  "haupt": 6
+ },
+ "152": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Gleiches Thema wie #7. Wer beim Ablaufen als verantwortlich gilt, ist nicht festgelegt (gemeinsam mit #180 und #214).",
+  "vorschlag": "Siehe Vorschlag bei #7.",
+  "haupt": 7
+ },
+ "153": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Gleiches Thema wie #8. Die Bedeutung von reportedBoolean = true ist nicht festgelegt.",
+  "vorschlag": "Siehe Vorschlag bei #8.",
+  "haupt": 8
+ },
+ "154": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Falsche Kapitelnummer im Diagramm zur Prüfung des Planzustands korrigiert. nilknown und Opt-out sind unverändert.",
+  "vorschlag": "Siehe Vorschlag bei #173."
+ },
+ "155": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Gleiches Thema wie #10. Falschen Link auf das ValueSet und Tippfehler korrigiert. Die Bedeutung von stopped (vereint completed und stopped) bleibt unverändert, weil sie festgelegt ist.",
+  "vorschlag": "Siehe Vorschlag bei #10.",
+  "haupt": 10
+ },
+ "156": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Gleiches Thema wie #11. Versionierte oder unversionierte Referenz ist im IG als offene Frage geführt. Es gilt der unversionierte Verweis (Klarstellung bei #131). Auch die Warnung bei offenen Geplanten Abgaben ist nicht festgelegt.",
+  "vorschlag": "Siehe Vorschlag bei #11.",
+  "haupt": 11
+ },
+ "157": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Gleiches Thema wie #12. Kategorien, Regeln und Textalgorithmus sind noch in Ausarbeitung.",
+  "vorschlag": "Siehe Vorschlag bei #12.",
+  "haupt": 12
+ },
+ "158": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Gleiches Thema wie #13. Widerspruch zum Beginn des Einnahmezeitraums beseitigt: Der Beginn darf in der Vergangenheit liegen. Ob abgeschlossene Therapien in den Medikationsplan gehören, ist nicht entschieden und wurde nicht geändert.",
+  "vorschlag": "Siehe Vorschlag bei #13.",
+  "haupt": 13
+ },
+ "159": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Gleiches Thema wie #14. In den Ausgabeprofilen richtiggestellt, welche Elemente ignoriert und gemeldet werden: jene ohne Must-Support-Kennzeichnung. Die festgelegte Stufe information bleibt.",
+  "vorschlag": "Siehe Vorschlag bei #14.",
+  "haupt": 14
+ },
+ "160": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Gleiches Thema wie #15. Eine Bewilligung als Voraussetzung kennt der IG nicht. Der Begriff stammt aus dem fachlichen Use Case.",
+  "vorschlag": "Siehe Vorschlag bei #15.",
+  "haupt": 15
+ },
+ "161": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Gleiches Thema wie #16. Umstellungsgrund und Verknüpfung mit dem ersetzten Eintrag sind nicht festgelegt. Die übrigen Punkte deckt der IG bereits ab.",
+  "vorschlag": "Siehe Vorschlag bei #16.",
+  "haupt": 16
+ },
+ "162": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Gleiches Thema wie #17. Das Mapping der Bestandsdaten ist nicht festgelegt.",
+  "vorschlag": "Siehe Vorschlag bei #17.",
+  "haupt": 17
+ },
+ "163": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Antwort genügt)",
+  "text": "Allgemeine Rückmeldung ohne konkrete Stelle im IG. Offene Punkte sind im IG gekennzeichnet.",
+  "vorschlag": ""
+ },
+ "164": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Hinweise auf betroffene Geplante Abgaben und Korrekturen durch andere GDA sind nicht festgelegt.",
+  "vorschlag": "$plan-write liefert einen Hinweis (information), wenn zu einem geänderten Planeintrag aktive Geplante Abgaben bestehen."
+ },
+ "165": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Fristen und Rechtsgrundlage sind nicht festgelegt. Der Teil zum Löschen ist zurückgestellt.",
+  "vorschlag": ""
+ },
+ "166": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Ob jeder Plan-Write eine neue Planversion erzeugt, ist im IG eine offene Frage.",
+  "vorschlag": "Bei jedem Plan-Write eine neue Version anlegen. Nur so ist nachvollziehbar, wer den Plan zuletzt bestätigt hat."
+ },
+ "167": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Status bei Leerabgaben auf der Seite Workflowmanagement und in der Abbildung der Abgabearten angeglichen: Die Geplante Abgabe bleibt active, solange weitere Einlösungen möglich sind. Danach wird sie cancelled, wenn alle Einlösungen Leerabgaben waren, sonst completed. Die übrigen Punkte (4, 6, 7) sind nicht festgelegt.",
+  "vorschlag": "Ein Beispiel für eine Leerabgabe mit anschließendem Storno ergänzen."
+ },
+ "168": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Ob die erfassende Person dokumentiert wird, ist nicht festgelegt.",
+  "vorschlag": "Die Person nicht im Plan, sondern im Protokoll festhalten."
+ },
+ "169": {
+  "status": "nicht",
+  "titel": "Nicht geändert (zurückgestellt)",
+  "text": "Der Kommentar betrifft das Löschen. Das Löschkonzept ist noch nicht festgelegt und wurde deshalb nicht überarbeitet.",
+  "vorschlag": ""
+ },
+ "170": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Zu Opt-out und GDA-Sperre enthält der IG keine Regel.",
+  "vorschlag": "Bei Opt-out den Aufruf mit OperationOutcome ablehnen und nie einen leeren Plan liefern."
+ },
+ "171": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Klargestellt, was beim Erstellen der Geplanten Abgabe verglichen wird, und das Beispiel Journey-07-03 korrigiert (Request mit Conditional Reference). Der feldweise Vergleich ist offen.",
+  "vorschlag": "dosageInstruction ohne text, renderedDosageInstruction und Narrative vergleichen, magistrale Zubereitungen über ihre codierten Bestandteile."
+ },
+ "172": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Codesysteme für Wirkstoffe sind nicht festgelegt. Die Klarstellung zum Speichern steht bei #241.",
+  "vorschlag": ""
+ },
+ "173": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Die Designentscheidung (nilknown, wenn kein Eintrag übrig bleibt) widerspricht der HL7-Definition. Der Ersatz ist nicht festgelegt.",
+  "vorschlag": "Kein automatisches nilknown. Bleibt kein Eintrag übrig, die List ohne emptyReason und mit Hinweis im OperationOutcome liefern. nilknown setzt nur der GDA selbst."
+ },
+ "174": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Ob $plan-write abgelehnt wird, wenn ein Eintrag fehlt, ist nicht festgelegt.",
+  "vorschlag": "Ablehnen und die fehlenden Einträge im OperationOutcome nennen. Vergleichsbasis ist der zuletzt ausgelieferte Plan."
+ },
+ "175": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Pflichten zum Lesen und Schreiben sowie lokale Pläne sind nicht festgelegt.",
+  "vorschlag": ""
+ },
+ "176": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Fehlercodes und HTTP-Status sind nicht festgelegt.",
+  "vorschlag": "Siehe Vorschlag bei #233."
+ },
+ "177": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Im Kurztext von groupIdentifier steht jetzt, dass er beim Schreiben fehlen darf und dann von der Fachanwendung ergänzt wird. Die übrigen Punkte sind nicht festgelegt.",
+  "vorschlag": "Auch abgelehnte Abfragen mit GroupIdentifier protokollieren und die Zahl der Fehlversuche begrenzen."
+ },
+ "178": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Beispiel auf RFC geändert und den type der Aushändigung im Abschnitt Besorgerprozess ergänzt. Zusätzlich falschen Dosierungstext in Journey-02 korrigiert.",
+  "vorschlag": ""
+ },
+ "179": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Beschreibung von extension:recorded korrigiert. Die Bedeutung von whenHandedOver bei Menge 0 ist offen.",
+  "vorschlag": "whenHandedOver nur bei Menge größer 0 verlangen. Bei Bestellung und Leerabgabe genügt recorded."
+ },
+ "180": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Alle Stellen auf die genaueste vorhandene Beschreibung (Sub_UC_eMed_02_09, 1.B) angeglichen, auch Journey-07 und das Beispiel: stopped, abgl, aktuelles Datum und bestätigender GDA.",
+  "vorschlag": "Die Fachanwendung liefert abgelaufene Einträge bereits mit stopped und abgl aus. Der GDA müsste sie dann nur noch bestätigen."
+ },
+ "181": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Kurztext und Beispiel korrigiert. Wer authoredOn und recorded setzt, ist offen.",
+  "vorschlag": "Fachliche Zeitpunkte setzt der Client, Speicherzeitpunkte ausschließlich die Fachanwendung. Eine Tabelle aller Datumselemente je Ressource würde das klären."
+ },
+ "182": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Teile sind bereits geregelt (keine Nacherfassung Geplanter Abgaben, Fehlerfälle in Sub_UC_eMed_04_02). Die übrigen Abläufe sind fachlich zu entscheiden.",
+  "vorschlag": "Ein Diagramm „Plan ändern, dann rezeptieren“ mit den möglichen Fehlerpunkten ergänzen, sobald das Verhalten feststeht."
+ },
+ "183": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Use Case an das Bundle-Profil angeglichen: Patient und GDA werden mitgeliefert. Auch im Diagramm ergänzt. Umfang der Daten und Zugriffsdauer sind nicht festgelegt.",
+  "vorschlag": "Beim Zugriff ohne Kontakt nur Name und Geburtsdatum des Patienten liefern."
+ },
+ "184": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Gleiches Thema wie #5. Die Benennung der drei Begriffe ist nicht entschieden (gemeinsam mit #150 und #184).",
+  "vorschlag": "Siehe Vorschlag bei #5.",
+  "haupt": 5
+ },
+ "185": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Aussage zur Verlängerung der Gültigkeit korrigiert. Die Bindung an eine Apotheke wurde nicht weiter beschrieben.",
+  "vorschlag": "Im IG nur auf die Regeln des e-Rezepts verweisen, statt sie nachzubilden."
+ },
+ "186": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Eine Substitution ist laut IG nur implizit ersichtlich.",
+  "vorschlag": "Siehe Vorschlag bei #259."
+ },
+ "187": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Eindeutige Fehler in den Beispielen behoben: Das Krankenhaus hat den richtigen Organisationstyp (300 Allgemeine Krankenanstalt), falsche OIDs korrigiert. Die Punkte 1 bis 3 sind im TC FHIR zu klären.",
+  "vorschlag": ""
+ },
+ "188": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Das situative Opt-out ist nicht festgelegt, das Entfernen gespeicherter Daten gehört zum Löschkonzept.",
+  "vorschlag": "Auf der Startseite „vollständig“ einschränken, sobald das Opt-out bestätigt ist."
+ },
+ "189": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Der Status nach einem Storno bei inzwischen abgelaufener Gültigkeit ist nicht festgelegt.",
+  "vorschlag": "In diesem Fall stopped statt active setzen."
+ },
+ "190": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Klargestellt, dass ein Planeintrag kein Rezept voraussetzt. Die Punkte 1 und 2 sind offen (#8).",
+  "vorschlag": ""
+ },
+ "191": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Vertauschte Fußnoten korrigiert und klargestellt: Zu einer abgelaufenen Geplanten Abgabe kann keine Abgabe gespeichert werden, nur ohne Verordnungsbezug. Ob EM verwendet wird, ist offen.",
+  "vorschlag": "In diesem Fall einen Hinweis (information) zurückgeben, damit die Apotheke den fehlenden Bezug bemerkt."
+ },
+ "192": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Strukturierter Bedarfsgrund und Höchstzahl der Einnahmen sind nicht festgelegt.",
+  "vorschlag": "Bedarf als Merkmal innerhalb der Schemata behandeln, nicht als eigene Kategorie. Für die Höchstmenge maxDosePerPeriod prüfen."
+ },
+ "193": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Korrigiert: Die Pause wird in MedicationRequest.status dokumentiert, nicht im List.entry.flag. Geplante Pausen sind weiterhin ein offener Punkt.",
+  "vorschlag": "Geplante Pausen über mehrere Dosierungen mit sequence und Zeitraum abbilden. Dafür ist keine neue Extension nötig."
+ },
+ "194": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Einleitungssatz angepasst: Die Begründung beim Pausieren ist verpflichtend. Weitere Codes und die Sichtbarkeit beendeter Einträge sind offen.",
+  "vorschlag": "Beendete Einträge nicht im Plan zeigen, sondern Clients auf Plan-History-Search verweisen."
+ },
+ "195": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Der IG sagt nichts zum Verhältnis von Entlassungsbrief und Plan. Die Datumsangaben in Journey-06 sind angeglichen (#206).",
+  "vorschlag": "Den Medikationsplan als führende Quelle festlegen."
+ },
+ "196": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Wie der Plan bei einem Austausch nachgezogen wird, ist im IG eine offene Frage.",
+  "vorschlag": "Der Plan bleibt unverändert. Clients zeigen neben dem Planeintrag das zuletzt abgegebene Präparat an."
+ },
+ "197": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Antwort genügt)",
+  "text": "Hinweis zur Herkunft der Kommentare, keine Änderung am IG nötig.",
+  "vorschlag": ""
+ },
+ "198": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Widerspruch zum Abruf früherer Versionen behoben. Die fehlenden OperationDefinitions wurden nicht angelegt, weil die Parameter nicht festgelegt sind.",
+  "vorschlag": "$history-search zuerst spezifizieren. Sie ist vom Löschkonzept unabhängig und wird von allen GDA benötigt."
+ },
+ "199": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Tippfehler im Kategoriecode korrigiert. Die unterstützten Suchkriterien sind noch nicht festgelegt.",
+  "vorschlag": "Aus den Listen in Sub_UC_eMed_01 und 03 ein CapabilityStatement mit den verpflichtenden Suchparametern ableiten."
+ },
+ "200": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Ob modifierExtension bei substitution und initialFill ausgeschlossen wird, hängt von der Verwendung dieser Elemente ab.",
+  "vorschlag": "Nicht verwendete Elemente ganz auf 0..0 setzen, dann entfällt die Frage."
+ },
+ "201": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Invariante FirstDosageSequenceNumberExists auch in der Durchgeführten Abgabe ergänzt. allDosagesSameCategory wurde nicht übernommen, weil die Regel nicht bestätigt ist.",
+  "vorschlag": "allDosagesSameCategory ebenfalls übernehmen, damit in allen drei Profilen dieselben Regeln gelten."
+ },
+ "202": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Kardinalität der DosageCategory auf 1..1 gesetzt und falsche Extension-URL in den Notes korrigiert.",
+  "vorschlag": ""
+ },
+ "203": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Die Regeln dieses Schemas sind im IG noch als nicht final gekennzeichnet.",
+  "vorschlag": "Die Invariante zur monatlichen Häufigkeit ergänzen, sobald die Regeln final sind. Die Korrektur auf mo (#239) ist dafür die Voraussetzung."
+ },
+ "204": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Ob auf einen anderen Planeintrag als in basedOn verwiesen werden darf, ist nicht festgelegt.",
+  "vorschlag": "Nicht zulassen, siehe Vorschlag bei #88."
+ },
+ "205": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Die Codesysteme für Wirkstoffe sind nicht festgelegt.",
+  "vorschlag": "Ein gemeinsames ValueSet für alle drei Medication-Profile und den Use Case verwenden."
+ },
+ "206": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "OP-Datum auf 17.3.2026, Arzneimittelname überall „Metagelan“, Datumswerte in Text und Diagrammen angeglichen. Die vier Schritte nach Journey-07 (7.3., 9.3., 12.3., 20.3.) liegen weiterhin vor dem 22.3. und wurden nicht geändert.",
+  "vorschlag": "Die vier Schritte um rund vier Wochen verschieben, z.B. 7.4., 9.4., 12.4. und 20.4.2026."
+ },
+ "207": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Operationsname, „Planteintrag“ und gleichartige Tippfehler in den Use Cases korrigiert.",
+  "vorschlag": ""
+ },
+ "208": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Antwort genügt)",
+  "text": "Zustimmung, der IG trennt diese Ebenen bereits.",
+  "vorschlag": ""
+ },
+ "209": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Das ValueSet für Dosage.site ist nicht festgelegt.",
+  "vorschlag": "Seitenbezogene Codes aufnehmen (z.B. rechtes Auge, linkes Auge), damit kein Freitext nötig ist."
+ },
+ "210": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Antwort genügt)",
+  "text": "Nichtmedikamentöse Maßnahmen und Medizinprodukte sind nicht Teil dieses Leitfadens.",
+  "vorschlag": ""
+ },
+ "211": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Antwort genügt)",
+  "text": "Der IG legt keine Zugriffsrechte je Berufsgruppe fest.",
+  "vorschlag": ""
+ },
+ "212": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Antwort genügt)",
+  "text": "Der IG spricht allgemein von GDA und zählt keine Berufsgruppen auf.",
+  "vorschlag": ""
+ },
+ "213": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Die Form einer Liste offener Punkte ist nicht festgelegt.",
+  "vorschlag": "Eine Seite „Offene Punkte“ nur mit Links auf die vorhandenen Boxen anlegen. So entsteht keine doppelte Pflege."
+ },
+ "214": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Der Vorschlag widerspricht drei Festlegungen (Auslieferung mit removed, Änderung nur über Plan-Write, completed nicht zulässig). Die widersprüchlichen Stellen sind bei #55 und #180 angeglichen.",
+  "vorschlag": "Siehe Vorschlag bei #180."
+ },
+ "215": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "$plan-read und $groupidentifier-search liefern Patient und GDA immer mit. Für die GET-Suchen ist nichts festgelegt.",
+  "vorschlag": "_include für Patient und GDA bei allen GET-Suchen unterstützen."
+ },
+ "216": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Kurztext von sequence an die geltende Kardinalität 1..1 angepasst.",
+  "vorschlag": "Festhalten, dass die Nummerierung immer bei 1 beginnt."
+ },
+ "217": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Beispiele für Fehler setzen den Fehlerkatalog voraus (#233).",
+  "vorschlag": ""
+ },
+ "218": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Ob bei einem Widerspruch ein leerer Plan angelegt wird, ist nicht festgelegt.",
+  "vorschlag": "Keinen Plan anlegen, siehe Vorschlag bei #170."
+ },
+ "219": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Klargestellt: Der Grund beim Stornieren darf angegeben werden, muss aber nicht.",
+  "vorschlag": "Den Grund beim Stornieren verpflichtend machen, mit „ka“ (keine Aussage) als Ausweg. Das entspricht der Regel beim Beenden."
+ },
+ "220": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Klargestellt: Die Antwort ist immer eine Parameters-Ressource. Nur Operationen mit Transaction Bundle liefern darin ein Bundle.",
+  "vorschlag": ""
+ },
+ "221": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Ergänzt: ein ETag für den gesamten Plan, keiner je Planeintrag. Beispiele mit geänderten Planeinträgen verlinkt.",
+  "vorschlag": ""
+ },
+ "222": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Ob die Notabgabe mit EM gekennzeichnet wird, ist nicht festgelegt (gemeinsam mit #191).",
+  "vorschlag": "EM verwenden. Sonst ist eine Notabgabe nicht von einer OTC-Abgabe unterscheidbar, beide haben derzeit FFC ohne Geplante Abgabe."
+ },
+ "223": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Im Patient-Profil klargestellt, dass das bPK des Bereichs Gesundheit gemeint ist. Ob „GH:“ zum Wert gehört, ist nicht festgelegt.",
+  "vorschlag": "Die Schreibweise mit Präfix als Regel aufnehmen und mit einer Invariante prüfen. Alle Beispiele verwenden sie bereits."
+ },
+ "224": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Kurztext ergänzt: numberOfRepeatsAllowed zählt zusätzlich zur ersten Abgabe (Kassenrezept 0, Privatrezept mit 6 Einlösungen 5). Prüfregel in Sub_UC_eMed_05_01_02 und Fußnoten korrigiert.",
+  "vorschlag": ""
+ },
+ "225": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Ob asNeededBoolean im Freitextschema zulässig ist, ist nicht festgelegt.",
+  "vorschlag": "Zulassen, damit Bedarfsmedikation auch bei Freitext maschinell erkennbar ist."
+ },
+ "226": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Der Vergleichsumfang auf Elementebene ist festgelegt (#171). Die Liste der Unterelemente von dosageInstruction fehlt noch.",
+  "vorschlag": "Siehe Vorschlag bei #171."
+ },
+ "227": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Der schreibende GDA ist im Satz jetzt als bestätigende Stelle genannt.",
+  "vorschlag": "Ergänzen, dass die Fachanwendung keine Wechselwirkungen prüft, sobald das Team das bestätigt."
+ },
+ "228": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Der Umgang mit OIDs beendeter GDA ist mit dem Betreiber des GDA-Index zu klären.",
+  "vorschlag": ""
+ },
+ "229": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Ein Ausdruck ist nicht festgelegt.",
+  "vorschlag": "Einen zentral erzeugten Ausdruck anbieten, damit alle GDA dieselbe Darstellung ausgeben."
+ },
+ "230": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Der Ersatz für nilknown ist nicht festgelegt.",
+  "vorschlag": "Der Vorschlag aus dem Kommentar ist sinnvoll, siehe #173."
+ },
+ "231": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "List.date setzt die Fachanwendung: sieben Stellen in Sub_UC_eMed_02 und der Kurztext im Profil angepasst.",
+  "vorschlag": "Ein mitgesendetes List.date ignorieren, nicht ablehnen."
+ },
+ "232": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Ob die Antwort auf $plan-write den neuen ETag liefert, ist nicht festgelegt.",
+  "vorschlag": "Den neuen ETag im Response-Header mitliefern. Das spart ein Plan-Read bei direkt folgenden Änderungen."
+ },
+ "233": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Widerspruch behoben, welche Elemente ignoriert werden. Der Fehlerkatalog ist nicht festgelegt.",
+  "vorschlag": "Die Liste aus dem Kommentar als Startpunkt nehmen, je Code HTTP-Status, issue.code und severity festlegen und als CodeSystem veröffentlichen."
+ },
+ "234": {
+  "status": "nicht",
+  "titel": "Nicht geändert (zurückgestellt)",
+  "text": "Der Kommentar betrifft das Löschen. Das Löschkonzept ist noch nicht festgelegt und wurde deshalb nicht überarbeitet.",
+  "vorschlag": ""
+ },
+ "235": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Wer den ersten Medikationsplan anlegt, ist nicht abschließend festgelegt. Derzeit legt ihn die Fachanwendung beim ersten Plan-Read an.",
+  "vorschlag": "Dabei bleiben. So entsteht ein Plan nur, wenn ihn jemand braucht, und die Operation ist bereits als zustandsändernd gekennzeichnet (affectsState = true)."
+ },
+ "236": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Link auf das ValueSet Planeintrag Status und Tippfehler korrigiert.",
+  "vorschlag": ""
+ },
+ "237": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Status bei „Letzte Teilabgabe“ korrigiert: active, solange weitere Einlösungen möglich sind, danach completed.",
+  "vorschlag": ""
+ },
+ "238": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Gemeinsam mit #122 umgesetzt.",
+  "vorschlag": ""
+ },
+ "239": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "In beiden Invarianten m durch mo ersetzt, dayOfMonthRequireMonthlyPeriod im Profil angewendet und das Beispiel an drei Stellen korrigiert.",
+  "vorschlag": "Ein Beispiel mit monatlicher Dosierung ergänzen, damit der Build solche Fehler findet."
+ },
+ "240": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Kurztext korrigiert: „Maximale Menge pro Einnahme bzw. Verabreichung“.",
+  "vorschlag": ""
+ },
+ "241": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "medication.md an die Designentscheidung angeglichen: Die Fachanwendung löst die Referenz auf, speichert die Medication als contained und liefert sie so aus. Das Verhalten bei unbekannter PZN ist offen.",
+  "vorschlag": "Unbekannte PZN ablehnen, gelöschte PZN mit Hinweis akzeptieren und den Listenstand in code.coding.version festhalten."
+ },
+ "242": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Gemeinsam mit #13 zu entscheiden.",
+  "vorschlag": "Siehe Vorschlag bei #13."
+ },
+ "243": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Antwort genügt)",
+  "text": "Die Operation gibt es bereits: POST [base]/MedicationDispense/[id]/$reference-plan. Ein Beispiel dazu ist jetzt auf der Seite der Operation ergänzt (#36).",
+  "vorschlag": ""
+ },
+ "244": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Klargestellt: Haben nur einige Geplante Abgaben einen GroupIdentifier, wird das ganze Bundle abgelehnt. Mehrere Rezepte je Bundle und das Limit sind offen.",
+  "vorschlag": "Ein Bundle entspricht genau einem Rezept."
+ },
+ "245": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Ob authoredOn beim Stornieren angepasst wird, ist offen und mit #181 zu klären.",
+  "vorschlag": "authoredOn unverändert lassen. Der Zeitpunkt des Stornos steht in meta.lastUpdated."
+ },
+ "246": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Ein eigenes Feld für Anweisungen an Pflegepersonal ist nicht festgelegt. Das Beispiel für den Bedarfsgrund als Freitext steht bei #136.",
+  "vorschlag": "Anweisungen an Patienten in patientInstruction, an Fachpersonal in note."
+ },
+ "247": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Klargestellt: active heißt nicht zwingend „heute einzunehmen“. Dafür ist zusätzlich der Einnahmezeitraum auszuwerten.",
+  "vorschlag": ""
+ },
+ "248": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Tippfehler auf der Seite und in den Diagrammen korrigiert.",
+  "vorschlag": ""
+ },
+ "249": {
+  "status": "teilweise",
+  "titel": "Teilweise geändert",
+  "text": "Drei Fehler im Diagramm zu Journey-07 korrigiert. Wie der Plan bei einem Austausch nachgezogen wird, ist offen.",
+  "vorschlag": "Siehe Vorschlag bei #196."
+ },
+ "250": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Gleiches Thema wie #166. Ob jeder Plan-Write eine neue Planversion erzeugt, ist im IG eine offene Frage.",
+  "vorschlag": "Siehe Vorschlag bei #166.",
+  "haupt": 166
+ },
+ "251": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Gleiches Thema wie #166. Ob jeder Plan-Write eine neue Planversion erzeugt, ist im IG eine offene Frage.",
+  "vorschlag": "Siehe Vorschlag bei #166.",
+  "haupt": 166
+ },
+ "252": {
+  "status": "geaendert",
+  "titel": "Geändert",
+  "text": "Hinweisbox zum Unterschied zwischen Stornieren und Löschen ergänzt und die Aussage korrigiert, beim Stornieren werde nur der Status geändert.",
+  "vorschlag": ""
+ },
+ "253": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Antwort genügt)",
+  "text": "Offene Punkte sind bewusst gekennzeichnet. Prüfbar sind das Tageszeitenschema und die Freitextdosierung (Klarstellung bei #99).",
+  "vorschlag": ""
+ },
+ "254": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Ein solches Schema ist nicht festgelegt. Bis dahin gilt Freitext.",
+  "vorschlag": "Als Testfall in die Ausarbeitung der Kategorien aufnehmen (#12)."
+ },
+ "255": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Antwort genügt)",
+  "text": "Das Kapitel behandelt die gemeinsame Einnahme mehrerer Arzneimittel, nicht deren Reihung. Die Reihenfolge im Plan legt der GDA fest.",
+  "vorschlag": ""
+ },
+ "256": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Ob verblindete Studienmedikation in die e-Medikation gehört, ist fachlich und rechtlich zu entscheiden.",
+  "vorschlag": ""
+ },
+ "257": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Gleiches Thema wie #34. Ob Obligations eingesetzt werden, ist offen (gemeinsam mit #19).",
+  "vorschlag": "Siehe Vorschlag bei #34.",
+  "haupt": 34
+ },
+ "258": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Ob es für Arzneimittel ohne ASP-Eintrag eine Abbildung gibt, ist nicht festgelegt.",
+  "vorschlag": "Ein eigenes Medication-Profil mit verpflichtendem Freitextnamen und Wirkstoff, aber nur im Planeintrag zulässig."
+ },
+ "259": {
+  "status": "nicht",
+  "titel": "Nicht geändert (Entscheidung offen)",
+  "text": "Ob die Substitution ausdrücklich gekennzeichnet wird, ist nicht festgelegt.",
+  "vorschlag": "MedicationDispense.substitution.wasSubstituted verwenden. Die Fachanwendung kann den Wert aus dem PZN-Vergleich ableiten."
+ }
+}

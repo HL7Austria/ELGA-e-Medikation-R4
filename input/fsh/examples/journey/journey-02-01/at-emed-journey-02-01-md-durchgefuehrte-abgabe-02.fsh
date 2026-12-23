@@ -28,7 +28,7 @@ Usage: #example
 * authorizingPrescription[geplanteAbgabe] = Reference(At-Emed-Journey-01-03-Mr-Geplante-Abgabe-02) "Geplante Abgabe 2"
 * authorizingPrescription[planeintrag] = Reference(At-Emed-Journey-Planeintrag-02-Magistral-Dexpanthenol-v1) "Planeintrag 2"
 
-* type = #FFP
+* type = $cs-medication-dispense-type#FFP
 * quantity = 0 '0'
 // * whenHandedOver = "2026-02-28T11:00:00+00:00"
 

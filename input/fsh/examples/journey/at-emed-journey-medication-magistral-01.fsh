@@ -8,7 +8,7 @@ Usage: #inline
 //* status = #active
 //* manufacturer = Reference(AtElgaEmed-Example-Organization-Apo-01) "Amadeus Apotheke"
 * form.coding = https://termgit.elga.gv.at/CodeSystem/medikationdarreichungsform#100000073713 "Salbe"
-* extension[Rezeptur].valueMarkdown = "TODO: Beispielrezeptur"
+* extension[Rezeptur].valueMarkdown = "Dexpanthenol 5 g, Salbengrundlage 95 g"
 * code.text = "Dexpanthenol-5-%-Salbe"
 * amount.numerator = 100 'g' "g"
 * amount.denominator.value = 1

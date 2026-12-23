@@ -49,6 +49,6 @@ Description: "Profil für den Rückgabewert der $prescription-discard Operation.
 * parameter.name MS
 
 Invariant: at-emed-prescription-discard-out-ergebnis
-Description: "Ist keine stornierte Geplante Abgabe enthalten (Fehlerfall), muss ein OperationOutcome mit einem Issue der Schwere 'error' oder 'fatal' enthalten sein."
+Description: "Es ist entweder die stornierte Geplante Abgabe (Erfolgsfall) oder mindestens ein OperationOutcome mit einem Issue der Schwere 'error' oder 'fatal' (Fehlerfall) enthalten, nicht beides. Im Erfolgsfall ist kein OperationOutcome enthalten."
 * severity = #error
-* expression = "parameter.resource.ofType(MedicationRequest).exists() or parameter.resource.ofType(OperationOutcome).issue.where(severity = 'error' or severity = 'fatal').exists()"
+* expression = "(parameter.resource.ofType(MedicationRequest).exists() and parameter.resource.ofType(OperationOutcome).empty()) or (parameter.resource.ofType(MedicationRequest).empty() and parameter.resource.ofType(OperationOutcome).issue.where(severity = 'error' or severity = 'fatal').exists())"

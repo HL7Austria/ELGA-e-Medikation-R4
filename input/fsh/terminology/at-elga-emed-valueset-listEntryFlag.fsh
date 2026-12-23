@@ -1,7 +1,7 @@
 CodeSystem: ElgaListEntryFlagCS
 Id: at-elga-emed-codesystem-listentryflag-cs
 Title: "AT ELGA e-Medikation List.entry.flag CodeSystem"
-Description: "CodeSystem für zulässige Ausprägungen des Flags eines List.Entries in ELGA."
+Description: "CodeSystem für zulässige Ausprägungen des Flags eines List.Entries in der e-Medikation."
 * ^status = #active
 * ^experimental = false
 * ^caseSensitive = false
@@ -15,6 +15,7 @@ Description: "CodeSystem für zulässige Ausprägungen des Flags eines List.Entr
 ValueSet: ElgaListEntryFlagVS
 Id: at-elga-emed-valueset-listentryflag-vs
 Title: "AT ELGA e-Medikation List.entry.flag ValueSet"
-Description: "ValueSet für zulässige Ausprägungen Ausprägungen des Flags eines List.Entries in ELGA."
+Description: "ValueSet für zulässige Ausprägungen des Flags eines List.Entries in ELGA."
+* ^status = #active
 * ^experimental = false
 * include codes from system ElgaListEntryFlagCS

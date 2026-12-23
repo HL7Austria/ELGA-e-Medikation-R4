@@ -47,7 +47,6 @@ classDiagram
       class Planeintrag{
         ref() siehe Medication
         ref() siehe StandardParameter
-        + _history - historisch oder aktuell
         + Einnahmezeitraum
         + Erstellungszeitpunkt
         + StatusReason - Absetzgrund
@@ -56,7 +55,6 @@ classDiagram
      class Medikationsplan{
       ref() siehe Planeintrag
       ref() siehe StandardParameter
-      + _history - historisch oder aktuell
       + Zeitraum der Erfassung von Medikationsplanversionen
       + Autor
       + emptyReason

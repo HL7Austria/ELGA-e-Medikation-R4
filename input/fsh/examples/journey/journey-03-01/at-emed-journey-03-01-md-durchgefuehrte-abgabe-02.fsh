@@ -19,13 +19,13 @@ Usage: #example
 * subject.identifier.value = "GH:oeLdSEb0l+8kSdJWjOYyYmnYki0="
 * subject.identifier.system = "urn:oid:1.2.40.0.10.2.1.1.149"
 
-* performer[dispenseGDA].actor = Reference(At-Emed-Example-Practitioner-02) "Amadeus Apotheke"  //oid
+* performer[dispenseGDA].actor = Reference(At-Emed-Example-Practitioner-02) "Dr. Apothekerin"  //oid
 * performer[dispenseGDA].function = AtElgaEmedValueSetMedicationDispensePerformerFunctionCS#dispenseGDA
 
 * authorizingPrescription[geplanteAbgabe] = Reference(At-Emed-Journey-01-03-Mr-Geplante-Abgabe-02) "Geplante Abgabe 2"
 * authorizingPrescription[planeintrag] = Reference(At-Emed-Journey-Planeintrag-02-Magistral-Dexpanthenol-v1) "Planeintrag 2"
 
-* type = #FFC
+* type = $cs-medication-dispense-type#RFC
 * quantity = 1 '1'
 * whenHandedOver = "2026-03-01T15:15:00+00:00" 
 

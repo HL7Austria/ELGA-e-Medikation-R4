@@ -6,7 +6,7 @@ Description: "Profil für einen Planeintrag."
 
 // Extensions
 * extension contains $medicationRequest-effectiveDosePeriod-r5 named effectiveDosePeriod 1..1
-* extension[effectiveDosePeriod] ^short = "Zeitraum, in dem das Arzneimittel eingenommen werden soll. Bei Dauermedikation kann optional ein Enddatum dokumentiert werden. Bei Aktumedikation ist verpflichtend ein Enddatum zu dokumentieren. Der Einnahmezeitraum muss mit den zeitlichen Einschränkungen der Dosage übereinstimmen." //TODO wording prüfen ob wirklich Einnahmezeitraum vgl. Dosierung
+* extension[effectiveDosePeriod] ^short = "Zeitraum, in dem das Arzneimittel eingenommen werden soll. Bei Dauermedikation kann optional ein Enddatum dokumentiert werden. Bei Akutmedikation ist verpflichtend ein Enddatum zu dokumentieren. Der Einnahmezeitraum muss mit den zeitlichen Einschränkungen der Dosage übereinstimmen." //TODO wording prüfen ob wirklich Einnahmezeitraum vgl. Dosierung
 * extension[effectiveDosePeriod] MS
 * extension[effectiveDosePeriod].valuePeriod MS
 * extension[effectiveDosePeriod].valuePeriod.start 1..1 MS
@@ -30,7 +30,7 @@ Description: "Profil für einen Planeintrag."
 * statusReason 0..1 MS   //(ex) https://hl7.org/fhir/R4/valueset-medicationrequest-status-reason.html."
 * statusReason ^short = "Begründung für den Status des Planeintrags."
 * statusReason from AtElgaEmedValueSetPlaneintragStatusReasonVS
-* statusReason.coding ^short = "Codierte Begründung für den Status. Wenn status stopped oder on-hold, verpflichtend anzugeben. Existiert kein passender Code, muss \"other\" ausgewählt werden und ein Freitext in dokumentiert werden."
+* statusReason.coding ^short = "Codierte Begründung für den Status. Wenn status stopped oder on-hold, verpflichtend anzugeben. Existiert kein passender Code, muss \"other\" ausgewählt und ein Freitext in statusReason.text dokumentiert werden."
 * statusReason.coding MS
 * statusReason.coding 1..1
 * statusReason.coding.system 1..1 MS

@@ -10,11 +10,11 @@ Description: "Basisprofil für alle Dosierungschemata"
 // Medication IG DE https://ig.fhir.de/igs/medication/index.html
 //* obeys DosageStructuredOrFreeTextWarning and DosageStructuredRequiresBoth and DosageDoseUnitSameCode and DosageWarnungViererschemaInText and FreeTextSingleDosageOnlyWarning
 
-* extension contains AtElgaEmedExtensionDosageCategory named DosageCategory 1.. MS
+* extension contains AtElgaEmedExtensionDosageCategory named DosageCategory 1..1 MS
 * extension MS
 
 * sequence 1..1 MS
-* sequence ^short = "Die Reihenfolge der Dosierungsanweisungen. Entfällt bei Einzeldosierung."
+* sequence ^short = "Die Reihenfolge der Dosierungsanweisungen. Gleicher Wert: parallel, aufsteigende Werte: aufeinanderfolgend. Auch bei nur einer Dosierungsanweisung anzugeben."
 
 * text 0..1 MS
 * text ^short = "Textdarstellung der Dosierung: bei strukturierter Dosierung durch die Fachanwendung generiert, sonst Freitext-Dosierungsanweisung (wenn keine strukturierte Angabe möglich ist)."
@@ -40,7 +40,7 @@ https://hl7.org/fhir/R4/valueset-additional-instruction-codes.html."
 * timing 0..1 MS
 * timing only AtElgaEmedTiming
 * timing ^short = "Zeitpunkt oder Zeitraum der Einnahme des Medikaments. 
-Um widersprüchliche Anweisungen zu vermeiden, ist entweder Dosage.timing oder Dosage.text zu befüllen."
+Der Client befüllt entweder Dosage.timing (strukturierte Dosierung) oder Dosage.text (nur bei Dosierungskategorie freitext). Bei strukturierter Dosierung wird Dosage.text durch die Fachanwendung generiert."
 //* timing.code.coding from $vs-einnahmezeitpunkte (required)
 
 
@@ -167,7 +167,7 @@ Um widersprüchliche Anweisungen zu vermeiden, ist entweder Dosage.timing oder D
 
 
 * maxDosePerAdministration 0..1 MS
-* maxDosePerAdministration ^short = "Maximal Menge pro Abgabe"
+* maxDosePerAdministration ^short = "Maximale Menge pro Einnahme bzw. Verabreichung"
 * maxDosePerAdministration.value 1..1 MS
 * maxDosePerAdministration.unit 1..1 MS
 * maxDosePerAdministration.code 1..1 MS

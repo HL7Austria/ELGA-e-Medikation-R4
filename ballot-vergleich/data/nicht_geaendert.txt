@@ -1,0 +1,137 @@
+1|O|Die Sprach- und Namenskonvention ist nicht festgelegt.|Deutsche Anzeigetexte für alle Codes, language in jedem CodeSystem setzen. Codes, Ids und URLs nicht mehr umbenennen.
+3|O|Die Dokumentation der Einnahme gehört nicht zum beschriebenen Umfang. #133 stellt das im Profil klar.|Im Kapitel „Nicht im Umfang“ einen Satz dazu aufnehmen.
+4|A|Die PZN ist der maßgebliche Identifikator, das Profil verlangt genau ein Coding aus der ASP-Liste.|Diese Begründung auf der Seite Medikation ergänzen.
+5|O|Die Benennung der drei Begriffe ist nicht entschieden (gemeinsam mit #150 und #184).|Ein Glossar mit Planeintrag, Geplante Abgabe, Durchgeführte Abgabe, Verordnung und Rezept anlegen. Das hilft unabhängig von der endgültigen Benennung.
+6|O|Umfang der Verantwortung und Bedeutung von unchanged sind nicht festgelegt.|unchanged heißt „gesehen, keine Änderung“ und überträgt keine Verantwortung für den Eintrag. In einem eigenen Abschnitt beschreiben.
+7|O|Wer beim Ablaufen als verantwortlich gilt, ist nicht festgelegt (gemeinsam mit #180 und #214).|requester beim ursprünglichen Verordner belassen. Wer den Ablauf bestätigt, steht in List.source.
+8|O|Die Bedeutung von reportedBoolean = true ist nicht festgelegt.|Als „berichtet, nicht angeordnet“ definieren. requester ist dann der erfassende GDA.
+9|O|Der Ersatz für nilknown ist nicht festgelegt.|Siehe Vorschlag bei #173.
+11|O|Versionierte oder unversionierte Referenz ist im IG als offene Frage geführt. Es gilt der unversionierte Verweis (Klarstellung bei #131). Auch die Warnung bei offenen Geplanten Abgaben ist nicht festgelegt.|basedOn unversioniert belassen und die zugrunde liegende Version zusätzlich in einer Extension festhalten. So bleiben Suche und Anzeige des aktuellen Zustands einfach.
+12|O|Kategorien, Regeln und Textalgorithmus sind noch in Ausarbeitung.|Die vier Testfälle aus dem Kommentar als feste Beispielressourcen übernehmen und jede neue Kategorie daran prüfen.
+15|O|Eine Bewilligung als Voraussetzung kennt der IG nicht. Der Begriff stammt aus dem fachlichen Use Case.|Im IG „verordnete Medikation“ durch „einzunehmende Medikation“ ersetzen, sobald #8 geklärt ist.
+16|O|Umstellungsgrund und Verknüpfung mit dem ersetzten Eintrag sind nicht festgelegt. Die übrigen Punkte deckt der IG bereits ab.|Für den Ersatz MedicationRequest.priorPrescription prüfen. Das Element gibt es in FHIR R4 bereits.
+17|O|Das Mapping der Bestandsdaten ist nicht festgelegt.|Bestandsdaten nicht automatisch in Planeinträge umwandeln, sondern dem GDA als Vorlage anzeigen.
+18|A|Der IG sieht keine teilweise Auslieferung vor, $plan-read liefert immer den gesamten aktuellen Plan.|
+21|O|Ob Resource.id beim POST ignoriert oder verboten wird, ist offen.|Ignorieren. Das entspricht dem Verhalten im FHIR-Standard bei create.
+22|Z||
+23|Z||
+24|Z||
+25|Z||
+26|Z||
+27|O|Die Frage nach aufbereitetem oder persistiertem Zustand ist offen. Der Kommentar unterstützt den aktuellen Stand.|Beim aufbereiteten Zustand bleiben und den Originalzustand über $history-search anbieten.
+28|O|Die Sprachen der generierten Texte sind nicht festgelegt.|Texte aus den strukturierten Angaben je Sprache erzeugen, vom GDA erfassten Freitext nie übersetzen.
+30|O|Eine Begründung für die Abweichung von IHE MPD ist nirgends dokumentiert.|Eine kurze Vergleichstabelle (Ressource, Profil, Unterschied, Grund) in die Designentscheidungen aufnehmen.
+34|O|Ob Obligations eingesetzt werden, ist offen (gemeinsam mit #19).|Must Support beibehalten und Obligations zunächst an einem Profil erproben, z.B. am Planeintrag.
+35|O|Wie OperationDefinitions Anfrage und Antwort beschreiben, ist im IG offen.|Die Out-Parameter in den OperationDefinitions so benennen wie in den Parameters-Profilen. Dann passen beide zusammen, ohne die Antwort zu ändern.
+42|O|Welche ELGA-Farben gelten, ist im Repo nicht dokumentiert. Die Diagramme verwenden aber jetzt einheitliche Farben je Akteur.|Die Farben stehen jetzt zentral in plantuml/_style.iuml und können dort an einer Stelle auf ELGA-Farben umgestellt werden.
+43|O|Die fachlichen Begründungen für gestrichene Elemente fehlen und wurden nicht erfunden.|Elemente ohne Begründung in einer Liste sammeln und im Team in einem Durchgang abarbeiten.
+45|O|Der Seitentitel ist nicht festgelegt.|„ELGA e-Medikation“ als Titel, der Menüeintrag „Home“ bleibt.
+46|O|Welche Daten in die Patient Summary einfließen, ist nicht festgelegt.|Aktive und pausierte Planeinträge aus dem aufbereiteten Plan-Read verwenden.
+48|O|Ob die Transaction Bundles umbenannt werden, ist nicht entschieden.|Nur die Titel vereinheitlichen, Ids und URLs belassen.
+51|O|Die Darstellung der Autor:innen ist nicht festgelegt.|Eine gemeinsame Liste mit Rollenangabe.
+54|O|Wer Redaktion, Projektleitung und Koordination war, geht aus dem Repo nicht hervor.|
+57|X|Der Kommentar wurde laut Excel nach Rücksprache zurückgezogen.|
+59|A|Gemeint ist die Conditional Reference aus FHIR R4. Der Begriff ist jetzt verlinkt (#78).|
+63|O|Die Extension ist als Designentscheidung festgelegt und bleibt.|
+71|O|Ob ref() über FHIR-Verkettung oder eigene Suchparameter umgesetzt wird, ist nicht festgelegt.|Unter der Abbildung ergänzen: „ref() bedeutet, dass auch nach den Kriterien der genannten Ressource gesucht werden kann.“
+74|O|Die schemaübergreifenden Regeln sind im IG noch als nicht endgültig gekennzeichnet.|Die Regel „boundsPeriod liegt innerhalb von effectiveDosePeriod“ als Erstes als Invariante umsetzen, sie ist unstrittig.
+79|O|Der Vorschlag widerspricht einer Festlegung: Der Stand wird über den ETag im HTTP-Header geprüft.|meta.versionId als Wert des ETags empfehlen. Dann stimmen beide Angaben überein und die Festlegung bleibt bestehen.
+81|O|Ob und wie der GDA die Verträglichkeit prüfen muss, ist rechtlich zu klären. Sprachliche Klarstellung siehe #227.|
+82|A|Der IG spricht durchgängig von Status, daher bleibt „Statusdiagramm“.|
+84|A|Es gibt dafür keine Invariante, weil der Planeintrag im Transaction Bundle nicht enthalten ist. Der Abgleich gehört in die Business-Logik von $prescription-write.|
+88|O|Ob $reference-plan bei vorhandener Geplanter Abgabe zulässig ist, ist nicht festgelegt.|Bei vorhandener Geplanter Abgabe ablehnen, weil der Bezug zum Planeintrag dort schon feststeht.
+89|O|Wofür List.source verantwortlich ist, ist nicht festgelegt.|Definieren als „GDA, der diese Planversion gespeichert hat“.
+90|O|Zuerst ist die Bedeutung von „zur Kenntnis genommen“ zu klären (#6).|Keinen zusätzlichen Code einführen, unchanged genügt mit klarer Definition.
+91|Z||
+92|O|Ob Bedarfsmedikation acute oder continuous ist, ist nicht festgelegt.|Beides zulassen: Bedarf steht in der Dosierung, courseOfTherapyType beschreibt nur die Therapiedauer.
+94|O|Der Abschnitt steht in keiner Quelldatei des IG, sondern wird vermutlich vom IG Publisher bzw. Template erzeugt.|Mit den Verantwortlichen des Templates klären, ob er ausgeblendet werden kann.
+97|O|Welche Elemente aus e-Diagnose übernommen werden, ist nicht festgelegt.|
+98|O|Übergangszeitraum und Umgang mit Mischbestand sind nicht festgelegt.|Ein eigenes Migrationsdokument anlegen und im IG darauf verweisen.
+103|O|Welche Varianten A, B und C verpflichtend zu unterstützen sind, ist nicht festgelegt. Der Teil zum Löschen ist zurückgestellt.|Die Fachanwendung unterstützt alle drei Varianten, die GDA-Software mindestens eine.
+104|A|Der Grund ist beim Beenden und Pausieren verpflichtend. Ohne bekannten Grund steht der Code ka („keine Aussage“) zur Verfügung.|
+106|A|Der Vorschlag widerspricht dem festgelegten Aufbau: Der Medikationsplan referenziert nur Planeinträge, Geplante Abgaben entstehen auf deren Basis.|
+108|O|Der endgültige Namensraum ist nicht festgelegt.|Siehe Vorschlag bei #115.
+111|A|Der Kommentar betrifft die verlinkte ELGA-Seite. Der IG nennt keine Rechte je Berufsgruppe.|
+114|O|Der Umgang mit mitgesendetem Resource.text und renderedDosageInstruction ist nicht festgelegt. Für meta gilt die vereinheitlichte Regel aus #61.|Alle serverseitig erzeugten Elemente gleich behandeln: ignorieren und ersetzen.
+115|O|Der endgültige Namensraum muss von der zuständigen Stelle kommen.|Nach Vergabe genügt die Änderung des Alias $sys-eMed-groupIdentifier in ALIAS.fsh. system und value dann verpflichtend machen.
+117|O|Der Fehlerkatalog ist nicht festgelegt (#233).|Die Bindung bis dahin auf extensible lockern.
+119|O|AT Core 2.1.0 ist nicht als Paket veröffentlicht, die letzte veröffentlichte Version ist 2.0.0. Der IG baut derzeit mit einem Stand von 2.1.0, daher blieb „current“ stehen.|Vor dem Release auf 2.1.0 fixieren, sobald das Paket auf packages.fhir.org verfügbar ist.
+121|O|Ob ein Bundle mehrere Rezepte enthalten darf, ist nicht festgelegt (gemeinsam mit #244).|Genau ein Rezept je Bundle, die Invariante um die Gleichheit von system und value erweitern. Im Beispiel Journey-07-03 außerdem einen eigenen GroupIdentifier verwenden: Derzeit steht dort derselbe Wert wie in Journey-01-03.
+130|O|Wie eine Wiederholung bei $prescription-write und $dispense-write erkannt wird, ist nicht festgelegt. Bei $plan-write wird ein zweiter Aufruf mit demselben ETag abgelehnt.|Der Client sendet je Eintrag eine eindeutige Kennung, z.B. die urn:uuid aus fullUrl. Die Fachanwendung liefert bei Wiederholung das ursprüngliche Ergebnis.
+132|O|Ob Verlegung, Pflege und Rückfragen in den IG aufgenommen werden, ist fachlich zu entscheiden.|
+134|O|Die Bedeutung von reportedBoolean ist nicht festgelegt (#8).|Danach ein Beispiel mit reportedBoolean = true ergänzen.
+140|O|Ob Präparate ohne PZN abgebildet werden, ist nicht festgelegt (gemeinsam mit #258).|Siehe Vorschlag bei #258.
+143|O|Die Zuordnung zu EHDS-Spezifikationen ist nicht festgelegt.|Die Vergleichstabelle aus #30 um eine Spalte zum EHDS erweitern.
+144|O|Der Umgang mit Personen ohne bPK ist mit der Architektur zu klären.|
+145|O|Welche Suchkombinationen unterstützt werden, ist nicht festgelegt.|Kombinationen aus Status und PZN nur auf MedicationRequest anbieten, weil die Suche dort eindeutig ist.
+148|O|In welchem Element der Freitext zu „other“ steht, ist noch offen.|Bei statusReason.text bleiben und eine Invariante ergänzen: Ist der Code other vorhanden, muss text befüllt sein.
+149|O|Was Must Support für Clients bedeutet, ist nicht festgelegt.|Eine Tabelle mit den Pflichten je Rolle (erfassen, senden, anzeigen) ergänzen.
+150|D|5|
+151|D|6|
+152|D|7|
+153|D|8|
+155|D|10|
+156|D|11|
+157|D|12|
+158|D|13|
+159|D|14|
+160|D|15|
+161|D|16|
+162|D|17|
+163|A|Allgemeine Rückmeldung ohne konkrete Stelle im IG. Offene Punkte sind im IG gekennzeichnet.|
+164|O|Hinweise auf betroffene Geplante Abgaben und Korrekturen durch andere GDA sind nicht festgelegt.|$plan-write liefert einen Hinweis (information), wenn zu einem geänderten Planeintrag aktive Geplante Abgaben bestehen.
+165|O|Fristen und Rechtsgrundlage sind nicht festgelegt. Der Teil zum Löschen ist zurückgestellt.|
+166|O|Ob jeder Plan-Write eine neue Planversion erzeugt, ist im IG eine offene Frage.|Bei jedem Plan-Write eine neue Version anlegen. Nur so ist nachvollziehbar, wer den Plan zuletzt bestätigt hat.
+168|O|Ob die erfassende Person dokumentiert wird, ist nicht festgelegt.|Die Person nicht im Plan, sondern im Protokoll festhalten.
+169|Z||
+170|O|Zu Opt-out und GDA-Sperre enthält der IG keine Regel.|Bei Opt-out den Aufruf mit OperationOutcome ablehnen und nie einen leeren Plan liefern.
+172|O|Codesysteme für Wirkstoffe sind nicht festgelegt. Die Klarstellung zum Speichern steht bei #241.|
+173|O|Die Designentscheidung (nilknown, wenn kein Eintrag übrig bleibt) widerspricht der HL7-Definition. Der Ersatz ist nicht festgelegt.|Kein automatisches nilknown. Bleibt kein Eintrag übrig, die List ohne emptyReason und mit Hinweis im OperationOutcome liefern. nilknown setzt nur der GDA selbst.
+174|O|Ob $plan-write abgelehnt wird, wenn ein Eintrag fehlt, ist nicht festgelegt.|Ablehnen und die fehlenden Einträge im OperationOutcome nennen. Vergleichsbasis ist der zuletzt ausgelieferte Plan.
+175|O|Pflichten zum Lesen und Schreiben sowie lokale Pläne sind nicht festgelegt.|
+176|O|Fehlercodes und HTTP-Status sind nicht festgelegt.|Siehe Vorschlag bei #233.
+182|O|Teile sind bereits geregelt (keine Nacherfassung Geplanter Abgaben, Fehlerfälle in Sub_UC_eMed_04_02). Die übrigen Abläufe sind fachlich zu entscheiden.|Ein Diagramm „Plan ändern, dann rezeptieren“ mit den möglichen Fehlerpunkten ergänzen, sobald das Verhalten feststeht.
+184|D|5|
+186|O|Eine Substitution ist laut IG nur implizit ersichtlich.|Siehe Vorschlag bei #259.
+188|O|Das situative Opt-out ist nicht festgelegt, das Entfernen gespeicherter Daten gehört zum Löschkonzept.|Auf der Startseite „vollständig“ einschränken, sobald das Opt-out bestätigt ist.
+189|O|Der Status nach einem Storno bei inzwischen abgelaufener Gültigkeit ist nicht festgelegt.|In diesem Fall stopped statt active setzen.
+192|O|Strukturierter Bedarfsgrund und Höchstzahl der Einnahmen sind nicht festgelegt.|Bedarf als Merkmal innerhalb der Schemata behandeln, nicht als eigene Kategorie. Für die Höchstmenge maxDosePerPeriod prüfen.
+195|O|Der IG sagt nichts zum Verhältnis von Entlassungsbrief und Plan. Die Datumsangaben in Journey-06 sind angeglichen (#206).|Den Medikationsplan als führende Quelle festlegen.
+196|O|Wie der Plan bei einem Austausch nachgezogen wird, ist im IG eine offene Frage.|Der Plan bleibt unverändert. Clients zeigen neben dem Planeintrag das zuletzt abgegebene Präparat an.
+197|A|Hinweis zur Herkunft der Kommentare, keine Änderung am IG nötig.|
+200|O|Ob modifierExtension bei substitution und initialFill ausgeschlossen wird, hängt von der Verwendung dieser Elemente ab.|Nicht verwendete Elemente ganz auf 0..0 setzen, dann entfällt die Frage.
+203|O|Die Regeln dieses Schemas sind im IG noch als nicht final gekennzeichnet.|Die Invariante zur monatlichen Häufigkeit ergänzen, sobald die Regeln final sind. Die Korrektur auf mo (#239) ist dafür die Voraussetzung.
+204|O|Ob auf einen anderen Planeintrag als in basedOn verwiesen werden darf, ist nicht festgelegt.|Nicht zulassen, siehe Vorschlag bei #88.
+205|O|Die Codesysteme für Wirkstoffe sind nicht festgelegt.|Ein gemeinsames ValueSet für alle drei Medication-Profile und den Use Case verwenden.
+208|A|Zustimmung, der IG trennt diese Ebenen bereits.|
+209|O|Das ValueSet für Dosage.site ist nicht festgelegt.|Seitenbezogene Codes aufnehmen (z.B. rechtes Auge, linkes Auge), damit kein Freitext nötig ist.
+210|A|Nichtmedikamentöse Maßnahmen und Medizinprodukte sind nicht Teil dieses Leitfadens.|
+211|A|Der IG legt keine Zugriffsrechte je Berufsgruppe fest.|
+212|A|Der IG spricht allgemein von GDA und zählt keine Berufsgruppen auf.|
+213|O|Die Form einer Liste offener Punkte ist nicht festgelegt.|Eine Seite „Offene Punkte“ nur mit Links auf die vorhandenen Boxen anlegen. So entsteht keine doppelte Pflege.
+214|O|Der Vorschlag widerspricht drei Festlegungen (Auslieferung mit removed, Änderung nur über Plan-Write, completed nicht zulässig). Die widersprüchlichen Stellen sind bei #55 und #180 angeglichen.|Siehe Vorschlag bei #180.
+215|O|$plan-read und $groupidentifier-search liefern Patient und GDA immer mit. Für die GET-Suchen ist nichts festgelegt.|_include für Patient und GDA bei allen GET-Suchen unterstützen.
+217|O|Beispiele für Fehler setzen den Fehlerkatalog voraus (#233).|
+218|O|Ob bei einem Widerspruch ein leerer Plan angelegt wird, ist nicht festgelegt.|Keinen Plan anlegen, siehe Vorschlag bei #170.
+222|O|Ob die Notabgabe mit EM gekennzeichnet wird, ist nicht festgelegt (gemeinsam mit #191).|EM verwenden. Sonst ist eine Notabgabe nicht von einer OTC-Abgabe unterscheidbar, beide haben derzeit FFC ohne Geplante Abgabe.
+225|O|Ob asNeededBoolean im Freitextschema zulässig ist, ist nicht festgelegt.|Zulassen, damit Bedarfsmedikation auch bei Freitext maschinell erkennbar ist.
+226|O|Der Vergleichsumfang auf Elementebene ist festgelegt (#171). Die Liste der Unterelemente von dosageInstruction fehlt noch.|Siehe Vorschlag bei #171.
+228|O|Der Umgang mit OIDs beendeter GDA ist mit dem Betreiber des GDA-Index zu klären.|
+229|O|Ein Ausdruck ist nicht festgelegt.|Einen zentral erzeugten Ausdruck anbieten, damit alle GDA dieselbe Darstellung ausgeben.
+230|O|Der Ersatz für nilknown ist nicht festgelegt.|Der Vorschlag aus dem Kommentar ist sinnvoll, siehe #173.
+232|O|Ob die Antwort auf $plan-write den neuen ETag liefert, ist nicht festgelegt.|Den neuen ETag im Response-Header mitliefern. Das spart ein Plan-Read bei direkt folgenden Änderungen.
+234|Z||
+235|O|Wer den ersten Medikationsplan anlegt, ist nicht abschließend festgelegt. Derzeit legt ihn die Fachanwendung beim ersten Plan-Read an.|Dabei bleiben. So entsteht ein Plan nur, wenn ihn jemand braucht, und die Operation ist bereits als zustandsändernd gekennzeichnet (affectsState = true).
+242|O|Gemeinsam mit #13 zu entscheiden.|Siehe Vorschlag bei #13.
+243|A|Die Operation gibt es bereits: POST [base]/MedicationDispense/[id]/$reference-plan. Ein Beispiel dazu ist jetzt auf der Seite der Operation ergänzt (#36).|
+245|O|Ob authoredOn beim Stornieren angepasst wird, ist offen und mit #181 zu klären.|authoredOn unverändert lassen. Der Zeitpunkt des Stornos steht in meta.lastUpdated.
+246|O|Ein eigenes Feld für Anweisungen an Pflegepersonal ist nicht festgelegt. Das Beispiel für den Bedarfsgrund als Freitext steht bei #136.|Anweisungen an Patienten in patientInstruction, an Fachpersonal in note.
+250|D|166|
+251|D|166|
+253|A|Offene Punkte sind bewusst gekennzeichnet. Prüfbar sind das Tageszeitenschema und die Freitextdosierung (Klarstellung bei #99).|
+254|O|Ein solches Schema ist nicht festgelegt. Bis dahin gilt Freitext.|Als Testfall in die Ausarbeitung der Kategorien aufnehmen (#12).
+255|A|Das Kapitel behandelt die gemeinsame Einnahme mehrerer Arzneimittel, nicht deren Reihung. Die Reihenfolge im Plan legt der GDA fest.|
+256|O|Ob verblindete Studienmedikation in die e-Medikation gehört, ist fachlich und rechtlich zu entscheiden.|
+257|D|34|
+258|O|Ob es für Arzneimittel ohne ASP-Eintrag eine Abbildung gibt, ist nicht festgelegt.|Ein eigenes Medication-Profil mit verpflichtendem Freitextnamen und Wirkstoff, aber nur im Planeintrag zulässig.
+259|O|Ob die Substitution ausdrücklich gekennzeichnet wird, ist nicht festgelegt.|MedicationDispense.substitution.wasSubstituted verwenden. Die Fachanwendung kann den Wert aus dem PZN-Vergleich ableiten.

@@ -17,7 +17,7 @@ Description: "Profil für den Rückgabewert der $dispense-write Operation."
     durchgefuehrteAbgaben 0..1 MS
 
 // OperationOutcome(s)
-* parameter[operationOutcome] ^short = "Hinweise zu ignorierten Must-Support Elementen (bei Erfolg) bzw. Fehler, der zur Ablehnung der Operation geführt hat (bei Misserfolg)"
+* parameter[operationOutcome] ^short = "Hinweise zu ignorierten Elementen ohne Must-Support-Kennzeichnung (bei Erfolg) bzw. Fehler, der zur Ablehnung der Operation geführt hat (bei Misserfolg)"
 * parameter[operationOutcome].modifierExtension 0..0
 * parameter[operationOutcome].modifierExtension ^short = "Fachliche Begründung: Es sind keine zusätzlichen Erweiterungen vorgesehen, die die Bedeutung der Ressource oder ihrer Elemente verändern."
 * parameter[operationOutcome].name 1..1 MS
@@ -49,6 +49,6 @@ Description: "Profil für den Rückgabewert der $dispense-write Operation."
 * parameter.name MS
 
 Invariant: at-emed-dispense-write-out-ergebnis
-Description: "Ist kein Bundle mit persistierten Durchgeführten Abgaben enthalten (Fehlerfall), muss mindestens ein OperationOutcome mit einem Issue der Schwere 'error' oder 'fatal' enthalten sein."
+Description: "Es ist entweder das Bundle mit den persistierten Durchgeführten Abgaben (Erfolgsfall) oder mindestens ein OperationOutcome mit einem Issue der Schwere 'error' oder 'fatal' (Fehlerfall) enthalten, nicht beides. Im Erfolgsfall dürfen OperationOutcomes nur Issues der Schwere 'information' oder 'warning' enthalten."
 * severity = #error
-* expression = "parameter.resource.ofType(Bundle).exists() or (parameter.resource.ofType(OperationOutcome).count() >= 1 and parameter.resource.ofType(OperationOutcome).issue.where(severity = 'error' or severity = 'fatal').exists())"
+* expression = "(parameter.resource.ofType(Bundle).exists() and parameter.resource.ofType(OperationOutcome).issue.where(severity = 'error' or severity = 'fatal').empty()) or (parameter.resource.ofType(Bundle).empty() and parameter.resource.ofType(OperationOutcome).issue.where(severity = 'error' or severity = 'fatal').exists())"

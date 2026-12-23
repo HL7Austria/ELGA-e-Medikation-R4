@@ -36,6 +36,8 @@ Folgende Dosierungskategorien sind vorgesehen:
 - **Dosistitration:** Ein- oder Ausschleichen sowie andere Dosierungsänderungen mit mehreren aufeinanderfolgenden Behandlungsphasen.
 - ...
 
+In dieser Version sind in `MedicationRequest.dosageInstruction` und `MedicationDispense.dosageInstruction` nur die Kategorien `standard` und `freitext` zulässig. Dosierungen nach einem anderen Schema, z. B. mit konkreten Uhrzeiten oder in Intervallen von Stunden, MÜSSEN bis zur Ausarbeitung des jeweiligen Profils mit der Kategorie `freitext` übermittelt werden. Empfänger können Freitextdosierungen nicht maschinell als Einnahmeschema auswerten.
+
 <div class="dragon" markdown="1">
 <p class="note-to-balloters">
 Die finale Liste der Dosierungskategorien sowie die zugehörigen Profile werden noch erarbeitet und in einer zukünftigen Version des Implementation Guides ergänzt. Feedback aus der Community ist erwünscht.
@@ -51,7 +53,7 @@ Unabhängig von der verwendeten Dosierungskategorie gelten insbesondere für meh
 - Dosierungsanweisungen mit unterschiedlichen `sequence`-Werten beschreiben aufeinanderfolgende Behandlungsphasen. Die Reihenfolge ergibt sich aus dem aufsteigenden `sequence`-Wert.
 - `sequence`-Werte MÜSSEN positiv sein und ohne Lücken vergeben werden.
 - Werden zeitliche Grenzen über `timing.repeat.bounds[x]` angegeben, MÜSSEN diese innerhalb einer Sequenz konsistent verwendet werden. Insbesondere dürfen parallele Dosierungsanweisungen nicht in `timing.repeat.bounds[x]` voneinander abweichen.
-- Wird in einer der Dosierungen `boundsPeriod` verwendet, so müssen alle Dosierungen `timing.repeat.boundsPeriod` verwenden
+- Wird in einer der Dosierungen `timing.repeat.boundsPeriod` verwendet, so MÜSSEN alle Dosierungen `timing.repeat.boundsPeriod` verwenden.
 - Alle Dosierungsanweisungen MÜSSEN immer denselben Wiederholungszeitraum verwenden. `timing.repeat.period` und `timing.repeat.periodUnit` dürfen innerhalb einer Sequenz nicht voneinander abweichen (immer täglich oder immer wöchentlich bzw. monatlich)
 - Für unterschiedliche Sequenzen dürfen unterschiedliche zeitliche Begrenzungen verwendet werden, sofern diese eine widerspruchsfreie zeitliche Abfolge der Behandlungsphasen ergeben und `effectiveDosePeriod` nicht widersprechen.
 - `timing.repeat.bounds[x]` und `effectiveDosePeriod` MÜSSEN widerspruchsfrei sein. Ein durch `boundsPeriod` angegebener Zeitraum darf nicht außerhalb von `effectiveDosePeriod` liegen.
@@ -70,7 +72,7 @@ Ein Dosierschema kann aus mehreren `dosageInstruction`-Einträgen bestehen. Das 
 - Parallele Dosierungsanweisungen haben denselben `sequence`-Wert. Sie beschreiben gemeinsam das Dosierschema einer Behandlungsphase, beispielsweise unterschiedliche Einnahmemengen am Morgen und in der Nacht.
 - Sequentielle Dosierungsanweisungen haben unterschiedliche `sequence`-Werte. Sie werden in aufsteigender Reihenfolge angewendet, beispielsweise zuerst eine höhere und anschließend eine niedrigere Dosierung. Innerhalb jeder dieser Sequenzen können wiederum mehrere parallele Dosierungsanweisungen vorkommen.
 
-„Parallel“ bedeutet dabei **nicht**, dass die Einnahmen zum selben Zeitpunkt stattfinden. Die konkreten Einnahmezeitpunkte ergeben sich aus `timing`. Unterschiedliche Tageszeiten oder Wochentage erfordern daher keine unterschiedlichen `sequence`-Werte, solange die Anweisungen zur selben Behandlungsphase gehören und die selbe Einnahmemenge besitzen.
+„Parallel“ bedeutet dabei **nicht**, dass die Einnahmen zum selben Zeitpunkt stattfinden. Die konkreten Einnahmezeitpunkte ergeben sich aus `timing`. Unterschiedliche Tageszeiten oder Wochentage erfordern daher keine unterschiedlichen `sequence`-Werte, solange die Anweisungen zur selben Behandlungsphase gehören. Unterschiedliche Einzeldosen erfordern getrennte Dosierungsanweisungen mit demselben `sequence`-Wert.
 
 Die folgenden Beispiele zeigen die Aufteilung eines Standard-Tageszeitenschemas auf mehrere Dosierungsanweisungen. Die Angaben dienen ausschließlich der Veranschaulichung der Modellierung.
 
@@ -86,7 +88,7 @@ Es werden täglich zwei Stück morgens, zwei Stück abends und ein Stück nachts
       <th> when </th>
       <th> frequency </th>
       <th> period  /  periodUnit </th>
-      <th>Einzeldosis</th>
+      <th>Einzeldosis (doseAndRate.doseQuantity)</th>
     </tr>
   </thead>
   <tbody>
@@ -136,7 +138,7 @@ In diesem Beispiel erfolgt die Einnahme montags, mittwochs und freitags morgens 
       <th> when </th>
       <th> frequency </th>
       <th> period  /  periodUnit </th>
-      <th>Einzeldosis</th>
+      <th>Einzeldosis (doseAndRate.doseQuantity)</th>
     </tr>
   </thead>
   <tbody>
@@ -189,7 +191,7 @@ Hierfür werden drei Dosierungsanweisungen verwendet. Die morgendliche und näch
       <th> when </th>
       <th> frequency </th>
       <th> period  /  periodUnit </th>
-      <th>Einzeldosis</th>
+      <th>Einzeldosis (doseAndRate.doseQuantity)</th>
     </tr>
   </thead>
   <tbody>
@@ -259,7 +261,7 @@ Der `sequence`-Wert beschreibt die Reihenfolge, nicht die Dauer oder den konkret
 
 
 ### Datumsangaben
-Die zeitliche Gültigkeit einer Medikation wird auf zwei Ebenen beschrieben: <code>effectiveDosePeriod</code> gibt den übergeordneten Einnahmezeitraum an, während <code>Dosage.timing.repeat.bounds[x]</code> die zeitliche Begrenzung einer einzelnen Dosierungsanweisung innerhalb dieses Zeitraums beschreibt. Diese Unterscheidung ist insbesondere bei Dosierschemata mit mehreren aufeinanderfolgenden Sequenzen relevant, beispielsweise beim Ein- oder Ausschleichen eines Medikaments.
+Die zeitliche Gültigkeit einer Medikation wird auf zwei Ebenen beschrieben: <code>MedicationRequest.extension:effectiveDosePeriod</code> gibt den übergeordneten Einnahmezeitraum an, während <code>Dosage.timing.repeat.bounds[x]</code> die zeitliche Begrenzung einer einzelnen Dosierungsanweisung innerhalb dieses Zeitraums beschreibt. Diese Unterscheidung ist insbesondere bei Dosierschemata mit mehreren aufeinanderfolgenden Sequenzen relevant, beispielsweise beim Ein- oder Ausschleichen eines Medikaments.
 
 Für die zeitliche Begrenzung einer Dosierungsanweisung stehen folgende Varianten zur Verfügung:
 
@@ -326,13 +328,13 @@ Die Auswirkungen von Timing.repeat.offset wurden in dieser Version noch nicht be
   </tbody>
 </table>
 
-#### Kombinationen aus effectivedosePeriod und boundsPeriod
+#### Kombinationen aus effectiveDosePeriod und boundsPeriod
 [![diagram](boundsPeriod.png){: style="width: 60%"}](boundsPeriod.png)
 
-#### Kombinationen aus effectivedosePeriod und boundsDuration
+#### Kombinationen aus effectiveDosePeriod und boundsDuration
 [![diagram](boundsDuration.png){: style="width: 60%"}](boundsDuration.png)
 
-#### Kombinationen aus effectivedosePeriod und boundsRange
+#### Kombinationen aus effectiveDosePeriod und boundsRange
 [![diagram](boundsRange.png){: style="width: 60%"}](boundsRange.png)
 
 ### Textdarstellungen und ergänzende Hinweise
@@ -344,9 +346,11 @@ Der finale Algorithmus für die Generierung der menschenlesbaren Textdarstellung
 </div>
 <br>
 
-Die strukturierte Dosierung ist die primäre, maschinenlesbare Repräsentation. **Die Textdarstellung unterstützt die menschliche Lesbarkeit, darf jedoch nicht als Ersatz für strukturierte Daten verwendet werden, wenn die Dosierung durch ein unterstütztes Dosierschema vollständig abbildbar ist.**
+Die strukturierte Dosierung ist die primäre, maschinenlesbare Repräsentation. `Dosage.text` und `extension:renderedDosageInstruction` werden daraus durch die Fachanwendung erzeugt; sie ergänzen die strukturierte Dosierung, ersetzen sie aber nicht. **Die Textdarstellung unterstützt die menschliche Lesbarkeit, darf jedoch nicht als Ersatz für strukturierte Daten verwendet werden, wenn die Dosierung durch ein unterstütztes Dosierschema vollständig abbildbar ist.**
 
 `MedicationRequest.text` bzw. `MedicationDispense.text` und `extension:renderedDosageInstruction` werden immer durch die e-Medikation-Fachanwendung generiert. Für strukturierte Dosierungen wird `Dosage.text` aus den strukturierten Elementen der jeweiligen `Dosage` durch die Fachanwendung generiert und befüllt. Bei mehreren `dosageInstruction`-Einträgen fasst `renderedDosageInstruction` die Dosierung des gesamten MedicationRequest beziehungsweise MedicationDispense zusammen. Der genaue Algorithmus für die Zusammenführung mehrerer paralleler und sequenzieller Dosierungsanweisungen wird noch festgelegt.
+
+Bedarfsmedikation wird im Standard-Tageszeitenschema mit `asNeededBoolean = true` gekennzeichnet. Der Bedarfsgrund (Auslöser) ist nicht strukturiert abbildbar. Muss er Teil der Dosierung sein oder passt das Tageszeitenschema nicht, ist die Dosierungskategorie `freitext` zu verwenden; `asNeeded[x]` ist dort nicht zulässig, der Bedarf ist daher nur im Text erkennbar.
 
 Kann eine Dosierung nicht mit einem unterstützten Schema vollständig und widerspruchsfrei strukturiert dargestellt werden, ist die Dosierungskategorie `freitext` zu verwenden. In diesem Fall enthält `Dosage.text` die vom GDA erfasste, maßgebliche Freitext-Dosierungsanweisung; `extension:renderedDosageInstruction` und die Narrative werden auch in diesem Fall durch die Fachanwendung generiert.
 
@@ -387,7 +391,7 @@ Die folgenden Elemente unterstützen die menschenlesbare Darstellung von Ressour
       <td><code>MedicationRequest.extension:renderedDosageInstruction</code></td>
       <td><code>markdown</code> (<code>valueMarkdown</code>)</td>
       <td>
-        Da ein MedicationRequest/MedicationDispense mehrere Dosages besitzten kann bildet renderedDosageInstruction eine gesamte Textrepräsentation aller Medicationrequest.dosageInstructions ab. Gibt es nur eine dosageInstruction so entspricht der Inhalt von extension:renderedDosageInstruction dem Inhalt von dosageInstruction.text.
+        Da ein MedicationRequest/MedicationDispense mehrere Dosages besitzen kann, bildet renderedDosageInstruction eine gesamte Textrepräsentation aller dosageInstruction-Einträge der Ressource ab. Gibt es nur eine dosageInstruction, so entspricht der Inhalt von extension:renderedDosageInstruction dem Inhalt von dosageInstruction.text.
       </td>
       <td>Wird immer durch die Fachanwendung generiert.</td>
     </tr>

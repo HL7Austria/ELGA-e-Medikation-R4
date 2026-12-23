@@ -119,13 +119,13 @@ Description: "Profil einer Geplanten Abgabe eines Arzneimittels aus dem Medikati
 
 * basedOn 1..1 MS
 * basedOn only Reference(AtElgaEmedMedicationRequestPlaneintrag) 
-* basedOn ^short = "Referenz auf die aktuelle Version des zugrundeliegenden Planeintrags, auf dem diese Geplante Abgabe basiert."
+* basedOn ^short = "Unversionierte Referenz auf den zugrundeliegenden Planeintrag. Sie verweist immer auf dessen jeweils aktuelle Version. Welche Version bei der Erstellung der Geplanten Abgabe zugrunde lag, wird nicht festgehalten."
 // TODO: zu prüfen: zusätzliche logische Referenz: reference.identifier 
 // {Medikationsplaneintrag-ID}_{Medikationsplaneintrag-ID_Version}."
 * basedOn.reference MS
 
 * groupIdentifier 0..1 MS
-* groupIdentifier ^short = "Der \"e-Med GroupIdentifier\" bildet die Rezept-Klammer. Geplante Abgaben, die demselben e-Rezept zugeordnet sind, führen denselben e-Med GroupIdentifier."
+* groupIdentifier ^short = "Der \"e-Med GroupIdentifier\" bildet die Rezept-Klammer. Geplante Abgaben, die demselben e-Rezept zugeordnet sind, führen denselben e-Med GroupIdentifier. Fehlt er beim Schreiben in allen Geplanten Abgaben des Transaction Bundles, wird er von der Fachanwendung vergeben."
 * groupIdentifier.system MS
 * groupIdentifier.system = $sys-eMed-groupIdentifier
 * groupIdentifier.value MS
@@ -151,9 +151,9 @@ Description: "Profil einer Geplanten Abgabe eines Arzneimittels aus dem Medikati
 * dispenseRequest.validityPeriod.start MS
 * dispenseRequest.validityPeriod.end MS
 * dispenseRequest.numberOfRepeatsAllowed 1..1 MS   
-* dispenseRequest.numberOfRepeatsAllowed ^short = "Die Anzahl der möglichen weiteren Einlösungen (u.a. abhängig von der Rezeptart)."
+* dispenseRequest.numberOfRepeatsAllowed ^short = "Die Anzahl der möglichen weiteren Einlösungen zusätzlich zur ersten Abgabe (u.a. abhängig von der Rezeptart: Kassenrezept = 0)."
 * dispenseRequest.quantity 1..1 MS
-* dispenseRequest.quantity ^short = "Bereitzustellende Menge bei jeder Einlösung."
+* dispenseRequest.quantity ^short = "Bereitzustellende Menge (Anzahl Packungen) bei jeder Einlösung."
 * dispenseRequest.quantity.unit MS
 * dispenseRequest.quantity.value MS
 * dispenseRequest.quantity.code MS

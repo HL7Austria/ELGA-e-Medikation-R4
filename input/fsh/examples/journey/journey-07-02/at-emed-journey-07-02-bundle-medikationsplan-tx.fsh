@@ -1,7 +1,7 @@
 Instance: At-Emed-Journey-07-02-Bundle-Medikationsplan-Tx
 InstanceOf: AtElgaEmedBundleMedikationsplanTx   
 Title: "Beispiel Journey 07-02: Medikationsplan-Transaction-Bundle"
-Description: "Beispiel eines Transaction Bundles, das einen Medikationsplan mit 1 geänderten, 1 abgelaufenen und 1 neuen Planeintrag beinhaltet."
+Description: "Beispiel eines Transaction Bundles, das einen Medikationsplan mit 1 unveränderten, 1 entfernten (abgelaufenen) und 1 geänderten Planeintrag beinhaltet."
 Usage: #example
 
 * type = #transaction

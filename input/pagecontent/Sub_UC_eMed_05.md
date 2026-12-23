@@ -66,7 +66,7 @@ AtElgaEmedMedicationDispenseDurchgefuehrteAbgabe
     extension:groupIdentifier: e-Med GroupIdentifier                      // verpflichtende Angabe, sofern zugehörige Geplante Abgabe vorhanden
     status: abhängig von Use Case    
     medicationReference.reference: Tatsächlich abgegebenes Medikament     // Conditional Reference oder Contained Medication
-    performer.actor: veranwortlicher GDA (Apotheke) für die Durchgeführte Abgabe 
+    performer.actor: verantwortlicher GDA (Apotheke) für die Durchgeführte Abgabe 
     authorizingPrescription[geplanteabgabe]: Verpflichtende Referenz auf zugehörige Geplante Abgabe  // Ausnahme: siehe Sub_UC_eMed_05_01_05
     authorizingPrescription[planeintrag]: Verpflichtende Referenz auf Planeintrag                    // Ausnahme: siehe Sub_UC_eMed_05_01_05
     type: abhängig von Use Case                                          // Art der Abgabe
@@ -104,20 +104,20 @@ Für **jede** Teilabgabe muss eine [Durchgeführte Abgaben](StructureDefinition-
   enthalten.
 * **Abgegebene Packungen** (*quantity*): Anzahl der tatsächlich abgegebenen Packungen je Teilabgabe
 
-Die Gültigkeit einer *Geplanten Abgabe* verlängert sich im Zuge von Teilabgaben (siehe [Gültigkeit von Geplanten Abgaben basierend auf der Rezeptart](workflowmanagement.html#gültigkeit-von-geplanten-abgaben-basierend-auf-der-rezeptart)). 
+Bei Kassenrezepten verlängert sich die Gültigkeit einer *Geplanten Abgabe* im Zuge des Besorgerprozesses bei einer gespeicherten Teilabgabe (siehe [Gültigkeit von Geplanten Abgaben basierend auf der Rezeptart](workflowmanagement.html#gültigkeit-von-geplanten-abgaben-basierend-auf-der-rezeptart)). 
 
 Sobald eine Teilabgabe durchgeführt wurde (*Part Fill*), ist die Einlösung einer weiteren Teilabgabe in einer anderen Apotheke nicht mehr möglich, d.h. die Apotheke muss die Teilabgaben mit einem *complete* abschließen. <!-- Gemäß UC 5 verhindert die Fachanwendung das aber nicht, sondern ist durch e-Rezept vorgegeben. Sollen wir das dann überhaupt so anführen? -->
 
 Vor dem Speichern einer neuen *Durchgeführten Abgabe* **prüft die Fachanwendung**:
 * ob ein zulässiger Wert für *type* verwendet wird und
-* ob die Anzahl der *Durchgeführten Abgaben* mit *type = FFC (First Fill – Complete)* bzw. *RFC (Refill – Complete)* die gemäß *MedicationRequest.numberOfRepeatsAllowed* zulässige Anzahl zusätzlicher Einlösungen nicht überschreitet.
+* ob die Anzahl der *Durchgeführten Abgaben* mit *type = FFC (First Fill – Complete)* bzw. *RFC (Refill – Complete)* die zulässige Gesamtanzahl der Einlösungen (erste Einlösung plus *MedicationRequest.dispenseRequest.numberOfRepeatsAllowed*) nicht überschreitet.
 
 * Der Status der *Geplanten Abgabe* bleibt *active*, solange weitere Einlösungen zulässig sind. Sind keine weiteren Einlösungen mehr möglich, setzt die Fachanwendung den Status der *Geplanten Abgabe* auf *completed*.
 
 
 #### Sub_UC_eMed_05_01_03 - Besorgerprozess
 
-Ein Besorgerprozess liegt vor, wenn das in der *Geplanten Abgabe* verordnete Arzneimittel **bestellt oder zubereitet** werden muss (es findet noch **keine Abgabe** statt). Die *Geplanten Abgabe* kann daraufhin nicht mehr in einer anderen Apotheke eingelöst werden. <!-- Gemäß UC 5 verhindert die Fachanwendung das aber nicht, sondern ist durch e-Rezept vorgegeben. Sollen wir das dann überhaupt so anführen? -->
+Ein Besorgerprozess liegt vor, wenn das in der *Geplanten Abgabe* verordnete Arzneimittel **bestellt oder zubereitet** werden muss (es findet noch **keine Abgabe** statt). Die *Geplante Abgabe* kann daraufhin nicht mehr in einer anderen Apotheke eingelöst werden. <!-- Gemäß UC 5 verhindert die Fachanwendung das aber nicht, sondern ist durch e-Rezept vorgegeben. Sollen wir das dann überhaupt so anführen? -->
 
 Entsprechend den Regeln für Teilabgaben muss eine [Durchgeführte Abgaben](StructureDefinition-at-elga-emed-medicationdispense-durchgefuehrteabgabe.html) wie folgt erstellt werden: 
 * ***status***: *completed* 
@@ -126,10 +126,12 @@ Entsprechend den Regeln für Teilabgaben muss eine [Durchgeführte Abgaben](Stru
     * nach bereits erfolgten Teilabgaben: *RFP (Refill – Part Fill)*
 * **Abgegebene Packungen** (*quantity*): muss mit **0** dokumentiert werden
 
-Wird das bestellte/zubereitete Arzneimittel ausgehändigt, wird dies in Form einer Teilabgabe mit der abgegebenen Packungsanzahl dokumentiert (siehe [Sub_UC_eMed_05_01_02 - Teilabgaben erfassen](Sub_UC_eMed_05.html#sub_uc_emed_05_01_02---teilabgaben-erfassen)). 
+Wird das bestellte/zubereitete Arzneimittel ausgehändigt, wird dies in Form einer Teilabgabe mit der abgegebenen Packungsanzahl dokumentiert (siehe [Sub_UC_eMed_05_01_02 - Teilabgaben erfassen](Sub_UC_eMed_05.html#sub_uc_emed_05_01_02---teilabgaben-erfassen)).
+* bei vollständiger Aushändigung: ***type*** = *RFC (Refill – Complete)*
+* bei einer weiteren, noch nicht vollständigen Aushändigung: ***type*** = *RFP (Refill – Part Fill)* 
 Die *type*-Sequenz *FFP → RFP → RFC* muss dabei konsistent gehalten werden.
 
-Im Fall einer Bestellung mit gleichzeitiger Teilabgabe wird nur die Teilabgabe dokumentert.
+Im Fall einer Bestellung mit gleichzeitiger Teilabgabe wird nur die Teilabgabe dokumentiert.
 
 Der Status der *Geplanten Abgabe* bleibt während des Besorgerprozesses *active*.
 
@@ -195,11 +197,11 @@ Dabei können sowohl Arzneimittelabgaben zu bestehenden *Geplanten Abgaben* als 
 
 ##### Ablauf
 
-1. Der GDA ruft zur Ermittlung und Prüfung der zu dokumentierenden Abgaben den *aktuellen Medikationsplan* ([Plan-Read](Sub_UC_eMed_01.html#sub_uc_emed_01_01---aktuellen-medikationsplan-lesen-plan-read)), die zugehörigen *Geplanten Abgaben* ([Prescription-Search](Sub_UC_eMed_03.html#sub_uc_emed_03_01---geplante-abgaben-lesen-prescription-search)) sowie bereits dokumentierte *Durchgeführte Abgaben* ([Dispense-Search](Sub_UC_eMed_03.html#sub_uc_emed_03_02---durchgeführte-abgaben-lesen-dispense-search)) ab.
+1. Der GDA ruft zur Ermittlung und Prüfung der zu dokumentierenden *Durchgeführten Abgaben* den *aktuellen Medikationsplan* ([Plan-Read](Sub_UC_eMed_01.html#sub_uc_emed_01_01---aktuellen-medikationsplan-lesen-plan-read)), die zugehörigen *Geplanten Abgaben* ([Prescription-Search](Sub_UC_eMed_03.html#sub_uc_emed_03_01---geplante-abgaben-lesen-prescription-search)) sowie bereits dokumentierte *Durchgeführte Abgaben* ([Dispense-Search](Sub_UC_eMed_03.html#sub_uc_emed_03_02---durchgeführte-abgaben-lesen-dispense-search)) ab.
 
 2. Der GDA führt anhand dessen und der Informationen des Patienten die entsprechenden Arzneimittelabgaben durch und dokumentiert diese in [Durchgeführten Abgaben](StructureDefinition-at-elga-emed-medicationdispense-durchgefuehrteabgabe.html) gemäß der jeweils zutreffenden Abgabeart (siehe Kapitel [Sub_UC_eMed_05_01 - Durchgeführte Abgabe erstellen](Sub_UC_eMed_05.html#sub_uc_emed_05_01---durchgeführte-abgabe-erstellen))
 - Existiert eine zugehörige *Geplante Abgabe* muss diese sowie der zugehörige Medikationsplaneintrag referenziert werden.
-3. Der GDA übermittelt die neu erstellten *Durchgeführten Abgaben* in einem [Durchgeführte Abgaben-Transaction Bundle](StructureDefinition-at-elga-emed-bundle-durchgefuehrteabgaben-tx.html) mittels **POST** [$dispense-write](Sub_UC_eMed_05.html#custom-operations) an die Fachanwendung (unahängig von ihrem *e-Med Groupidentifier*).
+3. Der GDA übermittelt die neu erstellten *Durchgeführten Abgaben* in einem [Durchgeführte Abgaben-Transaction Bundle](StructureDefinition-at-elga-emed-bundle-durchgefuehrteabgaben-tx.html) mittels **POST** [$dispense-write](Sub_UC_eMed_05.html#custom-operations) an die Fachanwendung (unabhängig von ihrem *e-Med Groupidentifier*).
 <!-- * *Durchgeführte Abgaben* mit unterschiedlichen *e-Med GroupIdentifier* **MÜSSEN** in separaten Transaction Bundles übermittelt werden. -->
 4. Die Fachanwendung validiert das Transaction Bundle und die darin enthaltenen *Durchgeführten Abgaben*.
 5. Bei erfolgreicher Prüfung werden die *Durchgeführten Abgaben* gespeichert. Abhängig von Abgabeart und Anzahl der Einlösungen kann die Fachanwendung automatisch eine Statusänderung der zugehörigen *Geplanten Abgabe* durchführen. Die entsprechenden fachlichen Regeln sind in den Use Cases der jeweiligen Abgabeart beschrieben (siehe Kapitel [Sub_UC_eMed_05_01 - Durchgeführte Abgabe erstellen](Sub_UC_eMed_05.html#sub_uc_emed_05_01---durchgeführte-abgabe-erstellen)).
@@ -214,7 +216,7 @@ Dabei können sowohl Arzneimittelabgaben zu bestehenden *Geplanten Abgaben* als 
 
 Erfolgt der Zugriff **ohne ELGA-Kontaktbestätigung** über den ***e-Med GroupIdentifier*** (z.B. codiert im Datamatrixcode eines e-Rezepts), kann der GDA ausschließlich *Durchgeführte Abgaben* in der e-Medikation dokumentieren, die sich auf die dem *e-Med GroupIdentifier* zugeordneten *Geplanten Abgaben* beziehen.
 
-Da kein weiterer ELGA-Zugriff auf die Medikationsdaten des ELGA-Teilnehmers möglich ist, können weder der aktuelle Medikationsplan noch weitere *Geplante Abgaben* oder *Durchgeführte Abgaben* abgerufen bzw. Suchoperationen durchgeführt werden.
+Da in dieser Variante kein weiterer ELGA-Zugriff auf die Medikationsdaten des ELGA-Teilnehmers zulässig ist, können weder der aktuelle Medikationsplan noch weitere *Geplante Abgaben* oder *Durchgeführte Abgaben* abgerufen bzw. Suchoperationen durchgeführt werden.
 
 ##### Ablauf  
 

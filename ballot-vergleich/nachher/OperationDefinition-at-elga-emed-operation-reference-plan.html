@@ -1,0 +1,746 @@
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>AT ELGA e-Medikation Operation für $reference-plan - ELGA e-Medikation (R4) DRAFT v0.1.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="../gemeinsam/fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="../gemeinsam/assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="../gemeinsam/assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="../gemeinsam/assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="../gemeinsam/assets/css/prism.css" rel="stylesheet" />
+    <link href="../gemeinsam/assets/css/liquid.css" rel="stylesheet" />
+    <link href="../gemeinsam/assets/css/project.css" rel="stylesheet"/>
+  	<!-- Placeholder for child template CSS declarations -->
+<link href="../gemeinsam/assets/css/template.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="../gemeinsam/fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="../gemeinsam/fhir-publisher-scripts.js"> </script>
+    <script type="text/javascript" src="../gemeinsam/assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="../gemeinsam/assets/js/html5shiv.js"></script>
+    <script src="../gemeinsam/assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="../gemeinsam/assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="../gemeinsam/assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="../gemeinsam/assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="../gemeinsam/assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="../gemeinsam/assets/ico/favicon.png"/>
+  <style>#segment-footer{display:none!important}body{overflow-x:auto}
+.vv{background:#ffc9c2!important;color:#5c0f08!important;border-radius:2px;cursor:pointer}.vn{background:#b7ebc3!important;color:#0b3d1a!important;border-radius:2px;cursor:pointer}
+.vb{display:block;border:4px solid #d9574a;border-radius:4px;background:none!important;cursor:pointer}.vn.vb{border-color:#2e9e4f}
+.vsel{outline:3px solid #0b57d0;outline-offset:2px}.va{display:inline-block;width:0;height:0}.va.vsel{width:16px;height:12px;outline:0;border-top:3px solid #0b57d0}
+.vk{display:inline-block;white-space:nowrap;font:bold 11px/1.4 sans-serif!important;background:#6b5200;color:#fff;border:1px solid #6b5200;border-radius:3px;padding:0 4px;margin:0 3px 0 0;cursor:pointer;text-decoration:none;text-indent:0;vertical-align:baseline}.vk::before{content:"#" attr(data-k)}
+.vk.vl{background:#fff;color:#6b5200}.vk.vo{background:#e3e6ea;color:#46515f;border:1px dashed #7b8797}.vk.vakt{background:#0b57d0;color:#fff;border-color:#0b57d0}</style>
+<script>window.Prism={manual:true};(function(){var lock=0,T;function all(k){return document.querySelectorAll('[data-h="'+k+'"]')}
+function offen(t){for(var p=t.parentElement;p;p=p.parentElement){var q=p.querySelector(':scope>input[type=radio]');if(q)q.checked=true;if(p.tagName==='DETAILS')p.open=true;if(p.id&&getComputedStyle(p).display==='none'){var l=document.querySelector('a[href$="#'+p.id+'"]');if(l)l.click()}}}
+function go(k){document.querySelectorAll('.vsel').forEach(function(e){e.classList.remove('vsel')});var L=all(k);if(!L.length)return;L.forEach(function(e){if(!e.classList.contains('va')||L.length===1)e.classList.add('vsel')});offen(L[0]);lock=Date.now()+700;setTimeout(function(){var e=L[1]||L[0],b=e.getBoundingClientRect();lock=Date.now()+400;e.scrollIntoView({block:b.height>innerHeight-80?'start':'center',inline:'nearest'})},80)}
+function A(){var r=[];document.querySelectorAll('.va').forEach(function(e){if(e.offsetParent)r.push([+e.dataset.h,e.getBoundingClientRect().top+scrollY])});return r}
+addEventListener('scroll',function(){if(Date.now()<lock)return;clearTimeout(T);T=setTimeout(function(){var a=A(),y=scrollY+innerHeight/2,p=[-1,0],n=[-2,document.documentElement.scrollHeight];a.forEach(function(x){if(x[1]<=y&&x[1]>=p[1])p=x;else if(x[1]>y&&x[1]<n[1])n=x});parent.postMessage({vs:[p[0],n[0],(y-p[1])/Math.max(1,n[1]-p[1])]},'*')},15)});
+addEventListener('message',function(e){if(e.source!==parent||!e.data)return;if('k' in e.data)document.querySelectorAll('.vk').forEach(function(x){x.classList.toggle('vakt',+x.dataset.k===e.data.k)});if(e.data.go!=null)go(e.data.go);if(e.data.anker)anker(e.data.anker);if(e.data.vs){var s=e.data.vs,a=A(),f=function(k,d){if(k<0)return d;var z=a.find(function(x){return x[0]===k});return z?z[1]:null},p=f(s[0],0),n=f(s[1],document.documentElement.scrollHeight);if(p==null||n==null)return;lock=Date.now()+150;scrollTo(0,p+(n-p)*s[2]-innerHeight/2)}});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.vk');if(b){e.preventDefault();e.stopPropagation();parent.postMessage({k:+b.dataset.k,s:b.dataset.s?+b.dataset.s:null},'*');return}var m=e.target.closest&&e.target.closest('[data-h]'),l=e.target.closest&&e.target.closest('a[href]');var u=l?l.getAttribute('href'):'#';if(/^([a-z]+:|[/][/])/i.test(u)){l.target='_blank';l.rel='noopener';e.stopPropagation()}else if(u&&u[0]!=='#'){e.preventDefault();e.stopPropagation();parent.postMessage({link:decodeURIComponent(u.split('#')[0].split('?')[0].split('/').pop()),anker:decodeURIComponent(u.split('#')[1]||'')},'*')}else if(m){e.preventDefault();e.stopPropagation();parent.postMessage({h:+m.dataset.h},'*')}},true);
+function anker(k){var t=document.getElementById(k)||document.getElementsByName(k)[0];if(!t)return;offen(t);lock=Date.now()+700;setTimeout(function(){lock=Date.now()+400;t.scrollIntoView();var y=t.getBoundingClientRect().top+scrollY-5,n=A().filter(function(x){return x[1]>=y}).sort(function(a,b){return a[1]-b[1]})[0];if(n)parent.postMessage({nah:n[0]},'*')},80)}
+addEventListener('load',function(){parent.postMessage({ready:1},'*')})})();</script></head>
+  <body>
+
+	  <script type="text/javascript" src="../gemeinsam/assets/js/prism.js"></script>
+	  <script type="text/javascript" src="../gemeinsam/assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="../gemeinsam/assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="../gemeinsam/assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"12.24"}
+    h3,h4,h5,h6{--heading-prefix:"12.24"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+                <div id="project-nav">
+          <img height="50" alt="Logo" src="../gemeinsam/assets/images/logo.jpg"/>
+        </div>
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">ELGA e-Medikation (R4) DRAFT</span>
+            <br/>
+            <span style="display:inline-block;">0.1.0 - ci-build
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li>
+    <a href="toc.html">Inhaltsverzeichnis</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Einleitung
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="scope_and_content.html">Umfang und Inhalt</a>
+      </li>
+      <li>
+        <a href="background.html">Hintergrund</a>
+      </li>
+      <li>
+        <a href="challenges.html">Herausforderungen</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Funktionales
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="design_choices.html">Designentscheidungen</a>
+      </li>
+      <li>
+        <a href="actors.html">Akteure</a>
+      </li>
+      <li>
+        <a href="workflowmanagement.html">Workflowmanagement</a>
+      </li>
+      <li>
+        <a href="interactions.html">Transaktionen</a>
+      </li>
+      <li>
+        <a href="dosages.html">Dosierungen</a>
+      </li>
+      <li>
+        <a href="medication.html">Medikation</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Anwendungsfälle
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="overview_sub_use_case.html">Überblick Use Cases</a>
+      </li>
+      <li>
+        <a href="Sub_UC_eMed_01.html">UC 1 Medikationsplan lesen</a>
+      </li>
+      <li>
+        <a href="Sub_UC_eMed_02.html">UC 2 Medikationsplan schreiben</a>
+      </li>
+      <li>
+        <a href="Sub_UC_eMed_03.html">UC 3 Geplante Abgaben und Durchgeführte Abgaben lesen</a>
+      </li>
+      <li>
+        <a href="Sub_UC_eMed_04.html">UC 4 Geplante Abgabe schreiben</a>
+      </li>
+      <li>
+        <a href="Sub_UC_eMed_05.html">UC 5 Durchgeführte Abgabe schreiben</a>
+      </li>
+      <li>
+        <a href="patient_journey.html">Patient Journey</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="artifacts.html">Artifacts</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">About
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="contributors.html">Autoren und Mitwirkende</a>
+      </li>
+      <li>
+        <a href="downloads.html">Download</a>
+      </li>
+      <li>
+        <a href="publication_info.html">Publikationsinformationen</a>
+      </li>
+      <li>
+        <a href="dependencies.html">Dependencies</a>
+      </li>
+      <li>
+        <a href="copyright.html">Copyright</a>
+      </li>
+      <li>
+        <a href="imprint.html">Impressum</a>
+      </li>
+    </ul>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='artifacts.html'><b>Artifacts Summary</b></a></li><li><b>AT ELGA e-Medikation Operation für $reference-plan</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<!-- layouts\layout-canonical -->
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">ELGA e-Medikation (R4) DRAFT - Local Development build (v0.1.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://fhir.hl7.at/elga/emed/r4/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  
+
+
+
+
+
+
+
+
+
+
+<ul class="nav nav-tabs">
+
+  <li class="active">
+    <a href="#">Narrative Content</a>
+  </li>
+
+
+
+  
+    <li>
+      <a href="OperationDefinition-at-elga-emed-operation-reference-plan.xml.html">XML</a>
+    </li>
+  
+
+
+  
+    <li>
+      <a href="OperationDefinition-at-elga-emed-operation-reference-plan.json.html">JSON</a>
+    </li>
+  
+
+
+
+
+</ul>
+
+  <a name="root"> </a>
+
+
+  <h2 id="root">OperationDefinition: AT ELGA e-Medikation Operation für $reference-plan
+
+  </h2>
+
+  <table class="colsd" data-fhir="generated">
+
+    <tr>
+      <td colspan="4"><i>Official URL</i>: <span class="copy-text">https://fhir.hl7.at/elga/emed/r4/OperationDefinition/at-elga-emed-operation-reference-plan<button title="Click to copy URL" class="btn-copy" data-clipboard-text="https://fhir.hl7.at/elga/emed/r4/OperationDefinition/at-elga-emed-operation-reference-plan"/></span>
+      </td>
+      <td><i>Version</i>:
+      <span class="copy-text">0.1.0<button title="Click to copy versioned URL" class="btn-copy" data-clipboard-text="https://fhir.hl7.at/elga/emed/r4/OperationDefinition/at-elga-emed-operation-reference-plan|0.1.0"/></span>
+      </td>
+      <td style="text-align: right;border-left-style: hidden" title="Enable this to see changes since the last official release">
+        <span id="toggle-change-display"><label style="margin:0;font-weight:normal" for="showChanges">Highlight text changes?</label>
+  
+        <input style="margin:0" type="checkbox" id="showChanges" data-fhir-action="toggle-changes"/>
+  
+      </span>
+      </td>
+    </tr>
+
+    <tr>
+
+
+
+
+
+
+
+      <td colspan="5">
+        
+          Draft
+          
+
+            as of 
+2026-12-23
+
+          
+        
+      </td>
+
+
+
+      <td><i>Computable Name</i>: <span style="font-family: monospace;">AtElgaEmedReferencePlan</span></td>
+    </tr>
+
+
+
+
+  </table>
+
+
+<div data-fhir="generated">
+<p>Operation für das Verknüpfen von durchgeführten Abgaben und Planeinträgen.</p>
+
+</div>
+
+
+  <!-- insert intro if present -->
+  
+
+
+
+<div style="display:inline-block" markdown="1">
+
+<div class="dragon">
+  <p class="note-to-balloters">
+    <ul>
+    <li>Die finale Liste der allgemeinen Businesslogik wird noch erarbeitet. Feedback für zusätzliche Prüfungen/Regeln ist erwünscht.</li>
+    <li>Die genaue Struktur des OperationOutcome im Fehlerfall ist noch zu definieren.</li>
+    </ul>
+</p>
+</div>
+
+<h3 id="allgemeine-business-logik-für-schreibende-operations">Allgemeine Business-Logik für schreibende Operations</h3>
+<p><span class="va" data-h="0"></span>Die folgenden Regeln gelten für alle schreibenden Operations dieses Implementierungsleitfadens. Sie gelten sowohl für unmittelbar übermittelte Änderungen als auch für daraus resultierende serverseitige Folgeänderungen. Input und Output sind in den <a href="#parameters">Parameters</a> <mark class="vn" data-h="0">festgelegt. Ergänzende Regelungen sind in der</mark> <a href="#operation-spezifische-business-logik">Operation spezifischen Business-Logik</a> beschrieben.</p>
+
+<h4 id="generell">Generell</h4>
+<ul>
+  <li>Für alle im IG entsprechend festgelegten Ressourcen MUSS die Narrative (.text) gemäß den ressourcenspezifischen Regeln erzeugt werden. Nach serverseitigen Änderungen MUSS sichergestellt sein, dass die Narrative dem tatsächlich gespeicherten beziehungsweise ausgelieferten strukturierten Inhalt entspricht.</li>
+</ul>
+
+<h4 id="kontext">Kontext</h4>
+<ul>
+  <li>Vor der Verarbeitung MUSS geprüft werden, ob der Aufrufer der Operation für den betroffenen Patienten und die betroffenen Ressourcen berechtigt ist.</li>
+  <li>Es MUSS geprüft werden, dass der schreibende GDA nach der Transaktion auch als Autor der veränderten Ressourcen dokumentiert ist.</li>
+  <li>Alle patientenbezogenen Ressourcen des fachlichen Schreibvorgangs MÜSSEN demselben ELGA-Teilnehmer zugeordnet sein. Dies MUSS auch für referenzierte bestehende Ressourcen und für die durch Folgeänderungen betroffenen Ressourcen geprüft werden.</li>
+  <li>Client-Anwendungen dürfen keine eigenen Patient-, Practitioner- oder Organization-Ressourcen zur Stammdatenanlage oder -änderung übermitteln. Die Identifikation erfolgt gemäß IG über die vorgegebenen logischen Referenzen.</li>
+</ul>
+
+<h4 id="validierung">Validierung</h4>
+<ul>
+  <li>Die Fachanwendung MUSS den Zustand der Ressourcen validieren, der nach Anwendung aller übermittelten Änderungen, Referenzauflösungen und serverseitigen Ergänzungen entstehen würde. Schlägt eine erforderliche Prüfung fehl, MUSS die Operation abgelehnt werden. Es DÜRFEN KEINE fachlichen Teiländerungen persistiert werden.</li>
+  <li>Die Validierung MUSS mindestens die FHIR-R4-Basisregeln, die anzuwendenden IG-Profile und deren Abhängigkeiten, Kardinalitäten, Datentypen, Slicing-Regeln, fixe Werte, Terminology Bindings entsprechend ihrer Bindungsstärke, Must-Support Mechanismus sowie Invarianten umfassen.</li>
+  <li>Werden Elemente übermittelt, welche im IG explizit gestrichen worden sind (Kardinalität 0..0) so MUSS die Operation abgelehnt werden.</li>
+  <li><span class="va" data-h="1"></span>Werden Elemente übermittelt, welche im IG nicht als MS markiert sind, so ist in einem OperationOutcome mit der .severity #information in der Response deutlich zu <mark class="vn" data-h="1">kennzeichnen,</mark> dass die Elemente ignoriert und nicht vom Server verarbeitet werden.</li>
+</ul>
+
+<h4 id="response">Response</h4>
+<ul>
+  <li><span class="va" data-h="2"></span>Das Ergebnis von schreibenden Operations ist immer die persistierte Version der angelegten oder geänderten Ressource(n). Diese <mark class="vn" data-h="2">zurückgegebenen</mark> Ressourcen MÜSSEN dem erfolgreich persistierten Zustand einschließlich aller serverseitigen Ergänzungen und Änderungen entsprechen:
+    <ul>
+      <li><span class="va" data-h="3"></span><span class="vk" data-k="220" data-s="3" title="Kommentar #220"></span><mark class="vn" data-h="3">Die Antwort ist eine</mark> <em><mark class="vn" data-h="3">Parameters</mark></em><mark class="vn" data-h="3">-Ressource gemäß dem Ausgabeprofil der jeweiligen Operation.</mark></li>
+      <li><mark class="vn" data-h="3">Operations mit einem Transaction Bundle als Input (</mark><em><mark class="vn" data-h="3">$plan-write</mark></em><mark class="vn" data-h="3">,</mark> <em><mark class="vn" data-h="3">$prescription-write</mark></em><mark class="vn" data-h="3">,</mark> <em><mark class="vn" data-h="3">$dispense-write</mark></em><mark class="vn" data-h="3">) liefern darin immer ein Transaction-Response Bundle mit den persistierten Ressourcen.</mark></li>
+      <li><mark class="vn" data-h="3">Operations auf einer einzelnen bestehenden Ressource (</mark><em><mark class="vn" data-h="3">$prescription-discard</mark></em><mark class="vn" data-h="3">,</mark> <em><mark class="vn" data-h="3">$dispense-discard</mark></em><mark class="vn" data-h="3">,</mark> <em><mark class="vn" data-h="3">$reference-plan</mark></em><mark class="vn" data-h="3">) liefern darin kein Bundle, sondern die Ressource selbst so, wie sie nach der Operation am Server persistiert ist.</mark></li>
+    </ul>
+  </li>
+  <li>Wird eine eigenständig persistierte Ressource neu angelegt oder eine neue Version einer bestehenden Ressource gespeichert, MUSS die Fachanwendung meta.lastUpdated auf den serverseitigen Speicherzeitpunkt setzen und eine neue meta.versionId vergeben. Bei Änderungen bleibt die logische id der Ressource unverändert. Vom Client übermittelte Werte für meta.versionId und meta.lastUpdated bestimmen nicht die neu gespeicherten Metadaten.</li>
+</ul>
+
+<h4 id="fehlerfall">Fehlerfall</h4>
+<ul>
+  <li>Bei Ablehnung einer schreibenden Operation MUSS ein passender HTTP-Fehlerstatus zurückgegeben werden. Der Response-Body MUSS ein OperationOutcome mit den Fehlermeldungen enthalten.</li>
+</ul>
+
+<h3 id="operation-spezifische-business-logik">Operation spezifische Business Logik</h3>
+<ul>
+  <li>Die angegebene <em>planentry-reference</em> wird zur neuen Referenz auf einen Planeintrag. War dieses Feld bereits vor der Ausführung der Operation befüllt so wird die Referenz ersetzt durch die in der Operation angegebene.</li>
+  <li>Wird <em>remove-reference</em> mit <code class="language-plaintext highlighter-rouge">true</code> übergeben so wird die Referenz auf den Planeintrag aus der durchgeführten Abgabe entfernt.</li>
+  <li>Es kann immer nur einer der beiden IN Parameter befüllt sein aber nicht beide gleichzeitig.</li>
+</ul>
+
+<div class="note-to-balloters">
+  <p>Dieser Teil der Spezifikation wird noch erarbeitet und im nächsten Ballot zur Verfügung gestellt.</p>
+</div>
+
+</div>
+
+
+
+
+<!--  <p>
+  Formats: <a href="OperationDefinition-at-elga-emed-operation-reference-plan.xml.html">XML</a>, <a href="OperationDefinition-at-elga-emed-operation-reference-plan.json.html">JSON</a>, <a href="OperationDefinition-at-elga-emed-operation-reference-plan.ttl.html">Turtle</a>
+  </p>-->
+
+  
+
+
+  <div data-fhir="generated"><p class="res-header-id"/><a name="at-elga-emed-operation-reference-plan"> </a><a name="hcat-elga-emed-operation-reference-plan"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p></div><p>URL: [base]/MedicationDispense/[id]/$reference-plan</p><h3>Parameters</h3><table class="grid" data-fhir="generated"><tr><td><b>Use</b></td><td><b>Name</b></td><td><b>Scope</b></td><td><b>Cardinality</b></td><td><b>Type</b></td><td><b>Binding</b></td><td><b>Documentation</b></td></tr><tr><td>IN</td><td>planentry-reference</td><td/><td>0..1</td><td><a href="http://hl7.org/fhir/R4/references.html#Reference">Reference</a> (<a href="StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html" title="https://fhir.hl7.at/elga/emed/r4/StructureDefinition/at-elga-emed-medicationrequest-planeintrag">AT ELGA e-Medikation MedicationRequest Planeintrag</a>)</td><td/><td><div><p><span class="va" data-h="4"></span>Referenz auf den <span class="vk" data-k="127" data-s="4" title="Kommentar #127"></span><span class="vk vo" data-k="243" data-s="4" title="Kommentar #243. Betrifft diese Stelle, wurde aber nicht umgesetzt"></span><mark class="vn" data-h="4">Planeintrag, mit dem</mark> die Durchgeführte Abgabe verbunden werden soll. <mark class="vn" data-h="4">Eine bereits vorhandene Referenz wird ersetzt. Darf nicht gemeinsam mit</mark> <em><mark class="vn" data-h="4">remove-reference</mark></em> <mark class="vn" data-h="4">angegeben werden.</mark></p>
+</div></td></tr><tr><td>IN</td><td>remove-reference</td><td/><td>0..1</td><td><a href="http://hl7.org/fhir/R4/datatypes.html#boolean">boolean</a></td><td/><td><div><p><span class="va" data-h="5"></span><span class="vk" data-k="127" data-s="5" title="Kommentar #127"></span><mark class="vn" data-h="5">Mit dem Wert true wird die Referenz auf den Planeintrag aus der Durchgeführten Abgabe entfernt. Darf nicht gemeinsam mit</mark> <em><mark class="vn" data-h="5">planentry-reference</mark></em> <mark class="vn" data-h="5">angegeben werden.</mark></p>
+</div></td></tr><tr><td>OUT</td><td>return</td><td/><td>1..1</td><td><a href="http://hl7.org/fhir/R4/resource.html">Resource</a> (<a href="StructureDefinition-at-elga-emed-parameters-out-reference-plan.html" title="https://fhir.hl7.at/elga/emed/r4/StructureDefinition/at-elga-emed-parameters-out-reference-plan">AT ELGA e-Medikation Parameters Out $reference-plan</a>)</td><td/><td><div><p>Der <em>return</em> Parameter enthält je nach Erfolg der Operation entweder die Durchgeführte Abgabe, zu der die Referenz auf den Planeintrag hinzugefügt bzw. von der sie entfernt wurde, so wie sie nach dem Ausführen der Operation am Server persistiert ist, oder ein OperationOutcome mit dem Fehler, der zur Ablehnung der Operation geführt hat.</p>
+</div></td></tr></table></div>
+
+  <!-- insert notes if present -->
+  
+
+<h3><span class="va" data-h="6"></span><span class="vk" data-k="36" data-s="6" title="Kommentar #36"></span><mark class="vn" data-h="6">Notes:</mark></h3>
+
+
+<div style="display:inline-block" markdown="1">
+
+<h3 id="beispiel"><mark class="vn" data-h="6">Beispiel</mark></h3>
+
+<h4 id="beispiel-request"><mark class="vn" data-h="6">Request</mark></h4>
+
+<p><code class="language-plaintext highlighter-rouge"><mark class="vn" data-h="6">POST [base]/MedicationDispense/[id]/$reference-plan</mark></code></p>
+
+<pre class="json" data-fhir="generated" style="white-space: pre; text-wrap: nowrap; width: auto;"><code class="language-json" style="white-space: pre; text-wrap: nowrap;"><mark class="vn" data-h="6">{
+  "</mark><a href="http://hl7.org/fhir/R4/parameters.html#Parameters"><mark class="vn" data-h="6">resourceType</mark></a><mark class="vn" data-h="6">" : "Parameters",
+  "</mark><a href="http://hl7.org/fhir/R4/resource.html#Resource.id"><mark class="vn" data-h="6">id</mark></a><mark class="vn" data-h="6">" : "At-Emed-Example-Parameters-In-Reference-Plan",
+  "</mark><a href="http://hl7.org/fhir/R4/parameters.html#Parameters.parameter"><mark class="vn" data-h="6">parameter</mark></a><mark class="vn" data-h="6">" : [
+    {
+      "</mark><a href="http://hl7.org/fhir/R4/parameters.html#Parameters.parameter.name"><mark class="vn" data-h="6">name</mark></a><mark class="vn" data-h="6">" : "planentry-reference",
+      "</mark><a href="http://hl7.org/fhir/R4/parameters.html#Parameters.parameter.value_x_"><mark class="vn" data-h="6">valueReference</mark></a><mark class="vn" data-h="6">" : {</mark>
+        <a href="MedicationRequest-6bacfe23-d469-4945-bf3c-90c7e647aa52.html" class="targetLink" aria-label="Link to the referenced resource (repeats the reference, can be ignored)"><mark class="vn" data-h="6">&#x1F517;</mark></a> <mark class="vn" data-h="6">"</mark><a href="http://hl7.org/fhir/R4/references.html#Reference#Reference.reference"><mark class="vn" data-h="6">reference</mark></a><mark class="vn" data-h="6">" : "MedicationRequest/6bacfe23-d469-4945-bf3c-90c7e647aa52"
+      }
+    }
+  ]
+}</mark></code></pre>
+
+<h4 id="beispiel-response"><mark class="vn" data-h="6">Response</mark></h4>
+
+<pre class="json" data-fhir="generated" style="white-space: pre; text-wrap: nowrap; width: auto;"><code class="language-json" style="white-space: pre; text-wrap: nowrap;"><mark class="vn" data-h="6">{
+  "</mark><a href="http://hl7.org/fhir/R4/parameters.html#Parameters"><mark class="vn" data-h="6">resourceType</mark></a><mark class="vn" data-h="6">" : "Parameters",
+  "</mark><a href="http://hl7.org/fhir/R4/resource.html#Resource.id"><mark class="vn" data-h="6">id</mark></a><mark class="vn" data-h="6">" : "At-Emed-Example-Parameters-Out-Reference-Plan",
+  "</mark><a href="http://hl7.org/fhir/R4/resource.html#Resource.meta"><mark class="vn" data-h="6">meta</mark></a><mark class="vn" data-h="6">" : {
+    "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Meta#Meta.profile"><mark class="vn" data-h="6">profile</mark></a><mark class="vn" data-h="6">" : [</mark>
+      <a href="StructureDefinition-at-elga-emed-parameters-out-reference-plan.html" class="targetLink" aria-label="Link to the referenced resource (repeats the reference, can be ignored)"><mark class="vn" data-h="6">&#x1F517;</mark></a> <mark class="vn" data-h="6">"https://fhir.hl7.at/elga/emed/r4/StructureDefinition/at-elga-emed-parameters-out-reference-plan"
+    ]
+  },
+  "</mark><a href="http://hl7.org/fhir/R4/parameters.html#Parameters.parameter"><mark class="vn" data-h="6">parameter</mark></a><mark class="vn" data-h="6">" : [
+    {
+      "</mark><a href="http://hl7.org/fhir/R4/parameters.html#Parameters.parameter.name"><mark class="vn" data-h="6">name</mark></a><mark class="vn" data-h="6">" : "durchgefuehrteAbgabe",
+      "</mark><a href="http://hl7.org/fhir/R4/medicationdispense.html#MedicationDispense"><mark class="vn" data-h="6">resource</mark></a><mark class="vn" data-h="6">" : {
+        "</mark><a href="http://hl7.org/fhir/R4/medicationdispense.html"><mark class="vn" data-h="6">resourceType</mark></a><mark class="vn" data-h="6">" : "MedicationDispense",
+        "</mark><a href="http://hl7.org/fhir/R4/resource.html#Resource.meta"><mark class="vn" data-h="6">meta</mark></a><mark class="vn" data-h="6">" : {
+          "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Meta#Meta.profile"><mark class="vn" data-h="6">profile</mark></a><mark class="vn" data-h="6">" : [</mark>
+            <a href="StructureDefinition-at-elga-emed-medicationdispense-durchgefuehrteabgabe.html" class="targetLink" aria-label="Link to the referenced resource (repeats the reference, can be ignored)"><mark class="vn" data-h="6">&#x1F517;</mark></a> <mark class="vn" data-h="6">"https://fhir.hl7.at/elga/emed/r4/StructureDefinition/at-elga-emed-medicationdispense-durchgefuehrteabgabe"
+          ]
+        },
+        "</mark><a href="http://hl7.org/fhir/R4/medication.html#Medication"><mark class="vn" data-h="6">contained</mark></a><mark class="vn" data-h="6">" : [
+          {
+            "</mark><a href="http://hl7.org/fhir/R4/medication.html"><mark class="vn" data-h="6">resourceType</mark></a><mark class="vn" data-h="6">" : "Medication",
+            "</mark><a href="http://hl7.org/fhir/R4/resource.html#Resource.id"><mark class="vn" data-h="6">id</mark></a><mark class="vn" data-h="6">" : "at-emed-journey-medication-ramipril",
+            "</mark><a href="http://hl7.org/fhir/R4/resource.html#Resource.meta"><mark class="vn" data-h="6">meta</mark></a><mark class="vn" data-h="6">" : {
+              "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Meta#Meta.profile"><mark class="vn" data-h="6">profile</mark></a><mark class="vn" data-h="6">" : [</mark>
+                <a href="StructureDefinition-at-elga-emed-medication-standard-medikation.html" class="targetLink" aria-label="Link to the referenced resource (repeats the reference, can be ignored)"><mark class="vn" data-h="6">&#x1F517;</mark></a> <mark class="vn" data-h="6">"https://fhir.hl7.at/elga/emed/r4/StructureDefinition/at-elga-emed-medication-standard-medikation"
+              ]
+            },
+            "</mark><a href="http://hl7.org/fhir/R4/medication.html#Medication.code"><mark class="vn" data-h="6">code</mark></a><mark class="vn" data-h="6">" : {
+              "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#CodeableConcept#CodeableConcept.coding"><mark class="vn" data-h="6">coding</mark></a><mark class="vn" data-h="6">" : [
+                {
+                  "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Coding#Coding.system"><mark class="vn" data-h="6">system</mark></a><mark class="vn" data-h="6">" : "https://termgit.elga.gv.at/CodeSystem/asp-liste",
+                  "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Coding#Coding.code"><mark class="vn" data-h="6">code</mark></a><mark class="vn" data-h="6">" : "2450836",
+                  "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Coding#Coding.display"><mark class="vn" data-h="6">display</mark></a><mark class="vn" data-h="6">" : "RAMIPRIL HEX TBL 5MG"
+                }
+              ]
+            },
+            "</mark><a href="http://hl7.org/fhir/R4/medication.html#Medication.form"><mark class="vn" data-h="6">form</mark></a><mark class="vn" data-h="6">" : {
+              "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#CodeableConcept#CodeableConcept.coding"><mark class="vn" data-h="6">coding</mark></a><mark class="vn" data-h="6">" : [
+                {
+                  "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Coding#Coding.system"><mark class="vn" data-h="6">system</mark></a><mark class="vn" data-h="6">" : "https://termgit.elga.gv.at/CodeSystem/medikationdarreichungsform",
+                  "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Coding#Coding.code"><mark class="vn" data-h="6">code</mark></a><mark class="vn" data-h="6">" : "100000073664",
+                  "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Coding#Coding.display"><mark class="vn" data-h="6">display</mark></a><mark class="vn" data-h="6">" : "Tablette"
+                }
+              ]
+            },
+            "</mark><a href="http://hl7.org/fhir/R4/medication.html#Medication.amount"><mark class="vn" data-h="6">amount</mark></a><mark class="vn" data-h="6">" : {
+              "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Ratio#Ratio.numerator"><mark class="vn" data-h="6">numerator</mark></a><mark class="vn" data-h="6">" : {
+                "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Quantity#Quantity.value"><mark class="vn" data-h="6">value</mark></a><mark class="vn" data-h="6">" : 30,
+                "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Quantity#Quantity.unit"><mark class="vn" data-h="6">unit</mark></a><mark class="vn" data-h="6">" : "Stück",
+                "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Quantity#Quantity.system"><mark class="vn" data-h="6">system</mark></a><mark class="vn" data-h="6">" : "http://unitsofmeasure.org",
+                "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Quantity#Quantity.code"><mark class="vn" data-h="6">code</mark></a><mark class="vn" data-h="6">" : "{Stueck}"
+              },
+              "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Ratio#Ratio.denominator"><mark class="vn" data-h="6">denominator</mark></a><mark class="vn" data-h="6">" : {
+                "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Quantity#Quantity.value"><mark class="vn" data-h="6">value</mark></a><mark class="vn" data-h="6">" : 1
+              }
+            },
+            "</mark><a href="http://hl7.org/fhir/R4/medication.html#Medication.ingredient"><mark class="vn" data-h="6">ingredient</mark></a><mark class="vn" data-h="6">" : [
+              {
+                "</mark><a href="http://hl7.org/fhir/R4/medication.html#Medication.ingredient.item_x_"><mark class="vn" data-h="6">itemCodeableConcept</mark></a><mark class="vn" data-h="6">" : {
+                  "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#CodeableConcept#CodeableConcept.coding"><mark class="vn" data-h="6">coding</mark></a><mark class="vn" data-h="6">" : [
+                    {
+                      "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Coding#Coding.system"><mark class="vn" data-h="6">system</mark></a><mark class="vn" data-h="6">" : "https://termgit.elga.gv.at/CodeSystem/atc-deutsch-wido",
+                      "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Coding#Coding.code"><mark class="vn" data-h="6">code</mark></a><mark class="vn" data-h="6">" : "C09AA05",
+                      "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Coding#Coding.display"><mark class="vn" data-h="6">display</mark></a><mark class="vn" data-h="6">" : "Ramipril"
+                    },
+                    {
+                      "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Coding#Coding.system"><mark class="vn" data-h="6">system</mark></a><mark class="vn" data-h="6">" : "https://termgit.elga.gv.at/CodeSystem/medikation-ages-wirkstoffe",
+                      "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Coding#Coding.code"><mark class="vn" data-h="6">code</mark></a><mark class="vn" data-h="6">" : "100000092240",
+                      "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Coding#Coding.display"><mark class="vn" data-h="6">display</mark></a><mark class="vn" data-h="6">" : "RAMIPRIL"
+                    }
+                  ]
+                },
+                "</mark><a href="http://hl7.org/fhir/R4/medication.html#Medication.ingredient.isActive"><mark class="vn" data-h="6">isActive</mark></a><mark class="vn" data-h="6">" : true,
+                "</mark><a href="http://hl7.org/fhir/R4/medication.html#Medication.ingredient.strength"><mark class="vn" data-h="6">strength</mark></a><mark class="vn" data-h="6">" : {
+                  "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Ratio#Ratio.numerator"><mark class="vn" data-h="6">numerator</mark></a><mark class="vn" data-h="6">" : {
+                    "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Quantity#Quantity.value"><mark class="vn" data-h="6">value</mark></a><mark class="vn" data-h="6">" : 5,
+                    "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Quantity#Quantity.unit"><mark class="vn" data-h="6">unit</mark></a><mark class="vn" data-h="6">" : "mg",
+                    "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Quantity#Quantity.system"><mark class="vn" data-h="6">system</mark></a><mark class="vn" data-h="6">" : "http://unitsofmeasure.org",
+                    "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Quantity#Quantity.code"><mark class="vn" data-h="6">code</mark></a><mark class="vn" data-h="6">" : "mg"
+                  },
+                  "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Ratio#Ratio.denominator"><mark class="vn" data-h="6">denominator</mark></a><mark class="vn" data-h="6">" : {
+                    "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Quantity#Quantity.value"><mark class="vn" data-h="6">value</mark></a><mark class="vn" data-h="6">" : 1,
+                    "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Quantity#Quantity.unit"><mark class="vn" data-h="6">unit</mark></a><mark class="vn" data-h="6">" : "Stück",
+                    "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Quantity#Quantity.system"><mark class="vn" data-h="6">system</mark></a><mark class="vn" data-h="6">" : "http://unitsofmeasure.org",
+                    "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Quantity#Quantity.code"><mark class="vn" data-h="6">code</mark></a><mark class="vn" data-h="6">" : "{Stueck}"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "</mark><a href="http://hl7.org/fhir/R4/domainresource.html#DomainResource.extension"><mark class="vn" data-h="6">extension</mark></a><mark class="vn" data-h="6">" : [
+          {
+            "</mark><a href="http://hl7.org/fhir/R4/extensibility.html#Extension#Extension.url"><mark class="vn" data-h="6">url</mark></a><mark class="vn" data-h="6">" : "http://hl7.org/fhir/5.0/StructureDefinition/extension-MedicationDispense.renderedDosageInstruction",
+            "</mark><a href="http://hl7.org/fhir/R4/extensibility.html#Extension#Extension.value_x_"><mark class="vn" data-h="6">valueMarkdown</mark></a><mark class="vn" data-h="6">" : "1-0-0-0 | Täglich: 1-0-0-0"
+          },
+          {
+            "</mark><a href="http://hl7.org/fhir/R4/extensibility.html#Extension#Extension.url"><mark class="vn" data-h="6">url</mark></a><mark class="vn" data-h="6">" : "http://hl7.org/fhir/5.0/StructureDefinition/extension-MedicationDispense.recorded",
+            "</mark><a href="http://hl7.org/fhir/R4/extensibility.html#Extension#Extension.value_x_"><mark class="vn" data-h="6">valueDateTime</mark></a><mark class="vn" data-h="6">" : "2026-02-28T11:00:00+00:00"
+          },
+          {
+            "</mark><a href="http://hl7.org/fhir/R4/extensibility.html#Extension#Extension.url"><mark class="vn" data-h="6">url</mark></a><mark class="vn" data-h="6">" : "https://fhir.hl7.at/elga/emed/r4/StructureDefinition/at-elga-emed-extension-group-identifier",
+            "</mark><a href="http://hl7.org/fhir/R4/extensibility.html#Extension#Extension.value_x_"><mark class="vn" data-h="6">valueIdentifier</mark></a><mark class="vn" data-h="6">" : {
+              "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Identifier#Identifier.value"><mark class="vn" data-h="6">value</mark></a><mark class="vn" data-h="6">" : "WYE82A2G8EEW"
+            }
+          }
+        ],
+        "</mark><a href="http://hl7.org/fhir/R4/medicationdispense.html#MedicationDispense.status"><mark class="vn" data-h="6">status</mark></a><mark class="vn" data-h="6">" : "completed",
+        "</mark><a href="http://hl7.org/fhir/R4/medicationdispense.html#MedicationDispense.medication_x_"><mark class="vn" data-h="6">medicationReference</mark></a><mark class="vn" data-h="6">" : {
+          "</mark><a href="http://hl7.org/fhir/R4/references.html#Reference#Reference.reference"><mark class="vn" data-h="6">reference</mark></a><mark class="vn" data-h="6">" : "#at-emed-journey-medication-ramipril"
+        },
+        "</mark><a href="http://hl7.org/fhir/R4/medicationdispense.html#MedicationDispense.subject"><mark class="vn" data-h="6">subject</mark></a><mark class="vn" data-h="6">" : {
+          "</mark><a href="http://hl7.org/fhir/R4/references.html#Reference#Reference.type"><mark class="vn" data-h="6">type</mark></a><mark class="vn" data-h="6">" : "Patient",
+          "</mark><a href="http://hl7.org/fhir/R4/references.html#Reference#Reference.identifier"><mark class="vn" data-h="6">identifier</mark></a><mark class="vn" data-h="6">" : {
+            "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Identifier#Identifier.system"><mark class="vn" data-h="6">system</mark></a><mark class="vn" data-h="6">" : "urn:oid:1.2.40.0.10.2.1.1.149",
+            "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Identifier#Identifier.value"><mark class="vn" data-h="6">value</mark></a><mark class="vn" data-h="6">" : "GH:oeLdSEb0l+8kSdJWjOYyYmnYki0="
+          }
+        },
+        "</mark><a href="http://hl7.org/fhir/R4/medicationdispense.html#MedicationDispense.performer"><mark class="vn" data-h="6">performer</mark></a><mark class="vn" data-h="6">" : [
+          {
+            "</mark><a href="http://hl7.org/fhir/R4/medicationdispense.html#MedicationDispense.performer.function"><mark class="vn" data-h="6">function</mark></a><mark class="vn" data-h="6">" : {
+              "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#CodeableConcept#CodeableConcept.coding"><mark class="vn" data-h="6">coding</mark></a><mark class="vn" data-h="6">" : [
+                {
+                  "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Coding#Coding.system"><mark class="vn" data-h="6">system</mark></a><mark class="vn" data-h="6">" : "https://fhir.hl7.at/elga/emed/r4/CodeSystem/at-elga-emed-codesystem-medicationdispense-performer-function-cs",
+                  "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Coding#Coding.code"><mark class="vn" data-h="6">code</mark></a><mark class="vn" data-h="6">" : "dispenseGDA"
+                }
+              ]
+            },
+            "</mark><a href="http://hl7.org/fhir/R4/medicationdispense.html#MedicationDispense.performer.actor"><mark class="vn" data-h="6">actor</mark></a><mark class="vn" data-h="6">" : {</mark>
+              <a href="Practitioner-At-Emed-Example-Practitioner-02.html" class="targetLink" aria-label="Link to the referenced resource (repeats the reference, can be ignored)"><mark class="vn" data-h="6">&#x1F517;</mark></a> <mark class="vn" data-h="6">"</mark><a href="http://hl7.org/fhir/R4/references.html#Reference#Reference.reference"><mark class="vn" data-h="6">reference</mark></a><mark class="vn" data-h="6">" : "Practitioner/At-Emed-Example-Practitioner-02"
+            }
+          },
+          {
+            "</mark><a href="http://hl7.org/fhir/R4/medicationdispense.html#MedicationDispense.performer.function"><mark class="vn" data-h="6">function</mark></a><mark class="vn" data-h="6">" : {
+              "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#CodeableConcept#CodeableConcept.coding"><mark class="vn" data-h="6">coding</mark></a><mark class="vn" data-h="6">" : [
+                {
+                  "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Coding#Coding.system"><mark class="vn" data-h="6">system</mark></a><mark class="vn" data-h="6">" : "https://fhir.hl7.at/elga/emed/r4/CodeSystem/at-elga-emed-codesystem-medicationdispense-performer-function-cs",
+                  "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Coding#Coding.code"><mark class="vn" data-h="6">code</mark></a><mark class="vn" data-h="6">" : "referenceGDA"
+                }
+              ]
+            },
+            "</mark><a href="http://hl7.org/fhir/R4/medicationdispense.html#MedicationDispense.performer.actor"><mark class="vn" data-h="6">actor</mark></a><mark class="vn" data-h="6">" : {</mark>
+              <a href="Practitioner-At-Emed-Example-Practitioner-01.html" class="targetLink" aria-label="Link to the referenced resource (repeats the reference, can be ignored)"><mark class="vn" data-h="6">&#x1F517;</mark></a> <mark class="vn" data-h="6">"</mark><a href="http://hl7.org/fhir/R4/references.html#Reference#Reference.reference"><mark class="vn" data-h="6">reference</mark></a><mark class="vn" data-h="6">" : "Practitioner/At-Emed-Example-Practitioner-01",
+              "</mark><a href="http://hl7.org/fhir/R4/references.html#Reference#Reference.display"><mark class="vn" data-h="6">display</mark></a><mark class="vn" data-h="6">" : "Dr. Hausärztin"
+            }
+          }
+        ],
+        "</mark><a href="http://hl7.org/fhir/R4/medicationdispense.html#MedicationDispense.authorizingPrescription"><mark class="vn" data-h="6">authorizingPrescription</mark></a><mark class="vn" data-h="6">" : [
+          {</mark>
+            <a href="MedicationRequest-d9d43746-69ab-4ed8-9200-3a939f7224de.html" class="targetLink" aria-label="Link to the referenced resource (repeats the reference, can be ignored)"><mark class="vn" data-h="6">&#x1F517;</mark></a> <mark class="vn" data-h="6">"</mark><a href="http://hl7.org/fhir/R4/references.html#Reference#Reference.reference"><mark class="vn" data-h="6">reference</mark></a><mark class="vn" data-h="6">" : "MedicationRequest/d9d43746-69ab-4ed8-9200-3a939f7224de",
+            "</mark><a href="http://hl7.org/fhir/R4/references.html#Reference#Reference.display"><mark class="vn" data-h="6">display</mark></a><mark class="vn" data-h="6">" : "GeplanteAbgabe 1"
+          },
+          {</mark>
+            <a href="MedicationRequest-6bacfe23-d469-4945-bf3c-90c7e647aa52.html" class="targetLink" aria-label="Link to the referenced resource (repeats the reference, can be ignored)"><mark class="vn" data-h="6">&#x1F517;</mark></a> <mark class="vn" data-h="6">"</mark><a href="http://hl7.org/fhir/R4/references.html#Reference#Reference.reference"><mark class="vn" data-h="6">reference</mark></a><mark class="vn" data-h="6">" : "MedicationRequest/6bacfe23-d469-4945-bf3c-90c7e647aa52",
+            "</mark><a href="http://hl7.org/fhir/R4/references.html#Reference#Reference.display"><mark class="vn" data-h="6">display</mark></a><mark class="vn" data-h="6">" : "Planeintrag 1"
+          }
+        ],
+        "</mark><a href="http://hl7.org/fhir/R4/medicationdispense.html#MedicationDispense.type"><mark class="vn" data-h="6">type</mark></a><mark class="vn" data-h="6">" : {
+          "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#CodeableConcept#CodeableConcept.coding"><mark class="vn" data-h="6">coding</mark></a><mark class="vn" data-h="6">" : [
+            {
+              "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Coding#Coding.system"><mark class="vn" data-h="6">system</mark></a><mark class="vn" data-h="6">" : "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+              "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Coding#Coding.code"><mark class="vn" data-h="6">code</mark></a><mark class="vn" data-h="6">" : "FFC"
+            }
+          ]
+        },
+        "</mark><a href="http://hl7.org/fhir/R4/medicationdispense.html#MedicationDispense.quantity"><mark class="vn" data-h="6">quantity</mark></a><mark class="vn" data-h="6">" : {
+          "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Quantity#Quantity.value"><mark class="vn" data-h="6">value</mark></a><mark class="vn" data-h="6">" : 1,
+          "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Quantity#Quantity.system"><mark class="vn" data-h="6">system</mark></a><mark class="vn" data-h="6">" : "http://unitsofmeasure.org",
+          "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Quantity#Quantity.code"><mark class="vn" data-h="6">code</mark></a><mark class="vn" data-h="6">" : "1"
+        },
+        "</mark><a href="http://hl7.org/fhir/R4/medicationdispense.html#MedicationDispense.whenHandedOver"><mark class="vn" data-h="6">whenHandedOver</mark></a><mark class="vn" data-h="6">" : "2026-02-28T11:00:00+00:00",
+        "</mark><a href="http://hl7.org/fhir/R4/medicationdispense.html#MedicationDispense.dosageInstruction"><mark class="vn" data-h="6">dosageInstruction</mark></a><mark class="vn" data-h="6">" : [
+          {
+            "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Element#Element.extension"><mark class="vn" data-h="6">extension</mark></a><mark class="vn" data-h="6">" : [
+              {
+                "</mark><a href="http://hl7.org/fhir/R4/extensibility.html#Extension#Extension.url"><mark class="vn" data-h="6">url</mark></a><mark class="vn" data-h="6">" : "https://fhir.hl7.at/elga/emed/r4/StructureDefinition/at-elga-emed-extension-dosage-category",
+                "</mark><a href="http://hl7.org/fhir/R4/extensibility.html#Extension#Extension.value_x_"><mark class="vn" data-h="6">valueCodeableConcept</mark></a><mark class="vn" data-h="6">" : {
+                  "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#CodeableConcept#CodeableConcept.coding"><mark class="vn" data-h="6">coding</mark></a><mark class="vn" data-h="6">" : [
+                    {
+                      "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Coding#Coding.system"><mark class="vn" data-h="6">system</mark></a><mark class="vn" data-h="6">" : "https://fhir.hl7.at/elga/emed/r4/CodeSystem/at-elga-emed-codesystem-dosagecategory-cs",
+                      "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Coding#Coding.code"><mark class="vn" data-h="6">code</mark></a><mark class="vn" data-h="6">" : "standard"
+                    }
+                  ]
+                }
+              }
+            ],
+            "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Dosage#Dosage.sequence"><mark class="vn" data-h="6">sequence</mark></a><mark class="vn" data-h="6">" : 1,
+            "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Dosage#Dosage.patientInstruction"><mark class="vn" data-h="6">patientInstruction</mark></a><mark class="vn" data-h="6">" : "Nehmen Sie die Tablette vor dem Essen mit ausreichend Flüssigkeit ein.",
+            "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Dosage#Dosage.timing"><mark class="vn" data-h="6">timing</mark></a><mark class="vn" data-h="6">" : {
+              "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Timing#Timing.repeat"><mark class="vn" data-h="6">repeat</mark></a><mark class="vn" data-h="6">" : {
+                "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Timing#Timing.repeat.frequency"><mark class="vn" data-h="6">frequency</mark></a><mark class="vn" data-h="6">" : 1,
+                "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Timing#Timing.repeat.period"><mark class="vn" data-h="6">period</mark></a><mark class="vn" data-h="6">" : 1,
+                "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Timing#Timing.repeat.periodUnit"><mark class="vn" data-h="6">periodUnit</mark></a><mark class="vn" data-h="6">" : "d",
+                "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Timing#Timing.repeat.when"><mark class="vn" data-h="6">when</mark></a><mark class="vn" data-h="6">" : [
+                  "MORN"
+                ]
+              }
+            },
+            "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Dosage#Dosage.route"><mark class="vn" data-h="6">route</mark></a><mark class="vn" data-h="6">" : {
+              "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#CodeableConcept#CodeableConcept.coding"><mark class="vn" data-h="6">coding</mark></a><mark class="vn" data-h="6">" : [
+                {
+                  "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Coding#Coding.system"><mark class="vn" data-h="6">system</mark></a><mark class="vn" data-h="6">" : "https://termgit.elga.gv.at/CodeSystem/medikationartanwendung",
+                  "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Coding#Coding.code"><mark class="vn" data-h="6">code</mark></a><mark class="vn" data-h="6">" : "100000073619",
+                  "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Coding#Coding.display"><mark class="vn" data-h="6">display</mark></a><mark class="vn" data-h="6">" : "zum Einnehmen"
+                }
+              ]
+            },
+            "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Dosage#Dosage.doseAndRate"><mark class="vn" data-h="6">doseAndRate</mark></a><mark class="vn" data-h="6">" : [
+              {
+                "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Dosage#Dosage.doseAndRate.dose_x_"><mark class="vn" data-h="6">doseQuantity</mark></a><mark class="vn" data-h="6">" : {
+                  "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Quantity#Quantity.value"><mark class="vn" data-h="6">value</mark></a><mark class="vn" data-h="6">" : 1,
+                  "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Quantity#Quantity.unit"><mark class="vn" data-h="6">unit</mark></a><mark class="vn" data-h="6">" : "Stück",
+                  "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Quantity#Quantity.system"><mark class="vn" data-h="6">system</mark></a><mark class="vn" data-h="6">" : "http://unitsofmeasure.org",
+                  "</mark><a href="http://hl7.org/fhir/R4/datatypes.html#Quantity#Quantity.code"><mark class="vn" data-h="6">code</mark></a><mark class="vn" data-h="6">" : "{Stueck}"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}</mark></code></pre>
+
+<p><mark class="vn" data-h="6">Weitere Beispiele zeigt die</mark> <a href="patient_journey.html"><mark class="vn" data-h="6">Patient Journey</mark></a><mark class="vn" data-h="6">.</mark></p>
+
+
+</div>
+
+
+
+
+  
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="../gemeinsam/assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="../gemeinsam/assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="../gemeinsam/assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="../gemeinsam/assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="../gemeinsam/assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="../gemeinsam/assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="http://elga.gv.at">ELGA GmbH</a>.  
+          Package hl7.at.fhir.elga.emed.r4#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-23 13:36:00 +0100">
+    2026-12-23
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">QA Report</a>
+                 
+                
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="../gemeinsam/assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="../gemeinsam/assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="../gemeinsam/assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="../gemeinsam/assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="../gemeinsam/assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="../gemeinsam/assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

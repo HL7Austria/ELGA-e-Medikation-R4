@@ -1,0 +1,26 @@
+' Gemeinsamer Stil der Statusdiagramme (eingebunden mit !include _style_status.iuml)
+' Durchgezogene Pfeile: Aktion eines GDA. Strichlierte Pfeile: automatisch durch die Fachanwendung.
+
+hide empty description
+skinparam backgroundColor #ffffff
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 14
+skinparam ArrowFontSize 12
+skinparam ArrowColor #111827
+skinparam nodesep 70
+skinparam ranksep 60
+skinparam state {
+  BorderColor #555555
+  BackgroundColor #eef2ff
+  FontStyle bold
+}
+!define AUTO #c2410c,dashed
+!define OFFEN #0F9ED540
+!define PAUSE #beaf3c50
+!define ENDE #e5e7eb
+
+legend bottom
+<color:#111827>──</color> Aktion des GDA    <color:#c2410c>- - -</color> automatisch durch die Fachanwendung
+end legend

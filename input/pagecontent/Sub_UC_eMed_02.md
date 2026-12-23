@@ -18,16 +18,16 @@ Der schreibende Zugriff umfasst folgende Bearbeitungen:
         * [nach abgelaufenem Einnahmezeitraum weiterverordnen oder beenden](Sub_UC_eMed_02.html#sub_uc_emed_02_09---abgelaufenen-planeintrag-weiterverordnen-oder-beenden)
     * im **Medikationsplan**: 
         * die [Reihenfolge der Planeinträge ändern](Sub_UC_eMed_02.html#sub_uc_emed_02_10---reihenfolge-der-planeinträge-ändern)
-        * einen [Leeren Medikationsplan dokumentieren](Sub_UC_eMed_02.html#sub_uc_emed_02_06---leeren-medikationsplan-dokumentieren).
+        * einen [leeren Medikationsplan dokumentieren](Sub_UC_eMed_02.html#sub_uc_emed_02_06---leeren-medikationsplan-dokumentieren).
 
 * **ELGA-Teilnehmer** und deren Vertretungen können
   * aktuelle oder historische [Planeinträge löschen](Sub_UC_eMed_02.html#sub_uc_emed_02_11---planeintrag-durch-elga-teilnehmer-löschen) oder
   * die aktuelle oder historische Versionen des gesamten [Medikationsplans löschen](Sub_UC_eMed_02.html#sub_uc_emed_02_12---medikationsplan-durch-elga-teilnehmer-löschen).
 
 Jede Änderung am Medikationsplan führt zur Erstellung einer **neuen Medikationsplanversion**.
-Für GDA gilt zusätzich: 
+Für GDA gilt zusätzlich: 
 * Historische Medikationspläne bzw. Planeinträge können **nicht** bearbeitet werden.
-* Die Verträglichkeit der neu hinzugefügten/geänderten Medikation mit dem bestehenden Medikationsplan gilt mit der Erstellung einer neuen Medikationsplanversion als bestätigt.
+* Mit der Erstellung einer neuen Medikationsplanversion gilt die Verträglichkeit der neu hinzugefügten/geänderten Medikation mit dem bestehenden Medikationsplan als durch den schreibenden GDA bestätigt.
 
 <div class="hinweisbox">
 ℹ️ Die fachlichen Anforderungen dieses Use Cases werden beschrieben in:
@@ -69,11 +69,11 @@ Alle vom GDA ausgeführten, schreibenden Zugriffe auf den Medikationsplan erfolg
     * alle **neuen**, **geänderten** und **zu entfernenden** Ressourcen im Transaction Bundle (unveränderte Ressourcen werden ausschließlich referenziert)
     * im Header den von der Fachanwendung beim *$plan-read* übermittelten **ETag** (zur Durchführung des [Optimistic Locking](https://hl7.org/fhir/http.html#concurrency)).
 2. Die Fachanwendung prüft den übermittelten *ETag* gegen den *ETag* der aktuell persistierten Medikationsplan-Version.
-3. Ist der *ETag* gültig, validiert die Fachanwendung unter anderem das *Medikationsplan-Transaction-Bundle* einschließlich der zulässigen [Zustandsübergänge](workflowmanagement.html#überblick-der-statusänderungen-der-e-medikation-ressourcen) der *List.Entry.Flags* und *MedicationReqeuest.Status*. 
+3. Ist der *ETag* gültig, validiert die Fachanwendung unter anderem das *Medikationsplan-Transaction-Bundle* einschließlich der zulässigen [Zustandsübergänge](workflowmanagement.html#überblick-der-statusänderungen-der-e-medikation-ressourcen) der *List.Entry.Flags* und *MedicationRequest.status*. 
 4. Die Fachanwendung erstellt neue Versionen der geänderten Ressourcen und **persistiert** diese.
 5. Die Fachanwendung bestätigt die erfolgreiche Aktualisierung des Medikationsplans. 
 6. Schlägt die Validierung fehl, wird der Schreibvorgang mit einem **OperationOutcome** abgelehnt.
-7. Stimmt der übermittelte *ETag* nicht mit dem der Fachanwendung überein, wird der Schreibvorgang mit einem *OperationOutcome* **abgelehnt**. Vor einem erneuten Schreibversuch muss der Medikationsplan mittels [$plan-read](OperationDefinition-at-elga-emed-operation-plan-read.html) erneut abgerufen und auf Basis der aktuellen Version bearbeitet werden.
+7. Fehlt der *ETag* oder stimmt er nicht mit dem der Fachanwendung überein, wird der Schreibvorgang mit einem *OperationOutcome* **abgelehnt**. Vor einem erneuten Schreibversuch muss der Medikationsplan mittels [$plan-read](OperationDefinition-at-elga-emed-operation-plan-read.html) erneut abgerufen und auf Basis der aktuellen Version bearbeitet werden.
 
 <br>
 [![overview](plantuml/UC_eMed_02_01.svg){: .mx-auto style="width:60%;"}](plantuml/UC_eMed_02_01.svg)
@@ -87,7 +87,7 @@ Alle vom GDA ausgeführten, schreibenden Zugriffe auf den Medikationsplan erfolg
 
 ### Sub_UC_eMed_02_02 - Planeintrag in Medikationsplan hinzufügen
 
-Der GDA kann dem Medikationsplan ein oder mehrere Planeinträge hinzufügen (neu einzunehmende, verordnete Medikation). 
+Der GDA kann dem Medikationsplan ein oder mehrere Planeinträge hinzufügen (neu einzunehmende, verordnete Medikation). Ein Planeintrag setzt weder ein Rezept noch eine *Geplante Abgabe* voraus. 
 Dabei muss er dokumentieren, ob dieser von ihm selbst stammt oder nicht (Fremdmedikation durch einen anderen GDA bzw. Eigenmedikation des Patienten).
 
 #### Ablauf 
@@ -95,7 +95,7 @@ Dabei muss er dokumentieren, ob dieser von ihm selbst stammt oder nicht (Fremdme
 Der GDA führt ein **POST** [$plan-read](OperationDefinition-at-elga-emed-operation-plan-read.html) aus und bearbeitet die von der Fachanwendung im [Medikationsplan-Bundle](StructureDefinition-at-elga-emed-bundle-medikationsplan.html) bereitgestellten Ressourcen:
 
 * *List*-Ressource bearbeiten: [AtElgaEmedListMedikationsplan](StructureDefinition-at-elga-emed-list-medikationsplan.html):
-    - **Informationen zur Änderung**: aktuelles Datum (*List.date*) und aktueller GDA (*List.source*) 
+    - **Informationen zur Änderung**: aktueller GDA (*List.source*). Das Datum der Änderung (*List.date*) setzt die Fachanwendung. 
     - **Planeinträge** (*List.entry.item*): 
         - Für jede neu einzunehmende Medikation wird ein **neuer** Planeintrag ([MedicationRequests](StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html)) referenziert
         - **Änderungsstatus** (*List.entry.flag*) des neuen Planeintrags erhält den Wert ***new*** (siehe [Statusdiagramm](workflowmanagement.html#status-des-listentryflags-im-medikationsplan))
@@ -105,9 +105,9 @@ Der GDA führt ein **POST** [$plan-read](OperationDefinition-at-elga-emed-operat
     - **Status** muss *active* oder *on-hold* sein (siehe [Status des Medikationsplaneintrags (MedicationRequest)](workflowmanagement.html#status-des-medikationsplaneintrags-medicationrequest) und [Konsistenzregeln zwischen List.entry.flags und MedicationRequest-Status](workflowmanagement.html#konsistenzregeln-zwischen-listentryflags-und-medicationrequest-status))
     - **Kategorie** (*category*): "Planeintrag", zur Unterscheidung von *Geplanten Abgaben*
     - **Kennzeichnung, ob die Medikationsinformation berichtet wurde** (*reportedBoolean*): erhält den Wert *false*, wenn die Medikation vom Ersteller des Planeintrags (GDA) selbst stammt, sonst *true*
-    - **Medikation** (*medication*): zur Dokumentation des Arzneimittels wird die *Medication*-Ressource verwendet. Diese muss bei Medikamenten mit PZN beim Schreiben als **Conditional Reference** mit **PZN und Name** dokumentiert werden (beim Lesen ist diese contained in der Ressource enthalten). Arznemittelverschreibungen ausschließlich basierend auf Wirkstoffangaben und Magistrale Zubereitungen sind immer als contained Ressource anzugeben (siehe Kapitel [Medikation](medication.html)).
+    - **Medikation** (*medication*): zur Dokumentation des Arzneimittels wird die *Medication*-Ressource verwendet. Diese muss bei Medikamenten mit PZN beim Schreiben als **Conditional Reference** mit **PZN und Name** dokumentiert werden (beim Lesen ist diese contained in der Ressource enthalten). Arzneimittelverschreibungen ausschließlich basierend auf Wirkstoffangaben und Magistrale Zubereitungen sind immer als contained Ressource anzugeben (siehe Kapitel [Medikation](medication.html)).
     - **Informationen zur Erstellung** des Planeintrags: aktuelles Datum (*authoredOn*) und aktueller GDA als Ersteller (*requester*) 
-    - **Art der Medikation** (*courseOfTherapyType*): Mögliche Ausprägungen sind *continuous* für Dauermedikation und *acute* für Akutmedikation. Bei Aktumedikation ist in *extension:effectiveDosePeriod* verpflichtend ein Enddatum für den Einnahmezeitraum zu dokumentieren. Bei Dauermedikation kann ein Enddatum dokumentiert werden. <!-- TODO: Achtung Inkonsistenz Invariante bei Dauermedikation Enddatum! -->
+    - **Art der Medikation** (*courseOfTherapyType*): Mögliche Ausprägungen sind *continuous* für Dauermedikation und *acute* für Akutmedikation. Bei Akutmedikation ist in *extension:effectiveDosePeriod* verpflichtend ein Enddatum für den Einnahmezeitraum zu dokumentieren. Bei Dauermedikation kann ein Enddatum dokumentiert werden. <!-- TODO: Achtung Inkonsistenz Invariante bei Dauermedikation Enddatum! -->
     - **Dosierung** (*dosageInstruction*): siehe [Dosierungen](dosages.html) 
 
 Im Anschluss übermittelt der GDA mit **POST** [$plan-write](OperationDefinition-at-elga-emed-operation-plan-write.html) den aktualisierten Medikationsplan in einem [Transaction Bundle](StructureDefinition-at-elga-emed-bundle-medikationsplantx.html):
@@ -121,11 +121,11 @@ Anmerkung: Beim nächsten [$plan-read](OperationDefinition-at-elga-emed-operatio
 ```JSON
 AtElgaEmedListMedikationsplan
     date: Datum der aktuellen Bearbeitung des Medikationsplans
-    source: für die Bearbeitung veranwortlicher GDA 
-    entry[0]:  // 1. Planeintrag wird hinzufgefügt
+    source: für die Bearbeitung verantwortlicher GDA 
+    entry[0]:  // 1. Planeintrag wird hinzugefügt
         flag: new
         item: Referenz auf den Planeintrag 1  // siehe "Relevante Elemente (MedicationRequest - Planeintrag 1)"
-    entry[1]:  // 2. Planeintrag wird hinzufgefügt
+    entry[1]:  // 2. Planeintrag wird hinzugefügt
         flag: new
         item: Referenz auf den Planeintrag 2  // analog zu "Relevante Elemente (MedicationRequest - Planeintrag 1)"
 ```
@@ -134,13 +134,13 @@ AtElgaEmedListMedikationsplan
 
 ```JSON
 AtElgaEmedMedicationRequestPlaneintrag
-    extension:effectiveDosePeriod: Einnahmezeitraum  // ab sofort oder in der Zukunft
+    extension:effectiveDosePeriod: Einnahmezeitraum  // Beginn auch in der Vergangenheit möglich, Ende nicht in der Vergangenheit
     status: active | on-hold        // aktiv oder pausiert
     category: "Planeintrag"         // Kategorie zur Unterscheidung der MedicationRequests
     reportedBoolean: false | true       // false, wenn vom Ersteller des Planeintrags
     medicationReference.reference: Medikation mit PZN oder Magistrale Zubereitung // Conditional Reference oder Contained Medication 
     authoredOn: Datum der Erstellung des Planeintrags    
-    requester: für die Erstellung veranwortlicher GDA      // wird auf Übereinstimmung mit List.source geprüft
+    requester: für die Erstellung verantwortlicher GDA      // wird auf Übereinstimmung mit List.source geprüft
     courseOfTherapyType: continuous | acute
     dosageInstruction: Dosierung 
 ```
@@ -161,7 +161,7 @@ Bei fehlender **fachlicher Kontinuität** der Bearbeitung eines Planeintrages (z
 Der GDA führt ein **POST** [$plan-read](OperationDefinition-at-elga-emed-operation-plan-read.html) aus und bearbeitet die von der Fachanwendung im [Medikationsplan-Bundle](StructureDefinition-at-elga-emed-bundle-medikationsplan.html) bereitgestellten Ressourcen:
 
 * *List*-Ressource bearbeiten: [AtElgaEmedListMedikationsplan](StructureDefinition-at-elga-emed-list-medikationsplan.html):
-    - **Informationen zur Änderung**: aktuelles Datum (*List.date*) und aktueller GDA (*List.source*) 
+    - **Informationen zur Änderung**: aktueller GDA (*List.source*). Das Datum der Änderung (*List.date*) setzt die Fachanwendung. 
     - **Planeinträge** (*List.entry.item*): 
         - Referenz auf den **geänderten** Planeintrag ([MedicationRequests](StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html))
         - **Änderungsstatus** (*List.entry.flag*) des geänderten Planeintrags erhält den Wert ***changed*** (siehe [Statusdiagramm](workflowmanagement.html#status-des-listentryflags-im-medikationsplan))
@@ -185,7 +185,7 @@ Anmerkung: Beim nächsten [$plan-read](OperationDefinition-at-elga-emed-operatio
 ```JSON
 AtElgaEmedListMedikationsplan
     date: Datum der aktuellen Bearbeitung des Medikationsplans
-    source: für die Bearbeitung veranwortlicher GDA 
+    source: für die Bearbeitung verantwortlicher GDA 
     entry[0]:  // 1. Planeintrag wird geändert
         flag: changed 
         item: Referenz auf den Planeintrag 1  // siehe "Relevante Elemente (MedicationRequest) Planeintrag 1"
@@ -208,7 +208,7 @@ AtElgaEmedMedicationRequestPlaneintrag
 
 ### Sub_UC_eMed_02_04 - Planeintrag unverändert zur Kenntnis nehmen
 
-Der GDA kann ein oder mehrere Planeinträge im Medikationsplan beibehalten und unverändert zur Kennntis nehmen. 
+Der GDA kann ein oder mehrere Planeinträge im Medikationsplan beibehalten und unverändert zur Kenntnis nehmen. 
 Bedingung dafür ist, dass der Einnahmezeitraum des im Planeintrag dokumentierten Arzneimittels noch nicht abgelaufen ist (siehe [Sub_UC_eMed_02_09 - Abgelaufenen Planeintrag weiterverordnen oder beenden](Sub_UC_eMed_02.html#sub_uc_emed_02_09---abgelaufenen-planeintrag-weiterverordnen-oder-beenden)).  
  
 
@@ -218,7 +218,7 @@ Der GDA führt ein **POST** [$plan-read](OperationDefinition-at-elga-emed-operat
 
 
 * *List*-Ressource bearbeiten: [AtElgaEmedListMedikationsplan](StructureDefinition-at-elga-emed-list-medikationsplan.html):
-    - **Informationen zur Aktualisierung**: aktuelles Datum (*List.date*) und aktueller GDA (*List.source*) 
+    - **Informationen zur Aktualisierung**: aktueller GDA (*List.source*). Das Datum der Aktualisierung (*List.date*) setzt die Fachanwendung. 
     - **Planeinträge** (*List.entry.item*): 
         - Referenz auf den **unveränderten** Planeintrag ([MedicationRequests](StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html))
         - **Änderungsstatus** (*List.entry.flag*) des unveränderten Planeintrags **bleibt** bei dem (von der Fachanwendung ausgelieferten Wert) ***unchanged*** (siehe [Statusdiagramm](workflowmanagement.html#status-des-listentryflags-im-medikationsplan))
@@ -234,7 +234,7 @@ Der GDA übermittelt mit **POST** [$plan-write](OperationDefinition-at-elga-emed
 ```JSON
 AtElgaEmedListMedikationsplan
     date: Datum der aktuellen Bearbeitung des Medikationsplans
-    source: für die Bearbeitung veranwortlicher GDA 
+    source: für die Bearbeitung verantwortlicher GDA 
     entry[0]:  // 1. Planeintrag bleibt unverändert
         flag: unchanged  // von der Fachanwendung gesetzt Wert bleibt unverändert
         item: Referenz auf den Planeintrag 1   // Ressource wird im Transaction Bundle nicht übermittelt
@@ -249,7 +249,7 @@ AtElgaEmedMedicationRequestPlaneintrag
 
 ### Sub_UC_eMed_02_05 - Planeintrag pausieren oder reaktivieren
 
-Ein GDA kann die Therapie eines Patienten vorübergehend unterbrechen, wenn eine Wiederaufnahme vorgesehen ist. Eine Begründung kann dokumentiert werden. Eine zukünftige geplante Unterbrechung kann nicht über den Status des list.entry.flags dokumentiert werden. 
+Ein GDA kann die Therapie eines Patienten vorübergehend unterbrechen, wenn eine Wiederaufnahme vorgesehen ist. Beim Pausieren ist eine Begründung anzugeben. Eine zukünftige geplante Unterbrechung kann nicht über *MedicationRequest.status* dokumentiert werden. 
 <!-- , sondern nur über Dosierschemata.
 TODO: Dosierschemata prüfen + Link ergänzen akl 30.09.2026 -->
 
@@ -259,15 +259,15 @@ Der GDA führt ein **POST** [$plan-read](OperationDefinition-at-elga-emed-operat
 
 
 * *List*-Ressource bearbeiten: [AtElgaEmedListMedikationsplan](StructureDefinition-at-elga-emed-list-medikationsplan.html):
-    - **Informationen zur Änderung**: aktuelles Datum (*List.date*) und aktueller GDA (*List.source*) 
+    - **Informationen zur Änderung**: aktueller GDA (*List.source*). Das Datum der Änderung (*List.date*) setzt die Fachanwendung. 
     - **Planeinträge** (*List.entry.item*): 
-        - Referenz auf den **pausierten** Planeintrag ([MedicationRequests](StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html))
-        - **Änderungsstatus** (*List.entry.flag*) des pausierten bzw. reaktiverten Planeintrags erhält den Wert ***changed*** (siehe [Statusdiagramm](workflowmanagement.html#status-des-listentryflags-im-medikationsplan))
+        - Referenz auf den **pausierten** bzw. **reaktivierten** Planeintrag ([MedicationRequests](StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html))
+        - **Änderungsstatus** (*List.entry.flag*) des pausierten bzw. reaktivierten Planeintrags erhält den Wert ***changed*** (siehe [Statusdiagramm](workflowmanagement.html#status-des-listentryflags-im-medikationsplan))
 
 * *MedicationRequest*-Ressource(n) bearbeiten: [AtElgaEmedMedicationRequestPlaneintrag](StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html): 
     <!-- - *id*: bestehende *id* darf **nicht geändert** werden -->
     - **Status** muss beim **Pausieren** mit *on-hold* und beim **Reaktivieren** mit *active* dokumentiert werden (siehe [Status des Medikationsplaneintrags (MedicationRequest)](workflowmanagement.html#status-des-medikationsplaneintrags-medicationrequest) und [Konsistenzregeln zwischen List.entry.flags und MedicationRequest-Status](workflowmanagement.html#konsistenzregeln-zwischen-listentryflags-und-medicationrequest-status))
-    - **Grund für die Pausierung** (*statusReason.coding*) verpflichtender Grund für die Pausierung als Code oder Freitext (siehe [AtElgaEmedValueSetPlaneintragStatusReasonVS](ValueSet-at-elga-emed-valueset-planeintrag-statusreason-vs.html)) <!-- TODO muss der Grund beim Aktivieren wieder entfernt werden? akl. 19.10.-->
+    - **Grund für die Pausierung** (*statusReason.coding*) verpflichtender Grund für die Pausierung als Code. Existiert kein passender Code, muss "other" ausgewählt und ein Freitext in *statusReason.text* dokumentiert werden (siehe [AtElgaEmedValueSetPlaneintragStatusReasonVS](ValueSet-at-elga-emed-valueset-planeintrag-statusreason-vs.html)) <!-- TODO muss der Grund beim Aktivieren wieder entfernt werden? akl. 19.10.-->
     - falls weitere Elemente geändert werden, siehe [Sub_UC_eMed_02_03 - Planeintrag im Medikationsplan ändern](Sub_UC_eMed_02.html#sub_uc_emed_02_03---planeintrag-im-medikationsplan-ändern)
 
 Der GDA übermittelt mit **POST** [$plan-write](OperationDefinition-at-elga-emed-operation-plan-write.html) den aktualisierten Medikationsplan in einem [Transaction Bundle](StructureDefinition-at-elga-emed-bundle-medikationsplantx.html):
@@ -281,8 +281,8 @@ Anmerkung: Beim nächsten [$plan-read](OperationDefinition-at-elga-emed-operatio
 ```JSON
 AtElgaEmedListMedikationsplan
     date: Datum der aktuellen Bearbeitung des Medikationsplans
-    source: für die Bearbeitung veranwortlicher GDA 
-    entry[0]:  // 1. Planeintrag wird pausiert
+    source: für die Bearbeitung verantwortlicher GDA 
+    entry[0]:  // 1. Planeintrag wird pausiert oder reaktiviert
         flag: changed 
         item: Referenz auf den Planeintrag 1  
     entry[1]:  // 2. Planeintrag bleibt unverändert
@@ -327,26 +327,27 @@ Die Vorgehensweise unterscheidet sich je nach Inhalt des temporären Medikations
 ```JSON
 AtElgaEmedListMedikationsplan
     date: Datum der aktuellen Bearbeitung des Medikationsplans
-    source: für die Bearbeitung veranwortlicher GDA 
+    source: für die Bearbeitung verantwortlicher GDA 
     emptyReason: nilknown   // Patient soll keine Medikation einnehmen
 ```
 
 ### Sub_UC_eMed_02_07 - Planeintrag im Medikationsplan stornieren
 
-Der GDA kann einen oder mehrere Planeinträge aufgrund einer falschen Eingabe stornieren.
+Der GDA kann einen oder mehrere Planeinträge aufgrund einer falschen Eingabe stornieren. **Ein GDA kann Planeinträge nicht löschen.** Das Löschen ist ELGA-Teilnehmern und deren Vertretungen vorbehalten.
 
 #### Ablauf
 
 Der GDA führt ein **POST** [$plan-read](OperationDefinition-at-elga-emed-operation-plan-read.html) aus und bearbeitet die von der Fachanwendung im [Medikationsplan-Bundle](StructureDefinition-at-elga-emed-bundle-medikationsplan.html) bereitgestellten Ressourcen:
 
 * *List*-Ressource bearbeiten: [AtElgaEmedListMedikationsplan](StructureDefinition-at-elga-emed-list-medikationsplan.html):
-    - **Informationen zur Änderung**: aktuelles Datum (*List.date*) und aktueller GDA (*List.source*) 
+    - **Informationen zur Änderung**: aktueller GDA (*List.source*). Das Datum der Änderung (*List.date*) setzt die Fachanwendung. 
     - **Planeinträge** (*List.entry.item*): 
         - Referenz auf den **stornierten** Planeintrag ([MedicationRequests](StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html))
         - **Änderungsstatus** (*List.entry.flag*) des stornierten Planeintrags erhält den Wert ***removed*** (siehe [Statusdiagramm](workflowmanagement.html#status-des-listentryflags-im-medikationsplan))
 
 * *MedicationRequest*-Ressource(n) bearbeiten: [AtElgaEmedMedicationRequestPlaneintrag](StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html): 
     <!-- - *id*: bestehende *id* darf **nicht geändert** werden -->
+        - **Grund für die Stornierung** (*statusReason*): kann optional angegeben werden. Existiert kein passender Code, wird "other" ausgewählt und ein Freitext in *statusReason.text* dokumentiert.
     - **Status** muss ***entered-in-error*** sein (siehe [Status des Medikationsplaneintrags (MedicationRequest)](workflowmanagement.html#status-des-medikationsplaneintrags-medicationrequest) und [Konsistenzregeln zwischen List.entry.flags und MedicationRequest-Status](workflowmanagement.html#konsistenzregeln-zwischen-listentryflags-und-medicationrequest-status))
     - falls weitere Elemente geändert werden, siehe [Sub_UC_eMed_02_03 - Planeintrag im Medikationsplan ändern](Sub_UC_eMed_02.html#sub_uc_emed_02_03---planeintrag-im-medikationsplan-ändern)
 
@@ -361,7 +362,7 @@ Anmerkung: Beim nächsten [$plan-read](OperationDefinition-at-elga-emed-operatio
 ```JSON
 AtElgaEmedListMedikationsplan
     date: Datum der aktuellen Bearbeitung des Medikationsplans
-    source: für die Bearbeitung veranwortlicher GDA 
+    source: für die Bearbeitung verantwortlicher GDA 
     entry[0]:  // 1. Planeintrag wird storniert
         flag: removed 
         item: Referenz auf den Planeintrag 1  // siehe "Relevante Elemente (MedicationRequest - Planeintrag 1)"
@@ -383,14 +384,14 @@ AtElgaEmedMedicationRequestPlaneintrag
 
 ### Sub_UC_eMed_02_08 - Planeintrag im Medikationsplan beenden 
 
-Der GDA kann eine Medikation, welche in einen Planeintrag dokumentiert ist, beenden. Es wird keine Unterscheidung getroffen, ob die Medikation regulär abgeschlossen oder vorzeitig beendet wird. Ein Absetzgrund ist verpflichtend anzugeben.
+Der GDA kann eine Medikation, welche in einem Planeintrag dokumentiert ist, beenden. Es wird keine Unterscheidung getroffen, ob die Medikation regulär abgeschlossen oder vorzeitig beendet wird. Ein Absetzgrund ist verpflichtend anzugeben.
 
 #### Ablauf
 
 Der GDA führt ein **POST** [$plan-read](OperationDefinition-at-elga-emed-operation-plan-read.html) aus und bearbeitet die von der Fachanwendung im [Medikationsplan-Bundle](StructureDefinition-at-elga-emed-bundle-medikationsplan.html) bereitgestellten Ressourcen:
 
 * *List*-Ressource bearbeiten: [AtElgaEmedListMedikationsplan](StructureDefinition-at-elga-emed-list-medikationsplan.html):
-    - **Informationen zur Änderung**: aktuelles Datum (*List.date*) und aktueller GDA (*List.source*) 
+    - **Informationen zur Änderung**: aktueller GDA (*List.source*). Das Datum der Änderung (*List.date*) setzt die Fachanwendung. 
     - **Planeinträge** (*List.entry.item*): 
         - Referenz auf den **beendeten** Planeintrag ([MedicationRequests](StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html))
         - **Änderungsstatus** (*List.entry.flag*) des beendeten Planeintrags erhält den Wert ***removed*** (siehe [Statusdiagramm](workflowmanagement.html#status-des-listentryflags-im-medikationsplan))
@@ -398,11 +399,11 @@ Der GDA führt ein **POST** [$plan-read](OperationDefinition-at-elga-emed-operat
 * *MedicationRequest*-Ressource(n) bearbeiten: [AtElgaEmedMedicationRequestPlaneintrag](StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html): 
     <!-- - *id*: bestehende *id* darf **nicht geändert** werden -->
     - **Status** muss ***stopped*** sein (siehe [Status des Medikationsplaneintrags (MedicationRequest)](workflowmanagement.html#status-des-medikationsplaneintrags-medicationrequest) und [Konsistenzregeln zwischen List.entry.flags und MedicationRequest-Status](workflowmanagement.html#konsistenzregeln-zwischen-listentryflags-und-medicationrequest-status))
-    - **Absetzgrund** (*statusReason.coding*) muss **verpflichend** mit Code dokumentiert werden. Existiert im Valueset (siehe [AtElgaEmedValueSetPlaneintragStatusReasonVS](ValueSet-at-elga-emed-valueset-planeintrag-statusreason-vs.html)) kein passender Code, muss "other" ausgewählt werden und ein Freitext in *statusReason.text* dokumentiert werden.
+    - **Absetzgrund** (*statusReason.coding*) muss **verpflichtend** mit Code dokumentiert werden. Existiert im Valueset (siehe [AtElgaEmedValueSetPlaneintragStatusReasonVS](ValueSet-at-elga-emed-valueset-planeintrag-statusreason-vs.html)) kein passender Code, muss "other" ausgewählt werden und ein Freitext in *statusReason.text* dokumentiert werden.
     - falls weitere Elemente geändert werden, siehe [Sub_UC_eMed_02_03 - Planeintrag im Medikationsplan ändern](Sub_UC_eMed_02.html#sub_uc_emed_02_03---planeintrag-im-medikationsplan-ändern)
 
 Der GDA übermittelt mit **POST** [$plan-write](OperationDefinition-at-elga-emed-operation-plan-write.html) den aktualisierten Medikationsplan in einem [Transaction Bundle](StructureDefinition-at-elga-emed-bundle-medikationsplantx.html):
-- alle zu beendeten *MedicationRequests* sind im Transaction Bundle enthalten
+- alle zu beendenden *MedicationRequests* sind im Transaction Bundle enthalten
 
 
 Anmerkung: Beim nächsten [$plan-read](OperationDefinition-at-elga-emed-operation-plan-read.html) entfernt die Fachanwendung im zur Auslieferung bereitgestellten [Medikationsplan-Bundle](StructureDefinition-at-elga-emed-bundle-medikationsplan.html) die mit *removed* gekennzeichneten Einträge automatisch aus dem Medikationsplan. 
@@ -413,7 +414,7 @@ Anmerkung: Beim nächsten [$plan-read](OperationDefinition-at-elga-emed-operatio
 ```JSON
 AtElgaEmedListMedikationsplan
     date: Datum der aktuellen Bearbeitung des Medikationsplans
-    source: für die Bearbeitung veranwortlicher GDA 
+    source: für die Bearbeitung verantwortlicher GDA 
     entry[0]:  // 1. Planeintrag wird beendet
         flag: removed 
         item: Referenz auf den Planeintrag 1  // siehe "Relevante Elemente (MedicationRequest - Planeintrag 1)"
@@ -456,7 +457,7 @@ Beim nächsten [$plan-read](OperationDefinition-at-elga-emed-operation-plan-read
 ```JSON
 AtElgaEmedListMedikationsplan
     date: Datum der aktuellen Bearbeitung des Medikationsplans
-    source: für die Bearbeitung veranwortlicher GDA 
+    source: für die Bearbeitung verantwortlicher GDA 
     entry[0]:  // 1. Planeintrag wird entfernt
         flag: removed 
         item: Referenz auf den Planeintrag 1  // siehe "Relevante Elemente (MedicationRequest - Planeintrag 1)"
@@ -493,7 +494,7 @@ Der Einnahmezeitraum der im Planeintrag dokumentierten Arzneimittel darf noch ni
 Der GDA führt ein **POST** [$plan-read](OperationDefinition-at-elga-emed-operation-plan-read.html) aus und bearbeitet die von der Fachanwendung im [Medikationsplan-Bundle](StructureDefinition-at-elga-emed-bundle-medikationsplan.html) bereitgestellten Ressourcen:
 
 * *List*-Ressource bearbeiten: [AtElgaEmedListMedikationsplan](StructureDefinition-at-elga-emed-list-medikationsplan.html):
-    - **Informationen zur Änderung**: aktuelles Datum (*List.date*) und aktueller GDA (*List.source*) 
+    - **Informationen zur Änderung**: aktueller GDA (*List.source*). Das Datum der Änderung (*List.date*) setzt die Fachanwendung. 
     - **Planeinträge** (*List.entry*): Die Reihenfolge der Planeinträge wird angepasst, indem die Entries entsprechend gereiht werden. Die *List.entry.flag* der Einträge bleibt unverändert (*unchanged*).
 
 * *MedicationRequest*-Ressource(n): Planeinträge ([AtElgaEmedMedicationRequestPlaneintrag](StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html)) bleiben **unverändert**.
@@ -505,12 +506,12 @@ Der GDA übermittelt mit **POST** [$plan-write](OperationDefinition-at-elga-emed
 
 #### Relevante Elemente (List)
 
-In folgendem Beispiel wird der ursprünglich 2. Eintrag als 1. gereiht. Beider Planeinträge wurden nicht geändert.
+In folgendem Beispiel wird der ursprünglich 2. Eintrag als 1. gereiht. Beide Planeinträge wurden nicht geändert.
 
 ```JSON
 AtElgaEmedListMedikationsplan
     date: Datum der aktuellen Bearbeitung des Medikationsplans
-    source: für die Bearbeitung veranwortlicher GDA 
+    source: für die Bearbeitung verantwortlicher GDA 
     entry[0]: // 2. Planeintrag 
         flag: unchanged 
         item: Referenz auf den Planeintrag 2 

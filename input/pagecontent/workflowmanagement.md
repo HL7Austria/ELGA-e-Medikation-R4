@@ -1,5 +1,6 @@
 {% include styleheader.md %}
 
+Diese Seite beschreibt, welche Status die e-Medikation Ressourcen annehmen können, wer sie setzt und wie sie voneinander abhängen. Die zugehörigen Abläufe sind in den [Use Cases](overview_sub_use_case.html) beschrieben.
 
 ### Überblick der Statusänderungen der e-Medikation Ressourcen 
 
@@ -8,135 +9,38 @@
 
 #### Status des List.entry.flags im Medikationsplan
 
-Ein *Medikationsplaneintrag* kann, abhängig vom jeweiligen ([Use Case für Medikationsplan schreiben](Sub_UC_eMed_02.html)), unterschiedliche Status einnehmen. Dieser Status wird sowohl in der MedicationRequest-Ressource selbst als auch auf **List-Ebene** im *List.entry.flag* dokumentiert.
+Jeder Planeintrag trägt im Medikationsplan ein *List.entry.flag* (siehe [CodeSystem-at-elga-emed-codesystem-listentryflag-cs](CodeSystem-at-elga-emed-codesystem-listentryflag-cs.html)). Es beschreibt, was beim letzten Schreiben des Medikationsplans mit dem Planeintrag geschehen ist. Den fachlichen Zustand des Planeintrags beschreibt hingegen [*MedicationRequest.status*](#status-des-medikationsplaneintrags-medicationrequest).
 
-Das *List.entry.flag* kann folgende Status einnehmen (siehe [CodeSystem-at-elga-emed-codesystem-listentryflag-cs](CodeSystem-at-elga-emed-codesystem-listentryflag-cs.html)):
-<br><br>
-
-| List.entry.flag | Beschreibung |
-|--------|------|
-| **New** | Neuer Planeintrag wird der Liste hinzugefügt |
-| **Unchanged** | Bestehender Planeintrag wird beibehalten/zur Kenntnis genommen |
-| **Changed**  | Bestehender Planeintrag wird geändert |
-| **Removed**  | Bestehender Planeintrag wird entfernt |
-
-<br>
 <div>{% include_relative plantuml/workflow_list_flag.svg %}</div>
 <br>
 
 #### Auswirkung der Zugriffsart auf List.entry.flags und Bundle-Inhalte
 
-Je nach Zugriffsart (Plan-History-Search, Plan-Read oder Write) ergeben sich unterschiedliche Auswirkungen auf die Verarbeitung dieser Status sowie auf die enthaltenen Ressourcen in den jeweiligen Bundles (siehe [Transaktionen](interactions.html)).
-<br>
-<br>
+Die Tabelle zeigt, was ein Flag beim Schreiben (Plan-Write) bedeutet und wie die Fachanwendung den Planeintrag beim nächsten Plan-Read ausliefert (siehe [Transaktionen](interactions.html)). 
 
-<div class="table-responsive">
-  <table>
-      <thead>
-          <tr>
-              <th>List.entry.flag</th>
-              <th>Plan-History-Search</th>
-              <th>Plan-Read</th>
-              <th>Plan-Write</th>
-          </tr>
-      </thead>
-      <tbody>
-          <tr>
-              <td><strong>new</strong></td>
-              <td>
-                  - List-Entries, die vom Vorgänger-GDA mit <em>new</em> geflaggt wurden, bleiben beim Plan-History-Search
-                  <strong>unverändert</strong>.<br />- Die neuen MedicationRequests sind im Medikationsplan-Bundle
-                  enthalten.
-              </td>
-              <td>
-                  - List-Entries, die vom Vorgänger-GDA mit <em>new</em> geflaggt wurden, werden beim Plan-Read von der
-                  <strong>Fachanwendung</strong> als <strong>unchanged</strong> geflaggt.<br />- Die betreffenden
-                  MedicationRequests sind im Medikationsplan-Bundle enthalten.
-              </td>
-              <td>
-                  - List-Entries, die beim schreibenden Zugriff vom aktuellen GDA mit <em>new</em> geflaggt wurden, werden
-                  dem Medikationsplan neu hinzugefügt.<br />- Die betreffenden MedicationRequests müssen im Transaction
-                  Bundle <strong>enthalten</strong> sein.
-              </td>
-          </tr>
-          <tr>
-              <td><strong>unchanged</strong></td>
-              <td>
-                  - List-Entries, die vom Vorgänger-GDA mit <em>unchanged</em> geflaggt wurden, bleiben beim
-                  Plan-History-Search <strong>unverändert</strong>.<br />- Die unveränderten MedicationRequests sind im
-                  Medikationsplan-Bundle enthalten.
-              </td>
-              <td>
-                  - List-Entries, die vom Vorgänger-GDA als <em>unchanged</em> geflaggt wurden, bleiben beim Plan-Read von
-                  der Fachanwendung unverändert.<br />- Die betreffenden MedicationRequests sind im Medikationsplan-Bundle
-                  enthalten.
-              </td>
-              <td>
-                  - List-Entries, die vom aktuellen GDA nicht verändert wurden, bleiben beim schreibenden Zugriff mit
-                  <em>unchanged</em> geflaggt. Sie gelten somit als zur Kenntnis genommen.<br />- Die betreffenden
-                  MedicationRequests sind nicht im Transaction Bundle enthalten, sondern werden in der Liste
-                  <strong>nur referenziert</strong>.
-              </td>
-          </tr>
-          <tr>
-              <td><strong>changed</strong></td>
-              <td>
-                  - List-Entries, die vom Vorgänger-GDA mit <em>changed</em> geflaggt wurden, bleiben beim
-                  Plan-History-Search <strong>unverändert</strong>.<br />- Die geänderten MedicationRequests sind im
-                  Medikationsplan-Bundle enthalten.
-              </td>
-              <td>
-                  - List-Entries, die vom Vorgänger-GDA mit <em>changed</em> geflaggt wurden, werden beim Plan-Read von
-                  der <strong>Fachanwendung</strong> als <strong>unchanged</strong> geflaggt.<br />- Die betreffenden
-                  MedicationRequests sind im Medikationsplan-Bundle enthalten.
-              </td>
-              <td>
-                  - List-Entries, die vom aktuellen GDA mit <em>changed</em> geflaggt werden, wurden geändert.<br />- Die
-                  betreffenden MedicationRequests müssen im Transaction Bundle <strong>enthalten</strong> sein.
-              </td>
-          </tr>
-          <tr>
-              <td><strong>removed</strong></td>
-              <td>
-                  - List-Entries, die vom Vorgänger-GDA mit <em>removed</em> geflaggt wurden, bleiben beim
-                  Plan-History-Search <strong>unverändert</strong>.<br />- Die zum Entfernen markierten MedicationRequests
-                  sind im Medikationsplan-Bundle enthalten.
-              </td>
-              <td>
-                  - List-Entries, die vom Vorgänger-GDA mit <em>removed</em> geflaggt wurden, werden beim Plan-Read von
-                  der <strong>Fachanwendung entfernt</strong>.<br />- Die betreffenden MedicationRequests sind im
-                  Medikationsplan-Bundle <strong>nicht enthalten</strong>.
-              </td>
-              <td>
-                  - List-Entries, die beim schreibenden Zugriff vom aktuellen GDA mit <em>removed</em> geflaggt wurden,
-                  sollen aus dem Medikationsplan entfernt werden.<br />- Die betreffenden MedicationRequests werden u.a.
-                  mit dem entsprechenden Status geflaggt und müssen im Transaction Bundle <strong>enthalten</strong> sein.
-              </td>
-          </tr>
-      </tbody>
-  </table>
-</div>
+| List.entry.flag | Bedeutung beim Plan-Write | MedicationRequest im Transaction Bundle (Plan-Write) | Auslieferung beim nächsten Plan-Read |
+|---|---|---|---|
+| **new** | Der GDA fügt den Planeintrag neu hinzu. | **enthalten** | Flag wird von der Fachanwendung auf *unchanged* gesetzt, MedicationRequest ist enthalten. |
+| **unchanged** | Der GDA behält den Planeintrag bei und nimmt ihn damit zur Kenntnis. | nicht enthalten, in der Liste **nur referenziert** | Flag bleibt *unchanged*, MedicationRequest ist enthalten. |
+| **changed** | Der GDA hat den Planeintrag geändert. | **enthalten** | Flag wird von der Fachanwendung auf *unchanged* gesetzt, MedicationRequest ist enthalten. |
+| **removed** | Der GDA entfernt den Planeintrag aus dem Medikationsplan. | **enthalten**, mit dem entsprechenden Status (siehe [Konsistenzregeln](#konsistenzregeln-zwischen-listentryflags-und-medicationrequest-status)) | List-Entry und MedicationRequest sind **nicht mehr enthalten**. |
 
-<br>
+**Abgelaufener Einnahmezeitraum:** Planeinträge, deren Einnahmezeitraum abgelaufen ist, kennzeichnet die Fachanwendung beim Plan-Read automatisch mit *removed* und liefert sie noch mit aus. Der GDA kann sie weiterverordnen (*changed*) oder beenden (siehe [Sub_UC_eMed_02_09](Sub_UC_eMed_02.html#sub_uc_emed_02_09---abgelaufenen-planeintrag-weiterverordnen-oder-beenden)).
+
+**Plan-History-Search** liefert frühere Versionen des Medikationsplans so, wie sie gespeichert wurden: Alle Flags bleiben unverändert, und alle zugehörigen MedicationRequests sind enthalten, auch jene mit *removed*.
 
 #### Status des Medikationsplaneintrags (MedicationRequest)
 
-Das *status*-Element der MedicationRequest-Ressource beschreibt den **aktuellen Zustand eines Medikationsplaneintrags**. 
-
-Im Kontext des Medikationsplans kann dieses Element folgende Statuswerte annehmen (siehe [CodeSystem-at-elga-emed-codesystem-listentryflag-cs](CodeSystem-at-elga-emed-codesystem-listentryflag-cs.html)): 
-<br><br>
+Das Element *status* beschreibt den **aktuellen Zustand eines Medikationsplaneintrags** (siehe [ValueSet Medikationsplaneintrag Status](ValueSet-at-elga-emed-valueset-planeintragstatus-vs.html)):
 
 | MedicationRequest.status | Beschreibung |
 |---------------|------|
-| **active** | Der Planeintrag dokumentiert eine aktuell einzunehmende Medikation. |
-| **on-hold** | Der Planeintrag dokumentiert ein pausierte Medikation (aktuell nicht einzunehmen). |
-| **stopped** | Der Planeintrag ist nicht länger aktiv. Die Medikation wird nicht weiter verordnet. Dies gilt unabhängig davon, ob der Einnahmezeitraum abgelaufen ist oder die Medikation vorzeitig abgesetzt wurde. Der Planeintrag wird damit abgeschlossen (Endzustand). (\*)
-| **entered-in-error** | Der Planeintrag ist storniert. Der Planeintrag wird damit abgeschlossen (Endzustand). |
+| **active** | Der Planeintrag dokumentiert eine einzunehmende Medikation. Ob sie an einem bestimmten Tag einzunehmen ist, ergibt sich zusätzlich aus dem Einnahmezeitraum (*extension:effectiveDosePeriod*), dessen Beginn in der Zukunft liegen kann. |
+| **on-hold** | Der Planeintrag dokumentiert eine pausierte Medikation (aktuell nicht einzunehmen). |
+| **stopped** | Die Medikation wird nicht weiter verordnet. Dies gilt unabhängig davon, ob der Einnahmezeitraum abgelaufen ist oder die Medikation vorzeitig abgesetzt wurde. Endzustand. (\*) |
+| **entered-in-error** | Der Planeintrag ist storniert. Endzustand. |
 
-(\*) Abweichung vom verpflichtenden Value-Set [medicationrequest-status](https://hl7.org/fhir/R4/valueset-medicationrequest-status.html): Der Status *stopped* vereint die Defintionen von *completed* und *stopped* und entspricht dem Stataus *ended* aus FHIR R6. 
-
-<!-- **completed**  Die im Planeintrag beschriebenen Maßnahmen wurden wie geplant durchgeführt. Der Planeintrag wird damit abgeschlossen. -->
-<!-- **stopped**  Die im Planeintrag beschriebenen Maßnahmen werden dauerhaft gestoppt, bevor alle geplanten Einnahmen oder Verabreichungen durchgeführt wurden. Der Planeintrag wird damit abgeschlossen. -->
+(\*) Abweichung vom verpflichtenden Value-Set [medicationrequest-status](https://hl7.org/fhir/R4/valueset-medicationrequest-status.html): Der Status *stopped* vereint die Definitionen von *completed* und *stopped* und entspricht dem Status *ended* aus FHIR R6. 
 
 <br>
 <div>{% include_relative plantuml/workflow_mr_status_planeintrag.svg %}</div>
@@ -144,102 +48,36 @@ Im Kontext des Medikationsplans kann dieses Element folgende Statuswerte annehme
 
 ##### Konsistenzregeln zwischen List.entry.flags und MedicationRequest-Status
 
-Da der Status eines Medikationsplaneintrags im Medikationsplan auf **zwei Ebenen** geführt wird (List.entry.flag und MedicationRequest.status), müssen diese beiden Ebenen zur Sicherstellung einer konsistenten Verarbeitung inhaltlich aufeinander abgestimmt sein. Die folgende Tabelle beschreibt die geltenden Konsistenzregeln zwischen List.entry.flag und MedicationRequest.status in Abhängigkeit vom jeweiligen Use Case:
-<br><br>
+*List.entry.flag* und *MedicationRequest.status* müssen zusammenpassen. Zulässig sind folgende Kombinationen:
 
-<div class="table-responsive">
-  <table>
-    <thead>
-      <tr>
-        <th>Use Case</th>
-        <th>List.entry.flag</th>
-        <th>MedicationRequest-Status<br>(Planeintrag)</th>
-        <th>Beschreibung</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td rowspan="2" class="use-case-heading">Neuen Planeintrag zum Medikationsplan hinzufügen</td>
-        <td><b>new</b></td>
-        <td><b>active</b></td>
-        <td>
-          Neuer Planeintrag wird erstellt und ist aktiv. Der Einnahmezeitraum kann in der Zukunft liegen.
-        </td>
-      </tr>
-      <tr>
-        <td><b>new</b></td>
-        <td><b>on-hold</b></td>
-        <td>Neuer Planeintrag wird erstellt, wird aber pausiert.</td>
-      </tr>
-      <tr>
-        <td rowspan="2" class="use-case-heading">Bestehenden Planeintrag im Medikationsplan beibehalten/zur Kenntnis nehmen</td>
-        <td><b>unchanged</b></td>
-        <td><b>active</b></td>
-        <td>
-          Bestehender Planeintrag bleibt unverändert. Der Einnahmezeitraum darf noch nicht abgelaufen sein.
-        </td>
-      </tr>
-      <tr>
-        <td><b>unchanged</b></td>
-        <td><b>on-hold</b></td>
-        <td>
-          Bestehender Planeintrag bleibt unverändert pausiert. Der Einnahmezeitraum darf noch nicht abgelaufen sein.
-        </td>
-      </tr>
-      <tr>
-        <td rowspan="2" class="use-case-heading">Bestehenden Planeintrag im Medikationsplan ändern</td>
-        <td><b>changed</b></td>
-        <td><b>active</b></td>
-        <td>Bestehender Planeintrag wird geändert.</td>
-      </tr>
-      <tr>
-        <td><b>changed</b></td>
-        <td><b>on-hold</b></td>
-        <td>Bestehender Planeintrag wird geändert und pausiert.</td>
-      </tr>
-      <tr>
-        <td rowspan="2" class="use-case-heading">Bestehenden Planeintrag aus Medikationsplan entfernen</td>
-        <td><b>removed</b></td>
-        <td><b>stopped</b></td>
-        <td>
-          Bestehender Planeintrag wird dauerhaft gestoppt.
-          Die Medikation wird nicht weiter verordnet.
-        </td>
-      </tr>
-      <tr>
-        <td><b>removed</b></td>
-        <td><b>entered-in-error</b></td>
-        <td>Bestehender Planeintrag wird aufgrund eines Fehlers storniert.</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-<br>
+| Use Case | List.entry.flag | MedicationRequest.status | Beschreibung |
+|---|---|---|---|
+| Neuen Planeintrag hinzufügen | **new** | **active** | Der Einnahmezeitraum kann in der Zukunft liegen. |
+| | **new** | **on-hold** | Der neue Planeintrag wird sofort pausiert. |
+| Bestehenden Planeintrag beibehalten/zur Kenntnis nehmen | **unchanged** | **active** oder **on-hold** | Der Planeintrag bleibt unverändert bzw. unverändert pausiert. Der Einnahmezeitraum darf noch nicht abgelaufen sein. |
+| Bestehenden Planeintrag ändern | **changed** | **active** | Der Planeintrag wird geändert oder nach einer Pause wieder aktiviert. |
+| | **changed** | **on-hold** | Der Planeintrag wird pausiert oder bleibt pausiert und wird geändert. |
+| Bestehenden Planeintrag entfernen | **removed** | **stopped** | Die Medikation wird beendet. |
+| | **removed** | **entered-in-error** | Der Planeintrag wird aufgrund eines Fehlers storniert. |
+
+- *List.entry.flag = removed* sagt nur, dass ein Planeintrag aus dem Medikationsplan entfernt wird. Der Grund ergibt sich ausschließlich aus *MedicationRequest.status* und *statusReason*.
+- Pausierte Planeinträge bleiben im Medikationsplan enthalten und sind am Status *on-hold* erkennbar. Beendete und stornierte Planeinträge sind nur mehr über die Plan-History-Search abrufbar.
+- Pausieren, Beenden und Stornieren eines Planeintrags ändern bestehende *Geplante Abgaben* nicht automatisch.
+- Fehlt ein Arzneimittel im aktuellen Medikationsplan, kann daraus nicht geschlossen werden, dass es abgesetzt wurde.
 
 #### Status der Geplanten Abgabe (MedicationRequest)
 
-Eine [Geplante Abgabe](design_choices.html#geplante-abgabe-atelgaemedmedicationrequestgeplanteabgabe-medicationrequest) kann, abhängig vom jeweiligen ([Use Case für Geplante Abgabe schreiben](Sub_UC_eMed_04.html)), unterschiedliche Status einnehmen (Element *status*):<br><br>
-
-<!-- Folgende Status sollen gemäß e-Rezept abgebildet werden: OFFEN, EINGELÖST, STORNIERT, ABGELAUFEN, NICHT_ABGEGEBEN<br> -->
-
-<!-- Folgende Status sind gemäß required ValueSet medicationrequest-status verfügbar: https://hl7.org/fhir/R4/valueset-medicationrequest-status.html -->
+Eine [Geplante Abgabe](design_choices.html#geplante-abgabe-atelgaemedmedicationrequestgeplanteabgabe-medicationrequest) kann folgende Status annehmen. *completed*, *stopped* und *cancelled* setzt ausschließlich die **Fachanwendung automatisch** (siehe [Use Case Geplante Abgabe schreiben](Sub_UC_eMed_04.html)).
 
 | MedicationRequest.status | Beschreibung |
 |--------|------|
-| **active** | *Geplante Abgabe* **offen**: Status beim Erstellen einer Geplanten Abgabe, solange noch (Teil-)Abgaben offen sind (dh. Rezept kann noch eingelöst werden) |
-|  **completed**  | *Geplante Abgabe* **abgeschlossen**: Der Status wird durch die Fachwendung **automatisch** gesetzt, wenn alle möglichen Einlösungen erfolgt und die entsprechenden *Durchgeführten Abgaben* erstellt wurden. Sonderfall: Sollte im Anschluss eine *Durchgeführte Abgabe* den Status *entered-in-error* erhalten, setzt die Fachanwendung gegebenfalls die *Geplante Abgabe* automatisch wieder auf *active*. |
-| **stopped** | *Geplante Abgabe* ist **abgelaufen**, d.h. der Einlösezeitraum für die ausgewählte Rezeptart (*category:recipetype*) ist überschritten; der Status wird **automatisch durch die Fachanwendung** gesetzt. Die *Geplante Abgabe* ist damit abgeschlossen. |
-|  **entered-in-error**  | *Geplante Abgabe* wird aufgrund eines Fehlers storniert. Es wurden noch **keine Abgaben durchgeführt**. Die *Geplante Abgabe* wird damit abgeschlossen. |
-|  **cancelled**  | *Geplante Abgabe* erhält automatisch den Status **cancelled** ("nicht abgegeben"), wenn alle *Durchgeführten Abgaben* den Status *cancelled* erhalten haben. Wird eine gecancelte *Durchgeführte Abgabe* storniert, wird die *Geplante Abgabe* automatisch wieder aktiviert. |
+| **active** | **Offen**: Status beim Erstellen und solange noch (Teil-)Abgaben offen sind, d.h. das Rezept kann noch eingelöst werden. |
+| **completed** | **Abgeschlossen**: Alle möglichen Einlösungen sind erfolgt, mindestens eine davon war keine Leerabgabe. |
+| **cancelled** | **Nicht abgegeben**: Alle möglichen Einlösungen wurden als Leerabgabe (*Durchgeführte Abgabe* mit Status *cancelled*) gespeichert. |
+| **stopped** | **Abgelaufen**: Der Einlösezeitraum für die ausgewählte Rezeptart (*category:recipetype*) ist überschritten. Endzustand. |
+| **entered-in-error** | **Storniert** aufgrund eines Fehlers. Nur möglich, wenn noch **keine Abgabe durchgeführt** wurde oder alle zugehörigen Abgaben storniert sind. Endzustand. |
 
-<!-- |  **cancelled**  | *Geplante Abgabe* ist storniert, aufgrund eines Fehlers. Die *Geplante Abgabe* wurde zurückgezogen, **bevor eine Abgabe durchgeführt** wurde. Die *Geplante Abgabe* ist damit abgeschlossen. | -->
-
-<!-- | **stopped** | *Geplante Abgabe* wird **nicht abgegeben**: Die *Geplante Abgabe* wird dauerhaft **durch den GDA** gestoppt, auch wenn bereits Teilabgaben durchgeführt worden sind. Wenn die *Geplante Abgabe* **abgelaufen** ist, d.h. der Einlösezeitraum für die ausgewählte Rezeptart (*category:recipetype*) ist überschritten, wird der Status **automatisch durch die Fachanwendung** gesetzt. Die *Geplante Abgabe* ist damit abgeschlossen. | -->
-
-<!-- Gemäß:  [active | completed | entered-in-error | stopped]. Bedeutung: active: offene, *Geplante Abgabe* | completed: *Geplante Abgabe* abgeschlossen | entered-in-error: nach fehlerhafter Eingabe; Storno nur möglich, wenn noch keine zugehörige Abgabe durchgeführt wurde | stopped: Verwendung zu prüfen (Status soll analog zu e-Rezept abgebildet werden)"
-//(nicht verwendet: on-hold, cancelled, draft, unknown) -->
-
-<!-- TODO: Status abgelaufen ist nur über das Datum und die Rezeptart ersichtlich? -->
+Wird die letzte *Durchgeführte Abgabe* einer *Geplanten Abgabe* mit Status *completed* oder *cancelled* storniert, setzt die Fachanwendung die *Geplante Abgabe* automatisch wieder auf *active*.
 
 <br>
 <div>{% include_relative plantuml/workflow_mr_status_geplanteabgabe.svg %}</div>
@@ -264,7 +102,7 @@ Eine [Geplante Abgabe](design_choices.html#geplante-abgabe-atelgaemedmedicationr
           <ul>
             <li>1 Monat ab Beginn des Gültigkeitszeitraums (ab Datum der Verordnung)</li>
           </ul>
-          z.B: Rezept wurde am 15.5. ausgestellt und kann bis inkl. 15.6. eingelöst werden.
+          z.B.: Rezept wurde am 15.5. ausgestellt und kann bis inkl. 15.6. eingelöst werden.
         </td>
         <td>1× (kann nur in 1 Apotheke eingelöst werden)</td>
         <td>
@@ -309,230 +147,62 @@ Eine [Geplante Abgabe](design_choices.html#geplante-abgabe-atelgaemedmedicationr
   </table>
 </div>
 
-[1] Die Anzahl der Einlösungen gibt an, wie oft ein Rezept eingelöst werden darf. Ist keine Einlösung mehr möglich erhält die zugehörige *Geplante Abgabe* den Status eingelöst (*completed*).<br>
-[2] Ist der Gültigkeitszeitraum überschritten erhält die zugehörige *Geplante Abgabe* den Status abgelaufen (*stopped*). Das Einlösen eines Rezepts nach Ablauf der Gültigkeit wird durch e-Medikation nicht verhindert. Die Abgabe kann in diesem Fall ohne Verordnungsbezug in e-Medikation gespeichert werden. 
+[1] Ist der Gültigkeitszeitraum überschritten, erhält die zugehörige *Geplante Abgabe* den Status abgelaufen (*stopped*). Das Einlösen eines Rezepts nach Ablauf der Gültigkeit wird durch e-Medikation nicht verhindert. Zu einer abgelaufenen *Geplanten Abgabe* kann aber keine *Durchgeführte Abgabe* mehr gespeichert werden. Die tatsächlich erfolgte Abgabe kann in diesem Fall ohne Verordnungsbezug gespeichert werden.<br>
+[2] Die Anzahl der Einlösungen gibt an, wie oft ein Rezept eingelöst werden darf.
 <br><br>
 
 #### Status der Durchgeführten Abgabe (MedicationDispense)
 
-Eine [Durchgeführte Abgabe](design_choices.html#durchgeführte-abgabe-atelgaemedmedicationdispensedurchgefuehrteabgabe-medicationdispense) kann, abhängig vom jeweiligen [Use Case für Durchgeführte Abgabe schreiben](Sub_UC_eMed_05.html), unterschiedliche Status einnehmen (Element *status*). 
-
+Eine [Durchgeführte Abgabe](design_choices.html#durchgeführte-abgabe-atelgaemedmedicationdispensedurchgefuehrteabgabe-medicationdispense) kann folgende Status annehmen (siehe [Use Case Durchgeführte Abgabe schreiben](Sub_UC_eMed_05.html)):
 
 | MedicationDispense.status | Beschreibung |
 |--------|------|
-| **completed** | Die Durchgeführte Abgabe ist abgeschlossen (Einzel- oder Teilabgabe durchgeführt). |
-| **cancelled** | *Durchgeführte Abgabe* gecancelt (Leerabgabe): Der Patient benötigt die Medikation einer *Geplanten Abgabe* nicht. |
-| **entered-in-error** | Vorhandene *Durchgeführte Abgabe* (im Status *completed* oder *cancelled*) wird aufgrund eines Fehlers storniert (eine mögliche abgeschlossene *Geplante Abgabe*, wird dadurch wieder *aktiv*)|
-
-
-<!-- |  **preparation**  | *Durchgeführte Abgabe* wird vorbereitet (zubereitet oder bestellt) | -->
-
+| **completed** | Die *Durchgeführte Abgabe* ist abgeschlossen (Einzel- oder Teilabgabe durchgeführt). |
+| **cancelled** | Leerabgabe: Der Patient benötigt die Medikation einer *Geplanten Abgabe* nicht. |
+| **entered-in-error** | Die *Durchgeführte Abgabe* (bisher *completed* oder *cancelled*) wird aufgrund eines Fehlers storniert. |
 
 <br>
 <div>{% include_relative plantuml/workflow_md_status_durchgefuehrteabgabe.svg %}</div>
 <br>
 
-
 #### Abhängigkeiten der *Geplanten Abgabe* und der *Durchgeführten Abgaben*
 
+Die Tabelle zeigt je Zeile einen Fall: links den Status der *Geplanten Abgabe*, rechts den Status der zugehörigen *Durchgeführten Abgaben*. Die Spalten "CDA" nennen den entsprechenden Status der bisherigen e-Medikation. 
 
+Der zugrundeliegende Planeintrag bleibt in allen Fällen *active*, solange sein Einnahmezeitraum nicht überschritten ist. Sein Status hängt nicht vom Status der *Geplanten Abgabe* ab.
 
-<div class="table-responsive">
-<table>
-  <thead>
-    <tr>
-      <th>Use Case - Geplante Abgabe</th>
-      <th>Planeintrag (MedicationRequest-Status)</th>
-      <th>Beschreibung</th>
-      <th><em>Geplante Abgabe</em> (MedicationRequest-Status)</th>
-      <th>Status Verordnung CDA</th>
-      <th>Beschreibung</th>
-      <th><em>Durchgeführte Abgabe</em> (MedicationDispense-Status)</th>
-      <th>Status Abgabe CDA</th>
-      <th>Beschreibung</th>
-      <th>Use Case - Durchgeführte Abgabe</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><em>Geplante Abgabe</em> basierend auf Planeintrag erfassen</td>
-      <td>active</td>
-      <td>Planeintrag bleibt active, unabhängig von Status der Geplanten Abgabe (*)</td>
-      <td>active</td>
-      <td>OFFEN</td>
-      <td>z.B. 6 Einlösungen bei Privatrezept</td>
-      <td>&nbsp;</td>
-      <td>&nbsp;</td>
-      <td>noch keine bzw. noch nicht alle mögl. Einlösungen erfolgt (mit Status completed)</td>
-      <td>&nbsp;</td>
-    </tr>
-    <tr>
-      <td><em>Geplante Abgabe</em> beenden (durch Fachanwendung)</td>
-      <td>active</td>
-      <td>Planeintrag bleibt active, unabhängig von Status der Geplanten Abgabe (*)</td>
-      <td>completed</td>
-      <td>EINGELÖST</td>
-      <td>auf Basis der Durchgeführten Abgaben automatisch gesetzt durch Fachanwendung; dh. Alle möglichen Einlösungen sind abgechlossen (entweder completed oder cancelled)</td>
-      <td>completed</td>
-      <td>ABGEGEBEN</td>
-      <td>alle möglichen Einlösungen erfolgt</td>
-      <td><em>Durchgeführte Abgabe</em> erfassen</td>
-    </tr>
-    <tr>
-      <td><em>Geplante Abgabe</em> stornieren</td>
-      <td>active</td>
-      <td>Planeintrag bleibt active, unabhängig von Status der Geplanten Abgabe (*)</td>
-      <td>entered-in-error</td>
-      <td>STORNIERT</td>
-      <td>bei fehlerhafter Eingabe, wenn noch keine Abgabe durchgeführt</td>
-      <td>&nbsp;</td>
-      <td>&nbsp;</td>
-      <td>keine Durchgeführten Abgaben vorhanden</td>
-      <td>&nbsp;</td>
-    </tr>
-    <tr>
-      <td><em>Geplante Abgabe</em> abgelaufen (durch Fachanwendung)</td>
-      <td>active</td>
-      <td>Planeintrag bleibt active, unabhängig von Status der Geplanten Abgabe (*)</td>
-      <td>stopped</td>
-      <td>ABGELAUFEN</td>
-      <td>automatisch erkannt durch Fachanwendung</td>
-      <td>kein relevanter Status</td>
-      <td>kein relevanter Status</td>
-      <td>noch keine bzw. noch nicht alle mögl. Einlösungen erfolgt.<br/>Zu abgelaufenen Geplanten Abgaben können keine Abgaben mehr gespeichert werden. Die (nachträgliche) Speicherung von Abgaben zu einem abgelaufenen Rezept kann im Anlassfall allerdings ohne Verordnungsbezug erfolgen.</td>
-      <td>&nbsp;</td>
-    </tr>
-    <tr>
-      <td><em>Geplante Abgabe</em> nicht abgegeben (durch Fachanwendung)</td>
-      <td>active</td>
-      <td>Planeintrag bleibt active, unabhängig von Status der Geplanten Abgabe (*)</td>
-      <td>cancelled</td>
-      <td>NICHT_ABGEGEBEN</td>
-      <td>automatisch, wenn alle Einlösungen im MedicationDispense den Status "cancelled" erhalten haben</td>
-      <td>cancelled</td>
-      <td>ABGESETZT</td>
-      <td>Apotheker dokumentiert in der Durchgeführten Abgabe, dass der Patient das Medikament in der Geplanten Abgabe nicht benötigt (mit Packungen 0) (Leerabgabe).<br/>Eine Stornierung ist möglich.</td>
-      <td><em>Durchgeführten Abgabe</em> abgesetzt</td>
-    </tr>
-    <tr>
-      <td>&nbsp;</td>
-      <td>&nbsp;</td>
-      <td>&nbsp;</td>
-      <td>&nbsp;</td>
-      <td>&nbsp;</td>
-      <td>&nbsp;</td>
-      <td>entered-in-error</td>
-      <td>STORNIERT</td>
-      <td>bei fehlerhafter Eingabe</td>
-      <td><em>Durchgeführte Abgabe</em> stornieren</td>
-    </tr>
-  </tbody>
-</table>
-</div>
-
-<br>(\*) solange ein evtl. Einnahmezeitraum nicht überschritten
+| Fall | *Geplante Abgabe* | CDA Verordnung | *Durchgeführte Abgaben* | CDA Abgabe | Beschreibung |
+|---|---|---|---|---|---|
+| Offen | **active** | OFFEN | keine oder *completed* / *cancelled* | - | Noch nicht alle möglichen Einlösungen sind erfolgt, z.B. bei 6 Einlösungen eines Privatrezepts. |
+| Eingelöst | **completed** | EINGELÖST | **completed**, einzelne auch *cancelled* | ABGEGEBEN | Alle möglichen Einlösungen sind erfolgt. |
+| Nicht abgegeben | **cancelled** | NICHT_ABGEGEBEN | alle **cancelled** | ABGESETZT | Alle möglichen Einlösungen sind Leerabgaben. Eine Stornierung der Leerabgabe ist möglich. |
+| Abgelaufen | **stopped** | ABGELAUFEN | nicht relevant | - | Der Einlösezeitraum ist überschritten. |
+| Geplante Abgabe storniert | **entered-in-error** | STORNIERT | keine, oder alle **entered-in-error** | - | Fehlerhafte Eingabe der *Geplanten Abgabe*. |
+| Durchgeführte Abgabe storniert | **active** (wieder) | OFFEN | **entered-in-error** | STORNIERT | Fehlerhafte Eingabe der *Durchgeführten Abgabe*. |
 
 <br>
 
-
 #### Varianten der (Teil-)Abgabe 
 
-Im Element *MedicationDispense.type* einer Durchgeführten Abgabe wird die Art der Abgabe dokumentiert, welche von der [Rezeptart](workflowmanagement.html#gültigkeit-von-geplanten-abgaben-basierend-auf-der-rezeptart) (Anzahl Einlösungen) und vom Use Case abhängt.
+*MedicationDispense.type* dokumentiert die Art der Abgabe. Sie hängt von der [Rezeptart](#gültigkeit-von-geplanten-abgaben-basierend-auf-der-rezeptart) (Anzahl der Einlösungen) und vom Use Case ab.
 
 <br>
 [![diagram](diagram_durchgefuehrte_abgaben_abgabearten.drawio.svg){: style="width: 100%"}](diagram_durchgefuehrte_abgaben_abgabearten.drawio.svg)
 
 <br>
 
-<div class="table-responsive">
-  <table>
-    <thead>
-      <tr>
-        <th>Abgabenart</th>
-        <th><em><strong>Geplante Abgabe</strong></em> (MedicationRequest-Status)</th>
-        <th>Beschreibung</th>
-        <th><em><strong>Durchgeführte Abgabe</strong></em> (MedicationDispense-Status)</th>
-        <th>Beschreibung</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Einzelabgabe (einmalige Einlösemöglichkeit)</td>
-        <td>completed</td>
-        <td>Sofern <em>Geplante Abgabe</em> vorhanden, wird diese nach erfolgter Abgabe automatisch auf <em>completed</em> gesetzt.</td>
-        <td>type: FFC (First Fill - Complete)<br>quantity: x Packungen<br>status: „completed“</td>
-        <td>Abgabe abgeschlossen</td>
-      </tr>
-      <tr>
-        <td>Vollständige Einzelabgabe (bei mehrmaliger Einlösemöglichkeit)</td>
-        <td>active<br><br>wenn letzte Einlösung abgeschlossen: completed</td>
-        <td><em>Geplante Abgabe</em> bleibt nach erfolgter Abgabe <em>active</em> und wird erst nach der letzten möglichen Einlösung von der Fachanwendung automatisch auf <em>completed</em> gesetzt.</td>
-        <td>type: FFC (First Fill - Complete)<br>quantity: x Packungen<br>status: „completed“</td>
-        <td>je Einlösung wird eine <em>Durchgeführte Abgabe</em> erstellt</td>
-      </tr>
-      <tr>
-        <td>1. Teilabgabe</td>
-        <td>active</td>
-        <td><em>Geplante Abgabe</em> bleibt <em>active</em></td>
-        <td>type: FFP (First Fill - Part Fill)<br>quantity: x Packungen<br>status: „completed“</td>
-        <td>Je Teilabgabe wird eine <em>Durchgeführte Abgabe</em> erstellt. <em>Geplante Abgabe</em> kann nicht mehr in einer anderen Apotheke abgegeben werden</td>
-      </tr>
-      <tr>
-        <td>Weitere Teilabgabe</td>
-        <td>active</td>
-        <td><em>Geplante Abgabe</em> bleibt <em>active</em></td>
-        <td>type: RFP (Refill – Part Fill)<br>quantity: x Packungen<br>status: „completed“</td>
-        <td>&nbsp;</td>
-      </tr>
-      <tr>
-        <td>Letzte Teilabgabe</td>
-        <td>completed</td>
-        <td><em>Geplante Abgabe</em> bleibt <em>active</em>, solange weitere Einlösungen möglich. Danach setzt die Fachanwendung den Status der <em>Geplanten Abgabe</em> auf <em>completed</em>.</td>
-        <td>type: RFC (Refill - Complete)<br>quantity: x Packungen<br>status: „completed“</td>
-        <td>&nbsp;</td>
-      </tr>
-      <tr>
-        <td>"Besorgerprozess": Arzneimittel von Apotheke bestellt / zubereitet (ohne Abgabe)</td>
-        <td>active</td>
-        <td><em>Geplante Abgabe</em> bleibt <em>active</em></td>
-        <td>type: FFP (First Fill - Part Fill)<br>quantity: 0 Packungen (wurden ausgegeben)<br>status: „completed“</td>
-        <td>Arzneimittel bestellt oder Magistrale Zubereitung in Vorbereitung.</td>
-      </tr>
-      <tr>
-        <td>"Besorgerprozess": Arzneimittel nach Teilabgaben von Apotheke bestellt (ohne Abgabe)</td>
-        <td>active</td>
-        <td><em>Geplante Abgabe</em> bleibt <em>active</em></td>
-        <td>type: RFP (Refill – Part Fill)<br>quantity: 0 Packungen (wurden ausgegeben)<br>status: „completed“</td>
-        <td>Arzneimittel nach bereits erfolgter Teilabgabe bestellt oder Magistrale Zubereitung in Vorbereitung.</td>
-      </tr>
-      <tr>
-        <td>Leerabgabe beendet Einzelabgabe</td>
-        <td>cancelled</td>
-        <td>wenn alle möglichen Einlösungen mit <em>cancelled</em> gespeichert wurden, wird die zugehörige <em>Geplante Abgabe</em> automatisch auf <em>cancelled</em> gesetzt, sonst auf <em>completed</em>.</td>
-        <td>type: FFC (First Fill - Complete)<br>quantity: 0 Packungen<br>status: „cancelled“</td>
-        <td>Das Arzneimittel einer Geplanten Abgabe wird vom Patienten nicht benötigt und daher als Leerabgabe vermerkt.</td>
-      </tr>
-      <tr>
-        <td>Leerabgabe beendet Teilabgabe</td>
-        <td>completed oder cancelled</td>
-        <td>wenn alle möglichen Einlösungen mit <em>cancelled</em> gespeichert wurden, wird die zugehörige <em>Geplante Abgabe</em> automatisch auf <em>cancelled</em> gesetzt, sonst auf <em>completed</em>.</td>
-        <td>type: RFC (Refill - Complete)<br>quantity: 0 Packungen<br>status: „cancelled“</td>
-        <td>Teilabgabe wird vom Patienten nicht benötigt und daher als Leerabgabe vermerkt. Dieser Einlösevorgang ist damit beendet.</td>
-      </tr>
-      <tr>
-        <td>Notabgabe</td>
-        <td>-</td>
-        <td>keine <em>Geplante Abgabe</em> vorhanden</td>
-        <td>type: FFC (First Fill - Complete)<br>quantity: x Packungen<br>status: „completed“</td>
-        <td>Das Medikament wurde ohne zugrundeliegende <em>Geplante Abgabe</em> abgegeben. Ein Planeintrag kann nacherfasst werden.</td>
-      </tr>
-      <tr>
-        <td>OTC Abgabe (rezeptfrei)</td>
-        <td>-</td>
-        <td>keine <em>Geplante Abgabe</em> vorhanden</td>
-        <td>type: FFC (First Fill - Complete)<br>quantity: x Packungen<br>status: „completed“</td>
-        <td>Rezeptfreies Medikament wurde abgegeben. Ein Planeintrag kann nacherfasst werden.</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+Für die *Geplante Abgabe* gilt bei allen Varianten dieselbe Regel: Sie bleibt *active*, solange eine Einlösung offen oder nur teilweise erfolgt ist. Nach der letzten möglichen Einlösung setzt die Fachanwendung sie auf *completed*, oder auf *cancelled*, wenn alle Einlösungen Leerabgaben waren.
+
+| Abgabeart | type | quantity | status | *Geplante Abgabe* danach | Beschreibung |
+|---|---|---|---|---|---|
+| Einzelabgabe (einmalige Einlösemöglichkeit) | FFC (First Fill - Complete) | x Packungen | completed | *completed* | Abgabe abgeschlossen. |
+| Vollständige Einzelabgabe (bei mehrmaliger Einlösemöglichkeit) | FFC | x Packungen | completed | *active*, nach der letzten Einlösung *completed* | Je Einlösung wird eine *Durchgeführte Abgabe* erstellt. |
+| 1. Teilabgabe | FFP (First Fill - Part Fill) | x Packungen | completed | *active* | Je Teilabgabe wird eine *Durchgeführte Abgabe* erstellt. Die *Geplante Abgabe* kann nicht mehr in einer anderen Apotheke abgegeben werden. |
+| Weitere Teilabgabe | RFP (Refill - Part Fill) | x Packungen | completed | *active* | |
+| Letzte Teilabgabe | RFC (Refill - Complete) | x Packungen | completed | *active*, nach der letzten Einlösung *completed* | Die Einlösung ist damit abgeschlossen. |
+| Besorgerprozess ohne vorherige Teilabgabe | FFP | 0 Packungen | completed | *active* | Arzneimittel bestellt oder magistrale Zubereitung in Vorbereitung, noch nichts ausgegeben. |
+| Besorgerprozess nach Teilabgabe | RFP | 0 Packungen | completed | *active* | Wie oben, nach bereits erfolgter Teilabgabe. |
+| Leerabgabe beendet Einzelabgabe | FFC | 0 Packungen | cancelled | *active*, nach der letzten Einlösung *cancelled* oder *completed* | Der Patient benötigt das Arzneimittel nicht. |
+| Leerabgabe beendet Teilabgabe | RFC | 0 Packungen | cancelled | *active*, nach der letzten Einlösung *cancelled* oder *completed* | Der Patient benötigt die restliche Teilabgabe nicht. Dieser Einlösevorgang ist damit beendet. |
+| Notabgabe | FFC | x Packungen | completed | keine vorhanden | Abgabe ohne zugrundeliegende *Geplante Abgabe*. Ein Planeintrag kann nacherfasst werden. |
+| OTC-Abgabe (rezeptfrei) | FFC | x Packungen | completed | keine vorhanden | Rezeptfreies Arzneimittel. Ein Planeintrag kann nacherfasst werden. |

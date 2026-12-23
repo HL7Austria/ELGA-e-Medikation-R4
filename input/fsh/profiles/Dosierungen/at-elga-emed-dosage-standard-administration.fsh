@@ -34,6 +34,7 @@ Description: "Profil für das Standard-Tageszeiten-Dosierschema"
 * obeys noDuplicateWhen
 * obeys noDuplicateDayOfWeek
 * obeys allowedPeriodUnitsForStandardAdministration
+* obeys dayOfMonthRequireMonthlyPeriod
 
 Invariant: frequencySameAsWhenCount
 Description: "wenn .when verwendet wird und periodUnit = d muss die frequency mit der Anzahl an entries in .when übereinstimmen"
@@ -46,9 +47,9 @@ Severity: #error
 Expression: "timing.repeat.dayOfWeek.exists() implies timing.repeat.periodUnit = 'wk'"
 
 Invariant: dayOfMonthRequireMonthlyPeriod
-Description: "Extension:TimingDayOfMont kann nur dann verwendet werden, wenn periodUnit 'm' ist."
+Description: "Extension:TimingDayOfMonth kann nur dann verwendet werden, wenn periodUnit 'mo' ist."
 Severity: #error
-Expression: "timing.repeat.extension.where(url = 'http://hl7.org/fhir/StructureDefinition/timing-dayOfMonth').exists() implies timing.repeat.periodUnit = 'm'"
+Expression: "timing.repeat.extension.where(url = 'http://hl7.org/fhir/StructureDefinition/timing-dayOfMonth').exists() implies timing.repeat.periodUnit = 'mo'"
 
 Invariant: frequencyEqualsEventWeekdayProduct
 Description: "Wenn Wochentage angegeben sind dann entspricht die frequency dem Produkt aus Wochentagen und der Anzahl an ausgewählten Tageszeiten."
@@ -68,7 +69,7 @@ Expression: "timing.repeat.dayOfWeek.count() = timing.repeat.dayOfWeek.distinct(
 Invariant: allowedPeriodUnitsForStandardAdministration
 Description: "Für Standarddosierungen im Tageszeitenschema sind nur tägliche, wöchentliche oder monatliche Wiederholungen zulässig."
 Severity: #error
-Expression: "timing.repeat.periodUnit = 'd' or timing.repeat.periodUnit = 'wk' or timing.repeat.periodUnit = 'm'"
+Expression: "timing.repeat.periodUnit = 'd' or timing.repeat.periodUnit = 'wk' or timing.repeat.periodUnit = 'mo'"
 
 // day of the week (optional periodUnit w) xor day of the month (optional periodUnit m) xor periodUnit d
 

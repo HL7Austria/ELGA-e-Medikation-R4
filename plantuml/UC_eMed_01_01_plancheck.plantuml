@@ -47,7 +47,7 @@ if (Medikationsplan\nvorhanden?) then (Nein)
   note right
     Initialen Medikationsplan
     erstellen
-    (Sub_UC_eMed_01_03)
+    (Sub_UC_eMed_01_01_01)
   end note
 
 else (Ja)

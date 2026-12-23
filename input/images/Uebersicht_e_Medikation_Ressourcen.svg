@@ -1031,7 +1031,7 @@
        y="479.96893"
        id="tspan41">• <tspan
    style="font-weight:bold;-inkscape-font-specification:'Arial, Helvetica, sans-serif Bold'"
-   id="tspan40">medication</tspan>: Medikament (gem.Planeintrag)</tspan></text><text
+   id="tspan40">medication</tspan>: Medikament (gem. Planeintrag)</tspan></text><text
      class="body"
      x="904.22717"
      y="502.96893"
@@ -1067,7 +1067,7 @@
        y="548.96893"
        id="tspan47">• <tspan
    style="font-weight:bold;-inkscape-font-specification:'Arial, Helvetica, sans-serif Bold'"
-   id="tspan46">requester</tspan> Erstellender GDA</tspan></text><text
+   id="tspan46">requester</tspan>: Erstellender GDA</tspan></text><text
      class="body"
      x="797"
      y="522"
@@ -1440,7 +1440,7 @@
      x="1433.0118"
      y="547.08331"
      id="text110"
-     style="font-size:14.6667px">performer 1..1</text><text
+     style="font-size:14.6667px">performer 1..*</text><text
      class="label2"
      x="1433.0118"
      y="564.08331"
@@ -1878,7 +1878,7 @@
      xml:space="preserve"><tspan
        x="147.55547"
        y="533.7619"
-       id="tspan110">new | changed |unchanged | removed</tspan></text><text
+       id="tspan110">new | changed | unchanged | removed</tspan></text><text
      class="body"
      x="185.61078"
      y="496.3884"

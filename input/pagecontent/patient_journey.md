@@ -16,7 +16,9 @@ Herr Mustermann kommt wegen Kopfschmerzen und Schwindelgefühl zu seiner Hausär
 
 Dr. Hausärztin stellt eine leichte arterielle Hypertonie fest und ruft die e-Medikation - den aktuellen *Medikationsplan*,  *Geplante Abgaben* und *Durchgeführte Abgaben* - des Patienten ab, um einen Überblick über seine aktuelle Medikation zu erhalten. 
 
-Da für Herrn Mustermann noch nie ein Medikationsplan abgerufen wurde, erstellt die Fachanwendung automatisch einen leeren Medikationsplan. Darin enthalten sind die Informationen zum Patienten, die erstellende e-Medikation-Fachanwendung, das Datum der Erstellung und die Information, dass der Medikationsplan noch nicht gestartet wurde (*EmptyReason = notstarted*). 
+Da für Herrn Mustermann noch nie ein Medikationsplan abgerufen wurde, erstellt die Fachanwendung automatisch einen leeren Medikationsplan. Darin enthalten sind die Informationen zum Patienten, die erstellende e-Medikation-Fachanwendung, das Datum der Erstellung und die Information, dass der Medikationsplan noch nicht gestartet wurde (*EmptyReason = notstarted*).
+
+Die *Durchgeführten Abgaben* werden trotz leerem Medikationsplan abgerufen, da sie auch ohne Bezug zu einem Planeintrag bestehen können (z.B. OTC-Abgaben). *Geplante Abgaben* setzen dagegen immer einen Planeintrag voraus. Ihr Abruf liefert hier daher ein leeres Ergebnis und ist nur der Vollständigkeit halber dargestellt. 
 
 <div class="tabs">
   <div class="tab">
@@ -207,12 +209,12 @@ Sie speichert den neuen Medikationsplan.
   <div class="tab">
     <input type="radio" id="tab-request-body-journey-01-02-01" name="tab-group-journey-01-02-01" />
     <label for="tab-request-body-journey-01-02-01">Request Body</label>
-    <div class="content-in-tab">{% fragment Parameters/At-Emed-Journey-01-02-Parameters-In-Plan-Write JSON %}</div>
+    <div class="content-in-tab">{% include example-plan-write-request.md %}</div>
   </div>
   <div class="tab">
     <input type="radio" id="tab-response-journey-01-02-01" name="tab-group-journey-01-02-01" />
     <label for="tab-response-journey-01-02-01">Response Body</label>
-    <div class="content-in-tab">{% fragment Parameters/At-Emed-Journey-01-02-Parameters-Out-Plan-Write JSON %}</div>
+    <div class="content-in-tab">{% include example-plan-write-response.md %}</div>
   </div>
 </div>
 
@@ -234,7 +236,7 @@ Sie speichert den neuen Medikationsplan.
   <div class="tab">
     <input type="radio" id="tab-response-journey-01-02-02" name="tab-group-journey-01-02-02" />
     <label for="tab-response-journey-01-02-02">Response Body</label>
-    <div class="content-in-tab">{% fragment Parameters/At-Emed-Journey-01-02-Parameters-Out-Plan-Read JSON %}</div>
+    <div class="content-in-tab">{% include example-plan-read-response.md %}</div>
   </div>
 </div>
 
@@ -319,7 +321,7 @@ Dr. Hausärztin erstellt für beide Medikamente ein Kassenrezept (Papier oder e-
   <div class="tab">
     <input type="radio" id="tab-response-journey-01-03-01" name="tab-group-journey-01-03-01" />
     <label for="tab-response-journey-01-03-01">Response Body</label>
-    <div class="content-in-tab">{% fragment Parameters/At-Emed-Journey-01-03-Parameters-Out-GroupIdentifier-Create JSON %}</div>
+    <div class="content-in-tab">{% include example-groupidentifier-create-response.md %}</div>
   </div>
 </div>
 
@@ -340,12 +342,12 @@ Dr. Hausärztin erstellt für beide Medikamente ein Kassenrezept (Papier oder e-
   <div class="tab">
     <input type="radio" id="tab-request-body-journey-01-03-02" name="tab-group-journey-01-03-02" />
     <label for="tab-request-body-journey-01-03-02">Request Body</label>
-    <div class="content-in-tab">{% fragment Parameters/At-Emed-Journey-01-03-Parameters-In-Prescription-Write JSON %}</div>
+    <div class="content-in-tab">{% include example-prescription-write-request.md %}</div>
   </div>
   <div class="tab">
     <input type="radio" id="tab-response-journey-01-03-02" name="tab-group-journey-01-03-02" />
     <label for="tab-response-journey-01-03-02">Response Body</label>
-    <div class="content-in-tab">{% fragment Parameters/At-Emed-Journey-01-03-Parameters-Out-Prescription-Write JSON %}</div>
+    <div class="content-in-tab">{% include example-prescription-write-response.md %}</div>
   </div>
 </div>
 
@@ -567,9 +569,9 @@ Er kann auch sehen, dass er keine offenen *Geplanten Abgaben* hat und sieht in d
 
 ### Journey-05: 14.3.2026 - Präoperativer Arzttermin
 
-Bei Herrn Mustermann steht am 24.3.2026 eine geplante Leistenbruchoperation an. Für die Operationsfreigabe geht er zu seiner Hausärztin. Diese überprüft dahingehend auch die bestehende Medikation und ruft seine aktuelle e-Medikation ab (für Abruf *Geplante Abgaben* und *Durchgeführte Abgaben*, siehe [Journey-04](patient_journey.html#journey-04-ablauf---patient-ruft-medikationsplan-ab)).
+Bei Herrn Mustermann steht am 17.3.2026 eine geplante Leistenbruchoperation an. Für die Operationsfreigabe geht er zu seiner Hausärztin. Diese überprüft dahingehend auch die bestehende Medikation und ruft seine aktuelle e-Medikation ab (für Abruf *Geplante Abgaben* und *Durchgeführte Abgaben*, siehe [Journey-04](patient_journey.html#journey-04-ablauf---patient-ruft-medikationsplan-ab)).
  
-Dr. Hausärztin weist Herrn Mustermann an, Ramipril vor der Operation vorübergehend abzusetzen, um das Risiko einer intraoperativen Hypotonie zu reduzieren. Er pausiert den Planeintrag und dokumentiert als Begründung die geplante Operation (*statusReason = "surg"*).
+Dr. Hausärztin weist Herrn Mustermann an, Ramipril vor der Operation vorübergehend abzusetzen, um das Risiko einer intraoperativen Hypotonie zu reduzieren. Sie pausiert den Planeintrag und dokumentiert als Begründung die geplante Operation (*statusReason = "surg"*).
 
 <div class="dragon">
 <p class="note-to-balloters">
@@ -649,7 +651,7 @@ Möglichkeit prüfen, wie der Usecase: "Medikament soll in 2 Wochen für 1 Woche
 [![overview](plantuml/patient_journey_05.svg){: .mx-auto style="width:45%;"}](plantuml/patient_journey_05.svg)
 <br> 
 
-### Journey-06: 17.3.2026 bis 21.3.2026 - Stationärer Krankenhausaufenthalt
+### Journey-06: 17.3.2026 bis 19.3.2026 - Stationärer Krankenhausaufenthalt
 
 #### Journey-06-01: 17.3.2026 - Geplante Operation
 
@@ -668,7 +670,6 @@ Zusätzlich wird die pausierte Ramipril Medikation wieder aufgenommen, aber in d
 <!-- TODO Plan-Read Bundle  akl 21.9.2026 -->
 
 
-#### Journey-06-02
 <div class="tabs">
   <div class="tab">
     <input type="radio" id="tab-beispiele-06-02" name="tab-group-patient-journey-06-02" checked="true">
@@ -687,7 +688,7 @@ Zusätzlich wird die pausierte Ramipril Medikation wieder aufgenommen, aber in d
           <strong>Planeintrag hinzufügen:</strong>
           <ul>
             <li>
-              <a href="Bundle-At-Emed-Journey-06-02-Bundle-Medikationsplan-Tx.html#MedicationRequest_6852930e-6883-4301-b5c1-c142b746af8f">Neuer Planeintrag 3: Wirstoff Metamizol (in Arbeit)</a>  <!-- TODO: Wirkstoffangabe sobald Profil verfügbar, akl 22.9.2026 -->
+              <a href="Bundle-At-Emed-Journey-06-02-Bundle-Medikationsplan-Tx.html#MedicationRequest_6852930e-6883-4301-b5c1-c142b746af8f">Neuer Planeintrag 3: Wirkstoff Metamizol (in Arbeit)</a>  <!-- TODO: Wirkstoffangabe sobald Profil verfügbar, akl 22.9.2026 -->
             </li>
           </ul>
         </li>
@@ -744,13 +745,13 @@ Zusätzlich wird die pausierte Ramipril Medikation wieder aufgenommen, aber in d
 
 ### Journey-07: 22.3.2026 - Termin bei Dr. Urlaubsvertretung
 
-Nach der Entlassung möchte Herr Mustermann seine Hausärztin aufsuchen, um sich für das Schermzmittel ein Rezept ausstellen zu lassen.
+Nach der Entlassung möchte Herr Mustermann seine Hausärztin aufsuchen, um sich für das Schmerzmittel ein Rezept ausstellen zu lassen.
 Diese wird aktuell von Frau **Dr. Urlaubsvertretung** vertreten.
 
 #### Journey-07-01
-Dr. Urlaubsvertretung ruft die e-Medikation von Herrn Mustermann ab und ändert den Planeintrag mit der Wirkstoffangabe und Dosierung (Metamizol) auf das entsprechende Arzneimttelprodukt Metagelan mit passender Dosierung: **Metagelan 500 mg/ml-Tropfen, 40 Tropfen 4-mal täglich**.
+Dr. Urlaubsvertretung ruft die e-Medikation von Herrn Mustermann ab und ändert den Planeintrag mit der Wirkstoffangabe und Dosierung (Metamizol) auf das entsprechende Arzneimittel Metagelan mit passender Dosierung: **Metagelan 500 mg/ml-Tropfen, 40 Tropfen 4-mal täglich**.
 
-Der Behandlungszeitraum für die **Dexpanthenol-Salbe** ist zwischenzeitlich **abgelaufen**. Dr. Urlaubsvertretung stellt fest, dass keine weitere Behandung nötig ist. Der von der Fachanwendung zur Entfernung markierte Planeintrag wird durch die Aktualisierung des Medikationsplans bestätigt und beim nächsten Abruf nicht mehr in Plan enthalten sein.
+Der Behandlungszeitraum für die **Dexpanthenol-Salbe** ist zwischenzeitlich **abgelaufen**. Dr. Urlaubsvertretung stellt fest, dass keine weitere Behandlung nötig ist. Der von der Fachanwendung zur Entfernung markierte Planeintrag wird durch die Aktualisierung des Medikationsplans bestätigt und beim nächsten Abruf nicht mehr im Plan enthalten sein.
 
 <div class="tabs">
   <div class="tab">
@@ -762,15 +763,15 @@ Der Behandlungszeitraum für die **Dexpanthenol-Salbe** ist zwischenzeitlich **a
           <strong>Planeintrag anpassen:</strong>
           <ul>
             <li>
-              <a href="Bundle-At-Emed-Journey-07-02-Bundle-Medikationsplan-Tx.html#MedicationRequest_7128c60c-126d-42b2-b575-dc26a2324b8b">Neuer Planeintrag 3: passendes Arzneimittel zur Wirkstoffeangabe verodnen</a>
+              <a href="Bundle-At-Emed-Journey-07-02-Bundle-Medikationsplan-Tx.html#MedicationRequest_7128c60c-126d-42b2-b575-dc26a2324b8b">Neuer Planeintrag 3: passendes Arzneimittel zur Wirkstoffangabe verordnen</a>
             </li>
           </ul>
         </li>
         <li>
-          <strong>abgelaufenen Planeintrag bestätigen:</strong> (keine Änderung erforderlich)
+          <strong>abgelaufenen Planeintrag beenden:</strong> (siehe Sub_UC_eMed_02_09, Variante 1.B)
           <ul>
             <li>
-              <a href="Bundle-At-Emed-Journey-07-02-Bundle-Medikationsplan-Tx.html#MedicationRequest_55e4be12-0d10-454c-a85f-cfb5f849e391">Neuer Planeintrag 2: Statusänderung wurde bereits durch Fachanwendung vorgenommen</a>
+              <a href="Bundle-At-Emed-Journey-07-02-Bundle-Medikationsplan-Tx.html#MedicationRequest_55e4be12-0d10-454c-a85f-cfb5f849e391">Planeintrag 2: abgelaufen und nicht weiterverordnet (status = stopped, statusReason = abgl)</a>
             </li>
           </ul>
         </li>
@@ -805,7 +806,7 @@ Der Behandlungszeitraum für die **Dexpanthenol-Salbe** ist zwischenzeitlich **a
           <a href="Sub_UC_eMed_02.html#sub_uc_emed_02_03---planeintrag-im-medikationsplan-ändern">Sub_UC_eMed_02_03 - Planeintrag im Medikationsplan ändern</a>
         </li>
         <li>
-        Abgelaufener Planeintrag: zu verlinken.  <!-- TODO Kapitel akl 21.9.2026 -->
+        <a href="Sub_UC_eMed_02.html#sub_uc_emed_02_09---abgelaufenen-planeintrag-weiterverordnen-oder-beenden">Sub_UC_eMed_02_09 - Abgelaufenen Planeintrag weiterverordnen oder beenden</a>  <!-- TODO Kapitel akl 21.9.2026 -->
         </li>
         <li>
           <a href="Sub_UC_eMed_02.html#sub_uc_emed_02_04---planeintrag-unverändert-zur-kenntnis-nehmen">Sub_UC_eMed_02_04 - Planeintrag unverändert zur Kenntnis nehmen</a>
@@ -817,7 +818,7 @@ Der Behandlungszeitraum für die **Dexpanthenol-Salbe** ist zwischenzeitlich **a
 
 #### Journey-07-02
 
-Zuletzt erstellt Dr. Urlaubsvertretung eine *Geplante Abgabe* für zwei Packungen Magelan-Tropfen.
+Zuletzt erstellt Dr. Urlaubsvertretung eine *Geplante Abgabe* für zwei Packungen Metagelan-Tropfen.
 <!-- TODO: akl 22.09.2026 Geplante Abgabe erstellen -->
 
 
@@ -874,9 +875,9 @@ Zuletzt erstellt Dr. Urlaubsvertretung eine *Geplante Abgabe* für zwei Packunge
 
 **7.3.2026: Teilabgabe in der Apotheke**
 
-Herr Mustermann möchte in der Apotheke die Magelan-Tropfen abholen und übergibt legt e-Rezept der Apothekerin vor.
+Herr Mustermann möchte in der Apotheke die Metagelan-Tropfen abholen und legt der Apothekerin das e-Rezept vor.
 
-Es ist nur noch eine Packung Magelan-Tropfen verfügbar. Die Apothekerin händigt diese aus und erstellt eine *Durchgeführte Abgabe* als Teilabgabe. 
+Es ist nur noch eine Packung Metagelan-Tropfen verfügbar. Die Apothekerin händigt diese aus und erstellt eine *Durchgeführte Abgabe* als Teilabgabe. 
 Der Patient wird angewiesen, die zweite Packung in der Apotheke abzuholen, sobald diese verfügbar ist.
 
 <!-- Abruf mit Groupidentifier, kein EGLA Zugriff -->
@@ -886,8 +887,8 @@ Der Patient wird angewiesen, die zweite Packung in der Apotheke abzuholen, sobal
 
 **9.3.2026: Teilabgabe in der Apotheke abschließen**
 
-Herr Mustermann wurde von der Apotheke informiert, dass die Magelan-Tropfen nun verfügbar sind. Er steckt in der Apotheke seine e-card.
-Die Apothekerin ruft die e-Medikation erneut ab, schließt dann die Teilabgabe ab, indem sie eine weitere Durchgeführte Abgabe erstellt und übergibt dem Patienten die Magelan-Tropfen.
+Herr Mustermann wurde von der Apotheke informiert, dass die Metagelan-Tropfen nun verfügbar sind. Er steckt in der Apotheke seine e-card.
+Die Apothekerin ruft die e-Medikation erneut ab, schließt dann die Teilabgabe ab, indem sie eine weitere Durchgeführte Abgabe erstellt und übergibt dem Patienten die Metagelan-Tropfen.
 
 * **Durchgeführte Abgaben erstellen (Teilabgabe abschließen):** in Arbeit.
 
@@ -898,7 +899,7 @@ Herr Mustermann hat die Medikamente in der Apotheke abgeholt und die Schmerzen s
  
 Eine Woche nach der Operation kommt er zur Nachkontrolle zur Dr. Hausärztin.
 
-Für die verbleibenden Schmerzen wird von Dr. Hausärztin die Magelandosis für einen begrenzten Zeitraum weiterverodnet, die Dosis aber reduziert. Magelan-Tropfen: 4 × täglich 20 Tropfen, für 5 Tage.
+Für die verbleibenden Schmerzen wird von Dr. Hausärztin Metagelan für einen begrenzten Zeitraum weiterverordnet, die Dosis aber reduziert. Metagelan-Tropfen: 4 × täglich 20 Tropfen, für 5 Tage.
 Herr Mustermann benötigt ein neues Rezept, daher erstellt Dr. Hausärztin eine *Geplante Abgabe*.
  
 Beim rausgehen sagt der Patient, dass ihn das Tropfen zählen nervt, also ändert Dr. Hausärztin die Medikation auf Tabletten: Metagelan 500 mg-Tabletten: 4 x täglich 1 Tablette, für 5 Tage.
@@ -913,7 +914,7 @@ Sie ändert den Planeintrag, **storniert** die *Geplante Abgabe* für die Tropfe
 
 Herr Mustermann erscheint zur Kontrolle bei Dr. Hausärztin.
 
-Die postoperative Schmerztherapie ist nicht mehr erforderlich. Der Planeintrag für Magelan wird daher beendet.
+Die postoperative Schmerztherapie ist nicht mehr erforderlich. Der Planeintrag für Metagelan wird daher beendet.
 Ramipril wird als Dauermedikation fortgeführt.
 
 * **Planeinträge beenden und Medikationsplan aktualisieren:** in Arbeit.
@@ -922,7 +923,7 @@ Ramipril wird als Dauermedikation fortgeführt.
 **20.6.2026: Herr Mustermann setzt seine Teilnehmerrechte durch**
 
 Herr Mustermann testet die Umsetzung seiner Teilnehmerrechte.
-Er löscht die historische Planversion vom 14.3.2026 und einen historischen Planeintrag vom 22.3.2026 (Magelan-Tropfen).
+Er löscht die historische Planversion vom 14.3.2026 und einen historischen Planeintrag vom 22.3.2026 (Metagelan-Tropfen).
 Weiters entfernt er alle Planeinträge vom aktuellen Medikationsplan.
 <!-- Im Anschluss sieht er sich die Ergebnisse an. -->
 

@@ -103,7 +103,7 @@ p1 -up- IEmed
 
 
 legend right
-  **Legende Berechtigungen:**
+  **Betrifft:**
   [GDA] = Gesundheitsdiensteanbieter
   [PAT] = PATIENT: ELGA-Teilnehmer:in
 end legend

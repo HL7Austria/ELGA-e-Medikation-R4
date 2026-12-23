@@ -1,7 +1,7 @@
 Profile: AtElgaEmedMedicationMagistraleZubereitung
 Parent: Medication
 Id: at-elga-emed-medication-magistrale-zubereitung
-Title: "AT ELGA e-Medikation Medication Magistrale Medikation"
+Title: "AT ELGA e-Medikation Medication Magistrale Zubereitung"
 Description: "Bildet eine Magistrale Zubereitung in der Medication-Ressource ab. Wird grundsätzlich verwendet in Planeintrag, Geplanter Abgabe und Durchgeführter Abgabe."
 * id 1..1 MS
 * id ^short = "Technische id der Ressource"

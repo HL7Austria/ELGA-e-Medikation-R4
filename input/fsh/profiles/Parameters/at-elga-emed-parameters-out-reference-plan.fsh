@@ -49,6 +49,6 @@ Description: "Profil für den Rückgabewert der $reference-plan Operation."
 * parameter.name MS
 
 Invariant: at-emed-reference-plan-out-ergebnis
-Description: "Es ist entweder die Durchgeführte Abgabe (Erfolgsfall) oder mindestens ein OperationOutcome mit einem Issue der Schwere 'error' oder 'fatal' (Fehlerfall) enthalten."
+Description: "Es ist entweder die Durchgeführte Abgabe (Erfolgsfall) oder mindestens ein OperationOutcome mit einem Issue der Schwere 'error' oder 'fatal' (Fehlerfall) enthalten, nicht beides. Im Erfolgsfall ist kein OperationOutcome enthalten."
 * severity = #error
-* expression = "parameter.resource.ofType(MedicationDispense).exists() or (parameter.resource.ofType(MedicationDispense).empty() and parameter.resource.ofType(OperationOutcome).issue.where(severity = 'error' or severity = 'fatal').exists())"
+* expression = "(parameter.resource.ofType(MedicationDispense).exists() and parameter.resource.ofType(OperationOutcome).empty()) or (parameter.resource.ofType(MedicationDispense).empty() and parameter.resource.ofType(OperationOutcome).issue.where(severity = 'error' or severity = 'fatal').exists())"

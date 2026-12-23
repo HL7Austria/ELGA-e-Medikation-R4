@@ -12,8 +12,8 @@ Usage: #example
 * identifier[VPNR].system = "urn:oid:1.2.40.0.10.1.4.3.2"
 * identifier[VPNR].value = "123456789"
 * identifier[VPNR].assigner.display = "Dachverband der österreichischen Sozialversicherungsträger"
-* type = $cs-hl7-at-organizationtype#311 "Öffentliche Apotheke"
-* name = "Amadeus Apotheke"
+* type = $cs-hl7-at-organizationtype#300 "Allgemeine Krankenanstalt"
+* name = "Krankenhaus"
 * contact.address.use = #work
 * contact.address.type = #both
 * contact.address.line = "Krankenhaus-Straße 1-7 Haupteingang"

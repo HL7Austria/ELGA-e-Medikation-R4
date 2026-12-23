@@ -7,7 +7,7 @@ Dieser Implementation Guide beschreibt die fachliche und technische Weiterentwic
 Der **Medikationsplan** bietet Behandler:innen und Patient:innen eine vollständige, strukturierte Übersicht über die aktuelle und historische Medikation. Die einzelnen Planeinträge enthalten die relevanten Informationen zu Verordnung, Dosierung und Einnahme eines Arzneimittels und bilden die Grundlage für Folgeprozesse wie Weiterverordnung, Rezeptierung und Abgabe.
 
 Ergänzend zum Medikationsplan umfasst die e-Medikation **Geplante Abgaben** (vorgesehene Abgabevorgänge) und **Durchgeführte Abgaben** (tatsächlich erfolgte Abgaben mit und ohne Medikationsplanbezug). 
-Die Verknüpfung dieser Informationen ermöglicht es, Verordnung und Abgabe im fachlichen Zusammenhang nachzuvollziehen und unterstützt die Verfügbarkeit relevanter Medikationsinformationen für die Behandlung und Therapieentscheidungen. Darüber hinaus bildet der Medikationsplan eine Datengrundlage für die automatisierte Übernahme relevanter Medikationsinformationen in die *ELGA Patient Summary*.
+Die Verknüpfung dieser Informationen ermöglicht es, Verordnung und Abgabe im fachlichen Zusammenhang nachzuvollziehen und unterstützt die Verfügbarkeit relevanter Medikationsinformationen für die Behandlung und Therapieentscheidungen. Darüber hinaus bildet der Medikationsplan eine Datengrundlage für die automatisierte Übernahme relevanter Medikationsinformationen in die *Austrian Patient Summary*.
 
 
 [![diagram](e_medikation_overview_start.png){: style="width: 60%"}](e_medikation_overview_start.png)

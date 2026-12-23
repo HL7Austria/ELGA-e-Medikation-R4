@@ -1,10 +1,18 @@
-@startuml
+@startuml workflow_list_flag
 title List.entry.flag (Medikationsplan)
+!include _style_status.iuml
 
-(*) -d-> [Neuen Planeintrag\nhinzufügen] new
-new --> [Automatisch bei\nPlan-Read\n(durch Fachanwendung)] unchanged
-changed --> [Automatisch bei\nPlan-Read\n(durch Fachanwendung)] unchanged
-unchanged --> [Planeintrag\nändern] changed
-unchanged -d-> [Planeintrag\nentfernen] removed
-removed  -d-> (*)
+state new OFFEN
+state unchanged OFFEN
+state changed OFFEN
+state removed ENDE
+
+[*] --> new : neuen Planeintrag\nhinzufügen
+new -[AUTO]-> unchanged : beim nächsten\nPlan-Read
+changed -[AUTO]-> unchanged : beim nächsten\nPlan-Read
+unchanged --> changed : Planeintrag\nändern
+unchanged --> removed : Planeintrag beenden\noder stornieren
+unchanged -[AUTO]-> removed : Einnahmezeitraum\nabgelaufen\n(bei Plan-Read)
+removed --> changed : abgelaufenen\nPlaneintrag\nweiterverordnen
+removed -[AUTO]-> [*] : beim nächsten Plan-Read\nnicht mehr enthalten
 @enduml

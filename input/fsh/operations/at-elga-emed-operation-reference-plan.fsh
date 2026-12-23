@@ -19,7 +19,7 @@ Usage: #definition
 * parameter[=].use = #in
 * parameter[=].min = 0
 * parameter[=].max = "1"
-* parameter[=].documentation = "Referenz auf den Planeintrag mit welchem die Durchgeführte Abgabe verbunden werden soll."
+* parameter[=].documentation = "Referenz auf den Planeintrag, mit dem die Durchgeführte Abgabe verbunden werden soll. Eine bereits vorhandene Referenz wird ersetzt. Darf nicht gemeinsam mit *remove-reference* angegeben werden."
 * parameter[=].type = #Reference
 * parameter[=].targetProfile[+] = Canonical(AtElgaEmedMedicationRequestPlaneintrag)
 
@@ -28,7 +28,7 @@ Usage: #definition
 * parameter[=].use = #in
 * parameter[=].min = 0
 * parameter[=].max = "1"
-* parameter[=].documentation = "Parameter, um anzugeben, dass die Verlinkung zwischen Durchgeführer Abgabe und Planeintrag entfernt werden soll."
+* parameter[=].documentation = "Mit dem Wert true wird die Referenz auf den Planeintrag aus der Durchgeführten Abgabe entfernt. Darf nicht gemeinsam mit *planentry-reference* angegeben werden."
 * parameter[=].type = #boolean
 
 * parameter[+]

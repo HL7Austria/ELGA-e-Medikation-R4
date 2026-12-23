@@ -7,7 +7,7 @@
 
 <div class="note-to-balloters" markdown="1">
 
-Die Umsetzung des Patientenkontakts in den Transaktionen ist nicht Teil des Ballots. Der konkrete Zugriff wird in der [Lösungsarchitektur](https://dev.elga.gv.at/apis/emed/latest/emed-fhir-anbindung/) beschrieben.
+Die Umsetzung des Patientenkontexts in den Transaktionen ist nicht Teil des Ballots. Der konkrete Zugriff wird in der [Lösungsarchitektur](https://dev.elga.gv.at/apis/emed/latest/emed-fhir-anbindung/) beschrieben.
  
 In diesem IG werden daher alle Requests ab dem `/[type]` dargestellt.
 </div>
@@ -32,7 +32,7 @@ table thead th {
 <th style="width:20%">Custom-Operation/FHIR-Interaction</th>
 <th style="width:10%">Profil</th>
 <th style="width:30%">Beschreibung</th>
-<th style="width:5%; text-align:center;">Rollen</th>
+<th style="width:5%; text-align:center;">Betrifft</th>
 <th style="width:10%;">(Such-) parameter</th>
 </tr>
 </thead>
@@ -282,7 +282,7 @@ eine historische Planeintragsversion lesen<br>
   <td><code>/MedicationDispense/[id]</code></td>
   <td><code>$reference-plan</code></td>
   <td><a href="StructureDefinition-at-elga-emed-medicationdispense-durchgefuehrteabgabe.html">Durchgeführte Abgabe</a></td>
-  <td>Referenz auf Medikationsplan erstellen</td>
+  <td>Referenz auf einen Planeintrag herstellen, ändern oder entfernen</td>
   <td>GDA</td>
   <td></td>
 </tr>

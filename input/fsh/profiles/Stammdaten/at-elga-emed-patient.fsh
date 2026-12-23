@@ -33,6 +33,7 @@ Description: "Profil für die Struktur der Patienten Ressource"
 * gender MS
 * identifier MS
 * identifier[bPK] 1..1 MS
+* identifier[bPK] ^short = "Bereichsspezifisches Personenkennzeichen Gesundheit (bPK-GH)."
 * identifier[bPK].use 0..0
 //* identifier[bPK].use ^short = "Fachliche Begründung: TODO"
 * identifier[bPK].system MS

@@ -1,11 +1,16 @@
-@startuml
+@startuml workflow_md_status_durchgefuehrteabgabe
 title MedicationDispense.status (Durchgeführte Abgabe)
+!include _style_status.iuml
 
-(*) --> [abgegeben oder bestellt] completed  
-(*) --> [Leerabgabe] cancelled
-cancelled --> [stornieren] "entered-in-error"
-completed --> [stornieren] "entered-in-error"
-cancelled --> (*)
-completed --> (*)
-"entered-in-error" --> (*)
+state completed OFFEN
+state cancelled PAUSE
+state "entered-in-error" as eie ENDE
+
+[*] --> completed : abgegeben oder bestellt
+[*] --> cancelled : Leerabgabe
+completed --> eie : stornieren
+cancelled --> eie : stornieren
+completed --> [*]
+cancelled --> [*]
+eie --> [*]
 @enduml

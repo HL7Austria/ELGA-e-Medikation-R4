@@ -1,7 +1,7 @@
 Profile: AtElgaEmedBundleMedikationsplan
 Parent: Bundle
 Id: at-elga-emed-bundle-medikationsplan
-Title: "AT ELGA e-Medikation Medikationsplan-Bundle Medikationsplan"
+Title: "AT ELGA e-Medikation Searchset Bundle Medikationsplan"
 Description: "Profil für den Medikationsplan als Ergebnis der $plan-read Operation."
 
 * implicitRules 0..0

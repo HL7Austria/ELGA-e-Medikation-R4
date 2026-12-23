@@ -1,0 +1,122 @@
+2|Fußnoten zur Tabelle der Rezeptarten richtig zugeordnet. Die Seite Workflowmanagement sagt jetzt klar: stopped setzt die Fachanwendung automatisch, sobald der Einlösezeitraum überschritten ist. Maßgeblich ist der Gültigkeitszeitraum der Geplanten Abgabe, nicht der Einnahmezeitraum.|Im IG ergänzen, wann die Fachanwendung den Wechsel ausführt (beim Abruf oder zeitgesteuert), damit Suchen nach status=active verlässlich sind.
+10|T|Falschen Link auf das ValueSet und Tippfehler korrigiert. Die Bedeutung von stopped (vereint completed und stopped) bleibt unverändert, weil sie festgelegt ist.|completed nicht zusätzlich einführen. Der Unterschied ist über statusReason (abgl = abgelaufen) bereits erkennbar; das könnte in der Fußnote ausdrücklich stehen.
+13|T|Widerspruch zum Beginn des Einnahmezeitraums beseitigt: Der Beginn darf in der Vergangenheit liegen. Ob abgeschlossene Therapien in den Medikationsplan gehören, ist nicht entschieden und wurde nicht geändert.|Den Plan auf aktuelle Medikation beschränken und das im Umfang ausdrücklich sagen.
+14|T|In den Ausgabeprofilen richtiggestellt, welche Elemente ignoriert und gemeldet werden: jene ohne Must-Support-Kennzeichnung. Die festgelegte Stufe information bleibt.|Für dosisrelevante Elemente (z.B. modifierExtension, asNeeded, maxDose) statt des Hinweises eine Ablehnung vorsehen und diese Elemente taxativ auflisten.
+19|T|Widerspruch bei der Medication in der Durchgeführten Abgabe behoben: Die Einschränkung auf contained wurde entfernt, weil der Request laut IG eine Conditional Reference verwendet. Eigene Profile für Ein- und Ausgabe wurden nicht angelegt, weil das nicht entschieden ist.|Eigene Eingabeprofile nur dort anlegen, wo sich die Kardinalität wirklich unterscheidet (medication, id, renderedDosageInstruction, meta).
+20|T|Tippfehler im zitierten Absatz korrigiert. Die Frage, ob versionierte Referenzen abgelehnt werden, ist offen und unverändert.|Akzeptieren, wenn die Referenz auf die aktuelle Version zeigt, sonst ablehnen. Das erspart Clients das Umschreiben unveränderter Einträge aus dem Plan-Read.
+29|Bezeichnung auf der Startseite wie vorgeschlagen ersetzt.|
+31|Die Referenz in der Response bleibt. Im Text steht jetzt, dass die Ressourcen im Bundle des Plan-Read enthalten sind. Zusätzlich falsche OID im Request-Beispiel korrigiert.|
+32|Beschluss umgesetzt: Legende im Diagramm heißt „Betrifft:“, die Tabellenspalte „Betrifft“. Diagramm neu erzeugt.|
+33|Beschluss umgesetzt: „Patientenkontext“ auf der Seite Transaktionen und gleichlautend in Umfang und Inhalt.|
+36|Beschluss umgesetzt: Neun Operationen haben auf ihrer Seite je ein Beispiel für Request und Response und einen Link auf die Patient Journey. Jedes Beispiel liegt in einer eigenen .md-Datei. Die Patient Journey bindet diese Dateien für die Beispiele aus Journey-01 ebenfalls ein. Fehlende Beispiele wurden ergänzt für $dispense-write, $dispense-discard, $prescription-discard, $reference-plan und $groupidentifier-search. $history-search, $history-delete und $planentry-delete sind noch nicht spezifiziert und haben daher kein Beispiel.|Die drei neuen Beispiele zu Storno und nachträglicher Referenz in die Patient Journey aufnehmen, sobald das Team dafür Schritte festlegt.
+37|Hinweis ergänzt, warum die Schritte im Beispiel stehen und welche davon hier nichts Neues liefern. Die Schritte bleiben, weil sie den vollständigen Abruf zeigen.|
+38|T|Falsche und doppelte Titel in Artefakten korrigiert und die Übersicht in Umfang und Inhalt an die tatsächlichen Gruppen angepasst. Die Sprachwahl ist offen und unverändert.|Titel und Beschreibungen durchgehend deutsch, technische Namen (id, name, url) durchgehend englisch oder in der FHIR-Schreibweise.
+39|T|Fehler in den vorhandenen Beispielen korrigiert (OIDs, Datumswerte, Dosierungstexte, Arzneimittelname) und die Diagramme von Journey-01 bis 07 angeglichen. Request- und Response-Tabs für Journey-02 bis 07 und die Schritte nach Journey-07 fehlen weiterhin.|Als Nächstes die Bundles zu Journey-04 (drei Abrufe) ergänzen, sie lassen sich aus vorhandenen Ressourcen zusammenstellen.
+40|Klammer bei den Geplanten Abgaben gestrichen, bei den Durchgeführten Abgaben „(mit und ohne Bezug zu einem Planeintrag)“ ergänzt.|
+41|Vorgeschlagenen Text mit korrigierter Grammatik übernommen.|
+44|Satz im Hintergrundkapitel eingeschränkt und auf die Regel in den Designentscheidungen verwiesen. Stammdaten werden nicht versioniert.|
+47|Überschrift auf „Übersicht der relevanten Ressourcen“ geändert und weitere Tippfehler auf den genannten Seiten korrigiert.|
+49|Kleinschreibung umgesetzt.|
+50|Diagramm UC_eMed_02_02 korrigiert: Der Aktivitätsbalken läuft jetzt durch den Plan-Write-Block. Alle Sequenzdiagramme verwenden außerdem denselben Stil, Antworten sind einheitlich strichliert.|
+52|Kommentare im Beispiel ergänzt, „reaktiverten“ korrigiert und klargestellt, dass die Begründung beim Pausieren verpflichtend ist.|
+53|Doppelten Satz gestrichen und „Groupldentifier“ (kleines L) korrigiert.|
+55|Sub_UC_eMed_01 und $plan-read an Sub_UC_eMed_02_09 angeglichen: Der GDA muss einen abgelaufenen Planeintrag beim nächsten Plan-Write beenden (stopped, abgl), wenn er ihn nicht weiterverordnet.|
+56|Beide Überschriften heißen jetzt „Suchparameter“ und stehen auf derselben Ebene.|
+58|Beschreibung im ValueSet und im CodeSystem korrigiert.|
+60|„ersetzt“ durch „ergänzt“ ersetzt und auf das Kapitel „Informationen über GDA und Patienten“ verwiesen. Im Beispiel Journey-07-03 steht jetzt die richtige Ärztin.|
+61|T|Regel für meta.versionId und meta.lastUpdated vereinheitlicht: Mitgesendete Werte werden ignoriert. Der Umgang mit Resource.text ist offen und unverändert.|Mitgesendetes Resource.text ignorieren und ersetzen. Dann können Clients gelesene Ressourcen ohne Umbau zurückschreiben.
+62|Satz klargestellt: Er meint Versionen aus einer historischen Suche. $plan-read liefert immer die aktuelle Version.|
+64|Am Beginn des Abschnitts wird jetzt erklärt: Aufgerufen wird eine Operation (POST), PUT oder POST steht je Eintrag in Bundle.entry.request. Ablehnungssatz angepasst.|
+65|Satz klargestellt: Änderung über $plan-write, der List-Eintrag im Bundle hat request.method = PUT.|
+66|Absatz klargestellt: Gemeint ist die Response der schreibenden Operation, eine Parameters-Ressource mit dem Transaction-Response Bundle.|
+67|„im HTTP-Response-Header“ ergänzt.|
+68|T|Zwei falsche Elementpfade korrigiert. Der ETag bleibt wie festgelegt im HTTP-Header.|Beim HTTP-Header bleiben. Er wirkt auf den ganzen Aufruf und entspricht der Festlegung, dass der Plan als Ganzes geschützt wird.
+69|Einleitungssatz zur Tabelle ergänzt und die Tabelle von zehn auf sechs Spalten verkleinert. Der gleichbleibende Hinweis zum Planeintrag steht jetzt einmal darüber.|
+70|Text klargestellt und die Zeile „_history“ aus der Abbildung entfernt. Historische Versionen werden mit $history-search abgefragt.|
+72|Vorgeschlagenen Wortlaut übernommen (mit MÜSSEN).|
+73|Elementname doseQuantity im Spaltenkopf aller drei Tabellen ergänzt.|
+75|Voller Elementpfad bei der ersten Nennung ergänzt.|
+76|Bezeichnung in der Grafik boundsRange.png auf effectiveDosePeriod korrigiert, ebenso die Schreibweise in den Überschriften.|Die drei Grafiken zu den Zeitangaben als SVG mit Quelldatei ablegen. Für die PNG gibt es im Repo keine Quelle, daher wurde das Bild direkt bearbeitet.
+77|Nur Tippfehler korrigiert. Antwort: Dosage.text beschreibt eine einzelne Anweisung, renderedDosageInstruction die gesamte Dosierung. Bei nur einer Anweisung ist der Inhalt gleich.|
+78|Begriff Conditional Reference beim ersten Vorkommen auf den FHIR-Standard verlinkt. Antwort: Gemeint ist eine Referenz mit Suchausdruck, die der Server auflöst.|
+80|Präzisiert, dass der Einnahmezeitraum des Planeintrags gemeint ist (extension:effectiveDosePeriod).|
+83|Wie vorgeschlagen geändert und die gleichartigen Stellen in Sub_UC_eMed_03 angeglichen. Außerdem Nummerierung der Ablaufschritte korrigiert.|
+85|Ablauf in Sub_UC_eMed_04_03 um den Schritt ergänzt, wie der GDA die id der Geplanten Abgabe ermittelt.|
+86|Wie vorgeschlagen präzisiert.|
+87|Wie vorgeschlagen geändert.|
+93|Beispiel für Bedarfsmedikation im Tageszeitenschema ergänzt (AtEmedExampleDosageStandardBedarf).|
+95|v.1 und v.2 unter der Grafik erklärt: Beispiele für gespeicherte Ressourcenversionen. In der Grafik außerdem die Kardinalität von performer auf 1..* korrigiert.|Die Versionsangaben aus der Grafik entfernen. Sie werden für das Verständnis der Ressourcen nicht gebraucht.
+96|T|Tippfehler im Einleitungssatz korrigiert. Die Bedeutung der Farben ist nirgends dokumentiert, daher wurde keine Legende ergänzt.|Vermutlich kennzeichnet Grau die übergreifenden Use Cases UC_eMed_00.x. Wenn das stimmt, genügt ein Satz unter der Grafik.
+99|Im Text steht jetzt ausdrücklich, dass derzeit nur standard und freitext zulässig sind und alle anderen Schemata als Freitext übermittelt werden.|
+100|T|Widersprüchlichen Dosierungstext im Abgabe-Beispiel und Tippfehler in den Notes korrigiert. Der Textalgorithmus ist noch nicht festgelegt.|Den Algorithmus zusammen mit Testfällen veröffentlichen (Eingabe als JSON, erwarteter Text), damit alle Systeme dasselbe Ergebnis prüfen können.
+101|T|Ergänzt, was bei $plan-write gilt: Bleibt die Antwort aus, zeigt ein neues Plan-Read den Stand. Eine Wiederholung mit altem ETag wird abgelehnt. Dazu das Diagramm zum Konfliktfall eingebunden. HTTP-Status und Fehlercode sind offen.|412 Precondition Failed bei veraltetem ETag und 428 Precondition Required bei fehlendem If-Match verwenden.
+102|Ablauf in Sub_UC_eMed_04_01 verknüpft: Planeintrag mit $plan-write ändern, danach verweist die Geplante Abgabe über basedOn darauf. Mit Link auf Sub_UC_eMed_02_03 und Journey-07.|
+105|Status der drei ValueSets auf active gesetzt.|
+109|T|Abgebrochene Beschreibung des OperationOutcome-Profils vervollständigt. Der Fehlerkatalog ist noch nicht festgelegt.|Vorschlag zum Fehlerkatalog siehe #233.
+110|T|Die in den Use Cases festgelegten Regeln stehen jetzt auf den Seiten der Operationen. Offene Punkte bleiben als „wird noch erarbeitet“ gekennzeichnet. Für $history-search, $history-delete und $planentry-delete gibt es noch keine OperationDefinition.|
+113|T|Unvollständigen Kurztext zum Freitext bei „other“ korrigiert. Die Codeliste wurde nicht geändert.|Den Anzeigetext von sintol um „Unverträglichkeit“ ergänzen, statt einen neuen Code einzuführen.
+118|T|Beschreibung der Invariante präzisiert, Regel unverändert.|subject.identifier mit system und value verpflichtend machen. Dann kann die Invariante jeden Planeintrag prüfen.
+120|Invarianten in sechs Parameters-Profilen an ihre Beschreibung angeglichen: Ergebnis und Fehler (error/fatal) gemeinsam sind ungültig.|
+122|Kurztext von timing und Seite Dosierungen klargestellt: Der Client befüllt entweder timing oder text. Bei strukturierter Dosierung erzeugt die Fachanwendung den Text.|Mitgesendeten Text bei strukturierter Dosierung ignorieren und als information melden, wie bei Elementen ohne Must Support.
+123|T|Binding von performer.function korrigiert, damit es für beide Slices gilt. Die Kardinalität von dispenseGDA bleibt unverändert.|dispenseGDA auf 1..1 setzen. Jede gespeicherte Abgabe hat laut Use Case einen verantwortlichen GDA.
+124|T|Beschreibung von quantity verweist jetzt auf die bestehende Regel zur Menge 0.|Ein Beispiel für die Leerabgabe ergänzen, sobald die Bedeutung von whenHandedOver geklärt ist (#179).
+125|T|Kurztext ergänzt: Die Menge ist die Anzahl der Packungen. Einheit, Codesystem und verpflichtende Unterfelder sind offen.|value, unit, system und code verpflichtend machen und einen gemeinsamen Code für „Packung“ in Geplanter und Durchgeführter Abgabe verwenden.
+126|T|Einschränkung auf contained im Profil der Durchgeführten Abgabe entfernt und das Request-Beispiel in Journey-02-01 auf eine Conditional Reference umgestellt. Wie die Form je Zugriff geprüft wird, ist offen.|Die Form mit einer Invariante im Transaction Bundle und im Response Bundle prüfen, statt eigene Profile anzulegen.
+127|T|Die drei festgelegten Eingabefälle von $reference-plan stehen jetzt in der OperationDefinition. Offen sind: kein Parameter und remove-reference = false.|Genau einen der beiden Parameter verlangen und remove-reference nur mit true zulassen, sonst ablehnen.
+128|In der Beschreibung von $plan-read auf die Lösungsarchitektur verwiesen, wie schon auf der Seite Transaktionen.|
+129|Auf den Seiten von $plan-write und Transaction Bundle steht jetzt, dass der ETag im Header If-Match verpflichtend ist. Der Fall „ETag fehlt“ ist im Use Case ergänzt, der Konfliktfall als Diagramm.|
+131|T|Geltenden Stand klargestellt: Eine spätere Dosisänderung im Planeintrag ändert die Geplante Abgabe nicht. basedOn führt immer zur aktuellen Version.|Zusätzlich zur unversionierten Referenz die Version des Planeintrags beim Erstellen festhalten. Vorschlag siehe #11.
+133|In der Einleitung des Profils klargestellt: Die Durchgeführte Abgabe dokumentiert die Abgabe, nicht die Einnahme.|
+135|In der Beschreibung der Extension steht jetzt, was der Boolean nicht aussagt, mit Verweis auf UC_eMed_06 und die Lösungsarchitektur.|
+136|T|Beispiel für Bedarfsmedikation als Freitext mit Auslöser ergänzt und im Text klargestellt, was strukturiert möglich ist.|Den Bedarfsgrund später über asNeededCodeableConcept abbilden, sobald ein ValueSet feststeht.
+137|Verweise in den Notes auf nicht vorhandene Schemata durch die Freitext-Regel ersetzt.|
+138|Beispiel mit zwei aufeinanderfolgenden Dosierungsphasen ergänzt (AtEmedExampleDosageStandardSequenzen) und einen missverständlichen Halbsatz korrigiert.|
+139|T|Einheitensystem in den Notes auf http://unitsofmeasure.org vereinheitlicht. Eine Berechnungsbasis (z.B. mg/kg) ist nicht vorgesehen.|Die berechnete Dosis strukturiert und die Berechnungsbasis vorerst in patientInstruction oder note dokumentieren.
+141|T|Tippfehler auf der Seite und im Profil der List korrigiert. Die Bedeutung leerer Antworten ist offen (#173).|Siehe Vorschlag bei #173.
+142|Im Umfang klargestellt, dass aus den Rollenangaben keine Berechtigung folgt.|
+146|T|Workflowmanagement stellt jetzt an einer Stelle dar, was Pausieren, Beenden und Stornieren im Plan und in der Historie bewirken, und dass Geplante Abgaben dadurch nicht geändert werden. Der Teil zum Entfernen durch ELGA-Teilnehmer gehört zum Löschkonzept und ist nicht enthalten.|
+147|T|Operationsname und recorded im Beispiel korrigiert, sichtbare TODO-Texte in Beispielen ersetzt und Begründung im Profil der Durchgeführten Abgabe richtiggestellt. Die Begründungen zu site.text, route.text und method.text fehlen, weil sie nirgends dokumentiert sind.|Mögliche Begründung: „Angabe erfolgt codiert, ein zusätzlicher Freitext könnte dem Code widersprechen.“ Das müsste das Team bestätigen.
+154|T|Falsche Kapitelnummer im Diagramm zur Prüfung des Planzustands korrigiert. nilknown und Opt-out sind unverändert.|Siehe Vorschlag bei #173.
+167|T|Status bei Leerabgaben auf der Seite Workflowmanagement und in der Abbildung der Abgabearten angeglichen: Die Geplante Abgabe bleibt active, solange weitere Einlösungen möglich sind. Danach wird sie cancelled, wenn alle Einlösungen Leerabgaben waren, sonst completed. Die übrigen Punkte (4, 6, 7) sind nicht festgelegt.|Ein Beispiel für eine Leerabgabe mit anschließendem Storno ergänzen.
+171|T|Klargestellt, was beim Erstellen der Geplanten Abgabe verglichen wird, und das Beispiel Journey-07-03 korrigiert (Request mit Conditional Reference). Der feldweise Vergleich ist offen.|dosageInstruction ohne text, renderedDosageInstruction und Narrative vergleichen, magistrale Zubereitungen über ihre codierten Bestandteile.
+177|T|Im Kurztext von groupIdentifier steht jetzt, dass er beim Schreiben fehlen darf und dann von der Fachanwendung ergänzt wird. Die übrigen Punkte sind nicht festgelegt.|Auch abgelehnte Abfragen mit GroupIdentifier protokollieren und die Zahl der Fehlversuche begrenzen.
+178|Beispiel auf RFC geändert und den type der Aushändigung im Abschnitt Besorgerprozess ergänzt. Zusätzlich falschen Dosierungstext in Journey-02 korrigiert.|
+179|T|Beschreibung von extension:recorded korrigiert. Die Bedeutung von whenHandedOver bei Menge 0 ist offen.|whenHandedOver nur bei Menge größer 0 verlangen. Bei Bestellung und Leerabgabe genügt recorded.
+180|T|Alle Stellen auf die genaueste vorhandene Beschreibung (Sub_UC_eMed_02_09, 1.B) angeglichen, auch Journey-07 und das Beispiel: stopped, abgl, aktuelles Datum und bestätigender GDA.|Die Fachanwendung liefert abgelaufene Einträge bereits mit stopped und abgl aus. Der GDA müsste sie dann nur noch bestätigen.
+181|T|Kurztext und Beispiel korrigiert. Wer authoredOn und recorded setzt, ist offen.|Fachliche Zeitpunkte setzt der Client, Speicherzeitpunkte ausschließlich die Fachanwendung. Eine Tabelle aller Datumselemente je Ressource würde das klären.
+183|T|Use Case an das Bundle-Profil angeglichen: Patient und GDA werden mitgeliefert. Auch im Diagramm ergänzt. Umfang der Daten und Zugriffsdauer sind nicht festgelegt.|Beim Zugriff ohne Kontakt nur Name und Geburtsdatum des Patienten liefern.
+185|T|Aussage zur Verlängerung der Gültigkeit korrigiert. Die Bindung an eine Apotheke wurde nicht weiter beschrieben.|Im IG nur auf die Regeln des e-Rezepts verweisen, statt sie nachzubilden.
+187|T|Eindeutige Fehler in den Beispielen behoben: Das Krankenhaus hat den richtigen Organisationstyp (300 Allgemeine Krankenanstalt), falsche OIDs korrigiert. Die Punkte 1 bis 3 sind im TC FHIR zu klären.|
+190|T|Klargestellt, dass ein Planeintrag kein Rezept voraussetzt. Die Punkte 1 und 2 sind offen (#8).|
+191|T|Vertauschte Fußnoten korrigiert und klargestellt: Zu einer abgelaufenen Geplanten Abgabe kann keine Abgabe gespeichert werden, nur ohne Verordnungsbezug. Ob EM verwendet wird, ist offen.|In diesem Fall einen Hinweis (information) zurückgeben, damit die Apotheke den fehlenden Bezug bemerkt.
+193|T|Korrigiert: Die Pause wird in MedicationRequest.status dokumentiert, nicht im List.entry.flag. Geplante Pausen sind weiterhin ein offener Punkt.|Geplante Pausen über mehrere Dosierungen mit sequence und Zeitraum abbilden. Dafür ist keine neue Extension nötig.
+194|T|Einleitungssatz angepasst: Die Begründung beim Pausieren ist verpflichtend. Weitere Codes und die Sichtbarkeit beendeter Einträge sind offen.|Beendete Einträge nicht im Plan zeigen, sondern Clients auf Plan-History-Search verweisen.
+198|T|Widerspruch zum Abruf früherer Versionen behoben. Die fehlenden OperationDefinitions wurden nicht angelegt, weil die Parameter nicht festgelegt sind.|$history-search zuerst spezifizieren. Sie ist vom Löschkonzept unabhängig und wird von allen GDA benötigt.
+199|T|Tippfehler im Kategoriecode korrigiert. Die unterstützten Suchkriterien sind noch nicht festgelegt.|Aus den Listen in Sub_UC_eMed_01 und 03 ein CapabilityStatement mit den verpflichtenden Suchparametern ableiten.
+201|T|Invariante FirstDosageSequenceNumberExists auch in der Durchgeführten Abgabe ergänzt. allDosagesSameCategory wurde nicht übernommen, weil die Regel nicht bestätigt ist.|allDosagesSameCategory ebenfalls übernehmen, damit in allen drei Profilen dieselben Regeln gelten.
+202|Kardinalität der DosageCategory auf 1..1 gesetzt und falsche Extension-URL in den Notes korrigiert.|
+206|T|OP-Datum auf 17.3.2026, Arzneimittelname überall „Metagelan“, Datumswerte in Text und Diagrammen angeglichen. Die vier Schritte nach Journey-07 (7.3., 9.3., 12.3., 20.3.) liegen weiterhin vor dem 22.3. und wurden nicht geändert.|Die vier Schritte um rund vier Wochen verschieben, z.B. 7.4., 9.4., 12.4. und 20.4.2026.
+207|Operationsname, „Planteintrag“ und gleichartige Tippfehler in den Use Cases korrigiert.|
+216|Kurztext von sequence an die geltende Kardinalität 1..1 angepasst.|Festhalten, dass die Nummerierung immer bei 1 beginnt.
+219|T|Klargestellt: Der Grund beim Stornieren darf angegeben werden, muss aber nicht.|Den Grund beim Stornieren verpflichtend machen, mit „ka“ (keine Aussage) als Ausweg. Das entspricht der Regel beim Beenden.
+220|Klargestellt: Die Antwort ist immer eine Parameters-Ressource. Nur Operationen mit Transaction Bundle liefern darin ein Bundle.|
+221|Ergänzt: ein ETag für den gesamten Plan, keiner je Planeintrag. Beispiele mit geänderten Planeinträgen verlinkt.|
+223|T|Im Patient-Profil klargestellt, dass das bPK des Bereichs Gesundheit gemeint ist. Ob „GH:“ zum Wert gehört, ist nicht festgelegt.|Die Schreibweise mit Präfix als Regel aufnehmen und mit einer Invariante prüfen. Alle Beispiele verwenden sie bereits.
+224|Kurztext ergänzt: numberOfRepeatsAllowed zählt zusätzlich zur ersten Abgabe (Kassenrezept 0, Privatrezept mit 6 Einlösungen 5). Prüfregel in Sub_UC_eMed_05_01_02 und Fußnoten korrigiert.|
+227|Der schreibende GDA ist im Satz jetzt als bestätigende Stelle genannt.|Ergänzen, dass die Fachanwendung keine Wechselwirkungen prüft, sobald das Team das bestätigt.
+231|List.date setzt die Fachanwendung: sieben Stellen in Sub_UC_eMed_02 und der Kurztext im Profil angepasst.|Ein mitgesendetes List.date ignorieren, nicht ablehnen.
+233|T|Widerspruch behoben, welche Elemente ignoriert werden. Der Fehlerkatalog ist nicht festgelegt.|Die Liste aus dem Kommentar als Startpunkt nehmen, je Code HTTP-Status, issue.code und severity festlegen und als CodeSystem veröffentlichen.
+236|Link auf das ValueSet Planeintrag Status und Tippfehler korrigiert.|
+237|Status bei „Letzte Teilabgabe“ korrigiert: active, solange weitere Einlösungen möglich sind, danach completed.|
+239|In beiden Invarianten m durch mo ersetzt, dayOfMonthRequireMonthlyPeriod im Profil angewendet und das Beispiel an drei Stellen korrigiert.|Ein Beispiel mit monatlicher Dosierung ergänzen, damit der Build solche Fehler findet.
+240|Kurztext korrigiert: „Maximale Menge pro Einnahme bzw. Verabreichung“.|
+241|T|medication.md an die Designentscheidung angeglichen: Die Fachanwendung löst die Referenz auf, speichert die Medication als contained und liefert sie so aus. Das Verhalten bei unbekannter PZN ist offen.|Unbekannte PZN ablehnen, gelöschte PZN mit Hinweis akzeptieren und den Listenstand in code.coding.version festhalten.
+244|T|Klargestellt: Haben nur einige Geplante Abgaben einen GroupIdentifier, wird das ganze Bundle abgelehnt. Mehrere Rezepte je Bundle und das Limit sind offen.|Ein Bundle entspricht genau einem Rezept.
+247|T|Klargestellt: active heißt nicht zwingend „heute einzunehmen“. Dafür ist zusätzlich der Einnahmezeitraum auszuwerten.|
+248|Tippfehler auf der Seite und in den Diagrammen korrigiert.|
+249|T|Drei Fehler im Diagramm zu Journey-07 korrigiert. Wie der Plan bei einem Austausch nachgezogen wird, ist offen.|Siehe Vorschlag bei #196.
+252|Hinweisbox zum Unterschied zwischen Stornieren und Löschen ergänzt und die Aussage korrigiert, beim Stornieren werde nur der Status geändert.|
+107|Gemeinsam mit #239 umgesetzt: m durch mo ersetzt.|
+112|Gemeinsam mit #202 umgesetzt: 1..1 ist richtig, die Kardinalität ist jetzt im Profil so festgelegt.|
+116|Gemeinsam mit #239 umgesetzt: Der Prüffall aus dem Kommentar erfüllt jetzt die korrigierten Invarianten. Ob mo im ValueSet auf termgit enthalten ist, wurde nicht geprüft.|
+238|Gemeinsam mit #122 umgesetzt.|

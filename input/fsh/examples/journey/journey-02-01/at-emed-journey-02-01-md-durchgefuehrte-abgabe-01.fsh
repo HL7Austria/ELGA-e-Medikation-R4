@@ -7,7 +7,7 @@ Usage: #example
 
 * contained[+] = at-emed-journey-medication-ramipril
 
-* extension[renderedDosageInstruction].valueMarkdown = "1-0-0-1 | Täglich: 1-0-0-0" 
+* extension[renderedDosageInstruction].valueMarkdown = "1-0-0-0 | Täglich: 1-0-0-0" 
 * extension[recorded].valueDateTime = "2026-02-28T11:00:00+00:00" 
 * extension[groupIdentifier].valueIdentifier.value = "WYE82A2G8EEW"
 
@@ -26,7 +26,7 @@ Usage: #example
 * authorizingPrescription[geplanteAbgabe] = Reference(At-Emed-Journey-01-03-Mr-Geplante-Abgabe-01) "GeplanteAbgabe 1"
 * authorizingPrescription[planeintrag] = Reference(At-Emed-Journey-Planeintrag-01-Ramipril-v1) "Planeintrag 1"
 
-* type = #FFC
+* type = $cs-medication-dispense-type#FFC
 * quantity = 1 '1'
 * whenHandedOver = "2026-02-28T11:00:00+00:00"
 

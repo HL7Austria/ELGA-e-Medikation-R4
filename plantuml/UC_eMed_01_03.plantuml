@@ -1,65 +1,14 @@
 @startuml UC_eMed_01_03
 title History-Search
 
-'skinparam actorStyle awesome
-
-skinparam borderColor #000000
-skinparam backgroundColor #f5f5f5
-skinparam shadowing false
-skinparam roundCorner 10
-skinparam defaultFontName "Arial"
-skinparam defaultFontSize 14
-skinparam defaultFontColor #000000
-skinparam HyperlinkColor #0000EE
-skinparam HyperlinkUnderline false
-skinparam BoxPadding 20
-skinparam BoxBorderColor #555555
-
-skinparam note {
-  BackgroundColor #e0e5f0-#d1d9e6
-  BorderColor #8b95a5
-  BorderThickness 1
-  RoundCorner 0
-  Padding 6
-  FontColor #111827
-  Shadowing false
-}
-
-skinparam sequence {
-  ParticipantBorderColor #555555
-  ParticipantBackgroundColor #ffffff
-  ParticipantFontColor #000000
-  ParticipantFontSize 14
-  ParticipantPadding 20
-  ArrowColor #111827
-  ArrowThickness 1
-  ArrowFontColor #000000
-  ArrowFontSize 13
-  GroupBorderColor #111827
-  GroupBackgroundColor #eef2ff
-  GroupBorderThickness 2
-}
-
-!define COLOR_GDA_1    #15608280
-!define COLOR_GDA_2    #96607D80
-!define COLOR_PATIENT  #196B2480
-!define COLOR_APO      #0F9ED590
-!define COLOR_EMED_FA  #e97232bd
-!define COLOR_E_REZEPT #cd3732a9
-
-!define COLOR_OK       #0F9ED525
-!define COLOR_OK_2     #34738d4e
-!define COLOR_ERROR    #E9713235
-
+!include _style.iuml
 
 actor GDA_1 as "GDA 1" COLOR_GDA_1
 participant eMed_FA as "e-Med FA" COLOR_EMED_FA
 
-
 autonumber
 
 activate GDA_1 COLOR_GDA_1
-
 
 alt Plan-History-Search
 GDA_1 -> eMed_FA: ""POST [base]/List/$history-search""\n""(inklusive aller referenzierten Ressourcen)""
@@ -72,21 +21,20 @@ end
 
 note over GDA_1
 $history-search mit 
-usecase-abhängigen 
+Use-Case-abhängigen 
 Inputparametern
 end note
 
-eMed_FA -> eMed_FA: Ermittlung der\nRessorcen-Versionen\nggf. Auflösen\nder Referenzen der historischen\nMedikationspläne
+eMed_FA -> eMed_FA: Ermittlung der\nRessourcen-Versionen,\nggf. Auflösen der Referenzen\nder historischen Medikationspläne
 
-group COLOR_OK alt: Historische nRessorcen-Version(en) gefunden?
-  eMed_FA -> GDA_1: Bundle (""type=searchset"") 
+group COLOR_OK alt: Historische Ressourcen-Version(en) gefunden? [ja]
+  eMed_FA --> GDA_1: Bundle (""type=searchset"") 
 else COLOR_OK_2 nein
-  eMed_FA -> GDA_1: Bundle (""type=searchset"") ohne Einträge
+  eMed_FA --> GDA_1: Bundle (""type=searchset"") ohne Einträge
 else COLOR_ERROR Fehler
-  eMed_FA -> GDA_1: OperationOutcome
+  eMed_FA --> GDA_1: OperationOutcome
   deactivate GDA_1
   deactivate eMed_FA
 end
-
 
 @enduml

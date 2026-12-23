@@ -70,7 +70,7 @@ Description: "Profil für einen Medikationsplan."
 * encounter ^short = "Fachliche Begründung: Es wird derzeit kein Behandlungskontext dokumentiert."
 
 * date 0..1 MS
-* date ^short = "Letzte Aktualisierung des Medikationsplans."
+* date ^short = "Letzte Aktualisierung des Medikationsplans. Wird bei jedem Plan-Write von der Fachanwendung gesetzt."
 
 * source 1..1 MS
 //ASW 22.09.2026 Patient nicht mehr möglich -> durch patientmodified abgebildet
@@ -136,7 +136,7 @@ Description: "Profil für einen Medikationsplan."
 
 * emptyReason 0..1 MS
 * emptyReason from ElgaListEmptyReasonVS (required)
-* emptyReason ^short = "Begründung, welshalb der Medikationsplan leer ist. Mögliche Ausprägungen: [notstarted |  nilknown ] Bedeutung: notstarted: Intitalzustand - noch nie befüllt; nilknown: Der Plan wurde vom GDA explizit als leer dokumentiert oder alle Einträge wurden abgesetzt, storniert oder gelöscht."
+* emptyReason ^short = "Begründung, weshalb der Medikationsplan leer ist. Mögliche Ausprägungen: [notstarted | nilknown] Bedeutung: notstarted: Initialzustand - noch nie befüllt; nilknown: Der Plan wurde vom GDA explizit als leer dokumentiert oder alle Einträge wurden abgesetzt, storniert oder gelöscht."
 * emptyReason.coding MS
 * emptyReason.coding 1..1
 * emptyReason.coding.code MS
@@ -151,6 +151,6 @@ Description: "Profil für einen Medikationsplan."
 
 
 Invariant: at-emed-list-same-patient
-Description: "Alle in der Liste referenzierten Patienten müssen gleich sein"
+Description: "Alle in der Liste referenzierten Planeinträge müssen denselben Patienten betreffen wie die Liste. Verglichen wird die logische Referenz (subject.identifier, bPK-GH). Geprüft werden nur auflösbare Planeinträge."
 * severity = #error
 * expression = "entry.item.resolve().ofType(MedicationRequest).all(subject.identifier.system = %context.subject.identifier.system and subject.identifier.value = %context.subject.identifier.value)"

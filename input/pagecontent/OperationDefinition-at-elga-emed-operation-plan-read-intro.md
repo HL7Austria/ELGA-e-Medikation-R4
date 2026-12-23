@@ -1,4 +1,6 @@
 ### Operation spezifische Business Logik
+$plan-read benötigt keinen Eingabeparameter zur Identifikation des Patienten. Die Umsetzung des Patientenkontexts wird in der [Lösungsarchitektur](https://dev.elga.gv.at/apis/emed/latest/emed-fhir-anbindung/) beschrieben.
+
 Die e-Medikation-Fachanwendung erzeugt aus der aktuellen Version
 der List-Ressource sowie sämtlichen von ihr referenzierten Ressourcen
 ein temporäres Medikationsplan-Bundle zur Auslieferung.
@@ -18,7 +20,8 @@ Vor der Auslieferung prüft die Fachanwendung den Zustand des Medikationsplans:
    - Planeinträge mit abgelaufenem Behandlungszeitraum werden mit
      List.entry.flag = removed gekennzeichnet und weiterhin ausgeliefert,
      damit der GDA die Medikation weiterverordnen kann. Anderenfalls
-     wird der Planeintrag mit dem nächsten Schreibvorgang entfernt.
+     muss der GDA den Planeintrag beim nächsten Plan-Write als abgelaufen
+     beenden (siehe Sub_UC_eMed_02_09).
    - Sind nach der Transformation keine Planeinträge mehr vorhanden,
      wird List.emptyReason = nilknown gesetzt.
 

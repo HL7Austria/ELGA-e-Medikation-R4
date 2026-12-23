@@ -2,7 +2,7 @@ Instance: At-Emed-Journey-List-Medikationsplan-v5-tx
 // war At-Emed-Journey-07-02-List-Medikationsplan
 InstanceOf: AtElgaEmedListMedikationsplan   
 Title: "Beispiel Journey 07-02: Medikationsplan"
-Description: "Beispiel eines Medikationsplans mit 1 geänderten, 1 unveränderten und 1 neuen Planeintrag."
+Description: "Beispiel eines Medikationsplans mit 1 unveränderten, 1 entfernten (abgelaufenen) und 1 geänderten Planeintrag."
 Usage: #inline
 * id = $idPlan
 // versionid wird in der transaktion assigned

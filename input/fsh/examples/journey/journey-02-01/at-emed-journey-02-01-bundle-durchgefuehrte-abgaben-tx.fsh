@@ -7,7 +7,7 @@ Usage: #example
 * type = #transaction
 * timestamp = "2026-02-28T11:00:00+00:00" 
 // Durchgefuehrte Abgaben
-* entry[+].resource = At-Emed-Journey-02-01-Md-Durchgefuehrte-Abgabe-01
+* entry[+].resource = At-Emed-Journey-02-01-Md-Durchgefuehrte-Abgabe-01-vPOST
 * entry[=].fullUrl = "urn:uuid:e4aa346f-5b06-4a0b-8d36-9c12a7650a2b"
 * entry[=].request.method = #POST 
 * entry[=].request.url = "MedicationDispense"

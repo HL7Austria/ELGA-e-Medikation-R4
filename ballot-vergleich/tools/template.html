@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vorher-Nachher-Vergleich – ELGA e-Medikation R4 (intern)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100vh;display:grid;grid-template:auto minmax(0,1fr)/250px var(--w,390px) 6px minmax(0,1fr);font:14px/1.5 "Segoe UI",system-ui,sans-serif;color:#1d2530;background:#fff}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid #cfd6df;background:#f4f6f9}
+header b{margin-right:6px}select,input{font:inherit;padding:3px 6px;border:1px solid #9aa6b5;border-radius:4px;background:#fff;max-width:230px}
+.leg{margin-left:auto;display:flex;gap:10px;font-size:12px}.leg i{font-style:normal;padding:1px 6px;border-radius:3px}.v{background:#ffc9c2}.n{background:#b7ebc3}.leg .kn{background:#6b5200;color:#fff;font-weight:bold}.leg .ko{background:#e3e6ea;color:#46515f;border:1px dashed #7b8797;font-weight:bold}
+.seg{display:flex}.seg button{font:inherit;border:1px solid #9aa6b5;background:#fff;padding:3px 10px;cursor:pointer}.seg button:first-child{border-radius:4px 0 0 4px}.seg button:last-child{border-radius:0 4px 4px 0;border-left:0}.seg button[aria-pressed=true]{background:#0b57d0;color:#fff}
+#list{overflow:auto;border-right:1px solid #cfd6df;background:#fafbfc}#list h4{margin:0;padding:8px 10px 3px;font-size:12px;color:#516072}
+#list button{display:block;width:100%;text-align:left;font:inherit;font-size:13px;border:0;background:none;padding:4px 10px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list button:hover{background:#e8eef6}#list button[aria-current=true]{background:#0b57d0;color:#fff}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:#c3cad3}.dot.geaendert{background:#2e9e4f}.dot.teilweise{background:#e0b400}
+#det{overflow:auto;padding:12px 16px 60px;overflow-wrap:anywhere}#sp{background:#cfd6df;cursor:col-resize}#right{display:flex;flex-direction:column;min-width:0;min-height:0}
+#bar{display:flex;gap:6px;padding:6px 10px;border-bottom:1px solid #cfd6df;background:#f4f6f9;font-size:12px;align-items:center}#bar select{font-size:12px;flex:1;min-width:0;max-width:none}#pos{white-space:nowrap}
+#fr{flex:1;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(0,1fr);min-height:0}#fr>div{padding:3px 10px;font-size:12px;font-weight:600;border-bottom:1px solid #cfd6df}#fr>div:nth-child(2),#fn{border-left:2px solid #cfd6df}
+iframe{border:0;width:100%;height:100%}h1{font-size:19px;margin:0 0 4px}h2{font-size:14px;margin:18px 0 6px;padding-top:10px;border-top:1px solid #dde3ea}h3{font-size:13px;margin:10px 0 2px;color:#516072}
+.t{white-space:pre-wrap;margin:0}.tag{display:inline-block;font-size:12px;border:1px solid #9aa6b5;border-radius:4px;padding:0 6px;margin:0 4px 4px 0}
+.chip{font:inherit;font-size:12px;border:1px solid #9aa6b5;background:#fff;border-radius:4px;padding:2px 8px;cursor:pointer}.chip:hover{background:#e8eef6}.chip:disabled{opacity:.45;cursor:default}
+.box{padding:8px 10px;border-radius:5px;margin:8px 0}.chg{background:#eef7f0;border:1px solid #9ccfab}.no{background:#f3f4f6;border:1px solid #c3cad3}.ki{background:#f6f0fc;border:1px solid #c9a9e6}.ki b{color:#6b21a8}
+.st{display:block;width:100%;text-align:left;font:inherit;font-size:12px;border:1px solid #dde3ea;border-radius:5px;background:#fff;margin:4px 0;padding:5px 8px;cursor:pointer}.st:hover{background:#f4f7fb}.st[aria-current=true]{border-color:#0b57d0;box-shadow:0 0 0 1px #0b57d0}.st span{padding:0 3px;border-radius:2px}.st small{color:#516072;display:block}
+.pr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;margin:0 0 10px;color:#516072}.pr select{font-size:12px;padding:1px 4px}.pr.ok select{border-color:#2e9e4f;background:#eef7f0}.pr.nok select{border-color:#b3261e;background:#fdecea}
+textarea{display:block;width:100%;font:inherit;font-size:13px;color:inherit;padding:6px 8px;border:1px solid #9aa6b5;border-radius:4px;background:#fff;resize:vertical;min-height:84px}.pr textarea{min-height:48px;font-size:12px;margin-top:2px;color:#1d2530}.pr .an{width:100%}textarea:disabled,select:disabled{background:#f3f4f6;color:#516072}
+#sv{font-size:12px;color:#516072}#sv.warn{color:#8a4b00;background:#fff4e5;border:1px solid #c77700;border-radius:4px;padding:1px 8px}.hin{font-size:12px;color:#8a4b00;margin:4px 0}
+:focus-visible{outline:2px solid #0b57d0;outline-offset:1px}
+</style></head><body>
+<header><b>Vorher-Nachher-Vergleich · e-Medikation R4 · intern</b>
+<span class="seg"><button type="button" id="mk">Kommentare</button><button type="button" id="ms">Seiten</button></span>
+<select id="fs" aria-label="Umsetzung"></select><select id="fg" aria-label="Themengruppe"></select><select id="fp" aria-label="IG-Seite"></select>
+<input id="q" type="search" placeholder="Suche oder #ID" aria-label="Suche"><span id="n"></span><span id="sv" role="status"></span>
+<span class="leg"><i class="kn">#Nr Kommentar zur Stelle</i><i class="ko">#Nr nicht umgesetzt</i><i class="v">entfernt oder geändert</i><i class="n">neu oder geändert</i></span></header>
+<nav id="list" aria-label="Auswahl"></nav><main id="det"></main><div id="sp"></div>
+<section id="right"><div id="bar"><button class="chip" id="zu" type="button">◀ Zurück</button><button class="chip" id="vo" type="button">Weiter ▶</button><span id="pos"></span><select id="stelle" aria-label="Stelle"></select></div>
+<div id="fr"><div>Vor dem Ballot</div><div>Nach der Überarbeitung</div><iframe id="fv" title="Vor dem Ballot"></iframe><iframe id="fn" title="Nach der Überarbeitung"></iframe></div></section>
+<script>
+const D=/*DATA*/null,$=i=>document.getElementById(i),K=Object.fromEntries(D.k.map(c=>[c.id,c])),U=D.u,P=Object.fromEntries(D.s.map(s=>[s.n,s]));
+const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ORIG=['Beschreibung','Vorgeschlagene Änderung','Begründung, Kommentar, Frage','Text Passage/Überschrift oder "Link zum markierten Text"','Element'],TAGS=['Bewertung','Teilnehmer anonym'];
+const grp={};D.g.forEach(g=>g.ids.forEach(i=>grp[i]=g.gruppe+' '+g.thema));
+const kn=n=>n.replace('.json.html',' (JSON)').replace('.html','').replace('StructureDefinition-at-elga-emed-','Profil ').replace('OperationDefinition-at-elga-emed-operation-','Operation $').replace('ValueSet-at-elga-emed-valueset-','ValueSet ');
+const art=n=>/^StructureDefinition/.test(n)?'Profile und Extensions':/^OperationDefinition/.test(n)?'Operationen':/^(ValueSet|CodeSystem)/.test(n)?'Terminologie':/^(Bundle|Medication|List|Parameters|Patient|Organization|Practitioner|Basic|OperationOutcome)/.test(n)?'Beispiele':'Textseiten';
+const kurz=c=>(c.felder.Beschreibung||c.felder['Vorgeschlagene Änderung']||c.felder['Begründung, Kommentar, Frage']||'').replace(/\s+/g,' ').slice(0,160);
+// Stellen je Kommentar; gleicher Text auf derselben Seite (z.B. mehrere Tabellen eines Profils) nur einmal
+const SK={};D.s.forEach(s=>{(s.c||[]).forEach(c=>(SK[c]??=[]).push({s:s.n,h:null}));const d={};s.h.forEach((h,i)=>h.c.forEach(c=>{const k=c+'|'+h.v+'|'+h.n;if(!d[k]){d[k]=1;(SK[c]??=[]).push({s:s.n,h:i})}}))});
+let mode='k',cur=null,L=[],at=0,geladen='',want=null,anker='',zurueck=false;
+const opt=(id,all,v)=>$(id).innerHTML=`<option value="">${all}</option>`+v.map(x=>`<option value="${E(x[0])}">${E(x[1])}</option>`).join('');
+const zahl=s=>Object.values(U).filter(u=>s.includes(u.status)).length;
+opt('fs','Alle 259 Kommentare',[['g','Mit Änderung ('+zahl(['geaendert','teilweise'])+')'],['geaendert','Geändert ('+zahl(['geaendert'])+')'],['teilweise','Teilweise geändert ('+zahl(['teilweise'])+')'],['nicht','Nicht geändert ('+zahl(['nicht'])+')']]);$('fs').value='g';
+opt('fg','Alle Gruppen',D.g.map(g=>[g.gruppe+' '+g.thema,g.gruppe+' '+g.thema]));opt('fp','Alle geänderten Seiten',D.s.filter(s=>!s.u).map(s=>[s.n,kn(s.n)]));
+function vis(){const q=$('q').value.trim().toLowerCase(),m=q.match(/^#(\d+)$/),f=$('fs').value;
+ if(mode==='s')return D.s.filter(s=>!s.u&&(!$('fp').value||s.n===$('fp').value)&&(!q||(m?s.h.some(h=>h.c.includes(+m[1])):(s.n+s.t+JSON.stringify(s.h)).toLowerCase().includes(q))));
+ return D.k.filter(c=>m?c.id==m[1]:(!f||(f==='g'?U[c.id].status!=='nicht':U[c.id].status===f))&&(!$('fg').value||grp[c.id]===$('fg').value)&&(!$('fp').value||(SK[c.id]||[]).some(x=>x.s===$('fp').value))&&(!q||(JSON.stringify(c.felder)+JSON.stringify(U[c.id])).toLowerCase().includes(q)))}
+function list(){const v=vis();$('n').textContent=v.length+(mode==='k'?' Kommentare':' Seiten');$('mk').setAttribute('aria-pressed',mode==='k');$('ms').setAttribute('aria-pressed',mode==='s');$('fs').hidden=$('fg').hidden=mode==='s';
+ const by={};v.forEach(x=>(by[mode==='k'?grp[x.id]:art(x.n)]??=[]).push(x));
+ const G=mode==='k'?D.g.map(g=>g.gruppe+' '+g.thema):['Textseiten','Profile und Extensions','Operationen','Terminologie','Beispiele'];
+ $('list').innerHTML=G.filter(g=>by[g]).map(g=>`<h4>${E(g)}</h4>`+by[g].map(x=>mode==='k'?`<button data-id="${x.id}" aria-current="${x.id===cur}" title="${E(kurz(x))}"><span class="dot ${U[x.id].status}"></span>#${x.id} ${E(kurz(x))}</button>`:`<button data-s="${E(x.n)}" aria-current="${x.n===cur}" title="${E(x.t)}">${x.art==='neu'?'<b>neu</b> ':x.art==='weg'?'<b>entfernt</b> ':''}${E(kn(x.n))}${x.h.length?' ('+x.h.length+')':''}</button>`).join('')).join('')||'<h4>Nichts gefunden. Suche oder Filter anpassen.</h4>'}
+const ref=s=>E(s).replace(/#(\d+)/g,(m,i)=>K[i]?`<button class="chip" data-id="${i}">#${i}</button>`:m);
+const umg=u=>`<div class="box ${u.status==='nicht'?'no':'chg'}"><b>${E(u.titel)}</b><p class="t">${ref(u.text)}</p></div>`+(u.vorschlag?`<div class="box ki"><b>Eigener Vorschlag (Claude/KI), nicht beschlossen</b><p class="t">${ref(u.vorschlag)}</p></div>`:'');
+const orig=c=>ORIG.filter(f=>c.felder[f]).map(f=>`<h3>${E(f)}</h3><p class="t">${E(c.felder[f])}</p>`).join('');
+const stT=x=>{const s=P[x.s],h=x.h==null?null:s.h[x.h];return h?`${h.v?`<span class="v">${E(h.v)}</span> `:''}${h.n?`<span class="n">${E(h.n)}</span>`:''}`:s.art==='neu'?'Neue Seite':s.art==='weg'?'Seite entfernt':''};
+// Eingaben (Leitkreisdiskussion, Prüfung je Stelle): der lokale Server schreibt sie in die Excel
+let LK={},PR={},server=false,zaehler=0;const lauf={};
+const key=x=>{const h=x.h==null?null:P[x.s].h[x.h];let n=0x811c9dc5;for(const b of new TextEncoder().encode(x.s+'|'+(h?h.v+'|'+h.n:'')))n=Math.imul(n^b,0x01000193)>>>0;return n.toString(16).padStart(8,'0')};
+const name=x=>{const h=x.h==null?null:P[x.s].h[x.h];return kn(x.s)+': '+(h?(h.n||'entfernt: '+h.v).slice(0,70):P[x.s].art==='neu'?'neue Seite':'Seite entfernt')};
+const zust=o=>{$('sv').className=o.meldung?'warn':'';$('sv').textContent=o.meldung?(o.offen?o.offen+' offen. ':'')+o.meldung:'In Excel gespeichert'};
+function sende(id,feld,wert,sofort){const k=id+feld;clearTimeout(lauf[k]?.t);zaehler++;$('sv').className='';$('sv').textContent='Speichert …';
+ const f=async()=>{delete lauf[k];try{const r=await fetch('/api/eingabe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,feld,wert}),keepalive:true}),o=await r.json();if(!r.ok)throw Error(o.fehler);if(!Object.keys(lauf).length)zust(o)}
+  catch(e){$('sv').className='warn';$('sv').textContent='Nicht gespeichert: '+(e instanceof TypeError?'Das Tool-Fenster (start.bat) läuft nicht. Neuer Versuch in 5 Sekunden.':e.message);if(e instanceof TypeError&&!lauf[k])lauf[k]={t:setTimeout(f,5000),f}}};
+ lauf[k]={t:setTimeout(f,sofort?0:700),f}}
+addEventListener('pagehide',()=>Object.values(lauf).forEach(l=>{clearTimeout(l.t);l.f()}));
+const pr=k=>(PR[cur]||[]).find(e=>e.k===k);
+const prF=(x,i)=>{const e=pr(key(x)),s=e?.s||'';return `<div class="pr ${s==='ok'?'ok':s?'nok':''}" data-p="${i}"><label>Menschlich geprüft: <select ${server?'':'disabled'} aria-label="Prüfung Stelle ${i+1}">${[['','–'],['ok','ok'],['nicht ok','nicht ok']].map(o=>`<option value="${o[0]}" ${o[0]===s?'selected':''}>${o[1]}</option>`).join('')}</select></label>${s==='nicht ok'?`<label class="an">Änderung wie folgt anpassen:<textarea ${server?'':'disabled'} aria-label="Änderung wie folgt anpassen, Stelle ${i+1}">${E(e.t)}</textarea></label>`:''}</div>`};
+const nr=x=>{const s=P[x.s],h=x.h==null?null:s.h[x.h],a=(h?h.c:s.c||[]).filter(k=>k!==cur),o=h?.x||[];return (a.length?' · auch '+a.map(k=>'#'+k).join(' '):'')+(o.length?' · nicht umgesetzt: '+o.map(k=>'#'+k).join(' '):'')};
+const stL=()=>L.map((x,i)=>`<button class="st" data-i="${i}" aria-current="${i===at}"><small>${E(kn(x.s))}${nr(x)}</small>${stT(x)}</button>${prF(x,i)}`).join('')+((o=>o.length?`<h3>Prüfungen zu früheren Fassungen</h3>`+o.map(e=>`<p class="t">${E(e.l)}: <b>${E(e.s)}</b>${e.t?' – '+E(e.t):''}</p>`).join(''):'')((PR[cur]||[]).filter(e=>!L.some(x=>key(x)===e.k))));
+const lkF=id=>`<h2><label for="lk">Leitkreisdiskussion</label></h2><textarea id="lk" ${server?'':'disabled'}>${E(LK[id]??K[id].felder.Leitkreisdiskussion??'')}</textarea>${server?'':'<p class="hin">Zum Bearbeiten und Prüfen das Tool mit start.bat öffnen. Diese Ansicht kann nicht in die Excel schreiben.</p>'}`;
+$('det').addEventListener('input',e=>{const d=e.target.closest('[data-p]');if(e.target.id==='lk'){LK[cur]=e.target.value;sende(cur,'leitkreis',LK[cur])}
+ else if(d){const x=L[+d.dataset.p],k=key(x),alt=pr(k),sel=e.target.tagName==='SELECT',s=d.querySelector('select').value,n={k,l:name(x),s,t:sel?alt?.t||'':e.target.value};
+  const m=new Map((PR[cur]||[]).map(v=>[v.k,v]));if(s)m.set(k,n);else m.delete(k);const o=L.map(key);PR[cur]=[...m.values()].sort((a,b)=>(o.indexOf(a.k)+1||999)-(o.indexOf(b.k)+1||999));
+  if(sel){const q=document.createElement('div');q.innerHTML=prF(x,+d.dataset.p);const z=q.firstChild;d.replaceWith(z);(s==='nicht ok'?z.querySelector('textarea'):z.querySelector('select')).focus()}sende(cur,'pruefung',PR[cur],sel)}});
+// Stand aus der Excel holen; laufende Eingaben nie überschreiben
+async function lade(){if(!location.protocol.startsWith('http'))return;const z=zaehler;try{const r=await fetch('/api/stand'),o=await r.json();if(!r.ok)throw Error(o.fehler);if(z!==zaehler||Object.keys(lauf).length)return;const neu=!server||JSON.stringify([LK[cur],PR[cur]])!==JSON.stringify([o.leitkreis[cur],o.pruefung[cur]]);
+  LK=o.leitkreis;PR=o.pruefung;server=true;if(o.meldung)zust(o);if(neu&&mode==='k'&&cur)detail(cur)}catch(e){$('sv').className='warn';$('sv').textContent=e instanceof TypeError?'Das Tool-Fenster (start.bat) läuft nicht.':e.message}}
+addEventListener('focus',lade);setInterval(async()=>{if(server&&$('sv').className==='warn'&&!Object.keys(lauf).length)try{zust(await(await fetch('/api/status')).json())}catch{}},4000);
+function detail(id){const c=K[id],F=c.felder,y=$('det').scrollTop;
+ $('det').innerHTML=`<h1>#${id}</h1>${TAGS.filter(t=>F[t]).map(t=>`<span class="tag">${E(F[t])}</span>`).join('')}<div>${E(grp[id])}</div><h2>Kommentar des Einmelders${F['Teilnehmer anonym']?' ('+E(F['Teilnehmer anonym'])+')':''}</h2>`+orig(c)+lkF(id)+'<h2>Umsetzungsvorschlag durch KI</h2>'+umg(U[id])+(L.length?`<h2>Geänderte Stellen von KI (${L.length})</h2>`:'')+`<div id="sts">${stL()}</div>`;$('det').scrollTop=y}
+function show(id,h){if(!K[id])return;mode='k';anker='';cur=id;const c=K[id];L=SK[id]||[];at=0;if(h){const i=L.findIndex(x=>x.s===h.s&&(x.h===h.h||x.h!=null&&P[h.s].h[x.h].v===P[h.s].h[h.h].v&&P[h.s].h[x.h].n===P[h.s].h[h.h].n));if(i>=0)at=i}
+ detail(id);fertig('#'+id)}
+function seite(n,i,a){const s=P[n];if(!s)return;mode='s';cur=n;anker=a||'';if($('fp').value&&$('fp').value!==n)$('fp').value='';L=s.h.length?s.h.map((_,j)=>({s:n,h:j})):[{s:n,h:null}];at=i||0;
+ const ks=[...new Set([...(s.c||[]),...s.h.flatMap(h=>h.c)])].sort((a,b)=>a-b),o=s.h.filter(h=>!h.c.length).length;
+ $('det').innerHTML=`<h1>${E(kn(n))}</h1><p>${s.u===1?'Auf dieser Seite wurde nichts geändert.':s.u===2?'Diese Seite erzeugt der IG Publisher automatisch. Unterschiede sind hier nicht markiert.':s.art==='neu'?'Diese Seite ist neu.':s.art==='weg'?'Diese Seite gibt es nicht mehr.':s.h.length+' geänderte Stellen'+(o?', davon '+o+' ohne direkt zugeordneten Kommentar (redaktionell, Folgeänderung oder generiert)':'')+'.'}</p><div id="zk"></div>${ks.length?`<h2>Alle Kommentare zu dieser Seite</h2>${ks.map(k=>`<button class="chip" data-id="${k}" title="${E(kurz(K[k]))}">#${k}</button> `).join('')}`:''}`;fertig('s='+n)}
+function fertig(h){$('det').scrollTop=0;list();$('list').querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'});h=h[0]==='#'?h:'#'+encodeURI(h);if(decodeURIComponent(location.hash)!==decodeURIComponent(h))history[zurueck||!location.hash?'replaceState':'pushState'](null,'',h);
+ $('stelle').innerHTML=L.map((x,i)=>{const s=P[x.s],y=x.h==null?null:s.h[x.h];return `<option value="${i}">${i+1}. ${E(kn(x.s))}: ${E(y?(y.n||'entfernt: '+y.v).slice(0,90):s.art==='neu'?'neue Seite':'')}</option>`}).join('');$('stelle').hidden=!L.length||!!P[L[0].s].u;
+ if(L.length)go(at);else{$('pos').textContent=U[cur]?.status==='nicht'?'Zu diesem Kommentar wurde nichts geändert.':'Die Änderung ist im gerenderten IG nicht sichtbar.';$('zu').disabled=$('vo').disabled=true;geladen='';leer('fv','');leer('fn','')}}
+// Rahmen neu anlegen statt umlenken: sonst entstehen zusätzliche Einträge im Browserverlauf
+const rahmen=(f,k,v)=>{const a=$(f),b=a.cloneNode(false);b.removeAttribute('src');b.removeAttribute('srcdoc');b[k]=v;a.replaceWith(b)};
+const leer=(f,t)=>rahmen(f,'srcdoc',`<p style="font:14px Segoe UI,sans-serif;color:#516072;padding:20px">${t}</p>`);
+function go(i,still){at=i;const x=L[i],s=P[x.s];want=x.h;$('pos').textContent=s.u?(s.u===1?'Unveränderte Seite':'Automatisch erzeugte Seite, ohne Vergleich'):x.h==null?(s.art==='neu'?'Neue Seite':'Seite entfernt'):`Stelle ${i+1} von ${L.length}`;$('stelle').value=i;$('zu').disabled=i<1;$('vo').disabled=i>=L.length-1;
+ document.querySelectorAll('#sts .st').forEach((b,j)=>b.setAttribute('aria-current',j===i));
+ if(mode==='s'&&$('zk')){const h=x.h==null?null:s.h[x.h];$('zk').innerHTML=h?`<h2>Stelle ${i+1}</h2>`+(h.c.length?h.c.map(k=>`<p><button class="chip" data-id="${k}">#${k}</button> ${E(kurz(K[k]))}</p>`+umg(U[k])).join(''):'<p>Kein Kommentar direkt zugeordnet.</p>')+(h.x.length?`<h3>Betrifft diese Stelle, nicht umgesetzt</h3>`+h.x.map(k=>`<p><button class="chip" data-id="${k}">#${k}</button> ${E(kurz(K[k]))}</p>`).join(''):''):''}
+ if(still)return;if(geladen===x.s)senden();else{geladen=x.s;[['fv','vorher','neu','Diese Seite gab es vor dem Ballot nicht.'],['fn','nachher','weg','Diese Seite gibt es nicht mehr.']].forEach(([f,d,a,t])=>{if(s.art===a)leer(f,t);else rahmen(f,'src',(s.u===1?'gleich':d)+'/'+encodeURIComponent(x.s))})}}
+const ziel=()=>({k:mode==='k'?cur:null,...(anker?{anker}:want!=null?{go:want}:{})}),senden=()=>{const z=ziel();if(z)['fv','fn'].forEach(f=>$(f).contentWindow.postMessage(z,'*'))};
+addEventListener('message',e=>{const f=e.source===$('fv').contentWindow?'fv':e.source===$('fn').contentWindow?'fn':'';if(!f||!e.data)return;const m=e.data;
+ if(m.ready){const z=ziel();if(z)e.source.postMessage(z,'*')}
+ if(m.nah!=null&&anker&&f==='fn'&&mode==='s'){anker='';go(m.nah,true)}
+ if(m.vs)$(f==='fv'?'fn':'fv').contentWindow.postMessage({vs:m.vs},'*');
+ if(m.link){if(P[m.link])seite(m.link,0,m.anker);else $('pos').textContent='Die Unterseite „'+m.link+'“ ist im Vergleich nicht enthalten.'}
+ if(m.k)show(m.k,m.s==null?null:{s:geladen,h:m.s});
+ if(m.h!=null){const s=geladen,h=P[s].h[m.h];if(mode==='s'){anker='';go(m.h)}else if(h.c.length)show(h.c.includes(cur)?h.c[(h.c.indexOf(cur)+1)%h.c.length]:h.c[0],{s,h:m.h});else seite(s,m.h)}});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-id],[data-s],[data-i]');if(!t)return;if(t.dataset.id)show(+t.dataset.id);else if(t.dataset.s)seite(t.dataset.s);else gehe(+t.dataset.i)});
+const gehe=i=>{anker='';go(i)};$('zu').onclick=()=>gehe(at-1);$('vo').onclick=()=>gehe(at+1);$('stelle').oninput=e=>gehe(+e.target.value);
+$('mk').onclick=()=>{mode='k';list();const v=vis();if(v[0])show(v[0].id)};$('ms').onclick=()=>{mode='s';const s=geladen;list();const v=vis();if(v[0])seite(v.some(x=>x.n===s)?s:v[0].n)};
+['fs','fg','fp','q'].forEach(i=>$(i).addEventListener('input',()=>{list();if(i==='fp'&&mode==='s'&&$('fp').value)seite($('fp').value)}));
+$('sp').onpointerdown=e=>{$('sp').setPointerCapture(e.pointerId);document.querySelectorAll('iframe').forEach(f=>f.style.pointerEvents='none');$('sp').onpointermove=m=>document.body.style.setProperty('--w',Math.max(280,Math.min(innerWidth-700,m.clientX-250))+'px')};$('sp').onpointerup=()=>{$('sp').onpointermove=null;document.querySelectorAll('iframe').forEach(f=>f.style.pointerEvents='')};
+const oeffne=()=>{const h0=decodeURIComponent(location.hash.slice(1));h0.startsWith('s=')&&P[h0.slice(2)]?seite(h0.slice(2)):show(K[+h0]?+h0:vis()[0].id)};
+addEventListener('popstate',()=>{zurueck=true;oeffne();zurueck=false});list();oeffne();lade();
+</script></body></html>

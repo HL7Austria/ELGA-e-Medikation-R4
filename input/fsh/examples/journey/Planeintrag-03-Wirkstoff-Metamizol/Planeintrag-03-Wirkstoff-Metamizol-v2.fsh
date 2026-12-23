@@ -2,7 +2,7 @@ Instance: Planeintrag-03-Wirkstoff-Metamizol-v2
 // war At-Emed-Journey-07-02-Mr-Planeintrag-03
 InstanceOf: AtElgaEmedMedicationRequestPlaneintrag   
 Title: "Beispiel Journey 07-02: Planeintrag 3"
-Description: "Bildet einen geänderten Planeintrag ab: Arzneimittel (Magelan-Tropfen) ersetzt reine Wirkstoffangabe, angepasste Dosierung."
+Description: "Bildet einen geänderten Planeintrag ab: Arzneimittel (Metagelan-Tropfen) ersetzt reine Wirkstoffangabe, angepasste Dosierung."
 Usage: #inline
 * id = $idPlaneintrag03
 * meta.versionId = $idPlaneintrag03v2

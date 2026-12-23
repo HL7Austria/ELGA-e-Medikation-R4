@@ -19,7 +19,7 @@ Usage: #definition
 * parameter[=].use = #in
 * parameter[=].min = 1
 * parameter[=].max = "1"
-* parameter[=].documentation = "Der *medikationsplan* Parameter dient der Übermittlung der Medikationsplandaten des Patienten."
+* parameter[=].documentation = "Der *medikationsplan* Parameter dient der Übermittlung der Medikationsplandaten des Patienten. Der ETag der List-Version aus $plan-read wird im HTTP-Request-Header If-Match übermittelt und ist kein Eingabeparameter der Operation."
 * parameter[=].type = #Bundle
 * parameter[=].targetProfile[+] = Canonical(AtElgaEmedBundleMedikationsplanTx)   
 

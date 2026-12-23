@@ -1,7 +1,7 @@
 Instance: At-Emed-Journey-List-Medikationsplan-v3-plan-read-response
 InstanceOf: AtElgaEmedListMedikationsplan   
 Title: "Beispiel Journey 05-01: Medikationsplan"
-Description: "TODO"
+Description: "Beispiel: Response von $plan-read mit dem Medikationsplan in Version 3."
 Usage: #inline
 * id = $idPlan
 

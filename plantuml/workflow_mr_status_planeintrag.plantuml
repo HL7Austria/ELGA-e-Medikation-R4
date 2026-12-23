@@ -1,14 +1,20 @@
-@startuml
+@startuml workflow_mr_status_planeintrag
 title MedicationRequest.status (Planeintrag)
+!include _style_status.iuml
 
-(*) -d-> [neuer Planeintrag] active
-(*) -d-> [neuer Planeintrag\npausiert] "on-hold"
-"on-hold" -l-> [    aktivieren   ] active 
-"on-hold" -d-> [absetzen] stopped
-"on-hold" -d-> [stornieren] "entered-in-error"
-active -d-> [absetzen] stopped
-active -r-> [    pausieren   ] "on-hold"
-active -d-> [stornieren] "entered-in-error"
-stopped -d-> (*)
-"entered-in-error" -d-> (*)
+state active OFFEN
+state "on-hold" as onhold PAUSE
+state stopped ENDE
+state "entered-in-error" as eie ENDE
+
+[*] --> active : neuer Planeintrag
+[*] --> onhold : neuer Planeintrag,\npausiert
+active -> onhold : pausieren
+onhold -> active : aktivieren
+active --> stopped : beenden
+onhold --> stopped : beenden
+active --> eie : stornieren
+onhold --> eie : stornieren
+stopped --> [*]
+eie --> [*]
 @enduml

@@ -48,29 +48,27 @@ Medikationsplaneinträge können mehrfach rezeptiert werden und daher auch zu me
 
 <!-- Können von einer Planeintragsversion gleichzeitig mehrere Geplante Abgaben aktiv sein? oder gilt nicht eher: Es können zu einem Planeintrag mehrere aktive *Geplante Abgaben* existieren, aber nur eine je Planeintragversion. -->
 
-Die Anzahl der *Geplanten Abgaben*, die mit demselben *e-Med GroupIdentifier* gespeichert werden können, ist durch das Limit für die Anzahl der Medikamente je e-Rezept begrenzt.
-
-Der Status der *Geplanten Abgabe* bleibt solange *active*, bis sie zeitlich abläuft (siehe [Sub_UC_eMed_04_05 - Geplante Abgabe abgelaufen (durch Fachanwendung)](Sub_UC_eMed_04.html#sub_uc_emed_04_05---geplante-abgabe-abgelaufen-durch-fachanwendung)) oder die letztmögliche Einlösung erfolgt ist .
+Der Status der *Geplanten Abgabe* bleibt solange *active*, bis sie zeitlich abläuft (siehe [Sub_UC_eMed_04_05 - Geplante Abgabe abgelaufen (durch Fachanwendung)](Sub_UC_eMed_04.html#sub_uc_emed_04_05---geplante-abgabe-abgelaufen-durch-fachanwendung)) oder die letztmögliche Einlösung erfolgt ist.
 
 
 #### Ablauf
 
 Der GDA führt ein **POST** [$plan-read](OperationDefinition-at-elga-emed-operation-plan-read.html) aus und erhält von der Fachanwendung im [Medikationsplan-Bundle](StructureDefinition-at-elga-emed-bundle-medikationsplan.html) alle für die Erstellung der *Geplanten Abgaben* relevanten Ressourcen.
 
-Basierend auf den enthaltenen Planeinträgen erstellt der GDA neue *Gelplante Abgaben* wie folgt:
+Basierend auf den enthaltenen Planeinträgen erstellt der GDA neue *Geplante Abgaben* wie folgt:
 
 * *MedicationRequest*-Ressource(n) erstellen: [Geplante Abgaben](StructureDefinition-at-elga-emed-medicationrequest-geplanteabgabe.html)
     - **Geplanter Einnahmezeitraum**: (*extension:effectiveDosePeriod*): Beginn: aktuelles Datum oder Datum in der Zukunft, Ende: Datum in der Zukunft oder unbefristet. 
     - **Status** muss *active* sein (siehe [Status der Geplanten Abgabe (MedicationRequest)](workflowmanagement.html#status-der-geplanten-abgabe-medicationrequest))
     - **Kategorie** (*category:mrcategory*): "Geplante Abgabe", zur Unterscheidung von Planeinträgen
     - [**Rezeptart**](https://termgit.elga.gv.at/ValueSet-elga-medikationrezeptart.html) (*category:recipetype*): muss verpflichtend ausgewählt werden
-    - **Medikation**: muss **identisch** sein mit der des Planeintrags. Enthält der Planeintrag nur Wirkstoffe, muss der Planeintrag zuvor angepasst und ein Präparat ausgewählt werden, bevor eine *Geplante Abgabe* erstellt werden kann.
+    - **Medikation**: muss **identisch** sein mit der des Planeintrags. Enthält der Planeintrag nur Wirkstoffe, muss der Planeintrag zuvor angepasst und ein Präparat ausgewählt werden, bevor eine *Geplante Abgabe* erstellt werden kann. Dazu wird der bestehende Planeintrag gemäß [Sub_UC_eMed_02_03 - Planeintrag im Medikationsplan ändern](Sub_UC_eMed_02.html#sub_uc_emed_02_03---planeintrag-im-medikationsplan-ändern) mittels *Plan-Write* geändert (*List.entry.flag* = *changed*). Es entsteht eine neue Version desselben Planeintrags, die logische *id* bleibt gleich. Anschließend verweist die *Geplante Abgabe* über *basedOn* auf diesen Planeintrag. Ein Beispiel zeigt die [Patient Journey](patient_journey.html) (Journey-07).
     - **Informationen zur Erstellung**: aktuelles Datum (*authoredOn*) und aktueller GDA als Ersteller (*requester*) 
     - **Referenz auf den zugrundeliegenden Planeintrag** (*basedOn*): wird **nicht versioniert**, verweist somit immer auf den aktuellen Planeintrag, auch wenn dieser zukünftig geändert wird.
-    - **Dosierung** (*dosageInstruction*): muss **identisch** sein mit der des Planeintrags.
+    - **Dosierung** (*dosageInstruction*): muss **identisch** sein mit der des Planeintrags (siehe [Vergleichsumfang](design_choices.html#abhängigkeit-von-planeintrag-und-geplanter-abgabe)).
     - **e-Med GroupIdentifier** (*groupIdentifier*): 
-        - Alle *Geplanten Abgaben*, die zum selben e-Rezept gehören, müssen den selben *e-Med GroupIdentifier* tragen und sollen **im selben [Geplante Abgaben-Transaction Bundle](StructureDefinition-at-elga-emed-bundle-geplanteabgaben-tx.html)** übermittelt werden. Der *e-Med GroupIdentifier* ermöglicht zusammengehörige *Geplante Abgaben* und *Durchgeführte Abgaben* gemeinsam abzurufen und kann über unterschiedliche Varianten bezogen werden (siehe [Sub_UC_eMed_04_02 - e-Med GroupIdentifier beziehen](Sub_UC_eMed_04.html#sub_uc_emed_04_02---e-med-groupidentifier-beziehen)). Er bleibt gültig, solange mindestens eine der zugehörigen *Geplanten Abgaben* den Status *active* hat. Die Anzahl der *Geplanten Abgaben*, die mit demselben *e-Med Groupldentifier* gespeichert werden können, ist durch das Limit für die Anzahl der Medikamente je e-Rezept begrenzt.
-        -  Fehlt im übermittelten [Geplante Abgaben-Transaction Bundle](StructureDefinition-at-elga-emed-bundle-geplanteabgaben-tx.html) bei allen *Geplanten Abgaben* der *e-Med GroupIdentifier*, vergibt ihn die Fachanwendung. Alle enthaltenen *Geplanten Abgaben* gehören dann zum selben *e-Med GroupIdentifier*.
+        - Alle *Geplanten Abgaben*, die zum selben e-Rezept gehören, müssen den selben *e-Med GroupIdentifier* tragen und sollen **im selben [Geplante Abgaben-Transaction Bundle](StructureDefinition-at-elga-emed-bundle-geplanteabgaben-tx.html)** übermittelt werden. Der *e-Med GroupIdentifier* ermöglicht zusammengehörige *Geplante Abgaben* und *Durchgeführte Abgaben* gemeinsam abzurufen und kann über unterschiedliche Varianten bezogen werden (siehe [Sub_UC_eMed_04_02 - e-Med GroupIdentifier beziehen](Sub_UC_eMed_04.html#sub_uc_emed_04_02---e-med-groupidentifier-beziehen)). Er bleibt gültig, solange mindestens eine der zugehörigen *Geplanten Abgaben* den Status *active* hat. Die Anzahl der *Geplanten Abgaben*, die mit demselben *e-Med GroupIdentifier* gespeichert werden können, ist durch das Limit für die Anzahl der Medikamente je e-Rezept begrenzt.
+        -  Fehlt im übermittelten [Geplante Abgaben-Transaction Bundle](StructureDefinition-at-elga-emed-bundle-geplanteabgaben-tx.html) bei allen *Geplanten Abgaben* der *e-Med GroupIdentifier*, vergibt ihn die Fachanwendung. Alle enthaltenen *Geplanten Abgaben* gehören dann zum selben *e-Med GroupIdentifier*. Enthalten nur einige der *Geplanten Abgaben* einen *e-Med GroupIdentifier*, wird das gesamte Transaction Bundle abgelehnt.
     - **Gültigkeitszeitraum der *Geplante Abgabe*** (*dispenseRequest.validityPeriod*) und 
     - **Anzahl möglicher weiterer Einlösungen** (*dispenseRequest.numberOfRepeatsAllowed*) sind u.a. abhängig von der ausgewählten Rezeptart (siehe [Gültigkeit von Geplanten Abgaben basierend auf der Rezeptart](workflowmanagement.html#gültigkeit-von-geplanten-abgaben-basierend-auf-der-rezeptart))
     - **Bereitzustellende Menge** (*dispenseRequest.quantity*): Verpflichtende Angabe der Menge (Anzahl Packungen), die bei jeder Einlösung bereitgestellt werden soll.
@@ -88,7 +86,7 @@ AtElgaEmedMedicationRequestGeplanteAbgabe
     category[recipetype]: KASSEN | PRIVAT | SUBST          // Verpflichtende Angabe der Rezeptart
     medicationReference.reference: Medikation gemäß Planeintrag // Conditional Reference oder Contained Medication
     authoredOn: Datum der Erstellung der Geplanten Abgabe
-    requester: veranwortlicher GDA 
+    requester: verantwortlicher GDA 
     basedOn: id des zugehörigen Medikationsplaneintrags     // referenziert aktuelle Version 
     groupIdentifier: e-Med GroupIdentifier                  // Rezeptklammer 
     dosageInstruction: gemäß Planeintrag 
@@ -115,7 +113,7 @@ Der *e-Med GroupIdentifier* wird mittels **POST** [$groupidentifier-create](Oper
 Der Trigger zu Erstellung des e-Rezepts und [Prescription-Write](Sub_UC_eMed_04.html#sub_uc_emed_04_01---geplante-abgabe-erstellen-prescription-write) können parallel erfolgen (siehe Normalfall). 
 
 Liefert die e-Rezept-Anwendung einen Fehler zurück, können mittels **POST** [$prescription-discard](OperationDefinition-at-elga-emed-operation-prescription-discard.html) bereits in der e-Medikation erstellte *Geplante Abgaben* storniert werden (siehe [Sub_UC_eMed_04_03 - Geplante Abgabe stornieren (Prescription-Discard)](Sub_UC_eMed_04.html#sub_uc_emed_04_03---geplante-abgabe-stornieren-prescription-discard)).
-Liefert die e-Medikation Fachanwendung einen Fehler zurück, kann nach Fehlerkorrektur erneut ein *Prescription-Write* erfolgen oder ein bereits durch den *e-Med groupIdentifer* verknüpftes e-Rezept wieder von den *Geplanten Abgaben* "entkoppelt" werden (siehe [Variante A: Fehlerfall](Sub_UC_eMed_04.html#variante-a-fehlerfall)).
+Liefert die e-Medikation Fachanwendung einen Fehler zurück, kann nach Fehlerkorrektur erneut ein *Prescription-Write* erfolgen oder ein bereits durch den *e-Med GroupIdentifier* verknüpftes e-Rezept wieder von den *Geplanten Abgaben* "entkoppelt" werden (siehe [Variante A: Fehlerfall](Sub_UC_eMed_04.html#variante-a-fehlerfall)).
 
 ##### Variante A: Normalfall
 
@@ -143,7 +141,7 @@ Im Anschluss kann der Trigger zur Erstellung des e-Rezepts inkl. *e-Med GroupIde
 #### Variante C: Nachträgliche Verknüpfung des e-Rezepts mit dem e-Med GroupIdentifier
 
 Der Trigger zur Erstellung des e-Rezepts und [Prescription-Write](Sub_UC_eMed_04.html#sub_uc_emed_04_01---geplante-abgabe-erstellen-prescription-write) können parallel erfolgen (Variante A), allerdings noch ohne *e-Med GroupIdentifier*.
-Die e-Medikation Fachanwendung ergänzt diesen und liefert ihn an den Client zurück (wie in Variante B), der Client führt im Anschluss eine nachträgliche Verknüfung des bereits erstellten e-Rezepts mit den *Geplanten Abgaben* mittels *e-Med GroupIdentifier* durch.
+Die e-Medikation Fachanwendung ergänzt diesen und liefert ihn an den Client zurück (wie in Variante B), der Client führt im Anschluss eine nachträgliche Verknüpfung des bereits erstellten e-Rezepts mit den *Geplanten Abgaben* mittels *e-Med GroupIdentifier* durch.
 
 <br>
 
@@ -159,14 +157,15 @@ Die e-Medikation Fachanwendung ergänzt diesen und liefert ihn an den Client zur
 
 ### Sub_UC_eMed_04_03 - Geplante Abgabe stornieren (Prescription-Discard)
 
-Ein GDA kann eine **selbst erfasste** [Geplante Abgaben](StructureDefinition-at-elga-emed-medicationrequest-geplanteabgabe.html) aufgrund eines Fehlers innerhalt von 30 Tagen stornieren, solange noch **keine** Abgabe durchgeführt (dh. noch keine zugehörige *Durchgeführte Abgabe* erstellt) wurde (Ausnahme: alle zugehörigen *Durchgeführten Abgaben* werden zuvor storniert).
+Ein GDA kann eine **selbst erfasste** [Geplante Abgabe](StructureDefinition-at-elga-emed-medicationrequest-geplanteabgabe.html) aufgrund eines Fehlers innerhalb von 30 Tagen stornieren, solange noch **keine** Abgabe durchgeführt (dh. noch keine zugehörige *Durchgeführte Abgabe* erstellt) wurde (Ausnahme: alle zugehörigen *Durchgeführten Abgaben* werden zuvor storniert).
 
 Wird ein e-Rezept storniert, **MÜSSEN** die zugehörigen *Geplanten Abgaben* in der e-Medikation mitstorniert werden. 
 <!-- Die stornierte *Geplante Abgabe* kann über die Historie der *Geplanten Abgaben* eingesehen werden.: entfernt: stornierte Geplante Abgaben sind wie alle anderen Geplanten Abgaben via GET auf MedicationRequest mit der Kategorie Geplante Abgabe status entered-in-error abrufbar.  -->
 
 #### Ablauf
 
-Um eine *Geplante Abgabe* zu stornieren, führt der GDA **POST** [$prescription-discard​](Sub_UC_eMed_04.html#custom-operations-2) aus. 
+1. Der GDA ermittelt die zu stornierende *Geplante Abgabe*. Ist ihre *id* nicht bereits aus der Response von [$prescription-write](OperationDefinition-at-elga-emed-operation-prescription-write.html) bekannt, wird sie mittels [Prescription-Search](Sub_UC_eMed_03.html#sub_uc_emed_03_01---geplante-abgaben-lesen-prescription-search) gesucht.
+2. Der GDA führt für jede zu stornierende *Geplante Abgabe* **POST** `[base]/MedicationRequest/[id]/`[$prescription-discard](Sub_UC_eMed_04.html#custom-operations-2) aus. 
 Die Fachanwendung ändert dadurch den *status* der betreffenden *Geplanten Abgabe* auf: *entered-in-error*.
 
 #### Relevante Elemente (MedicationRequest) 
@@ -175,7 +174,7 @@ Die Fachanwendung ändert dadurch den *status* der betreffenden *Geplanten Abgab
 AtElgaEmedMedicationRequestGeplanteAbgabe
     status: entered-in-error                                // gesetzt durch Fachanwendung
     authoredOn: Datum des Verwerfens der Geplanten Abgabe   
-    requester: veranwortlicher GDA                          // bleibt unverändert
+    requester: verantwortlicher GDA                          // bleibt unverändert
 ```
 #### Custom Operations
 
@@ -187,7 +186,7 @@ Wurden alle möglichen Einlösungen einer *Geplanten Abgabe* planmäßig durchge
 
 **Sonderfall**: Wird die letzte *Durchgeführte Abgabe* im Anschluss storniert (Status *entered-in-error*), wird der Status der *Geplanten Abgabe* durch die Fachanwendung wieder auf *active* gesetzt.
 
-Die Fachanwendung erkennt anhand von *MedicationRequest.numberOfRepeatsAllowed > 0*, ob weitere Einlösungen erlaubt sind (z.B. bei einem Privatrezept). Je möglicher Einlösung muss mindestens eine *Durchgeführte Abgabe* erstellt werden (bei Teilabgaben können es mehrere sein). Eine Einlösung gilt als vollständig, wenn MedicationDispense.type den Wert *FFC (First Fill – Complete)* oder *RFC (Refill - Complete)* enthält.
+Die Fachanwendung erkennt anhand von *dispenseRequest.numberOfRepeatsAllowed > 0*, ob weitere Einlösungen erlaubt sind (z.B. bei einem Privatrezept). Je möglicher Einlösung muss mindestens eine *Durchgeführte Abgabe* erstellt werden (bei Teilabgaben können es mehrere sein). Eine Einlösung gilt als vollständig, wenn MedicationDispense.type den Wert *FFC (First Fill – Complete)* oder *RFC (Refill - Complete)* enthält.
 
 
 #### Relevante Elemente (MedicationRequest)
@@ -216,7 +215,7 @@ AtElgaEmedMedicationRequestGeplanteAbgabe
 
 ### Sub_UC_eMed_04_06 - Geplante Abgabe gecancelt (durch Fachanwendung) 
 
-Eine *Geplante Abgabe* erhält **automatisch** den Status ***cancelled*** (siehe [Status der Geplanten Abgabe (MedicationRequest)](workflowmanagement.html#status-der-geplanten-abgabe-medicationrequest)), wenn **alle** *Durchgeführten Abgaben* (jede Einlösung) den Status *cancelled* erhalten haben (siehe [Sub_UC_eMed_05_01_04 Leerabgabe erfassen](Sub_UC_eMed_05.html#sub_uc_emed_05_01_04-leerabgabe-erfassen)). Die *Geplanten Abgabe* ist damit abgeschlossen.
+Eine *Geplante Abgabe* erhält **automatisch** den Status ***cancelled*** (siehe [Status der Geplanten Abgabe (MedicationRequest)](workflowmanagement.html#status-der-geplanten-abgabe-medicationrequest)), wenn **alle** *Durchgeführten Abgaben* (jede Einlösung) den Status *cancelled* erhalten haben (siehe [Sub_UC_eMed_05_01_04 Leerabgabe erfassen](Sub_UC_eMed_05.html#sub_uc_emed_05_01_04-leerabgabe-erfassen)). Die *Geplante Abgabe* ist damit abgeschlossen.
 
 Sonderfall: Wird die letzte *Durchgeführte Abgabe* im Anschluss storniert (Status *entered-in-error*), wird der Status der *Geplanten Abgabe* durch die Fachanwendung wieder auf *active* gesetzt.
 

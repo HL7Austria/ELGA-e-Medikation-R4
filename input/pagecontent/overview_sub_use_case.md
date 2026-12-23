@@ -6,7 +6,7 @@ Die fachlichen Use Cases sind [hier](https://dev.elga.gv.at/apis/emed/use-cases/
 
 #### Use Case Diagramm
 
-Das foglende Use Case Diagramm zeigt die zentralen Anwendungsfälle der e-Medikation und die Interaktion der verschiedenen Akteure. 
+Das folgende Use Case Diagramm zeigt die zentralen Anwendungsfälle der e-Medikation und die Interaktion der verschiedenen Akteure. 
 <br>
 
 [![overview](usecases_e_med4.drawio.svg){: .mx-auto style="width:60%;"}](usecases_e_med4.drawio.svg)

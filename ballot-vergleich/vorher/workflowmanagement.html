@@ -1,0 +1,1216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Workflowmanagement - ELGA e-Medikation (R4) DRAFT v0.1.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="../gemeinsam/fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="../gemeinsam/assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="../gemeinsam/assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="../gemeinsam/assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="../gemeinsam/assets/css/prism.css" rel="stylesheet" />
+    <link href="../gemeinsam/assets/css/liquid.css" rel="stylesheet" />
+    <link href="../gemeinsam/assets/css/project.css" rel="stylesheet"/>
+  	<!-- Placeholder for child template CSS declarations -->
+<link href="../gemeinsam/assets/css/template.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="../gemeinsam/fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="../gemeinsam/fhir-publisher-scripts.js"> </script>
+    <script type="text/javascript" src="../gemeinsam/assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="../gemeinsam/assets/js/html5shiv.js"></script>
+    <script src="../gemeinsam/assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="../gemeinsam/assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="../gemeinsam/assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="../gemeinsam/assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="../gemeinsam/assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="../gemeinsam/assets/ico/favicon.png"/>
+  <style>#segment-footer{display:none!important}body{overflow-x:auto}
+.vv{background:#ffc9c2!important;color:#5c0f08!important;border-radius:2px;cursor:pointer}.vn{background:#b7ebc3!important;color:#0b3d1a!important;border-radius:2px;cursor:pointer}
+.vb{display:block;border:4px solid #d9574a;border-radius:4px;background:none!important;cursor:pointer}.vn.vb{border-color:#2e9e4f}
+.vsel{outline:3px solid #0b57d0;outline-offset:2px}.va{display:inline-block;width:0;height:0}.va.vsel{width:16px;height:12px;outline:0;border-top:3px solid #0b57d0}
+.vk{display:inline-block;white-space:nowrap;font:bold 11px/1.4 sans-serif!important;background:#6b5200;color:#fff;border:1px solid #6b5200;border-radius:3px;padding:0 4px;margin:0 3px 0 0;cursor:pointer;text-decoration:none;text-indent:0;vertical-align:baseline}.vk::before{content:"#" attr(data-k)}
+.vk.vl{background:#fff;color:#6b5200}.vk.vo{background:#e3e6ea;color:#46515f;border:1px dashed #7b8797}.vk.vakt{background:#0b57d0;color:#fff;border-color:#0b57d0}</style>
+<script>window.Prism={manual:true};(function(){var lock=0,T;function all(k){return document.querySelectorAll('[data-h="'+k+'"]')}
+function offen(t){for(var p=t.parentElement;p;p=p.parentElement){var q=p.querySelector(':scope>input[type=radio]');if(q)q.checked=true;if(p.tagName==='DETAILS')p.open=true;if(p.id&&getComputedStyle(p).display==='none'){var l=document.querySelector('a[href$="#'+p.id+'"]');if(l)l.click()}}}
+function go(k){document.querySelectorAll('.vsel').forEach(function(e){e.classList.remove('vsel')});var L=all(k);if(!L.length)return;L.forEach(function(e){if(!e.classList.contains('va')||L.length===1)e.classList.add('vsel')});offen(L[0]);lock=Date.now()+700;setTimeout(function(){var e=L[1]||L[0],b=e.getBoundingClientRect();lock=Date.now()+400;e.scrollIntoView({block:b.height>innerHeight-80?'start':'center',inline:'nearest'})},80)}
+function A(){var r=[];document.querySelectorAll('.va').forEach(function(e){if(e.offsetParent)r.push([+e.dataset.h,e.getBoundingClientRect().top+scrollY])});return r}
+addEventListener('scroll',function(){if(Date.now()<lock)return;clearTimeout(T);T=setTimeout(function(){var a=A(),y=scrollY+innerHeight/2,p=[-1,0],n=[-2,document.documentElement.scrollHeight];a.forEach(function(x){if(x[1]<=y&&x[1]>=p[1])p=x;else if(x[1]>y&&x[1]<n[1])n=x});parent.postMessage({vs:[p[0],n[0],(y-p[1])/Math.max(1,n[1]-p[1])]},'*')},15)});
+addEventListener('message',function(e){if(e.source!==parent||!e.data)return;if('k' in e.data)document.querySelectorAll('.vk').forEach(function(x){x.classList.toggle('vakt',+x.dataset.k===e.data.k)});if(e.data.go!=null)go(e.data.go);if(e.data.anker)anker(e.data.anker);if(e.data.vs){var s=e.data.vs,a=A(),f=function(k,d){if(k<0)return d;var z=a.find(function(x){return x[0]===k});return z?z[1]:null},p=f(s[0],0),n=f(s[1],document.documentElement.scrollHeight);if(p==null||n==null)return;lock=Date.now()+150;scrollTo(0,p+(n-p)*s[2]-innerHeight/2)}});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.vk');if(b){e.preventDefault();e.stopPropagation();parent.postMessage({k:+b.dataset.k,s:b.dataset.s?+b.dataset.s:null},'*');return}var m=e.target.closest&&e.target.closest('[data-h]'),l=e.target.closest&&e.target.closest('a[href]');var u=l?l.getAttribute('href'):'#';if(/^([a-z]+:|[/][/])/i.test(u)){l.target='_blank';l.rel='noopener';e.stopPropagation()}else if(u&&u[0]!=='#'){e.preventDefault();e.stopPropagation();parent.postMessage({link:decodeURIComponent(u.split('#')[0].split('?')[0].split('/').pop()),anker:decodeURIComponent(u.split('#')[1]||'')},'*')}else if(m){e.preventDefault();e.stopPropagation();parent.postMessage({h:+m.dataset.h},'*')}},true);
+function anker(k){var t=document.getElementById(k)||document.getElementsByName(k)[0];if(!t)return;offen(t);lock=Date.now()+700;setTimeout(function(){lock=Date.now()+400;t.scrollIntoView();var y=t.getBoundingClientRect().top+scrollY-5,n=A().filter(function(x){return x[1]>=y}).sort(function(a,b){return a[1]-b[1]})[0];if(n)parent.postMessage({nah:n[0]},'*')},80)}
+addEventListener('load',function(){parent.postMessage({ready:1},'*')})})();</script></head>
+  <body>
+
+	  <script type="text/javascript" src="../gemeinsam/assets/js/prism.js"></script>
+	  <script type="text/javascript" src="../gemeinsam/assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="../gemeinsam/assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="../gemeinsam/assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"6"}
+    h3,h4,h5,h6{--heading-prefix:"6"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+                <div id="project-nav">
+          <img height="50" alt="Logo" src="../gemeinsam/assets/images/logo.jpg"/>
+        </div>
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">ELGA e-Medikation (R4) DRAFT</span>
+            <br/>
+            <span style="display:inline-block;">0.1.0 - ci-build
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li>
+    <a href="toc.html">Inhaltsverzeichnis</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Einleitung
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="scope_and_content.html">Umfang und Inhalt</a>
+      </li>
+      <li>
+        <a href="background.html">Hintergrund</a>
+      </li>
+      <li>
+        <a href="challenges.html">Herausforderungen</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Funktionales
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="design_choices.html">Designentscheidungen</a>
+      </li>
+      <li>
+        <a href="actors.html">Akteure</a>
+      </li>
+      <li>
+        <a href="workflowmanagement.html">Workflowmanagement</a>
+      </li>
+      <li>
+        <a href="interactions.html">Transaktionen</a>
+      </li>
+      <li>
+        <a href="dosages.html">Dosierungen</a>
+      </li>
+      <li>
+        <a href="medication.html">Medikation</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Anwendungsfälle
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="overview_sub_use_case.html">Überblick Use Cases</a>
+      </li>
+      <li>
+        <a href="Sub_UC_eMed_01.html">UC 1 Medikationsplan lesen</a>
+      </li>
+      <li>
+        <a href="Sub_UC_eMed_02.html">UC 2 Medikationsplan schreiben</a>
+      </li>
+      <li>
+        <a href="Sub_UC_eMed_03.html">UC 3 Geplante Abgaben und Durchgeführte Abgaben lesen</a>
+      </li>
+      <li>
+        <a href="Sub_UC_eMed_04.html">UC 4 Geplante Abgabe schreiben</a>
+      </li>
+      <li>
+        <a href="Sub_UC_eMed_05.html">UC 5 Durchgeführte Abgabe schreiben</a>
+      </li>
+      <li>
+        <a href="patient_journey.html">Patient Journey</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="artifacts.html">Artifacts</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">About
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="contributors.html">Autoren und Mitwirkende</a>
+      </li>
+      <li>
+        <a href="downloads.html">Download</a>
+      </li>
+      <li>
+        <a href="publication_info.html">Publikationsinformationen</a>
+      </li>
+      <li>
+        <a href="dependencies.html">Dependencies</a>
+      </li>
+      <li>
+        <a href="copyright.html">Copyright</a>
+      </li>
+      <li>
+        <a href="imprint.html">Impressum</a>
+      </li>
+    </ul>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Workflowmanagement</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">ELGA e-Medikation (R4) DRAFT - Local Development build (v0.1.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://fhir.hl7.at/elga/emed/r4/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>Workflowmanagement</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div>
+<!-- do not remove - needed to prevent Jekyll from adding a p tag to any non block level element in the markdown.-->
+</div>
+
+<style>
+.no-number {
+    --heading-prefix: none;
+}
+.notification-table {
+  width: 100%;
+  overflow-x: auto;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.notification-table th,
+.notification-table td {
+  padding: 10px;
+  background: #f5f5f5; /* Cell color */
+  box-shadow: 0 0 0 3px #fff;
+  text-align: left;
+}
+.notification-table th {
+  background: #e4e4e4;
+}
+
+/* Tabellencontainer mit horizontalem und vertikalem Scrollen */
+.table-responsive {
+  display: block;
+  width: 100%;
+  max-height: 600px;
+  overflow-x: auto;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.table-responsive > table {
+  width: 100%;
+  margin-bottom: 0;
+  border: 1px solid #e8eef0;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 4px;
+}
+
+/* Tabellenzellen */
+.table-responsive th,
+.table-responsive td {
+  padding: 15px;
+  color: #202c33;
+  background: #ffffff;
+  text-align: left;
+}
+
+/* Sticky Tabellenkopf */
+.table-responsive thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #cbd6d9;
+  color: #102d46;
+}
+
+/* Erste Spalte horizontal fixieren */
+.table-responsive th:first-child,
+.table-responsive td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+}
+
+/* Linke obere Ecke über allen anderen Sticky-Zellen */
+.table-responsive thead th:first-child {
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  background: #cbd6d9;
+  color: #102d46;
+}
+
+/* Alternierende Zeilenfarben */
+.table-responsive tbody tr:nth-child(odd) td {
+  background: #ffffff;
+}
+
+.table-responsive tbody tr:nth-child(even) td {
+  background: #e9edef;
+}
+
+/* Erste Spalte passend zur jeweiligen Zeilenfarbe */
+.table-responsive tbody tr:nth-child(odd) td:first-child {
+  background: #ffffff;
+}
+
+.table-responsive tbody tr:nth-child(even) td:first-child {
+  background: #e9edef;
+}
+
+/* Use-Case-Zellen wie Überschriften formatieren */
+.table-responsive table tbody td.use-case-heading {
+  background: #e8eef0 !important;
+  color: #294b56;
+  font-weight: bold;
+}
+
+/* Hinweisbox */
+.hinweisbox {
+  font-size: 12px;
+  border: 1px solid #246783;
+  background: #e0e7e9;
+  padding: 8px 12px;
+  border-radius: 4px;
+  margin: 8px 0;
+}
+
+.codebox {
+  border: 1px solid #ccc;
+  background: #f5f5f5;
+  padding: 8px 12px;
+  border-radius: 4px;
+  margin: 8px 0;
+  font-family: "Courier New", Courier, monospace;
+  color: #2d2d2d;
+}
+
+.tabs {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(100px, max-content));
+  align-items: end;
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  max-height: none;
+  margin: 5px 0 5px;
+  background: #ffffff;
+  overflow-x: auto;
+}
+
+.tabs .tab label {
+  white-space: nowrap;
+  box-sizing: border-box;
+  line-height: 1.2;
+}
+
+/* Let label and content participate directly in the grid */
+.tab {
+  display: contents;
+}
+
+.tab input[id^="tab-"] {
+  display: none;
+}
+
+.tab label {
+  background: #eeeeee;
+  padding: 10px;
+  border: 1px solid #cccccc;
+  margin-bottom: -1px;
+  position: relative;
+  left: 0;
+  top: 0;
+  cursor: pointer;
+  grid-row: 1;
+}
+
+.tabs .tab label {
+  font-size: 11px;
+  padding: 4px 8px;
+}
+
+/* Hidden tabs must not take up space */
+.content-in-tab {
+  display: none;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  width: 100%;
+  box-sizing: border-box;
+  background: #ffffff;
+  padding: 8px 8px;  /*10px;*/
+  border: 1px solid #cccccc;
+  /* Maximum visible panel height */
+  max-height: 700px;
+  overflow: auto;
+}
+
+/* Only the active tab panel is displayed and determines height */
+[type="radio"]:checked ~ label {
+  background: #ffffff;
+  border-bottom-color: #ffffff;
+  z-index: 2;
+}
+
+[type="radio"]:checked ~ .content-in-tab {
+  display: block;
+}
+
+.request-panel {
+  background: #f8f9fa;
+  padding: 1.2rem;
+  margin: 0.5rem 0;
+  border-radius: 0 4px 4px 0;
+  border-left: 4px solid #007bff;
+}
+
+.request-panel--success {
+  border-left-color: #28a745;
+}
+
+.request-meta {
+  font-size: 0.9em;
+  color: #666666;
+  margin-top: 0.5rem;
+}
+
+.request-code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  background: #ffffff;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 0.8rem;
+  font-size: 0.8em;
+  line-height: 1;
+  overflow-x: auto;
+}
+
+.request-method-post {
+  color: #d63384;
+  font-weight: bold;
+}
+
+.request-method-get {
+  color: #007bff;
+  font-weight: bold;
+}
+
+.request-url {
+  background: #e7f3ff;
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+  color: #0066cc;
+}
+
+.request-header {
+  background: #f1f3f4;
+  padding: 0.1em 0.3em;
+  border-radius: 2px;
+}
+
+.tabs:has(input[id^="tab-request-"]:checked) {
+  min-height: 140px;
+}
+
+.content-in-tab:has(.request-panel) {
+  padding: 10px;
+}
+
+.content-in-tab:has(pre) {
+  padding: 10px;
+  overflow: auto;  
+  max-height: calc(100vh - 120px); 
+}
+
+/* .tab label.request-tab {
+  --tab-height: 120px;
+} */
+
+.tabs:has(input[id^="tab-body-"]:checked) {
+  min-height: 520px;
+}
+
+
+.tab label.body-tab {
+  --tab-height: 500px; 
+}
+
+/* Abstand zwischen Überschriften und Tabs verleinern */
+h4 + .tabs {  
+  margin-top: 5px;
+}
+
+
+</style>
+
+<h3 id="überblick-der-statusänderungen-der-e-medikation-ressourcen"><span class="va" data-h="0"></span>Überblick der Statusänderungen der e-Medikation Ressourcen</h3>
+
+<p><a href="Workflowmanagement_status_abhaengigkeiten.svg"><span class="va" data-h="1"></span><span class="vk" data-k="146" data-s="1" title="Kommentar #146"></span><div class="vv vb" data-h="1"><img src="Workflowmanagement_status_abhaengigkeiten.svg" alt="diagram" style="width: 100%" /></div></a>
+<br /></p>
+
+<h4 id="status-des-listentryflags-im-medikationsplan">Status des List.entry.flags im Medikationsplan</h4>
+
+<p><span class="va" data-h="2"></span><span class="vk" data-k="146" data-s="2" title="Kommentar #146"></span><mark class="vv" data-h="2">Ein</mark> <em><mark class="vv" data-h="2">Medikationsplaneintrag</mark></em> <mark class="vv" data-h="2">kann, abhängig vom jeweiligen (</mark><a href="Sub_UC_eMed_02.html"><mark class="vv" data-h="2">Use Case für Medikationsplan schreiben</mark></a><mark class="vv" data-h="2">), unterschiedliche Status einnehmen. Dieser Status wird sowohl in der MedicationRequest-Ressource selbst als auch auf</mark> <strong><mark class="vv" data-h="2">List-Ebene</mark></strong> <mark class="vv" data-h="2">im</mark> <em><mark class="vv" data-h="2">List.entry.flag</mark></em> <mark class="vv" data-h="2">dokumentiert.</mark></p>
+
+<p><mark class="vv" data-h="2">Das</mark> <em><mark class="vv" data-h="2">List.entry.flag</mark></em> <mark class="vv" data-h="2">kann folgende Status einnehmen (siehe</mark> <a href="CodeSystem-at-elga-emed-codesystem-listentryflag-cs.html"><mark class="vv" data-h="2">CodeSystem-at-elga-emed-codesystem-listentryflag-cs</mark></a><mark class="vv" data-h="2">):</mark>
+<br /><br /></p>
+
+<table>
+  <thead>
+    <tr>
+      <th><mark class="vv" data-h="2">List.entry.flag</mark></th>
+      <th><mark class="vv" data-h="2">Beschreibung</mark></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong><mark class="vv" data-h="2">New</mark></strong></td>
+      <td><mark class="vv" data-h="2">Neuer Planeintrag wird der Liste hinzugefügt</mark></td>
+    </tr>
+    <tr>
+      <td><strong><mark class="vv" data-h="2">Unchanged</mark></strong></td>
+      <td><mark class="vv" data-h="2">Bestehender Planeintrag wird beibehalten/zur Kenntnis genommen</mark></td>
+    </tr>
+    <tr>
+      <td><strong><mark class="vv" data-h="2">Changed</mark></strong></td>
+      <td><mark class="vv" data-h="2">Bestehender Planeintrag wird geändert</mark></td>
+    </tr>
+    <tr>
+      <td><strong><mark class="vv" data-h="2">Removed</mark></strong></td>
+      <td><mark class="vv" data-h="2">Bestehender Planeintrag wird entfernt</mark></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><br /></p>
+<div><?xml version="1.0" encoding="us-ascii" standalone="no"?><div class="vv vb" data-h="2"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="473px" preserveAspectRatio="none" style="width:303px;height:473px;background:#FFFFFF;" version="1.1" viewBox="0 0 303 473" width="303px" zoomAndPan="magnify"><defs /><g><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="225" x="32.24" y="24.5332">List.entry.flag (Medikationsplan)</text><ellipse cx="100.48" cy="54.6094" fill="#222222" rx="10" ry="10" style="stroke:#222222;stroke-width:1.0;" /><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="43" x="78.98" y="133.6094" /><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="23" x="88.98" y="156.0664">new</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="82" x="59.48" y="251.6094" /><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="62" x="69.48" y="274.0664">unchanged</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="68" x="26.48" y="369.6094" /><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="48" x="36.48" y="392.0664">changed</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="68" x="214.48" y="369.6094" /><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="48" x="224.48" y="392.0664">removed</text><ellipse cx="248.48" cy="456.6094" fill="none" rx="11" ry="11" style="stroke:#222222;stroke-width:1.0;" /><ellipse cx="248.48" cy="456.6094" fill="#222222" rx="6" ry="6" style="stroke:#222222;stroke-width:1.0;" /><!--link start to new--><g id="link_start_new"><path d="M100.48,64.6694 C100.48,80.4694 100.48,107.2794 100.48,127.3294 " fill="none" id="start-to-new" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="100.48,133.3294,104.48,124.3294,100.48,128.3294,96.48,124.3294,100.48,133.3294" style="stroke:#181818;stroke-width:1.0;" /><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="87" x="101.48" y="97.0283">Neuen Planeintrag</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="54" x="117.98" y="110.8643">hinzuf&#252;gen</text></g><!--link new to unchanged--><g id="link_new_unchanged"><path d="M100.48,168.7294 C100.48,190.7794 100.48,223.4794 100.48,245.5194 " fill="none" id="new-to-unchanged" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="100.48,251.5194,104.48,242.5194,100.48,246.5194,96.48,242.5194,100.48,251.5194" style="stroke:#181818;stroke-width:1.0;" /><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="77" x="123.48" y="201.0283">Automatisch bei</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="49" x="137.48" y="214.8643">Plan-Read</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="121" x="101.48" y="228.7002">(durch Fachanwendung)</text></g><!--link changed to unchanged--><g id="link_changed_unchanged"><path d="M68.24,369.5594 C71.01,363.3694 74.04,356.2294 76.48,349.6094 C84.36,328.2394 90.0792,308.7474 94.5092,292.5274 " fill="none" id="changed-to-unchanged" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="96.09,286.7394,89.8601,294.3675,94.7727,291.5627,97.5774,296.4753,96.09,286.7394" style="stroke:#181818;stroke-width:1.0;" /><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="77" x="113.48" y="319.0283">Automatisch bei</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="49" x="127.48" y="332.8643">Plan-Read</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="121" x="91.48" y="346.7002">(durch Fachanwendung)</text></g><!--link unchanged to changed--><g id="link_unchanged_changed"><path d="M59.48,277.7694 C43.24,283.0294 26.16,291.8494 16.48,306.6094 C6,322.5894 8.36,332.3094 16.48,349.6094 C20.11,357.3394 21.6423,360.1704 28.2223,365.6004 " fill="none" id="unchanged-to-changed" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="32.85,369.4194,28.4544,360.6058,28.9936,366.2369,23.3625,366.7761,32.85,369.4194" style="stroke:#181818;stroke-width:1.0;" /><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="53" x="17.48" y="326.0283">Planeintrag</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="34" x="26.98" y="339.8643">&#228;ndern</text></g><!--link unchanged to removed--><g id="link_unchanged_removed"><path d="M141.64,273.7594 C166.68,277.9794 197.71,287.0694 218.48,306.6094 C236.21,323.2894 242.5673,345.5704 245.5473,363.5204 " fill="none" id="unchanged-to-removed" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="246.53,369.4394,249.002,359.9058,245.7111,364.5069,241.11,361.216,246.53,369.4394" style="stroke:#181818;stroke-width:1.0;" /><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="53" x="242.48" y="326.0283">Planeintrag</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="47" x="245.48" y="339.8643">entfernen</text></g><!--link removed to end--><g id="link_removed_end"><path d="M248.48,404.7994 C248.48,417.5994 248.48,428.8494 248.48,439.5994 " fill="none" id="removed-to-end" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="248.48,445.5994,252.48,436.5994,248.48,440.5994,244.48,436.5994,248.48,445.5994" style="stroke:#181818;stroke-width:1.0;" /></g><!--SRC=[hP0z3i8m38NtdC9ZYvGU0Oc52H1YfHr2uwOHhOlIX0hEmp7OUZ4SjK92C39O_j7dfsTxwnk4ZUrzXkJTBQiQPI3PehPdvMr7_QLHb0gHB5AGMYxXkCE017iUe-KLPNAgBTr3DJuDKW64W-006U5Ly5tBGdrPmmbjJd5F7b3fd18T78_NggmL3KWwa4aB21HxWrhC-GzAxshI-Z0_FaYZO-C_OFr5yvSgfkEX3jlkoloSOSBvKIy0]--></g></svg></div></div>
+<p><br /></p>
+
+<h4 id="auswirkung-der-zugriffsart-auf-listentryflags-und-bundle-inhalte">Auswirkung der Zugriffsart auf List.entry.flags und Bundle-Inhalte</h4>
+
+<p><span class="va" data-h="3"></span><span class="vk" data-k="194" data-s="3" title="Kommentar #194"></span><span class="vk vo" data-k="6" data-s="3" title="Kommentar #6. Betrifft diese Stelle, wurde aber nicht umgesetzt"></span><span class="vk vo" data-k="90" data-s="3" title="Kommentar #90. Betrifft diese Stelle, wurde aber nicht umgesetzt"></span><span class="vk vo" data-k="151" data-s="3" title="Kommentar #151. Betrifft diese Stelle, wurde aber nicht umgesetzt"></span><span class="vk vo" data-k="166" data-s="3" title="Kommentar #166. Betrifft diese Stelle, wurde aber nicht umgesetzt"></span><span class="vk vo" data-k="174" data-s="3" title="Kommentar #174. Betrifft diese Stelle, wurde aber nicht umgesetzt"></span><mark class="vv" data-h="3">Je nach Zugriffsart (Plan-History-Search, Plan-Read oder Write) ergeben sich unterschiedliche Auswirkungen auf die Verarbeitung dieser Status sowie auf die enthaltenen Ressourcen in den jeweiligen Bundles (siehe</mark> <a href="interactions.html"><mark class="vv" data-h="3">Transaktionen</mark></a><mark class="vv" data-h="3">).</mark>
+<br />
+<br /></p>
+
+<div class="table-responsive">
+  <table>
+      <thead>
+          <tr>
+              <th><mark class="vv" data-h="3">List.entry.flag</mark></th>
+              <th><mark class="vv" data-h="3">Plan-History-Search</mark></th>
+              <th><mark class="vv" data-h="3">Plan-Read</mark></th>
+              <th><mark class="vv" data-h="3">Plan-Write</mark></th>
+          </tr>
+      </thead>
+      <tbody>
+          <tr>
+              <td><strong><mark class="vv" data-h="3">new</mark></strong></td>
+              <td>
+                  <mark class="vv" data-h="3">- List-Entries, die vom Vorgänger-GDA mit</mark> <em><mark class="vv" data-h="3">new</mark></em> <mark class="vv" data-h="3">geflaggt wurden, bleiben beim Plan-History-Search</mark>
+                  <strong><mark class="vv" data-h="3">unverändert</mark></strong><mark class="vv" data-h="3">.</mark><br /><mark class="vv" data-h="3">- Die neuen MedicationRequests sind im Medikationsplan-Bundle
+                  enthalten.</mark>
+              </td>
+              <td>
+                  <mark class="vv" data-h="3">- List-Entries, die vom Vorgänger-GDA mit</mark> <em><mark class="vv" data-h="3">new</mark></em> <mark class="vv" data-h="3">geflaggt wurden, werden beim Plan-Read von der</mark>
+                  <strong><mark class="vv" data-h="3">Fachanwendung</mark></strong> <mark class="vv" data-h="3">als</mark> <strong><mark class="vv" data-h="3">unchanged</mark></strong> <mark class="vv" data-h="3">geflaggt.</mark><br /><mark class="vv" data-h="3">- Die betreffenden
+                  MedicationRequests sind im Medikationsplan-Bundle enthalten.</mark>
+              </td>
+              <td>
+                  <mark class="vv" data-h="3">- List-Entries, die beim schreibenden Zugriff vom aktuellen GDA mit</mark> <em><mark class="vv" data-h="3">new</mark></em> <mark class="vv" data-h="3">geflaggt wurden, werden
+                  dem Medikationsplan neu hinzugefügt.</mark><br /><mark class="vv" data-h="3">- Die betreffenden MedicationRequests müssen im Transaction
+                  Bundle</mark> <strong><mark class="vv" data-h="3">enthalten</mark></strong> <mark class="vv" data-h="3">sein.</mark>
+              </td>
+          </tr>
+          <tr>
+              <td><strong><mark class="vv" data-h="3">unchanged</mark></strong></td>
+              <td>
+                  <mark class="vv" data-h="3">- List-Entries, die vom Vorgänger-GDA mit</mark> <em><mark class="vv" data-h="3">unchanged</mark></em> <mark class="vv" data-h="3">geflaggt wurden, bleiben beim
+                  Plan-History-Search</mark> <strong><mark class="vv" data-h="3">unverändert</mark></strong><mark class="vv" data-h="3">.</mark><br /><mark class="vv" data-h="3">- Die unveränderten MedicationRequests sind im
+                  Medikationsplan-Bundle enthalten.</mark>
+              </td>
+              <td>
+                  <mark class="vv" data-h="3">- List-Entries, die vom Vorgänger-GDA als</mark> <em><mark class="vv" data-h="3">unchanged</mark></em> <mark class="vv" data-h="3">geflaggt wurden, bleiben beim Plan-Read von
+                  der Fachanwendung unverändert.</mark><br /><mark class="vv" data-h="3">- Die betreffenden MedicationRequests sind im Medikationsplan-Bundle
+                  enthalten.</mark>
+              </td>
+              <td>
+                  <mark class="vv" data-h="3">- List-Entries, die vom aktuellen GDA nicht verändert wurden, bleiben beim schreibenden Zugriff mit</mark>
+                  <em><mark class="vv" data-h="3">unchanged</mark></em> <mark class="vv" data-h="3">geflaggt. Sie gelten somit als zur Kenntnis genommen.</mark><br /><mark class="vv" data-h="3">- Die betreffenden
+                  MedicationRequests sind nicht im Transaction Bundle enthalten, sondern werden in der Liste</mark>
+                  <strong><mark class="vv" data-h="3">nur referenziert</mark></strong><mark class="vv" data-h="3">.</mark>
+              </td>
+          </tr>
+          <tr>
+              <td><strong><mark class="vv" data-h="3">changed</mark></strong></td>
+              <td>
+                  <mark class="vv" data-h="3">- List-Entries, die vom Vorgänger-GDA mit</mark> <em><mark class="vv" data-h="3">changed</mark></em> <mark class="vv" data-h="3">geflaggt wurden, bleiben beim
+                  Plan-History-Search</mark> <strong><mark class="vv" data-h="3">unverändert</mark></strong><mark class="vv" data-h="3">.</mark><br /><mark class="vv" data-h="3">- Die geänderten MedicationRequests sind im
+                  Medikationsplan-Bundle enthalten.</mark>
+              </td>
+              <td>
+                  <mark class="vv" data-h="3">- List-Entries, die vom Vorgänger-GDA mit</mark> <em><mark class="vv" data-h="3">changed</mark></em> <mark class="vv" data-h="3">geflaggt wurden, werden beim Plan-Read von
+                  der</mark> <strong><mark class="vv" data-h="3">Fachanwendung</mark></strong> <mark class="vv" data-h="3">als</mark> <strong><mark class="vv" data-h="3">unchanged</mark></strong> <mark class="vv" data-h="3">geflaggt.</mark><br /><mark class="vv" data-h="3">- Die betreffenden
+                  MedicationRequests sind im Medikationsplan-Bundle enthalten.</mark>
+              </td>
+              <td>
+                  <mark class="vv" data-h="3">- List-Entries, die vom aktuellen GDA mit</mark> <em><mark class="vv" data-h="3">changed</mark></em> <mark class="vv" data-h="3">geflaggt werden, wurden geändert.</mark><br /><mark class="vv" data-h="3">- Die
+                  betreffenden MedicationRequests müssen im Transaction Bundle</mark> <strong><mark class="vv" data-h="3">enthalten</mark></strong> <mark class="vv" data-h="3">sein.</mark>
+              </td>
+          </tr>
+          <tr>
+              <td><strong><mark class="vv" data-h="3">removed</mark></strong></td>
+              <td>
+                  <mark class="vv" data-h="3">- List-Entries, die vom Vorgänger-GDA mit</mark> <em><mark class="vv" data-h="3">removed</mark></em> <mark class="vv" data-h="3">geflaggt wurden, bleiben beim
+                  Plan-History-Search</mark> <strong><mark class="vv" data-h="3">unverändert</mark></strong><mark class="vv" data-h="3">.</mark><br /><mark class="vv" data-h="3">- Die zum Entfernen markierten MedicationRequests
+                  sind im Medikationsplan-Bundle enthalten.</mark>
+              </td>
+              <td>
+                  <mark class="vv" data-h="3">- List-Entries, die vom Vorgänger-GDA mit</mark> <em><mark class="vv" data-h="3">removed</mark></em> <mark class="vv" data-h="3">geflaggt wurden, werden beim Plan-Read von
+                  der</mark> <strong><mark class="vv" data-h="3">Fachanwendung entfernt</mark></strong><mark class="vv" data-h="3">.</mark><br /><mark class="vv" data-h="3">- Die betreffenden MedicationRequests sind im
+                  Medikationsplan-Bundle</mark> <strong><mark class="vv" data-h="3">nicht enthalten</mark></strong><mark class="vv" data-h="3">.</mark>
+              </td>
+              <td>
+                  <mark class="vv" data-h="3">- List-Entries, die beim schreibenden Zugriff vom aktuellen GDA mit</mark> <em><mark class="vv" data-h="3">removed</mark></em> <mark class="vv" data-h="3">geflaggt wurden,
+                  sollen aus dem Medikationsplan entfernt werden.</mark><br /><mark class="vv" data-h="3">- Die betreffenden MedicationRequests werden u.a.
+                  mit dem entsprechenden Status geflaggt und müssen im Transaction Bundle</mark> <strong><mark class="vv" data-h="3">enthalten</mark></strong> <mark class="vv" data-h="3">sein.</mark>
+              </td>
+          </tr>
+      </tbody>
+  </table>
+</div>
+
+<p><br /></p>
+
+<h4 id="status-des-medikationsplaneintrags-medicationrequest">Status des Medikationsplaneintrags (MedicationRequest)</h4>
+
+<p><span class="va" data-h="4"></span>Das <em><mark class="vv" data-h="4">status</mark></em><mark class="vv" data-h="4">-Element der MedicationRequest-Ressource</mark> beschreibt den <strong>aktuellen Zustand eines Medikationsplaneintrags</strong><mark class="vv" data-h="4">.</mark></p>
+
+<p><span class="va" data-h="5"></span><span class="vk" data-k="10" data-s="5" title="Kommentar #10"></span><span class="vk" data-k="155" data-s="5" title="Kommentar #155"></span><span class="vk" data-k="236" data-s="5" title="Kommentar #236"></span><mark class="vv" data-h="5">Im Kontext des Medikationsplans kann dieses Element folgende Statuswerte annehmen (siehe</mark> <a href="CodeSystem-at-elga-emed-codesystem-listentryflag-cs.html"><mark class="vv" data-h="5">CodeSystem-at-elga-emed-codesystem-listentryflag-cs</mark></a><mark class="vv" data-h="5">):</mark> 
+<br /><br /></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>MedicationRequest.status</th>
+      <th>Beschreibung</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong><span class="va" data-h="6"></span>active</strong></td>
+      <td>Der Planeintrag dokumentiert eine <span class="vk" data-k="247" data-s="6" title="Kommentar #247"></span><mark class="vv" data-h="6">aktuell einzunehmende Medikation.</mark></td>
+    </tr>
+    <tr>
+      <td><strong><span class="va" data-h="7"></span>on-hold</strong></td>
+      <td>Der Planeintrag dokumentiert <span class="vk" data-k="236" data-s="7" title="Kommentar #236"></span><span class="vk" data-k="247" data-s="7" title="Kommentar #247"></span><mark class="vv" data-h="7">ein</mark> pausierte Medikation (aktuell nicht einzunehmen).</td>
+    </tr>
+    <tr>
+      <td><strong><span class="va" data-h="8"></span>stopped</strong></td>
+      <td><mark class="vv" data-h="8">Der Planeintrag ist nicht länger aktiv.</mark> Die Medikation wird nicht weiter verordnet. Dies gilt unabhängig davon, ob der Einnahmezeitraum abgelaufen ist oder die Medikation vorzeitig abgesetzt wurde. <mark class="vv" data-h="8">Der Planeintrag wird damit abgeschlossen (Endzustand).</mark> (*)</td>
+    </tr>
+    <tr>
+      <td><strong><span class="va" data-h="9"></span>entered-in-error</strong></td>
+      <td>Der Planeintrag ist storniert. <mark class="vv" data-h="9">Der Planeintrag wird damit abgeschlossen (Endzustand).</mark></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><span class="va" data-h="10"></span>(*) Abweichung vom verpflichtenden Value-Set <a href="https://hl7.org/fhir/R4/valueset-medicationrequest-status.html">medicationrequest-status</a>: Der Status <em>stopped</em> vereint die <span class="vk" data-k="10" data-s="10" title="Kommentar #10"></span><span class="vk" data-k="155" data-s="10" title="Kommentar #155"></span><mark class="vv" data-h="10">Defintionen</mark> von <em>completed</em> und <em>stopped</em> und entspricht dem <mark class="vv" data-h="10">Stataus</mark> <em>ended</em> aus FHIR R6.</p>
+
+<!-- **completed**  Die im Planeintrag beschriebenen Maßnahmen wurden wie geplant durchgeführt. Der Planeintrag wird damit abgeschlossen. -->
+<!-- **stopped**  Die im Planeintrag beschriebenen Maßnahmen werden dauerhaft gestoppt, bevor alle geplanten Einnahmen oder Verabreichungen durchgeführt wurden. Der Planeintrag wird damit abgeschlossen. -->
+
+<p><br /></p>
+<div><?xml version="1.0" encoding="us-ascii" standalone="no"?><span class="va" data-h="11"></span><span class="vk" data-k="146" data-s="11" title="Kommentar #146"></span><div class="vv vb" data-h="11"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="327px" preserveAspectRatio="none" style="width:306px;height:327px;background:#FFFFFF;" version="1.1" viewBox="0 0 306 327" width="306px" zoomAndPan="magnify"><defs /><g><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="278" x="10" y="24.5332">MedicationRequest.status (Planeintrag)</text><ellipse cx="140.85" cy="54.6094" fill="#222222" rx="10" ry="10" style="stroke:#222222;stroke-width:1.0;" /><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="51" x="42.35" y="133.6094" /><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="31" x="52.35" y="156.0664">active</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="62" x="183.85" y="133.6094" /><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="42" x="193.85" y="156.0664">on-hold</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="65" x="56.35" y="223.6094" /><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="45" x="66.35" y="246.0664">stopped</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="106" x="141.85" y="223.6094" /><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="86" x="151.85" y="246.0664">entered-in-error</text><ellipse cx="140.85" cy="310.6094" fill="none" rx="11" ry="11" style="stroke:#222222;stroke-width:1.0;" /><ellipse cx="140.85" cy="310.6094" fill="#222222" rx="6" ry="6" style="stroke:#222222;stroke-width:1.0;" /><!--link start to active--><g id="link_start_active"><path d="M131.9,59.2294 C121.68,63.7794 105.06,72.4794 94.85,84.6094 C82.81,98.9094 77.1407,113.5341 73.2307,127.7541 " fill="none" id="start-to-active" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="71.64,133.5394,77.883,125.9219,72.9656,128.7183,70.1693,123.8009,71.64,133.5394" style="stroke:#181818;stroke-width:1.0;" /><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="84" x="95.85" y="104.0283">neuer Planeintrag</text></g><!--link start to on-hold--><g id="link_start_on-hold"><path d="M149.31,59.9594 C158.32,64.9194 172.52,73.7794 181.85,84.6094 C194.4,99.1794 201.4534,113.7542 206.9134,127.8542 " fill="none" id="start-to-on-hold" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="209.08,133.4494,209.5602,123.6122,207.2745,128.7868,202.1,126.5011,209.08,133.4494" style="stroke:#181818;stroke-width:1.0;" /><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="84" x="200.85" y="97.0283">neuer Planeintrag</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="39" x="223.35" y="110.8643">pausiert</text></g><!--reverse link active to on-hold--><g id="link_active_on-hold"><path d="M98.9808,167.8914 C102.4708,169.3414 100.54,168.2794 104.1,169.1094 C133.96,176.1094 143.07,175.3094 173.1,169.1094 C176.66,168.3794 180.28,167.3194 183.84,166.0894 " fill="none" id="active-backto-on-hold" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="93.44,165.5894,100.2165,172.7363,98.0573,167.5078,103.2859,165.3486,93.44,165.5894" style="stroke:#181818;stroke-width:1.0;" /><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="46" x="117.1" y="166.5283">aktivieren</text></g><!--link active to on-hold--><g id="link_active_on-hold"><path d="M93.46,151.1094 C118.54,151.1094 150.82,151.1094 177.67,151.1094 " fill="none" id="active-to-on-hold" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="183.67,151.1094,174.67,147.1094,178.67,151.1094,174.67,155.1094,183.67,151.1094" style="stroke:#181818;stroke-width:1.0;" /><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="48" x="116.1" y="145.5283">pausieren</text></g><!--link on-hold to stopped--><g id="link_on-hold_stopped"><path d="M197.86,168.7194 C186.5,179.3694 170.91,193.1194 155.85,203.6094 C145.09,211.0994 137.9299,215.4466 126.6999,221.4066 " fill="none" id="on-hold-to-stopped" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="121.4,224.2194,131.2249,223.5335,125.8165,221.8754,127.4746,216.467,121.4,224.2194" style="stroke:#181818;stroke-width:1.0;" /><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="45" x="175.85" y="201.0283">absetzen</text></g><!--link on-hold to entered-in-error--><g id="link_on-hold_entered-in-error"><path d="M224.12,168.6594 C228.63,178.9094 232.22,192.2494 227.85,203.6094 C225.03,210.9394 224.0754,213.3438 218.7554,219.0138 " fill="none" id="on-hold-to-entered-in-error" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="214.65,223.3894,223.7252,219.563,218.0712,219.7431,217.8911,214.0891,214.65,223.3894" style="stroke:#181818;stroke-width:1.0;" /><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="49" x="229.85" y="201.0283">stornieren</text></g><!--link active to stopped--><g id="link_active_stopped"><path d="M44.82,168.6694 C34.15,178.4894 25.15,191.3594 31.85,203.6094 C37.26,213.5094 41.4591,218.0661 51.0591,223.7161 " fill="none" id="active-to-stopped" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="56.23,226.7594,50.5025,218.7472,51.9209,224.2233,46.4448,225.6417,56.23,226.7594" style="stroke:#181818;stroke-width:1.0;" /><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="45" x="32.85" y="201.0283">absetzen</text></g><!--link active to entered-in-error--><g id="link_active_entered-in-error"><path d="M74.84,168.9494 C80.23,180.1094 88.65,194.3494 99.85,203.6094 C111.97,213.6294 121.5208,218.986 136.1608,224.466 " fill="none" id="active-to-entered-in-error" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="141.78,226.5694,134.7534,219.6682,137.0973,224.8166,131.9489,227.1605,141.78,226.5694" style="stroke:#181818;stroke-width:1.0;" /><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="49" x="100.85" y="201.0283">stornieren</text></g><!--link stopped to end--><g id="link_stopped_end"><path d="M101.7,258.7994 C112.17,272.3794 122.8296,286.2153 130.9296,296.7353 " fill="none" id="stopped-to-end" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="134.59,301.4894,132.2687,291.918,131.5396,297.5277,125.93,296.7986,134.59,301.4894" style="stroke:#181818;stroke-width:1.0;" /></g><!--link entered-in-error to end--><g id="link_entered-in-error_end"><path d="M181.5,258.7994 C170.63,272.3794 159.5093,286.285 151.0893,296.805 " fill="none" id="entered-in-error-to-end" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="147.34,301.4894,156.0868,296.9624,150.4644,297.5858,149.841,291.9634,147.34,301.4894" style="stroke:#181818;stroke-width:1.0;" /></g><!--SRC=[XP113i8W44Ntd6BILMk2H_069iQjTe5beaGor65muUd5IckDKLaD_C_x7yI9HrYZTPqH5sYBbuHHbb6Cf0ZrnXj2HyBcs2XLBnhGLgzWHvYGOQQsO3fnL_pbsLDlKdJ8qa8LI9-2jvMQ9j3-SGtoCkVCoaQal1dHCBSE2UOGKMv8BKG9VO_smv7FcGPGZaIIF5djI2Dpu4eLy3VQAFFOg_GljLvlUEFyoIpmfpd_blhqJDeT]--></g></svg></div></div>
+<p><br /></p>
+
+<h5 id="konsistenzregeln-zwischen-listentryflags-und-medicationrequest-status">Konsistenzregeln zwischen List.entry.flags und MedicationRequest-Status</h5>
+
+<p><span class="va" data-h="12"></span><mark class="vv" data-h="12">Da der Status eines Medikationsplaneintrags im Medikationsplan auf</mark> <strong><mark class="vv" data-h="12">zwei Ebenen</mark></strong> <mark class="vv" data-h="12">geführt wird (List.entry.flag und MedicationRequest.status), müssen diese beiden Ebenen zur Sicherstellung einer konsistenten Verarbeitung inhaltlich aufeinander abgestimmt sein. Die folgende Tabelle beschreibt die geltenden Konsistenzregeln zwischen List.entry.flag und MedicationRequest.status in Abhängigkeit vom jeweiligen Use Case:</mark>
+<br /><br /></p>
+
+<div class="table-responsive">
+  <table>
+    <thead>
+      <tr>
+        <th><span class="va" data-h="13"></span>Use Case</th>
+        <th>List.entry.flag</th>
+        <th><mark class="vv" data-h="13">MedicationRequest-Status</mark><br /><span class="va" data-h="14"></span><mark class="vv" data-h="14">(Planeintrag)</mark></th>
+        <th><mark class="vv" data-h="14">Beschreibung</mark></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td rowspan="2" class="use-case-heading"><span class="va" data-h="15"></span>Neuen Planeintrag <span class="vk" data-k="247" data-s="15" title="Kommentar #247"></span><span class="vk vo" data-k="242" data-s="15" title="Kommentar #242. Betrifft diese Stelle, wurde aber nicht umgesetzt"></span><mark class="vv" data-h="15">zum Medikationsplan</mark> hinzufügen</td>
+        <td><b>new</b></td>
+        <td><b>active</b></td>
+        <td>
+          <mark class="vv" data-h="15">Neuer Planeintrag wird erstellt und ist aktiv.</mark> Der Einnahmezeitraum kann in der Zukunft liegen.
+        </td>
+      </tr>
+      <tr>
+        <td><b><span class="va" data-h="16"></span>new</b></td>
+        <td><b>on-hold</b></td>
+        <td><mark class="vv" data-h="16">Neuer Planeintrag wird erstellt, wird aber</mark> pausiert.</td>
+      </tr>
+      <tr>
+        <td rowspan="2" class="use-case-heading"><span class="va" data-h="17"></span>Bestehenden Planeintrag <mark class="vv" data-h="17">im Medikationsplan</mark> beibehalten/zur Kenntnis nehmen</td>
+        <td><b>unchanged</b></td>
+        <td><b>active</b></td>
+        <td>
+          <mark class="vv" data-h="17">Bestehender Planeintrag bleibt unverändert.</mark> Der Einnahmezeitraum darf noch nicht abgelaufen sein.
+        </td>
+      </tr>
+      <tr>
+        <td><b><span class="va" data-h="18"></span><mark class="vv" data-h="18">unchanged</mark></b></td>
+        <td><b><mark class="vv" data-h="18">on-hold</mark></b></td>
+        <td>
+          <mark class="vv" data-h="18">Bestehender Planeintrag bleibt unverändert pausiert. Der Einnahmezeitraum darf noch nicht abgelaufen sein.</mark>
+        </td>
+      </tr>
+      <tr>
+        <td rowspan="2" class="use-case-heading"><span class="va" data-h="19"></span>Bestehenden Planeintrag <mark class="vv" data-h="19">im Medikationsplan</mark> ändern</td>
+        <td><b>changed</b></td>
+        <td><b>active</b></td>
+        <td><mark class="vv" data-h="19">Bestehender Planeintrag wird geändert.</mark></td>
+      </tr>
+      <tr>
+        <td><b><span class="va" data-h="20"></span>changed</b></td>
+        <td><b>on-hold</b></td>
+        <td><mark class="vv" data-h="20">Bestehender Planeintrag wird geändert und pausiert.</mark></td>
+      </tr>
+      <tr>
+        <td rowspan="2" class="use-case-heading"><span class="va" data-h="21"></span>Bestehenden Planeintrag <span class="vk vo" data-k="174" data-s="21" title="Kommentar #174. Betrifft diese Stelle, wurde aber nicht umgesetzt"></span><mark class="vv" data-h="21">aus Medikationsplan</mark> entfernen</td>
+        <td><b>removed</b></td>
+        <td><b>stopped</b></td>
+        <td>
+          <mark class="vv" data-h="21">Bestehender Planeintrag wird dauerhaft gestoppt.</mark>
+          Die Medikation wird <mark class="vv" data-h="21">nicht weiter verordnet.</mark>
+        </td>
+      </tr>
+      <tr>
+        <td><b><span class="va" data-h="22"></span>removed</b></td>
+        <td><b>entered-in-error</b></td>
+        <td><mark class="vv" data-h="22">Bestehender</mark> Planeintrag wird aufgrund eines Fehlers storniert.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p><br /></p>
+
+<h4 id="status-der-geplanten-abgabe-medicationrequest"><span class="va" data-h="23"></span><span class="vk vl" data-k="146" data-s="23" title="Kommentar #146. Hier wurde etwas ergänzt"></span>Status der Geplanten Abgabe (MedicationRequest)</h4>
+
+<p><span class="va" data-h="24"></span>Eine <a href="design_choices.html#geplante-abgabe-atelgaemedmedicationrequestgeplanteabgabe-medicationrequest">Geplante Abgabe</a> <mark class="vv" data-h="24">kann, abhängig vom jeweiligen (</mark><a href="Sub_UC_eMed_04.html"><mark class="vv" data-h="24">Use Case für</mark> Geplante Abgabe schreiben</a><mark class="vv" data-h="24">), unterschiedliche Status einnehmen (Element</mark> <em><mark class="vv" data-h="24">status</mark></em><mark class="vv" data-h="24">):</mark><br /><br /></p>
+
+<!-- Folgende Status sollen gemäß e-Rezept abgebildet werden: OFFEN, EINGELÖST, STORNIERT, ABGELAUFEN, NICHT_ABGEGEBEN<br> -->
+
+<!-- Folgende Status sind gemäß required ValueSet medicationrequest-status verfügbar: https://hl7.org/fhir/R4/valueset-medicationrequest-status.html -->
+
+<table>
+  <thead>
+    <tr>
+      <th>MedicationRequest.status</th>
+      <th>Beschreibung</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong><span class="va" data-h="25"></span>active</strong></td>
+      <td><em><span class="vk" data-k="2" data-s="25" title="Kommentar #2"></span><mark class="vv" data-h="25">Geplante Abgabe</mark></em> <strong><mark class="vv" data-h="25">offen</mark></strong>: Status beim Erstellen <mark class="vv" data-h="25">einer Geplanten Abgabe,</mark> solange noch (Teil-)Abgaben offen <mark class="vv" data-h="25">sind (dh.</mark> Rezept kann noch eingelöst <mark class="vv" data-h="25">werden)</mark></td>
+    </tr>
+    <tr>
+      <td><strong><span class="va" data-h="26"></span><span class="vk" data-k="146" data-s="26" title="Kommentar #146"></span><span class="vk" data-k="167" data-s="26" title="Kommentar #167"></span><span class="vk vo" data-k="189" data-s="26" title="Kommentar #189. Betrifft diese Stelle, wurde aber nicht umgesetzt"></span><mark class="vv" data-h="26">completed</mark></strong></td>
+      <td><em><mark class="vv" data-h="26">Geplante Abgabe</mark></em> <strong><mark class="vv" data-h="26">abgeschlossen</mark></strong><mark class="vv" data-h="26">: Der Status wird durch die Fachwendung</mark> <strong><mark class="vv" data-h="26">automatisch</mark></strong> <mark class="vv" data-h="26">gesetzt, wenn alle möglichen Einlösungen erfolgt und die entsprechenden</mark> <em><mark class="vv" data-h="26">Durchgeführten Abgaben</mark></em> <mark class="vv" data-h="26">erstellt wurden. Sonderfall: Sollte im Anschluss eine</mark> <em><mark class="vv" data-h="26">Durchgeführte Abgabe</mark></em> <mark class="vv" data-h="26">den Status</mark> <em><mark class="vv" data-h="26">entered-in-error</mark></em> <mark class="vv" data-h="26">erhalten, setzt die Fachanwendung gegebenfalls die</mark> <em><mark class="vv" data-h="26">Geplante Abgabe</mark></em> <mark class="vv" data-h="26">automatisch wieder auf</mark> <em><mark class="vv" data-h="26">active</mark></em><mark class="vv" data-h="26">.</mark></td>
+    </tr>
+    <tr>
+      <td><strong><mark class="vv" data-h="26">stopped</mark></strong></td>
+      <td><em><mark class="vv" data-h="26">Geplante Abgabe</mark></em> <mark class="vv" data-h="26">ist</mark> <strong><mark class="vv" data-h="26">abgelaufen</mark></strong><mark class="vv" data-h="26">, d.h. der Einlösezeitraum für die ausgewählte Rezeptart (</mark><em><mark class="vv" data-h="26">category:recipetype</mark></em><mark class="vv" data-h="26">) ist überschritten; der Status wird</mark> <strong><mark class="vv" data-h="26">automatisch durch die Fachanwendung</mark></strong> <mark class="vv" data-h="26">gesetzt. Die</mark> <em><mark class="vv" data-h="26">Geplante Abgabe</mark></em> <mark class="vv" data-h="26">ist damit abgeschlossen.</mark></td>
+    </tr>
+    <tr>
+      <td><strong><mark class="vv" data-h="26">entered-in-error</mark></strong></td>
+      <td><em><mark class="vv" data-h="26">Geplante Abgabe</mark></em> <mark class="vv" data-h="26">wird aufgrund eines Fehlers storniert. Es wurden noch</mark> <strong><mark class="vv" data-h="26">keine Abgaben durchgeführt</mark></strong><mark class="vv" data-h="26">. Die</mark> <em><mark class="vv" data-h="26">Geplante Abgabe</mark></em> <mark class="vv" data-h="26">wird damit abgeschlossen.</mark></td>
+    </tr>
+    <tr>
+      <td><strong><mark class="vv" data-h="26">cancelled</mark></strong></td>
+      <td><em><mark class="vv" data-h="26">Geplante Abgabe</mark></em> <mark class="vv" data-h="26">erhält automatisch den Status</mark> <strong><mark class="vv" data-h="26">cancelled</mark></strong> <mark class="vv" data-h="26">("nicht abgegeben"), wenn alle</mark> <em><mark class="vv" data-h="26">Durchgeführten Abgaben</mark></em> <mark class="vv" data-h="26">den Status</mark> <em><mark class="vv" data-h="26">cancelled</mark></em> <mark class="vv" data-h="26">erhalten haben. Wird eine gecancelte</mark> <em><mark class="vv" data-h="26">Durchgeführte Abgabe</mark></em> <mark class="vv" data-h="26">storniert, wird die</mark> <em><mark class="vv" data-h="26">Geplante Abgabe</mark></em> <mark class="vv" data-h="26">automatisch wieder aktiviert.</mark></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- |  **cancelled**  | *Geplante Abgabe* ist storniert, aufgrund eines Fehlers. Die *Geplante Abgabe* wurde zurückgezogen, **bevor eine Abgabe durchgeführt** wurde. Die *Geplante Abgabe* ist damit abgeschlossen. | -->
+
+<!-- | **stopped** | *Geplante Abgabe* wird **nicht abgegeben**: Die *Geplante Abgabe* wird dauerhaft **durch den GDA** gestoppt, auch wenn bereits Teilabgaben durchgeführt worden sind. Wenn die *Geplante Abgabe* **abgelaufen** ist, d.h. der Einlösezeitraum für die ausgewählte Rezeptart (*category:recipetype*) ist überschritten, wird der Status **automatisch durch die Fachanwendung** gesetzt. Die *Geplante Abgabe* ist damit abgeschlossen. | -->
+
+<!-- Gemäß:  [active | completed | entered-in-error | stopped]. Bedeutung: active: offene, *Geplante Abgabe* | completed: *Geplante Abgabe* abgeschlossen | entered-in-error: nach fehlerhafter Eingabe; Storno nur möglich, wenn noch keine zugehörige Abgabe durchgeführt wurde | stopped: Verwendung zu prüfen (Status soll analog zu e-Rezept abgebildet werden)"
+//(nicht verwendet: on-hold, cancelled, draft, unknown) -->
+
+<!-- TODO: Status abgelaufen ist nur über das Datum und die Rezeptart ersichtlich? -->
+
+<p><br /></p>
+<div><?xml version="1.0" encoding="us-ascii" standalone="no"?><div class="vv vb" data-h="26"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="383px" preserveAspectRatio="none" style="width:547px;height:383px;background:#FFFFFF;" version="1.1" viewBox="0 0 547 383" width="547px" zoomAndPan="magnify"><defs /><g><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="319" x="107.26" y="24.5332">MedicationRequest.status (Geplante Abgabe)</text><ellipse cx="259.52" cy="54.6094" fill="#222222" rx="10" ry="10" style="stroke:#222222;stroke-width:1.0;" /><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="51" x="234.02" y="119.6094" /><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="31" x="244.02" y="142.0664">active</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="65" x="33.02" y="279.6094" /><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="45" x="43.02" y="302.0664">stopped</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="78" x="140.52" y="279.6094" /><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="58" x="150.52" y="302.0664">completed</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="106" x="238.52" y="279.6094" /><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="86" x="248.52" y="302.0664">entered-in-error</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="73" x="365.02" y="279.6094" /><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="53" x="375.02" y="302.0664">cancelled</text><ellipse cx="234.52" cy="366.6094" fill="none" rx="11" ry="11" style="stroke:#222222;stroke-width:1.0;" /><ellipse cx="234.52" cy="366.6094" fill="#222222" rx="6" ry="6" style="stroke:#222222;stroke-width:1.0;" /><!--link start to active--><g id="link_start_active"><path d="M259.52,64.8394 C259.52,78.1394 259.52,96.8994 259.52,113.4494 " fill="none" id="start-to-active" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="259.52,119.4494,263.52,110.4494,259.52,114.4494,255.52,110.4494,259.52,119.4494" style="stroke:#181818;stroke-width:1.0;" /><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="26" x="260.52" y="97.0283">offen</text></g><!--link active to stopped--><g id="link_active_stopped"><path d="M233.98,138.2094 C179.85,139.0094 56.46,144.2094 30.52,174.6094 C6,203.3494 16.43,224.5594 30.52,259.6094 C33.53,267.0994 34.6649,269.6792 40.3049,275.3392 " fill="none" id="active-to-stopped" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="44.54,279.5894,41.0207,270.3907,41.0107,276.0476,35.3539,276.0376,44.54,279.5894" style="stroke:#181818;stroke-width:1.0;" /><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="43" x="43.02" y="201.0283">Geplante</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="38" x="45.52" y="214.8643">Abgabe</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="54" x="37.52" y="228.7002">abgelaufen</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="66" x="31.52" y="242.5361">(automatisch)</text></g><!--link active to completed--><g id="link_active_completed"><path d="M233.91,141.0094 C197.21,145.7594 132.53,156.5094 118.52,174.6094 C95.4,204.4794 99.89,226.7494 118.52,259.6094 C123.51,268.4094 126.4519,272.1718 135.1019,277.5018 " fill="none" id="active-to-completed" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="140.21,280.6494,134.6462,272.5226,135.9532,278.0264,130.4494,279.3335,140.21,280.6494" style="stroke:#181818;stroke-width:1.0;" /><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="16" x="144.52" y="194.0283">alle</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="48" x="128.52" y="207.8643">m&#246;glichen</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="58" x="123.52" y="221.7002">Einl&#246;sungen</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="63" x="121.02" y="235.5361">durchgef&#252;hrt</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="66" x="119.52" y="249.3721">(automatisch)</text></g><!--link completed to active--><g id="link_completed_active"><path d="M183.17,279.5794 C190.41,246.8594 206.04,176.8094 207.52,174.6094 C214.11,164.8194 219.1872,160.0117 228.7872,154.0317 " fill="none" id="completed-to-active" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="233.88,150.8594,224.126,152.2227,229.636,153.503,228.3558,159.0131,233.88,150.8594" style="stroke:#181818;stroke-width:1.0;" /><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="26" x="230.52" y="194.0283">letzte</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="70" x="208.52" y="207.8643">Durchgef&#252;hrte</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="38" x="224.52" y="221.7002">Abgabe</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="40" x="223.52" y="235.5361">storniert</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="66" x="210.52" y="249.3721">(automatisch)</text></g><!--link active to entered-in-error--><g id="link_active_entered-in-error"><path d="M273.82,154.8794 C278.03,160.7494 282.14,167.6294 284.52,174.6094 C296.74,210.3994 295.795,249.5598 293.815,273.4798 " fill="none" id="active-to-entered-in-error" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="293.32,279.4594,298.0488,270.82,293.7325,274.4764,290.0761,270.1601,293.32,279.4594" style="stroke:#181818;stroke-width:1.0;" /><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="43" x="299.52" y="208.0283">Geplante</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="38" x="302.02" y="221.8643">Abgabe</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="49" x="296.52" y="235.7002">stornieren</text></g><!--link active to cancelled--><g id="link_active_cancelled"><path d="M285.26,142.4794 C305.66,147.1794 333.6,156.5594 351.52,174.6094 C380.07,203.3694 368.62,222.3294 384.52,259.6094 C387.32,266.1694 388.0235,267.8713 390.9435,274.0713 " fill="none" id="active-to-cancelled" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="393.5,279.4994,393.284,269.6529,391.3696,274.9759,386.0466,273.0615,393.5,279.4994" style="stroke:#181818;stroke-width:1.0;" /><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="16" x="410.52" y="194.0283">alle</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="48" x="394.52" y="207.8643">m&#246;glichen</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="58" x="389.52" y="221.7002">Einl&#246;sungen</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="64" x="386.52" y="235.5361">Leerabgaben</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="66" x="385.52" y="249.3721">(automatisch)</text></g><!--link cancelled to active--><g id="link_cancelled_active"><path d="M435.15,279.5694 C442.51,274.2594 449.35,267.6294 453.52,259.6094 C470.95,226.0894 477.64,203.6894 453.52,174.6094 C432.41,149.1494 338.853,141.6295 291.143,139.3195 " fill="none" id="cancelled-to-active" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="285.15,139.0294,293.946,143.4599,290.1441,139.2712,294.3329,135.4693,285.15,139.0294" style="stroke:#181818;stroke-width:1.0;" /><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="26" x="491.52" y="187.0283">letzte</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="55" x="477.02" y="200.8643">gecancellte</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="70" x="469.52" y="214.7002">Durchgef&#252;hrte</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="38" x="485.52" y="228.5361">Abgabe</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="40" x="484.52" y="242.3721">storniert</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="66" x="471.52" y="256.208">(automatisch)</text></g><!--link stopped to end--><g id="link_stopped_end"><path d="M98.11,311.1194 C137.05,326.6794 194.4376,349.605 218.8376,359.345 " fill="none" id="stopped-to-end" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="224.41,361.5694,217.5343,354.5178,219.7663,359.7157,214.5684,361.9477,224.41,361.5694" style="stroke:#181818;stroke-width:1.0;" /></g><!--link entered-in-error to end--><g id="link_entered-in-error_end"><path d="M277.43,314.7994 C265.96,328.3794 254.1302,342.3844 245.2502,352.9044 " fill="none" id="entered-in-error-to-end" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="241.38,357.4894,250.2419,353.1921,244.6052,353.6686,244.1286,348.0318,241.38,357.4894" style="stroke:#181818;stroke-width:1.0;" /></g><!--link completed to end--><g id="link_completed_end"><path d="M193.12,314.7994 C204.19,328.3794 215.5505,342.3176 224.1205,352.8376 " fill="none" id="completed-to-end" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="227.91,357.4894,225.3269,347.9853,224.752,353.6129,219.1245,353.038,227.91,357.4894" style="stroke:#181818;stroke-width:1.0;" /></g><!--link cancelled to end--><g id="link_cancelled_end"><path d="M364.87,312.9194 C326.27,328.5194 273.4931,349.8617 250.2031,359.2717 " fill="none" id="cancelled-to-end" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="244.64,361.5194,254.4831,361.8566,249.2759,359.6463,251.4862,354.4391,244.64,361.5194" style="stroke:#181818;stroke-width:1.0;" /></g><!--SRC=[fP4zJiGm48NxdCBQAa4AHrW92KG3pRPaYuazSImvus2FAVPWMz7bOZW_H6H3WwXip-XzyzwO3LiKhwYC13QEJlWUCV1zOE0OHFwClGLY50-rXXgBBCll2b6MH_7ccWRfB42o-S1iFkREjwYYMLKHr1ejn2IeA8V8halJWcoBimZi-XxL1W3M9b4tNBKriXr5JuRiS0sHzFXIqSjMOpDyjfvtHEcwtYBVCFUcqcHF1lsO0bF7eoeDbUYzyt-oyuBeOOBkuqaWYKclijNM34tNo-ZcyMUMNzpjyoqRNybRdiQbyI_uyYiJElruThXTq65jRNDDbOspLFa2]--></g></svg></div></div>
+<p><br /></p>
+
+<h4 id="gültigkeit-von-geplanten-abgaben-basierend-auf-der-rezeptart">Gültigkeit von Geplanten Abgaben basierend auf der Rezeptart</h4>
+
+<div class="table-responsive">
+  <table>
+    <thead>
+      <tr>
+        <th>Rezeptart</th>
+        <th>Gültigkeit<sup>[1]</sup></th>
+        <th>Einlösungen<sup>[2]</sup></th>
+        <th>Verlängerung</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Kassenrezept</td>
+        <td>
+          <ul>
+            <li>1 Monat ab Beginn des Gültigkeitszeitraums (ab Datum der Verordnung)</li>
+          </ul>
+          <span class="va" data-h="27"></span><span class="vk" data-k="185" data-s="27" title="Kommentar #185"></span><mark class="vv" data-h="27">z.B:</mark> Rezept wurde am 15.5. ausgestellt und kann bis inkl. 15.6. eingelöst werden.
+        </td>
+        <td>1× (kann nur in 1 Apotheke eingelöst werden)</td>
+        <td>
+          Im Zuge des „Besorgerprozesses“ (Medikament muss erst bestellt werden)
+          wird bei einer gespeicherten Teilabgabe die gesamte Gültigkeitsdauer
+          auf 3 Monate verlängert.
+        </td>
+      </tr>
+      <tr>
+        <td>Privatrezept</td>
+        <td>
+          Gültigkeit festgelegt durch verordnenden GDA:
+          <ul>
+            <li>Mindestens: 1 Monat ab Beginn des Gültigkeitszeitraums</li>
+            <li>
+              Maximal: 1 Jahr ab Beginn des Gültigkeitszeitraums
+              (1. Einlösung muss innerhalb eines Monats ab Datum der Verordnung erfolgen)
+            </li>
+          </ul>
+        </td>
+        <td>
+          Bis zu 6× (durch den Verordner festgelegt); kann in mehreren Apotheken
+          eingelöst werden (je nach Anzahl der Einlösemöglichkeiten)
+        </td>
+        <td>Keine Verlängerung möglich.</td>
+      </tr>
+      <tr>
+        <td>Substitutionsrezept</td>
+        <td>
+          Gültigkeit festgelegt durch verordnenden GDA:
+          <ul>
+            <li>Beliebige Dauer ab Beginn des Gültigkeitszeitraums</li>
+            <li>
+              Wenn kein Datum angegeben: Beginn des Gültigkeitszeitraums + 1 Monat
+            </li>
+          </ul>
+        </td>
+        <td>1×</td>
+        <td>Keine Verlängerung möglich.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p><span class="va" data-h="28"></span><span class="va" data-h="29"></span><span class="vk vl" data-k="2" data-s="28" title="Kommentar #2. Hier wurde etwas ergänzt"></span><span class="vk" data-k="224" data-s="29" title="Kommentar #224"></span><mark class="vv" data-h="29">[1]</mark> Die Anzahl der Einlösungen gibt an, wie oft ein Rezept eingelöst werden darf. <mark class="vv" data-h="29">Ist keine Einlösung mehr möglich erhält die zugehörige</mark> <em><mark class="vv" data-h="29">Geplante Abgabe</mark></em> <mark class="vv" data-h="29">den Status eingelöst (</mark><em><mark class="vv" data-h="29">completed</mark></em><mark class="vv" data-h="29">).</mark><br />
+<span class="va" data-h="30"></span><span class="vk" data-k="191" data-s="30" title="Kommentar #191"></span><span class="vk vo" data-k="184" data-s="30" title="Kommentar #184. Betrifft diese Stelle, wurde aber nicht umgesetzt"></span><mark class="vv" data-h="30">[2] Ist der Gültigkeitszeitraum überschritten erhält die zugehörige</mark> <em><mark class="vv" data-h="30">Geplante Abgabe</mark></em> <mark class="vv" data-h="30">den Status abgelaufen (</mark><em><mark class="vv" data-h="30">stopped</mark></em><mark class="vv" data-h="30">). Das Einlösen eines Rezepts nach Ablauf der Gültigkeit wird durch e-Medikation nicht verhindert. Die Abgabe kann in diesem Fall ohne Verordnungsbezug in e-Medikation gespeichert werden.</mark> 
+<br /><br /></p>
+
+<h4 id="status-der-durchgeführten-abgabe-medicationdispense">Status der Durchgeführten Abgabe (MedicationDispense)</h4>
+
+<p><span class="va" data-h="31"></span>Eine <a href="design_choices.html#durchgeführte-abgabe-atelgaemedmedicationdispensedurchgefuehrteabgabe-medicationdispense">Durchgeführte Abgabe</a> <mark class="vv" data-h="31">kann, abhängig vom jeweiligen</mark> <a href="Sub_UC_eMed_05.html"><mark class="vv" data-h="31">Use Case für</mark> Durchgeführte Abgabe schreiben</a><mark class="vv" data-h="31">, unterschiedliche Status einnehmen (Element</mark> <em><mark class="vv" data-h="31">status</mark></em><mark class="vv" data-h="31">).</mark></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>MedicationDispense.status</th>
+      <th>Beschreibung</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>completed</strong></td>
+      <td>Die Durchgeführte Abgabe ist abgeschlossen (Einzel- oder Teilabgabe durchgeführt).</td>
+    </tr>
+    <tr>
+      <td><strong><span class="va" data-h="32"></span>cancelled</strong></td>
+      <td><em><mark class="vv" data-h="32">Durchgeführte Abgabe</mark></em> <mark class="vv" data-h="32">gecancelt (Leerabgabe):</mark> Der Patient benötigt die Medikation einer <em>Geplanten Abgabe</em> nicht.</td>
+    </tr>
+    <tr>
+      <td><strong><span class="va" data-h="33"></span>entered-in-error</strong></td>
+      <td><mark class="vv" data-h="33">Vorhandene</mark> <em><mark class="vv" data-h="33">Durchgeführte Abgabe</mark></em> <mark class="vv" data-h="33">(im Status</mark> <em>completed</em> oder <em>cancelled</em>) wird aufgrund eines Fehlers <mark class="vv" data-h="33">storniert (eine mögliche abgeschlossene</mark> <em><mark class="vv" data-h="33">Geplante Abgabe</mark></em><mark class="vv" data-h="33">, wird dadurch wieder</mark> <em><mark class="vv" data-h="33">aktiv</mark></em><mark class="vv" data-h="33">)</mark></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- |  **preparation**  | *Durchgeführte Abgabe* wird vorbereitet (zubereitet oder bestellt) | -->
+
+<p><br /></p>
+<div><?xml version="1.0" encoding="us-ascii" standalone="no"?><span class="va" data-h="34"></span><span class="vk" data-k="146" data-s="34" title="Kommentar #146"></span><div class="vv vb" data-h="34"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="313px" preserveAspectRatio="none" style="width:393px;height:313px;background:#FFFFFF;" version="1.1" viewBox="0 0 393 313" width="393px" zoomAndPan="magnify"><defs /><g><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="365" x="10" y="24.5332">MedicationDispense.status (Durchgef&#252;hrte Abgabe)</text><ellipse cx="195.5" cy="54.6094" fill="#222222" rx="10" ry="10" style="stroke:#222222;stroke-width:1.0;" /><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="78" x="85.5" y="119.6094" /><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="58" x="95.5" y="142.0664">completed</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="73" x="231" y="119.6094" /><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="53" x="241" y="142.0664">cancelled</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="106" x="142.5" y="209.6094" /><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="86" x="152.5" y="232.0664">entered-in-error</text><ellipse cx="195.5" cy="296.6094" fill="none" rx="11" ry="11" style="stroke:#222222;stroke-width:1.0;" /><ellipse cx="195.5" cy="296.6094" fill="#222222" rx="6" ry="6" style="stroke:#222222;stroke-width:1.0;" /><!--link start to completed--><g id="link_start_completed"><path d="M185.58,56.3194 C169.53,58.0594 138.31,64.0494 124.5,84.6094 C117.72,94.6994 117.1066,102.699 118.9966,113.509 " fill="none" id="start-to-completed" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="120.03,119.4194,122.4202,109.865,119.1689,114.4941,114.5397,111.2428,120.03,119.4194" style="stroke:#181818;stroke-width:1.0;" /><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="116" x="125.5" y="97.0283">abgegeben oder bestellt</text></g><!--link start to cancelled--><g id="link_start_cancelled"><path d="M204.74,59.2194 C215.31,63.7494 232.57,72.4394 243.5,84.6094 C252.46,94.5894 256.6735,102.8448 260.5235,113.6948 " fill="none" id="start-to-cancelled" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="262.53,119.3494,263.29,109.5299,260.858,114.6372,255.7506,112.2052,262.53,119.3494" style="stroke:#181818;stroke-width:1.0;" /><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="58" x="254.5" y="97.0283">Leerabgabe</text></g><!--link cancelled to entered-in-error--><g id="link_cancelled_entered-in-error"><path d="M240.19,154.6594 C232.47,160.2894 224.53,167.0794 218.5,174.6094 C210.3,184.8494 206.3836,192.8238 202.6036,203.4938 " fill="none" id="cancelled-to-entered-in-error" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="200.6,209.1494,207.3758,202.0017,202.2696,204.4364,199.835,199.3303,200.6,209.1494" style="stroke:#181818;stroke-width:1.0;" /><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="49" x="219.5" y="187.0283">stornieren</text></g><!--link completed to entered-in-error--><g id="link_completed_entered-in-error"><path d="M127.51,154.6994 C130.09,165.4794 134.68,179.3694 142.5,189.6094 C148.4,197.3394 151.4542,200.647 159.4542,206.107 " fill="none" id="completed-to-entered-in-error" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="164.41,209.4894,159.2312,201.112,160.2802,206.6708,154.7214,207.7197,164.41,209.4894" style="stroke:#181818;stroke-width:1.0;" /><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="49" x="143.5" y="187.0283">stornieren</text></g><!--link cancelled to end--><g id="link_cancelled_end"><path d="M270.43,154.6694 C273.47,176.8994 275.64,216.8094 258.5,244.6094 C245.06,266.4094 224.1387,280.0822 210.1287,287.8422 " fill="none" id="cancelled-to-end" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="204.88,290.7494,214.6911,289.8877,209.2539,288.3267,210.8149,282.8895,204.88,290.7494" style="stroke:#181818;stroke-width:1.0;" /></g><!--link completed to end--><g id="link_completed_end"><path d="M121.87,154.7194 C119.23,176.6494 117.44,215.8694 132.5,244.6094 C144.39,267.2994 165.8762,280.7516 180.3962,288.2316 " fill="none" id="completed-to-end" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="185.73,290.9794,179.5611,283.3019,181.2851,288.6896,175.8974,290.4137,185.73,290.9794" style="stroke:#181818;stroke-width:1.0;" /></g><!--link entered-in-error to end--><g id="link_entered-in-error_end"><path d="M195.5,244.7994 C195.5,257.5994 195.5,268.8494 195.5,279.5994 " fill="none" id="entered-in-error-to-end" style="stroke:#181818;stroke-width:1.0;" /><polygon fill="#181818" points="195.5,285.5994,199.5,276.5994,195.5,280.5994,191.5,276.5994,195.5,285.5994" style="stroke:#181818;stroke-width:1.0;" /></g><!--SRC=[ZOvD2i8m48NtESNWgXNY4GIXIps1T96VPng8IPbCR-VEYraLBUh6tUFDzpv6eYJG0Juw8x7aBjOHkM9JnSXKgUacTaF0wNePM40x6un5grIpRadhBHsD3GYmo5Gyc2og82NfoPNpc23mH0kz1zWy73DWifjHUFLEJwXAuHp1o3sja6LENiUimLnufHRnN_I7UtxaQtzlVcUlqmq0]--></g></svg></div></div>
+<p><br /></p>
+
+<h4 id="abhängigkeiten-der-geplanten-abgabe-und-der-durchgeführten-abgaben">Abhängigkeiten der <em>Geplanten Abgabe</em> und der <em>Durchgeführten Abgaben</em></h4>
+
+<div class="table-responsive">
+<table>
+  <thead>
+    <tr>
+      <th><span class="va" data-h="35"></span><span class="vk" data-k="69" data-s="35" title="Kommentar #69"></span><span class="vk" data-k="191" data-s="35" title="Kommentar #191"></span><span class="vk vo" data-k="164" data-s="35" title="Kommentar #164. Betrifft diese Stelle, wurde aber nicht umgesetzt"></span><mark class="vv" data-h="35">Use Case - Geplante Abgabe</mark></th>
+      <th><mark class="vv" data-h="35">Planeintrag (MedicationRequest-Status)</mark></th>
+      <th><mark class="vv" data-h="35">Beschreibung</mark></th>
+      <th><em><mark class="vv" data-h="35">Geplante Abgabe</mark></em> <mark class="vv" data-h="35">(MedicationRequest-Status)</mark></th>
+      <th><mark class="vv" data-h="35">Status Verordnung CDA</mark></th>
+      <th><mark class="vv" data-h="35">Beschreibung</mark></th>
+      <th><em><mark class="vv" data-h="35">Durchgeführte Abgabe</mark></em> <mark class="vv" data-h="35">(MedicationDispense-Status)</mark></th>
+      <th><mark class="vv" data-h="35">Status Abgabe CDA</mark></th>
+      <th><mark class="vv" data-h="35">Beschreibung</mark></th>
+      <th><mark class="vv" data-h="35">Use Case - Durchgeführte Abgabe</mark></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><em><mark class="vv" data-h="35">Geplante Abgabe</mark></em> <mark class="vv" data-h="35">basierend auf Planeintrag erfassen</mark></td>
+      <td><mark class="vv" data-h="35">active</mark></td>
+      <td><mark class="vv" data-h="35">Planeintrag bleibt active, unabhängig von Status der Geplanten Abgabe (*)</mark></td>
+      <td><mark class="vv" data-h="35">active</mark></td>
+      <td><mark class="vv" data-h="35">OFFEN</mark></td>
+      <td><mark class="vv" data-h="35">z.B. 6 Einlösungen bei Privatrezept</mark></td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td><mark class="vv" data-h="35">noch keine bzw. noch nicht alle mögl. Einlösungen erfolgt (mit Status completed)</mark></td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td><em><mark class="vv" data-h="35">Geplante Abgabe</mark></em> <mark class="vv" data-h="35">beenden (durch Fachanwendung)</mark></td>
+      <td><mark class="vv" data-h="35">active</mark></td>
+      <td><mark class="vv" data-h="35">Planeintrag bleibt active, unabhängig von Status der Geplanten Abgabe (*)</mark></td>
+      <td><mark class="vv" data-h="35">completed</mark></td>
+      <td><mark class="vv" data-h="35">EINGELÖST</mark></td>
+      <td><mark class="vv" data-h="35">auf Basis der Durchgeführten Abgaben automatisch gesetzt durch Fachanwendung; dh. Alle möglichen Einlösungen sind abgechlossen (entweder completed oder cancelled)</mark></td>
+      <td><mark class="vv" data-h="35">completed</mark></td>
+      <td><mark class="vv" data-h="35">ABGEGEBEN</mark></td>
+      <td><mark class="vv" data-h="35">alle möglichen Einlösungen erfolgt</mark></td>
+      <td><em><mark class="vv" data-h="35">Durchgeführte Abgabe</mark></em> <mark class="vv" data-h="35">erfassen</mark></td>
+    </tr>
+    <tr>
+      <td><em><mark class="vv" data-h="35">Geplante Abgabe</mark></em> <mark class="vv" data-h="35">stornieren</mark></td>
+      <td><mark class="vv" data-h="35">active</mark></td>
+      <td><mark class="vv" data-h="35">Planeintrag bleibt active, unabhängig von Status der Geplanten Abgabe (*)</mark></td>
+      <td><mark class="vv" data-h="35">entered-in-error</mark></td>
+      <td><mark class="vv" data-h="35">STORNIERT</mark></td>
+      <td><mark class="vv" data-h="35">bei fehlerhafter Eingabe, wenn noch keine Abgabe durchgeführt</mark></td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td><mark class="vv" data-h="35">keine Durchgeführten Abgaben vorhanden</mark></td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td><em><mark class="vv" data-h="35">Geplante Abgabe</mark></em> <mark class="vv" data-h="35">abgelaufen (durch Fachanwendung)</mark></td>
+      <td><mark class="vv" data-h="35">active</mark></td>
+      <td><mark class="vv" data-h="35">Planeintrag bleibt active, unabhängig von Status der Geplanten Abgabe (*)</mark></td>
+      <td><mark class="vv" data-h="35">stopped</mark></td>
+      <td><mark class="vv" data-h="35">ABGELAUFEN</mark></td>
+      <td><mark class="vv" data-h="35">automatisch erkannt durch Fachanwendung</mark></td>
+      <td><mark class="vv" data-h="35">kein relevanter Status</mark></td>
+      <td><mark class="vv" data-h="35">kein relevanter Status</mark></td>
+      <td><mark class="vv" data-h="35">noch keine bzw. noch nicht alle mögl. Einlösungen erfolgt.</mark><br /><mark class="vv" data-h="35">Zu abgelaufenen Geplanten Abgaben können keine Abgaben mehr gespeichert werden. Die (nachträgliche) Speicherung von Abgaben zu einem abgelaufenen Rezept kann im Anlassfall allerdings ohne Verordnungsbezug erfolgen.</mark></td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td><em><mark class="vv" data-h="35">Geplante Abgabe</mark></em> <mark class="vv" data-h="35">nicht abgegeben (durch Fachanwendung)</mark></td>
+      <td><mark class="vv" data-h="35">active</mark></td>
+      <td><mark class="vv" data-h="35">Planeintrag bleibt active, unabhängig von Status der Geplanten Abgabe (*)</mark></td>
+      <td><mark class="vv" data-h="35">cancelled</mark></td>
+      <td><mark class="vv" data-h="35">NICHT_ABGEGEBEN</mark></td>
+      <td><mark class="vv" data-h="35">automatisch, wenn alle Einlösungen im MedicationDispense den Status "cancelled" erhalten haben</mark></td>
+      <td><mark class="vv" data-h="35">cancelled</mark></td>
+      <td><mark class="vv" data-h="35">ABGESETZT</mark></td>
+      <td><mark class="vv" data-h="35">Apotheker dokumentiert in der Durchgeführten Abgabe, dass der Patient das Medikament in der Geplanten Abgabe nicht benötigt (mit Packungen 0) (Leerabgabe).</mark><br /><mark class="vv" data-h="35">Eine Stornierung ist möglich.</mark></td>
+      <td><em><mark class="vv" data-h="35">Durchgeführten Abgabe</mark></em> <mark class="vv" data-h="35">abgesetzt</mark></td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td><mark class="vv" data-h="35">entered-in-error</mark></td>
+      <td><mark class="vv" data-h="35">STORNIERT</mark></td>
+      <td><mark class="vv" data-h="35">bei fehlerhafter Eingabe</mark></td>
+      <td><em><mark class="vv" data-h="35">Durchgeführte Abgabe</mark></em> <mark class="vv" data-h="35">stornieren</mark></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p><br /><mark class="vv" data-h="35">(*) solange ein evtl. Einnahmezeitraum nicht überschritten</mark></p>
+
+<p><br /></p>
+
+<h4 id="varianten-der-teil-abgabe">Varianten der (Teil-)Abgabe</h4>
+
+<p><span class="va" data-h="36"></span><mark class="vv" data-h="36">Im Element</mark> <em><mark class="vv" data-h="36">MedicationDispense.type</mark></em> <mark class="vv" data-h="36">einer Durchgeführten Abgabe wird</mark> die Art der <mark class="vv" data-h="36">Abgabe dokumentiert, welche von der</mark> <a href="workflowmanagement.html#gültigkeit-von-geplanten-abgaben-basierend-auf-der-rezeptart"><mark class="vv" data-h="36">Rezeptart</mark></a> <mark class="vv" data-h="36">(Anzahl</mark> Einlösungen) und vom Use Case <mark class="vv" data-h="36">abhängt.</mark></p>
+
+<p><br />
+<a href="diagram_durchgefuehrte_abgaben_abgabearten.drawio.svg"><span class="va" data-h="37"></span><span class="vk" data-k="167" data-s="37" title="Kommentar #167"></span><div class="vv vb" data-h="37"><img src="diagram_durchgefuehrte_abgaben_abgabearten.drawio.svg" alt="diagram" style="width: 100%" /></div></a></p>
+
+<p><br /></p>
+
+<div class="table-responsive">
+  <table>
+    <thead>
+      <tr>
+        <th><mark class="vv" data-h="37">Abgabenart</mark></th>
+        <th><em><strong><mark class="vv" data-h="37">Geplante Abgabe</mark></strong></em> <mark class="vv" data-h="37">(MedicationRequest-Status)</mark></th>
+        <th><mark class="vv" data-h="37">Beschreibung</mark></th>
+        <th><em><strong><mark class="vv" data-h="37">Durchgeführte Abgabe</mark></strong></em> <mark class="vv" data-h="37">(MedicationDispense-Status)</mark></th>
+        <th><mark class="vv" data-h="37">Beschreibung</mark></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><mark class="vv" data-h="37">Einzelabgabe (einmalige Einlösemöglichkeit)</mark></td>
+        <td><mark class="vv" data-h="37">completed</mark></td>
+        <td><mark class="vv" data-h="37">Sofern</mark> <em><mark class="vv" data-h="37">Geplante Abgabe</mark></em> <mark class="vv" data-h="37">vorhanden, wird diese nach erfolgter Abgabe automatisch auf</mark> <em><mark class="vv" data-h="37">completed</mark></em> <mark class="vv" data-h="37">gesetzt.</mark></td>
+        <td><mark class="vv" data-h="37">type: FFC (First Fill - Complete)</mark><br /><mark class="vv" data-h="37">quantity: x Packungen</mark><br /><mark class="vv" data-h="37">status: „completed“</mark></td>
+        <td><mark class="vv" data-h="37">Abgabe abgeschlossen</mark></td>
+      </tr>
+      <tr>
+        <td><mark class="vv" data-h="37">Vollständige Einzelabgabe (bei mehrmaliger Einlösemöglichkeit)</mark></td>
+        <td><mark class="vv" data-h="37">active</mark><br /><br /><mark class="vv" data-h="37">wenn letzte Einlösung abgeschlossen: completed</mark></td>
+        <td><em><mark class="vv" data-h="37">Geplante Abgabe</mark></em> <mark class="vv" data-h="37">bleibt nach erfolgter Abgabe</mark> <em><mark class="vv" data-h="37">active</mark></em> <mark class="vv" data-h="37">und wird erst nach der letzten möglichen Einlösung von der Fachanwendung automatisch auf</mark> <em><mark class="vv" data-h="37">completed</mark></em> <mark class="vv" data-h="37">gesetzt.</mark></td>
+        <td><mark class="vv" data-h="37">type: FFC (First Fill - Complete)</mark><br /><mark class="vv" data-h="37">quantity: x Packungen</mark><br /><mark class="vv" data-h="37">status: „completed“</mark></td>
+        <td><mark class="vv" data-h="37">je Einlösung wird eine</mark> <em><mark class="vv" data-h="37">Durchgeführte Abgabe</mark></em> <mark class="vv" data-h="37">erstellt</mark></td>
+      </tr>
+      <tr>
+        <td><mark class="vv" data-h="37">1. Teilabgabe</mark></td>
+        <td><mark class="vv" data-h="37">active</mark></td>
+        <td><em><mark class="vv" data-h="37">Geplante Abgabe</mark></em> <mark class="vv" data-h="37">bleibt</mark> <em><mark class="vv" data-h="37">active</mark></em></td>
+        <td><mark class="vv" data-h="37">type: FFP (First Fill - Part Fill)</mark><br /><mark class="vv" data-h="37">quantity: x Packungen</mark><br /><span class="va" data-h="38"></span><mark class="vv" data-h="38">status: „completed“</mark></td>
+        <td>Je Teilabgabe wird eine <em>Durchgeführte Abgabe</em> erstellt. <em>Geplante Abgabe</em> kann nicht mehr in einer anderen Apotheke abgegeben <mark class="vv" data-h="38">werden</mark></td>
+      </tr>
+      <tr>
+        <td><span class="va" data-h="39"></span>Weitere Teilabgabe</td>
+        <td><mark class="vv" data-h="39">active</mark></td>
+        <td><em><mark class="vv" data-h="39">Geplante Abgabe</mark></em> <mark class="vv" data-h="39">bleibt</mark> <em><mark class="vv" data-h="39">active</mark></em></td>
+        <td><mark class="vv" data-h="39">type: RFP (Refill – Part Fill)</mark><br /><span class="va" data-h="40"></span><span class="vk" data-k="167" data-s="40" title="Kommentar #167"></span><span class="vk" data-k="237" data-s="40" title="Kommentar #237"></span><mark class="vv" data-h="40">quantity: x Packungen</mark><br /><mark class="vv" data-h="40">status: „completed“</mark></td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><mark class="vv" data-h="40">Letzte Teilabgabe</mark></td>
+        <td><mark class="vv" data-h="40">completed</mark></td>
+        <td><em><mark class="vv" data-h="40">Geplante Abgabe</mark></em> <mark class="vv" data-h="40">bleibt</mark> <em><mark class="vv" data-h="40">active</mark></em><mark class="vv" data-h="40">, solange weitere Einlösungen möglich. Danach setzt die Fachanwendung den Status der</mark> <em><mark class="vv" data-h="40">Geplanten Abgabe</mark></em> <mark class="vv" data-h="40">auf</mark> <em><mark class="vv" data-h="40">completed</mark></em><mark class="vv" data-h="40">.</mark></td>
+        <td><mark class="vv" data-h="40">type: RFC (Refill - Complete)</mark><br /><mark class="vv" data-h="40">quantity: x Packungen</mark><br /><mark class="vv" data-h="40">status: „completed“</mark></td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><mark class="vv" data-h="40">"Besorgerprozess": Arzneimittel von Apotheke bestellt / zubereitet (ohne Abgabe)</mark></td>
+        <td><mark class="vv" data-h="40">active</mark></td>
+        <td><em><mark class="vv" data-h="40">Geplante Abgabe</mark></em> <mark class="vv" data-h="40">bleibt</mark> <em><mark class="vv" data-h="40">active</mark></em></td>
+        <td><mark class="vv" data-h="40">type: FFP (First Fill - Part Fill)</mark><br /><mark class="vv" data-h="40">quantity: 0 Packungen (wurden ausgegeben)</mark><br /><mark class="vv" data-h="40">status: „completed“</mark></td>
+        <td><mark class="vv" data-h="40">Arzneimittel bestellt oder Magistrale Zubereitung in Vorbereitung.</mark></td>
+      </tr>
+      <tr>
+        <td><mark class="vv" data-h="40">"Besorgerprozess": Arzneimittel nach Teilabgaben von Apotheke bestellt (ohne Abgabe)</mark></td>
+        <td><mark class="vv" data-h="40">active</mark></td>
+        <td><em><mark class="vv" data-h="40">Geplante Abgabe</mark></em> <mark class="vv" data-h="40">bleibt</mark> <em><mark class="vv" data-h="40">active</mark></em></td>
+        <td><mark class="vv" data-h="40">type: RFP (Refill – Part Fill)</mark><br /><mark class="vv" data-h="40">quantity: 0 Packungen (wurden ausgegeben)</mark><br /><mark class="vv" data-h="40">status: „completed“</mark></td>
+        <td><mark class="vv" data-h="40">Arzneimittel nach bereits erfolgter Teilabgabe bestellt oder Magistrale Zubereitung in Vorbereitung.</mark></td>
+      </tr>
+      <tr>
+        <td><mark class="vv" data-h="40">Leerabgabe beendet Einzelabgabe</mark></td>
+        <td><mark class="vv" data-h="40">cancelled</mark></td>
+        <td><mark class="vv" data-h="40">wenn alle möglichen Einlösungen mit</mark> <em><mark class="vv" data-h="40">cancelled</mark></em> <mark class="vv" data-h="40">gespeichert wurden, wird die zugehörige</mark> <em><mark class="vv" data-h="40">Geplante Abgabe</mark></em> <mark class="vv" data-h="40">automatisch auf</mark> <em><mark class="vv" data-h="40">cancelled</mark></em> <mark class="vv" data-h="40">gesetzt, sonst auf</mark> <em><mark class="vv" data-h="40">completed</mark></em><mark class="vv" data-h="40">.</mark></td>
+        <td><mark class="vv" data-h="40">type: FFC (First Fill - Complete)</mark><br /><mark class="vv" data-h="40">quantity: 0 Packungen</mark><br /><mark class="vv" data-h="40">status: „cancelled“</mark></td>
+        <td><mark class="vv" data-h="40">Das Arzneimittel einer Geplanten Abgabe wird vom Patienten nicht benötigt und daher als Leerabgabe vermerkt.</mark></td>
+      </tr>
+      <tr>
+        <td><mark class="vv" data-h="40">Leerabgabe beendet Teilabgabe</mark></td>
+        <td><mark class="vv" data-h="40">completed oder cancelled</mark></td>
+        <td><mark class="vv" data-h="40">wenn alle möglichen Einlösungen mit</mark> <em><mark class="vv" data-h="40">cancelled</mark></em> <mark class="vv" data-h="40">gespeichert wurden, wird die zugehörige</mark> <em><mark class="vv" data-h="40">Geplante Abgabe</mark></em> <mark class="vv" data-h="40">automatisch auf</mark> <em><mark class="vv" data-h="40">cancelled</mark></em> <mark class="vv" data-h="40">gesetzt, sonst auf</mark> <em><mark class="vv" data-h="40">completed</mark></em><mark class="vv" data-h="40">.</mark></td>
+        <td><mark class="vv" data-h="40">type: RFC (Refill - Complete)</mark><br /><mark class="vv" data-h="40">quantity: 0 Packungen</mark><br /><mark class="vv" data-h="40">status: „cancelled“</mark></td>
+        <td><mark class="vv" data-h="40">Teilabgabe wird vom Patienten nicht benötigt und daher als Leerabgabe vermerkt. Dieser Einlösevorgang ist damit beendet.</mark></td>
+      </tr>
+      <tr>
+        <td><mark class="vv" data-h="40">Notabgabe</mark></td>
+        <td><mark class="vv" data-h="40">-</mark></td>
+        <td><mark class="vv" data-h="40">keine</mark> <em><mark class="vv" data-h="40">Geplante Abgabe</mark></em> <mark class="vv" data-h="40">vorhanden</mark></td>
+        <td><mark class="vv" data-h="40">type: FFC (First Fill - Complete)</mark><br /><mark class="vv" data-h="40">quantity: x Packungen</mark><br /><span class="va" data-h="41"></span><span class="vk" data-k="191" data-s="41" title="Kommentar #191"></span><span class="vk vo" data-k="222" data-s="41" title="Kommentar #222. Betrifft diese Stelle, wurde aber nicht umgesetzt"></span><mark class="vv" data-h="41">status: „completed“</mark></td>
+        <td><mark class="vv" data-h="41">Das Medikament wurde</mark> ohne zugrundeliegende <em>Geplante Abgabe</em> <mark class="vv" data-h="41">abgegeben.</mark> Ein Planeintrag kann nacherfasst werden.</td>
+      </tr>
+      <tr>
+        <td><span class="va" data-h="42"></span><span class="vk vo" data-k="15" data-s="42" title="Kommentar #15. Betrifft diese Stelle, wurde aber nicht umgesetzt"></span><mark class="vv" data-h="42">OTC Abgabe (rezeptfrei)</mark></td>
+        <td><mark class="vv" data-h="42">-</mark></td>
+        <td><mark class="vv" data-h="42">keine</mark> <em><mark class="vv" data-h="42">Geplante Abgabe</mark></em> <mark class="vv" data-h="42">vorhanden</mark></td>
+        <td><mark class="vv" data-h="42">type: FFC (First Fill - Complete)</mark><br /><mark class="vv" data-h="42">quantity: x Packungen</mark><br /><mark class="vv" data-h="42">status: „completed“</mark></td>
+        <td><mark class="vv" data-h="42">Rezeptfreies Medikament wurde abgegeben.</mark> Ein Planeintrag kann nacherfasst werden.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="../gemeinsam/assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="../gemeinsam/assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="../gemeinsam/assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="../gemeinsam/assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="../gemeinsam/assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="../gemeinsam/assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="http://elga.gv.at">ELGA GmbH</a>.  
+          Package hl7.at.fhir.elga.emed.r4#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-23 12:43:00 +0100">
+    2026-12-23
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">QA Report</a>
+                 
+                
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="../gemeinsam/assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="../gemeinsam/assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="../gemeinsam/assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="../gemeinsam/assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="../gemeinsam/assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="../gemeinsam/assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

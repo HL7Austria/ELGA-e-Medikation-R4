@@ -6,7 +6,7 @@ Dieser technische Use Case beschreibt den lesenden Zugriff berechtigter Akteure 
 
 * [Geplante Abgaben](Sub_UC_eMed_03.html#sub_uc_emed_03_01---geplante-abgaben-lesen-prescription-search), um vorgesehene Arzneimittelabgaben einzusehen,
 * [Durchgeführte Abgaben](Sub_UC_eMed_03.html#sub_uc_emed_03_02---durchgeführte-abgaben-lesen-dispense-search), um bereits erfolgte Arzneimittelabgaben einzusehen
-* [Geplante und Durchgeführte Abgaben mit e-Med Groupidentifier](Sub_UC_eMed_03.html#sub_uc_emed_03_03---geplante-und-durchgeführte-abgaben-mittels-e-med-groupidentifier-lesen-groupidentifier-search), um die zu einem e-Rezept zugehörigen *Geplanten Abgaben* und *Durchgeführten Abgaben* abzurufen zu können.
+* [Geplante und Durchgeführte Abgaben mit e-Med Groupidentifier](Sub_UC_eMed_03.html#sub_uc_emed_03_03---geplante-und-durchgeführte-abgaben-mittels-e-med-groupidentifier-lesen-groupidentifier-search), um die zu einem e-Rezept zugehörigen *Geplanten Abgaben* und *Durchgeführten Abgaben* abrufen zu können.
 
 Für ELGA-Teilnehmer und deren Vertretungen erfolgt der lesende Zugriff auf *Geplanten Abgaben* und *Durchgeführten Abgaben* über das ELGA-Zugangsportal. 
 
@@ -15,10 +15,10 @@ Für die übrigen Akteure erfolgt der lesende Zugriff über die e-Medikations-Sc
 Dabei werden folgende **Zugriffsarten** unterschieden:
 
 * **Zugriff mit Kontaktbestätigung**:
-Der Standardzugriff erfolgt nach Kontaktbestätigung des ELGA-Teilnehmers (z.B. mittels e-card). Dadurch erhält der GDA einen, seiner Rolle entsprechenden ELGA-Zugriff, inkl. lesenden Zugriff auf alle *Geplanten Abgaben* (siehe [Sub_UC_eMed_03_01 - Geplante Abgaben lesen (Prescription-Search)](Sub_UC_eMed_03.html#sub_uc_emed_03_01---geplante-abgaben-lesen-prescription-search)) und auf alle *Durchgeführten Abgaben* (siehe [Sub_UC_eMed_03_02 - Durchgeführte Abgaben lesen (Dispense-Search)](Sub_UC_eMed_03.html#sub_uc_emed_03_02---durchgeführte-abgaben-lesen-dispense-search)) und kann entsprechende Arzneimittelabgaben durchführen und dokumentieren ([Dispense-Write](Sub_UC_eMed_05.html#durchgeführte-abgabe-schreiben-dispense-write)). Weiters kann der Medikationsplan des ELGA-Teilnehmers abgerufen werden ([Plan-Read](Sub_UC_eMed_01.html#sub_uc_emed_01_01---aktuellen-medikationsplan-lesen-plan-read)), um die die gesamte Medikation beurteilen zu können. Durchgeführte Abgaben ohne Medikationsplanbezug, z.B. [OTC-Abgaben](Sub_UC_eMed_05.html#sub_uc_emed_05_01_05---durchgeführte-abgabe-ohne-bezug-zu-einer-geplanten-abgabe-erfassen) können ebenfalls dokumentiert werden.
+Der Standardzugriff erfolgt nach Kontaktbestätigung des ELGA-Teilnehmers (z.B. mittels e-card). Dadurch erhält der GDA einen, seiner Rolle entsprechenden, Zugriff auf die e-Medikation Fachanwendung, inkl. lesenden Zugriff auf alle *Geplanten Abgaben* (siehe [Sub_UC_eMed_03_01 - Geplante Abgaben lesen (Prescription-Search)](Sub_UC_eMed_03.html#sub_uc_emed_03_01---geplante-abgaben-lesen-prescription-search)) und auf alle *Durchgeführten Abgaben* (siehe [Sub_UC_eMed_03_02 - Durchgeführte Abgaben lesen (Dispense-Search)](Sub_UC_eMed_03.html#sub_uc_emed_03_02---durchgeführte-abgaben-lesen-dispense-search)) und kann entsprechende Arzneimittelabgaben durchführen und dokumentieren ([Dispense-Write](Sub_UC_eMed_05.html#durchgeführte-abgabe-schreiben-dispense-write)). Weiters kann der Medikationsplan des ELGA-Teilnehmers abgerufen werden ([Plan-Read](Sub_UC_eMed_01.html#sub_uc_emed_01_01---aktuellen-medikationsplan-lesen-plan-read)), um die gesamte Medikation beurteilen zu können. Durchgeführte Abgaben ohne Medikationsplanbezug, z.B. [OTC-Abgaben](Sub_UC_eMed_05.html#sub_uc_emed_05_01_05---durchgeführte-abgabe-ohne-bezug-zu-einer-geplanten-abgabe-erfassen) können ebenfalls dokumentiert werden.
 
 * **Zugriff mittels *e-Med GroupIdentifier***:
-Alternativ steht **ohne Kontaktbestätigung** des ELGA-Teilnehmers der Zugriff mittels *e-Med GroupIdentifier* (z.B. über den DataMatrix-Code eines e-Rezepts) zur Verfügung. Dieser ermöglicht ausschließlich einen **eingeschränkten ELGA-Zugriff** auf die dem *e-Med GroupIdentifier* zugeordneten *Geplanten Abgaben* und *Durchgeführten Abgaben* und wird in [Sub_UC_eMed_03_03 - Geplante und Durchgeführte Abgaben mittels e-Med GroupIdentifier lesen (GroupIdentifier-Search)](Sub_UC_eMed_03.html#sub_uc_emed_03_03---geplante-und-durchgeführte-abgaben-mittels-e-med-groupidentifier-lesen-groupidentifier-search) beschrieben.
+Alternativ steht **ohne Kontaktbestätigung** des ELGA-Teilnehmers der Zugriff mittels *e-Med GroupIdentifier* (z.B. über den DataMatrix-Code eines e-Rezepts) zur Verfügung. Dieser ermöglicht ausschließlich einen **eingeschränkten Zugriff** auf die dem *e-Med GroupIdentifier* zugeordneten *Geplanten Abgaben* und *Durchgeführten Abgaben* und wird in [Sub_UC_eMed_03_03 - Geplante und Durchgeführte Abgaben mittels e-Med GroupIdentifier lesen (GroupIdentifier-Search)](Sub_UC_eMed_03.html#sub_uc_emed_03_03---geplante-und-durchgeführte-abgaben-mittels-e-med-groupidentifier-lesen-groupidentifier-search) beschrieben.
 
 <div class="hinweisbox">
 ℹ️ Die fachlichen Anforderungen dieses Use Cases werden im <a href="https://dev.elga.gv.at/apis/emed/use-cases/assets/pdfs/UC_eMed_03%20Geplante%20und%20durchgef%C3%BChrte%20Abgaben%20lesen.pdf">UC_eMed_03 Geplante und Durchgeführte Abgaben lesen</a> beschrieben.<br> 
@@ -52,7 +52,7 @@ Ballot-Feedback: Gibt es zusätzliche Suchparameter die unterstützt werden soll
 
 Die gefundenen *Geplanten Abgaben* können als Ausgangspunkt für weitere Abfragen verwendet werden:
 * zugehöriger Medikationsplaneintrag und Medikationsplanversion 
-   * da in einer *Geplanten Abgabe* die Referenz auf den zugehöigen Planeintrag (*basedOn*) nicht versioniert ist, zeigt die *Geplante Abgabe* immer auf den aktuellen Planeintrag. Dieser kann zwischenzeitlich von den Inhalten der *Geplanten Abgabe* abweichen.
+   * da in einer *Geplanten Abgabe* die Referenz auf den zugehörigen Planeintrag (*basedOn*) nicht versioniert ist, zeigt die *Geplante Abgabe* immer auf den aktuellen Planeintrag. Dieser kann zwischenzeitlich von den Inhalten der *Geplanten Abgabe* abweichen.
 * zugehörige *Durchgeführte Abgaben* (gleicher *e-Med GroupIdentifier* der *Geplanten Abgabe*) 
 
 Von ELGA-Teilnehmern gelöschte *Geplanten Abgaben* stehen nicht mehr zur Verfügung.
@@ -65,8 +65,8 @@ Von ELGA-Teilnehmern gelöschte *Geplanten Abgaben* stehen nicht mehr zur Verfü
 2. Die Fachanwendung ermittelt die den Suchkriterien entsprechenden *Geplanten Abgaben*.
 3. Die Fachanwendung liefert das Suchergebnis als Bundle vom Typ *searchset* zurück.
 4. Werden keine passenden Ressourcen gefunden, enthält das zurückgelieferte Searchset Bundle keine Einträge.
-7. Im Fehlerfall wird ein entsprechender *OperationOutcome* zurückgegeben.
-5. Optional kann der GDA den *Medikationsplan* (siehe [Sub_UC_eMed_01_01 - Aktuellen Medikationsplan lesen (Plan-Read)](Sub_UC_eMed_01.html#sub_uc_emed_01_01---aktuellen-medikationsplan-lesen-plan-read)) und *Durchgeführte Abgaben* (siehe [Sub_UC_eMed_03_02 - Durchgeführte Abgaben lesen (Dispense-Search)](Sub_UC_eMed_03.html#sub_uc_emed_03_02---durchgeführte-abgaben-lesen-dispense-search)) zur fachlichen Beurteilung abrufen.
+5. Im Fehlerfall wird ein entsprechender *OperationOutcome* zurückgegeben.
+6. Optional kann der GDA den *Medikationsplan* (siehe [Sub_UC_eMed_01_01 - Aktuellen Medikationsplan lesen (Plan-Read)](Sub_UC_eMed_01.html#sub_uc_emed_01_01---aktuellen-medikationsplan-lesen-plan-read)) und *Durchgeführte Abgaben* (siehe [Sub_UC_eMed_03_02 - Durchgeführte Abgaben lesen (Dispense-Search)](Sub_UC_eMed_03.html#sub_uc_emed_03_02---durchgeführte-abgaben-lesen-dispense-search)) zur fachlichen Beurteilung abrufen.
 
 [![overview](plantuml/UC_eMed_03_01.svg){: .mx-auto style="width:50%;"}](plantuml/UC_eMed_03_01.svg)
 
@@ -91,7 +91,7 @@ Die Suche nach [Durchgeführten Abgaben](StructureDefinition-at-elga-emed-medica
 Die gefundenen *Durchgeführten Abgaben* können als Ausgangspunkt für weitere Abfragen verwendet werden:
 * zugehörige *Geplante Abgabe* (gleicher *e-Med GroupIdentifier*) 
 * zugehöriger Medikationsplaneintrag und Medikationsplanversion 
-   * da in einer *Durchgeführten Abgabe* die Referenzen auf den zugehöigen Planeintrag (*authorizingPrescription:planeintrag*) und die zugehörige *Geplante Abgabe* (*authorizingPrescription:geplanteAbgabe*) nicht versioniert sind, zeigt die *Durchgeführte Abgabe* immer auf die aktuellen Ressourcenversionen. Der Planeintrag kann zwischenzeitlich von den Inhalten der *Durchgeführte Abgabe* abweichen, die *Geplante Abgabe* kann zischenzeitlich einen anderen Status besitzen.
+   * da in einer *Durchgeführten Abgabe* die Referenzen auf den zugehörigen Planeintrag (*authorizingPrescription:planeintrag*) und die zugehörige *Geplante Abgabe* (*authorizingPrescription:geplanteAbgabe*) nicht versioniert sind, zeigt die *Durchgeführte Abgabe* immer auf die aktuellen Ressourcenversionen. Der Planeintrag kann zwischenzeitlich von den Inhalten der *Durchgeführte Abgabe* abweichen, die *Geplante Abgabe* kann zwischenzeitlich einen anderen Status besitzen.
 
 Von ELGA-Teilnehmern gelöschte *Durchgeführte Abgaben* stehen nicht mehr zur Verfügung.
 
@@ -118,7 +118,7 @@ Ballot-Feedback: Gibt es zusätzliche Suchparameter die unterstützt werden soll
 
 ### Sub_UC_eMed_03_03 - Geplante und Durchgeführte Abgaben mittels e-Med GroupIdentifier lesen (GroupIdentifier-Search)
 
-Erfolgt die Arzneimittelabgabe **ohne Kontaktbestätigung** des ELGA-Teilnehmers, sondern auf Basis eines *e-Med GroupIdentifiers* (z.B. über den DataMatrix-Code eines e-Rezepts), erhält ein berechtigter GDA einen eingeschränkten ELGA-Zugriff. 
+Erfolgt die Arzneimittelabgabe **ohne Kontaktbestätigung** des ELGA-Teilnehmers, sondern auf Basis eines *e-Med GroupIdentifiers* (z.B. über den DataMatrix-Code eines e-Rezepts), erhält ein berechtigter GDA einen eingeschränkten Zugriff auf die e-Medikation Fachanwendung. 
 
 Dieser umfasst ausschließlich den lesenden Zugriff auf die **dem *e-Med GroupIdentifier*** **zugeordneten** *Geplanten Abgaben* und *Durchgeführten Abgaben*. Der GDA kann anschließend *Durchgeführte Abgaben* ausschließlich für diesen *e-Med GroupIdentifier* dokumentieren (siehe [Variante B: Durchgeführte Abgabe mit e-Med GroupIdentifier schreiben](Sub_UC_eMed_05.html#variante-b-durchgeführte-abgabe-mit-e-med-groupidentifier-schreiben)).
 
@@ -133,7 +133,7 @@ Ein lesender Zugriff auf weitere *Geplante Abgaben* oder *Durchgeführte Abgaben
 3. Ist der *e-Med GroupIdentifier* gültig, ermittelt die Fachanwendung alle *MedicationRequest*-Ressourcen der Kategorie *Geplante Abgabe* mit dem übermittelten *e-Med GroupIdentifier*.
    <!-- 4 Ergibt die Suche mindestens eine offene Geplante Abgabe, ermittelt die Fachanwendung zusätzlich alle zugehörigen MedicationDispense*-Ressourcen mit: dem übermittelten e-Med GroupIdentifier und status = completed oder cancelled -->
 4. Die Fachanwendung ermittelt alle *MedicationDispense*-Ressourcen mit dem übermittelten *e-Med GroupIdentifier*.
-5. Die Fachanwendung liefert die ermittelten *MedicationRequest*- und *MedicationDispense*-Ressourcen als Bundle vom Typ *searchset* zurück.
+5. Die Fachanwendung liefert die ermittelten *MedicationRequest*- und *MedicationDispense*-Ressourcen einschließlich der von ihnen referenzierten Patient- und GDA-Ressourcen als Bundle vom Typ *searchset* zurück (siehe [Bundle GroupIdentifier-Search](StructureDefinition-at-elga-emed-bundle-groupidentifier-search-result.html)).
 6. Im Fehlerfall wird ein entsprechender *OperationOutcome* zurückgegeben.
 
 [![overview](plantuml/UC_eMed_03_03.svg){: .mx-auto style="width:60%;"}](plantuml/UC_eMed_03_03.svg)
