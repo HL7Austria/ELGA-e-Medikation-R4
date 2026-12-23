@@ -1,0 +1,2085 @@
+[
+ {
+  "id": 17,
+  "kurzfassung": "Bei Migration und Übernahme in die Patient Summary sollen Verordnung, Abgabe, berichtete Einnahme und bestätigter Plan unterscheidbar bleiben.",
+  "stellen": [
+   {
+    "seite": "challenges.html",
+    "zitat": "Zu Parallelbetrieb, Migration und Mapping wurden noch keine finalen Entscheidungen getroffen.",
+    "nth": 1,
+    "grund": "Der Stand ist ausdrücklich offen."
+   },
+   {
+    "seite": "challenges.html",
+    "zitat": "Besonders spannungsreich ist der Konzeptwechsel von der generierten Medikationsliste zum explizit geführten Medikationsplan",
+    "nth": 1,
+    "grund": "Beschreibt den im Kommentar genannten Bedeutungsunterschied."
+   },
+   {
+    "seite": "background.html",
+    "zitat": "und nicht aus Verordnungen und Abgaben abgeleitet",
+    "nth": 1,
+    "grund": "Der neue Plan ist keine abgeleitete Liste."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 162,
+    "art": "duplikat",
+    "text": "Gleicher Inhalt, nur anders gegliedert."
+   },
+   {
+    "id": 98,
+    "art": "abhaengig",
+    "text": "Die Grundsätze gehören in das dort geforderte Migrationskonzept."
+   },
+   {
+    "id": 46,
+    "art": "verwandt",
+    "text": "Datengrundlage der Austrian Patient Summary."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Hauptlösung für #17 und #162. Das Mapping ist nicht festgelegt. ELGA und das e-Med-Team müssen entscheiden, ob und wie Bestandsdaten in Planeinträge übernommen werden und wer dabei als verantwortlich gilt. Die drei Grundsätze des Kommentars sind als Anforderungen in das Migrationskonzept (#98) mitzunehmen.",
+   "begruendung": "Der IG trennt die Begriffe im neuen Modell bereits: Planeintrag, Geplante Abgabe und Durchgeführte Abgabe haben eigene Profile. reportedBoolean unterscheidet im Planeintrag eigene Verordnung und Fremd- oder Eigenmedikation. Bei unveränderten Planeinträgen bleibt der verantwortliche GDA erhalten (Sub_UC_eMed_02_04). Für migrierte Daten gibt es keine Regel. Auch nach design_choices.md („Übersicht der Relevanten Ressourcen“) sind Plan, Geplante und Durchgeführte Abgabe getrennte Ressourcen.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "D6.1 Annex II (MyHealth@EU): Umfang der Medikationsübersicht (alle verordneten Arzneimittel mit laufendem Therapiezeitraum, unabhängig von der Abgabe)."
+  ],
+  "offene_fragen": [
+   "Entstehen aus CDA-Bestandsdaten überhaupt Planeinträge?",
+   "Welche Quelle nutzt die Austrian Patient Summary, solange für eine Person noch kein FHIR-Plan geführt wird?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 162,
+  "kurzfassung": "Wie #17: Verordnung, Abgabe, berichtete Einnahme und bestätigten Plan bei der Migration unterscheidbar halten.",
+  "stellen": [
+   {
+    "seite": "challenges.html",
+    "zitat": "Zu Parallelbetrieb, Migration und Mapping wurden noch keine finalen Entscheidungen getroffen.",
+    "nth": 1,
+    "grund": "Der Stand ist ausdrücklich offen."
+   },
+   {
+    "seite": "background.html",
+    "zitat": "und nicht aus Verordnungen und Abgaben abgeleitet",
+    "nth": 1,
+    "grund": "Der neue Plan ist keine abgeleitete Liste."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 17,
+    "art": "duplikat",
+    "text": "Gleicher Inhalt, Hauptlösung dort."
+   },
+   {
+    "id": 98,
+    "art": "abhaengig",
+    "text": "Migrationskonzept fehlt."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Duplikat von #17. Lösung und offene Entscheidungen siehe dort.",
+   "begruendung": "Beschreibung, Vorschlag und Begründung stimmen inhaltlich mit #17 überein.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "D6.1 Annex II (MyHealth@EU), siehe #17."
+  ],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 98,
+  "kurzfassung": "Parallelbetrieb und Migration sollen im IG festgelegt werden (Übergangszeitraum, Mischbestand, Abgrenzung eMed-ID und GroupIdentifier).",
+  "stellen": [
+   {
+    "seite": "challenges.html",
+    "zitat": "Die im Folgenden beschriebenen Herausforderungen sind daher theoretischer Natur",
+    "nth": 1,
+    "grund": "Bestätigt die Beschreibung im Kommentar."
+   },
+   {
+    "seite": "challenges.html",
+    "zitat": "Die Geschäftsidentitäten (eMED-ID, Verordnungs- und Abgabe-Identitäten) sind in den beiden Modellen unterschiedlich verankert.",
+    "nth": 1,
+    "grund": "Offene Abgrenzung der Identitäten."
+   },
+   {
+    "seite": "challenges.html",
+    "zitat": "Pro Patient könnten historische CDA-Dokumente und neue FHIR-Ressourcen nebeneinander bestehen.",
+    "nth": 1,
+    "grund": "Offener Umgang mit Mischbeständen."
+   },
+   {
+    "seite": "scope_and_content.html",
+    "zitat": "wird nur ein Ausblick in den Herausforderungen beschrieben",
+    "nth": 1,
+    "grund": "Migration ist derzeit nicht im Umfang."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 17,
+    "art": "abhaengig",
+    "text": "Grundsätze für das Mapping."
+   },
+   {
+    "id": 162,
+    "art": "abhaengig",
+    "text": "Grundsätze für das Mapping."
+   },
+   {
+    "id": 165,
+    "art": "verwandt",
+    "text": "Punkt 4 verlangt eine Übergangsregel für die Speicherfristen von Bestandsdaten."
+   },
+   {
+    "id": 163,
+    "art": "verwandt",
+    "text": "Bemängelt die fehlende Berücksichtigung bestehender Daten."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Zu entscheiden sind: Übergangszeitraum und Stichtag, Lesen und Schreiben bei Mischbestand, Einlösung alter Rezepte über den Stichtag hinaus und das Verhältnis von eMed-ID und e-Med GroupIdentifier. Zuständig sind ELGA GmbH und Betreiber gemeinsam mit den Herstellern. Außerdem ist festzulegen, ob das Konzept in den IG oder in ein eigenes Dokument kommt.",
+   "begruendung": "Der IG sagt ausdrücklich, dass es keine finalen Entscheidungen gibt, und nimmt Migration aus dem Umfang. Eine Regel kann daher nicht aus dem IG abgeleitet werden. Festgelegt sind nur die Regeln des neuen Modells (design_choices.md, „ID-Management“ und „Gruppierung von Medikamenten“): Die Fachanwendung vergibt alle IDs, der e-Med GroupIdentifier ist die Rezept-Klammer. Das Migrationskonzept muss dazu passen.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Soll das Migrationskonzept Teil des nächsten Ballots sein?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 29,
+  "kurzfassung": "„ELGA Patient Summary“ auf der Startseite durch „Austrian Patient Summary“ ersetzen.",
+  "stellen": [
+   {
+    "seite": "index.html",
+    "zitat": "Übernahme relevanter Medikationsinformationen in die ELGA Patient Summary",
+    "nth": 1,
+    "grund": "Falsche Bezeichnung."
+   },
+   {
+    "seite": "background.html",
+    "zitat": "Übernahme von Medikationsinformationen in andere ELGA-Anwendungen wie die Austrian Patient Summary",
+    "nth": 1,
+    "grund": "Hier steht bereits die richtige Bezeichnung (Kapitel 3.2)."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 46,
+    "art": "verwandt",
+    "text": "Gleicher Satz. #46 verlangt zusätzlich eine inhaltliche Erklärung."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Bezeichnung auf der Startseite ersetzen. Es ist die einzige Stelle im IG.",
+   "begruendung": "Der Hintergrund verwendet zweimal „Austrian Patient Summary“. Die Startseite weicht davon ab.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/index.md",
+     "vorher": "in die *ELGA Patient Summary*.",
+     "nachher": "in die *Austrian Patient Summary*."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "Entspricht dem Lösungsvorschlag AKL/ASW.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": [
+   {
+    "titel": "Name der Patient Summary",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/index.md",
+      "text": "*ELGA Patient Summary*"
+     },
+     {
+      "datei": "input/pagecontent/background.md",
+      "text": "*Austrian Patient Summary*"
+     }
+    ],
+    "grundlage": "Der Hintergrund verwendet den Namen zweimal gleich, die Startseite weicht ab. Laut Kommentar ist „Austrian Patient Summary“ der Projektname.",
+    "aenderung": "In index.md „ELGA Patient Summary“ durch „Austrian Patient Summary“ ersetzen."
+   }
+  ]
+ },
+ {
+  "id": 46,
+  "kurzfassung": "Es soll erklärt werden, welche Ressourcen die Datengrundlage für die Austrian Patient Summary bilden.",
+  "stellen": [
+   {
+    "seite": "index.html",
+    "zitat": "bildet der Medikationsplan eine Datengrundlage für die automatisierte Übernahme relevanter Medikationsinformationen",
+    "nth": 1,
+    "grund": "Nennt den Plan, aber keine Ressourcen."
+   },
+   {
+    "seite": "background.html",
+    "zitat": "Der Medikationsplan wird damit zur konsistenten Datengrundlage für Anwendungen wie die Austrian Patient Summary.",
+    "nth": 1,
+    "grund": "Ebenfalls ohne Angabe der Ressourcen."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 29,
+    "art": "verwandt",
+    "text": "Gleicher Satz, Bezeichnung wird dort korrigiert."
+   },
+   {
+    "id": 143,
+    "art": "verwandt",
+    "text": "Verlangt eine Zuordnung zu Austauschspezifikationen einschließlich Patient Summary."
+   },
+   {
+    "id": 17,
+    "art": "verwandt",
+    "text": "Bedeutung der übernommenen Daten."
+   },
+   {
+    "id": 9,
+    "art": "verwandt",
+    "text": "Ein leerer Plan darf in der Patient Summary nicht als „keine Medikation“ gelesen werden."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Festgelegt ist nur, dass der Medikationsplan eine Datengrundlage ist. Mit dem Team der Austrian Patient Summary ist zu klären, welche Planeinträge übernommen werden und ob auch Abgaben einfließen. Zu klären ist auch, ob der persistierte oder der durch Plan-Read aufbereitete Zustand gilt. AKL/ASW schlagen für das Ergebnis einen Abschnitt im Hintergrund wie bei der e-Diagnose vor; das ist noch nicht beschlossen.",
+   "begruendung": "Der IG nennt an keiner Stelle Ressourcen, Filter oder Mapping für die Übernahme. Eine Aussage dazu wäre eine neue Festlegung. Der Unterschied ist relevant: Plan-Read liefert entfernte Einträge nicht aus und kennzeichnet abgelaufene als removed und stopped (design_choices.md, „Automatische Statusänderungen“).",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Der Lösungsvorschlag AKL/ASW sieht eine Section im Hintergrund wie bei der e-Diagnose vor. Der Ort passt; der Inhalt ist noch festzulegen.",
+  "extern_zu_pruefen": [
+   "Abschnitt zur Patient Summary im Hintergrund des e-Diagnose-IG (nicht im Repo).",
+   "Medikations-Section der Austrian Patient Summary (nicht im Repo)."
+  ],
+  "offene_fragen": [
+   "Fließen nur aktive oder auch pausierte Planeinträge ein?",
+   "Werden Durchgeführte Abgaben ohne Planbezug übernommen?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 30,
+  "kurzfassung": "Der IG soll begründen, warum er nicht auf IHE MPD bzw. HL7 EU MPD aufbaut.",
+  "stellen": [
+   {
+    "seite": "index.html",
+    "zitat": "trägt zur Umsetzung der Anforderungen des European Health Data Space (EHDS) bei",
+    "nth": 1,
+    "grund": "EHDS-Bezug ohne Aussage zu MPD."
+   },
+   {
+    "seite": "challenges.html",
+    "zitat": "auch die nationalen und internationalen Bezugspunkte dieses Leitfadens (u.a. HL7® AT Core Profiles, International Patient Summary, EHDS HL7 EU IGs) beruhen auf R4",
+    "nth": 1,
+    "grund": "Nennt EU-IGs als Bezugspunkte, erwähnt MPD aber nicht."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 143,
+    "art": "verwandt",
+    "text": "Verlangt eine breitere Zuordnung zu EHDS-Spezifikationen. Beide gemeinsam bearbeiten."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Hauptlösung zu MPD. Eine Begründung ist nirgends dokumentiert und darf nicht nachträglich erfunden werden. Das e-Med-Team soll die Profile mit dem aktuellen Stand von IHE MPD und HL7 EU MPD vergleichen. Danach das Ergebnis im Kapitel Designentscheidungen ergänzen.",
+   "begruendung": "MPD kommt im sichtbaren IG nicht vor. In sushi-config.yaml sind beide Pakete als Abhängigkeit auskommentiert. Sie wurden also zumindest betrachtet, ein Grund ist aber nicht angegeben. Auch design_choices.md enthält dazu keine Aussage.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Die Notiz („muss im Detail nochmal verglichen werden“) stimmt mit dieser Einschätzung überein.",
+  "extern_zu_pruefen": [
+   "Aktueller Stand und Versionen von IHE MPD und HL7 EU MPD."
+  ],
+  "offene_fragen": [
+   "Gibt es einen dokumentierten Grund, warum die beiden Abhängigkeiten auskommentiert wurden?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 143,
+  "kurzfassung": "Medikationsplan, Verordnung und Abgabe sollen den zuständigen europäischen und nationalen Austauschspezifikationen zugeordnet werden, mit Lücken und Versionsständen.",
+  "stellen": [
+   {
+    "seite": "index.html",
+    "zitat": "trägt zur Umsetzung der Anforderungen des European Health Data Space (EHDS) bei",
+    "nth": 1,
+    "grund": "Allgemeine Aussage ohne Zuordnung."
+   },
+   {
+    "seite": "challenges.html",
+    "zitat": "EHDS HL7 EU IGs",
+    "nth": 1,
+    "grund": "Nennt EU-IGs nur pauschal als Bezugspunkte."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 30,
+    "art": "verwandt",
+    "text": "MPD-Vergleich als Teil der Zuordnung."
+   },
+   {
+    "id": 46,
+    "art": "verwandt",
+    "text": "Patient Summary als einer der drei Bereiche."
+   },
+   {
+    "id": 140,
+    "art": "verwandt",
+    "text": "Ausländische Arzneimittel im EHDS-Kontext."
+   },
+   {
+    "id": 144,
+    "art": "verwandt",
+    "text": "Personen ohne bPK im EHDS-Kontext."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Die Zuordnung ist nicht festgelegt. Personen mit EHDS-Zuständigkeit sollen je Bereich benennen: Zielspezifikation mit Version, abgedeckte Inhalte, Lücken und Verantwortung für die Transformation. Der Vergleich zu MPD aus #30 ist ein Teil davon.",
+   "begruendung": "Der IG behauptet keine EHDS-Konformität, sondern nur einen Beitrag. Eine Tabelle mit Lücken setzt einen Vergleich voraus, der im Repo nicht vorliegt.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Die Notiz fordert Input von EHDS-Zuständigen. Das deckt sich mit dem Vorschlag.",
+  "extern_zu_pruefen": [
+   "Verordnung (EU) 2025/327, Art. 14 und 15: prioritäre Kategorien und europäisches Austauschformat."
+  ],
+  "offene_fragen": [
+   "Kommt die Zuordnung in den IG oder in ein eigenes Dokument?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 163,
+  "kurzfassung": "Grundsätzliche Kritik: IG zu umfangreich, unvollständig und ohne vorherige Abstimmung der Abläufe; Wunsch nach Wirkstoffverschreibung.",
+  "stellen": [
+   {
+    "seite": "scope_and_content.html",
+    "zitat": "Die konkrete Gestaltung von Benutzeroberflächen und die Einbettung in lokale Arbeitsabläufe sind nicht Gegenstand dieses Implementation Guides.",
+    "nth": 1,
+    "grund": "Grenzt die geforderten Vorgaben für Softwarehersteller aus."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Enthält der Planeintrag nur Wirkstoffe, muss der Planeintrag zuvor angepasst und ein Präparat ausgewählt werden",
+    "nth": 1,
+    "grund": "Geltende Regel zur Wirkstoffangabe."
+   },
+   {
+    "seite": "challenges.html",
+    "zitat": "Zu Parallelbetrieb, Migration und Mapping wurden noch keine finalen Entscheidungen getroffen.",
+    "nth": 1,
+    "grund": "Offener Umgang mit bestehenden Daten."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 98,
+    "art": "verwandt",
+    "text": "Migration und Bestandsdaten konkret."
+   },
+   {
+    "id": 213,
+    "art": "verwandt",
+    "text": "Übersicht der offenen Punkte."
+   },
+   {
+    "id": 175,
+    "art": "verwandt",
+    "text": "Pflichten und lokale Systeme konkret."
+   },
+   {
+    "id": 172,
+    "art": "verwandt",
+    "text": "Wirkstoffbezogener Planeintrag konkret."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "nur_antwort",
+   "vorschlag": "Antwortentwurf: „Danke für die grundsätzliche Rückmeldung. Der STU-Ballot dient dazu, Funktionsweise und Abläufe früh zur Diskussion zu stellen. Offene Punkte sind im IG gekennzeichnet. Die Abläufe sind in den technischen Use Cases UC 1 bis UC 5 beschrieben. Migration und Parallelbetrieb sind noch nicht entschieden und im Kapitel Herausforderungen dargestellt. Im Planeintrag ist eine reine Wirkstoffangabe möglich; für eine Geplante Abgabe ist ein Präparat erforderlich.“",
+   "begruendung": "Der Kommentar enthält keine umsetzbare Einzeländerung. Die Pflicht zum Präparat in der Geplanten Abgabe ist festgelegt (design_choices.md, „Abhängigkeit von Planeintrag und Geplanter Abgabe“). Dort steht auch das Ziel: Der Plan soll die verordnete Medikation widerspiegeln. Bestehende Daten werden im Kapitel Herausforderungen behandelt, aber noch nicht geregelt.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Baut auf dem Antwortvorschlag AKL/ASW auf. Dort ist als TODO eine Begründung für das Präparat vorgesehen. design_choices.md begründet die Übereinstimmung von Plan und Geplanter Abgabe, aber nicht, warum eine reine Wirkstoffangabe in der Geplanten Abgabe nicht genügt.",
+  "extern_zu_pruefen": [
+   "Rechtliche Rahmenbedingungen der Wirkstoffverschreibung in Österreich."
+  ],
+  "offene_fragen": [
+   "Welche fachliche Begründung gilt für die Pflicht zum Präparat in der Geplanten Abgabe?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 213,
+  "kurzfassung": "Eine zentrale Liste aller offenen Punkte bzw. Feedback-Fragen soll ergänzt werden.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Dieser Teil der Spezifikation wird noch erarbeitet und im nächsten Ballot zur Verfügung gestellt.",
+    "nth": 1,
+    "grund": "Beispiel für einen offenen Teil, der nur an Ort und Stelle gekennzeichnet ist."
+   },
+   {
+    "seite": "challenges.html",
+    "zitat": "Zum Stand der Entscheidungen",
+    "nth": 1,
+    "grund": "Offene Entscheidungen, nur im jeweiligen Kapitel."
+   },
+   {
+    "seite": "scope_and_content.html",
+    "zitat": "Um zu prüfen, ob für ein bestimmtes Element eine fachliche Entscheidung getroffen wurde",
+    "nth": 1,
+    "grund": "Feedback-Aufruf außerhalb einer zentralen Liste."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 198,
+    "art": "verwandt",
+    "text": "Fehlende OperationDefinitions der drei genannten Operationen."
+   },
+   {
+    "id": 163,
+    "art": "verwandt",
+    "text": "Bemängelt Unübersichtlichkeit und Unvollständigkeit."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Das Team muss die Form festlegen. Diskutiert werden: Known-Issues-Link (AKL/ASW), nur Boxen im Text, oder GitHub als vollständige Liste (Notiz). Gegen eine eigene Liste spricht laut Notiz doppelte Pflege und fehlender Kontext. Ein Seiteneintrag „Known Issues“ ist in sushi-config.yaml vorbereitet, aber auskommentiert. Die drei genannten Operationen sind tatsächlich nicht spezifiziert; das wird in #198 behandelt.",
+   "begruendung": "Eine Gesamtliste gibt es im IG nicht. Hinweise für Ballot-Teilnehmer:innen stehen in mehr als 40 Dateien unter input/pagecontent. Für $history-search, $history-delete und $planentry-delete enthalten die FSH-Dateien nur „TODO“.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "AKL/ASW schlagen einen Known-Issues-Link vor und wollen Boxen nach Erledigung entfernen. Die Notiz sieht das Risiko doppelter Pflege. Beides ist Diskussionsstand, kein Beschluss.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Wer pflegt eine zentrale Liste, und ist sie Teil jeder Ballot-Version?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 1,
+  "kurzfassung": "Codes, Codings und URLs sollen einheitlich benannt werden, bevorzugt englisch.",
+  "stellen": [
+   {
+    "seite": "ValueSet-at-elga-emed-valueset-medicationrequestcategory-vs.html",
+    "zitat": "ValueSet für zulässige Ausprägungen der MedicationRequest Kategorie",
+    "nth": 1,
+    "grund": "ValueSet mit den deutschen Codes Planeintrag und GeplAbgabe."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-extension-rezeptur.html",
+    "zitat": "AT ELGA e-Medikation Extension Rezeptur",
+    "nth": 1,
+    "grund": "Extension mit deutschem Namensteil."
+   },
+   {
+    "seite": "ValueSet-at-elga-emed-valueset-planeintrag-statusreason-vs.html",
+    "zitat": "keine Wirkung",
+    "nth": 1,
+    "grund": "Lokale Codes mit deutschem Anzeigetext stehen neben englischen HL7-Codes."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 38,
+    "art": "verwandt",
+    "text": "Gleiche Frage für Titel und Ids der Artefakte."
+   },
+   {
+    "id": 48,
+    "art": "verwandt",
+    "text": "Ein Einzelfall der Namenskonvention."
+   },
+   {
+    "id": 105,
+    "art": "verwandt",
+    "text": "Status der lokalen Terminologie."
+   },
+   {
+    "id": 184,
+    "art": "abhaengig",
+    "text": "Eine andere Benennung der Geplanten Abgabe würde auch Codes und Ids betreffen."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Hauptlösung für die Sprachfrage. Eine Namenskonvention für Code, Display, Id und URL ist nicht festgelegt. Der Leitkreis diskutiert: language in CodeSystems immer setzen, deutsche Displays für alle Codes und eine übergreifende Terminologie-Guidance. Offen ist dort auch, ob Displays in Instanzen deutsch oder englisch sind. Bis zur Entscheidung keine Codes oder URLs umbenennen.",
+   "begruendung": "Die Beobachtung stimmt: Der IG mischt deutsche und englische Codes, etwa Planeintrag und GeplAbgabe neben new und changed. Eine Sprachregel gibt es im IG nicht. Umbenannte Codes oder Canonicals sind inkompatible Änderungen und sollen nur einmal erfolgen.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Leitkreisdiskussion ist im Vorschlag genannt, aber kein Beschluss. Derzeit ist in keinem lokalen CodeSystem oder ValueSet language gesetzt.",
+  "extern_zu_pruefen": [
+   "Vorgaben des ELGA-Terminologieservers für Benennung und Sprache."
+  ],
+  "offene_fragen": [
+   "Sollen Displays deutsch bleiben, auch wenn Codes englisch werden?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 38,
+  "kurzfassung": "Titel und Ids in der Artefaktliste sollen einheitlich englisch sein.",
+  "stellen": [
+   {
+    "seite": "toc.html",
+    "zitat": "AT ELGA e-Medikation Medication Magistrale Medikation",
+    "nth": 1,
+    "grund": "Gemischt deutsch und englisch; zudem falscher Begriff."
+   },
+   {
+    "seite": "toc.html",
+    "zitat": "AT ELGA e-Medikation Operation für $plan-read",
+    "nth": 1,
+    "grund": "Gemischter Titel."
+   },
+   {
+    "seite": "toc.html",
+    "zitat": "AT ELGA e-Medikation Medikationsplan-Bundle Medikationsplan",
+    "nth": 1,
+    "grund": "Doppelte Bezeichnung."
+   },
+   {
+    "seite": "toc.html",
+    "zitat": "AT ELGA e-Medikation Dosage Category Status ValueSet",
+    "nth": 1,
+    "grund": "Titel sagt „Status“, Inhalt ist eine Kategorie."
+   },
+   {
+    "seite": "scope_and_content.html",
+    "zitat": "Die Profile sind auf der Seite Artifacts nach fachlichen Gruppen geordnet",
+    "nth": 1,
+    "grund": "Die Übersicht passt nicht mehr zur Gruppierung der Artefaktliste."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 1,
+    "art": "verwandt",
+    "text": "Gleiche Grundsatzfrage für Codes und URLs, Hauptlösung dort."
+   },
+   {
+    "id": 48,
+    "art": "verwandt",
+    "text": "Uneinheitliche Id."
+   },
+   {
+    "id": 184,
+    "art": "abhaengig",
+    "text": "Benennung der Geplanten Abgabe."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Die Sprachwahl gemeinsam mit #1 entscheiden. Unabhängig davon vier sachlich falsche oder doppelte Titel korrigieren und die Übersicht in „Umfang und Inhalt“ an die tatsächlichen Gruppen anpassen.",
+   "begruendung": "Die Mischung ist vorhanden. Der IG selbst ist aber deutschsprachig verfasst, daher ist Englisch keine selbstverständliche Wahl. Die vorgeschlagenen Titelkorrekturen ergeben sich aus den Profilen und gelten in beiden Fällen.",
+   "sicherheit": "mittel",
+   "aenderungen": [
+    {
+     "datei": "input/fsh/profiles/Medication/at-elga-emed-medication-magistrale-zubereitung.fsh",
+     "vorher": "Title: \"AT ELGA e-Medikation Medication Magistrale Medikation\"",
+     "nachher": "Title: \"AT ELGA e-Medikation Medication Magistrale Zubereitung\""
+    },
+    {
+     "datei": "input/fsh/profiles/Bundles/at-elga-emed-bundle-medikationsplan.fsh",
+     "vorher": "Title: \"AT ELGA e-Medikation Medikationsplan-Bundle Medikationsplan\"",
+     "nachher": "Title: \"AT ELGA e-Medikation Searchset Bundle Medikationsplan\"",
+     "hinweis": "Analog zu „Searchset Bundle GroupIdentifier-Search“."
+    },
+    {
+     "datei": "input/fsh/terminology/at-elga-emed-valueset-dosageCategory.fsh",
+     "vorher": "Title: \"AT ELGA e-Medikation Dosage Category Status CodeSystem\"",
+     "nachher": "Title: \"AT ELGA e-Medikation Dosage Category CodeSystem\""
+    },
+    {
+     "datei": "input/fsh/terminology/at-elga-emed-valueset-dosageCategory.fsh",
+     "vorher": "Title: \"AT ELGA e-Medikation Dosage Category Status ValueSet\"",
+     "nachher": "Title: \"AT ELGA e-Medikation Dosage Category ValueSet\""
+    },
+    {
+     "datei": "input/pagecontent/scope_and_content.md",
+     "vorher": "* **Medikationsplan:** Medikationsplan (*List*), Planeintrag (*MedicationRequest*), Medikationsplan-Bundle für lesende Zugriffe sowie Transaction Bundle für schreibende Zugriffe\n* **Geplante Abgabe:** Geplante Abgabe (*MedicationRequest*) und zugehöriges Transaction Bundle\n* **Durchgeführte Abgabe:** Durchgeführte Abgabe (*MedicationDispense*) und zugehöriges Transaction Bundle\n* **Medikation:** Arzneispezialität mit PZN und magistrale Zubereitung (*Medication*)",
+     "nachher": "* **Medikationsplan:** Medikationsplan (*List*) und Planeintrag (*MedicationRequest*)\n* **Geplante Abgabe:** Geplante Abgabe (*MedicationRequest*)\n* **Durchgeführte Abgabe:** Durchgeführte Abgabe (*MedicationDispense*)\n* **Medikation:** Arzneispezialität mit PZN, Wirkstoffangabe und magistrale Zubereitung (*Medication*)"
+    },
+    {
+     "datei": "input/pagecontent/scope_and_content.md",
+     "vorher": "* **Stammdaten:** Patient, Practitioner, Organization (abgeleitet von den Profilen des HL7 Austria FHIR Core IG)",
+     "nachher": "* **Stammdaten:** Patient, Practitioner, PractitionerRole, Organization (abgeleitet von den Profilen des HL7 Austria FHIR Core IG) und Device für die Fachanwendung"
+    },
+    {
+     "datei": "input/pagecontent/scope_and_content.md",
+     "vorher": "* **OperationDefinitions** der Custom-Operations",
+     "nachher": "* **Custom-Operations:** je Operation eine Gruppe mit OperationDefinition, zugehörigen Bundle-Profilen und Ausgabe-Parameters"
+    }
+   ]
+  },
+  "verhaeltnis_intern": "Die Notiz sieht eine Diskussion der einzelnen Section Titles vor. Ein Beschluss liegt nicht vor.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Bleiben Titel deutsch, wie der übrige IG, oder werden sie englisch?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Gruppierung der Bundle-Profile in der Artefaktliste",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/scope_and_content.md",
+      "text": "Medikationsplan (*List*), Planeintrag (*MedicationRequest*), Medikationsplan-Bundle für lesende Zugriffe sowie Transaction Bundle für schreibende Zugriffe"
+     },
+     {
+      "datei": "sushi-config.yaml",
+      "text": "description: Operation $plan-write inkl. Ein- und Ausgabeparameter\n    resources:\n      - OperationDefinition/at-elga-emed-operation-plan-write\n      - StructureDefinition/at-elga-emed-bundle-medikationsplantx"
+     }
+    ],
+    "grundlage": "sushi-config.yaml erzeugt die Seite. Dort stehen die Bundles bei den Operationen.",
+    "aenderung": "Aufzählung in scope_and_content.md an die Gruppen aus sushi-config.yaml anpassen (siehe Änderungen)."
+   }
+  ]
+ },
+ {
+  "id": 48,
+  "kurzfassung": "Die Id des Transaction Bundles für den Medikationsplan soll wie die anderen auf „-tx“ enden.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-bundle-medikationsplantx.html",
+    "zitat": "at-elga-emed-bundle-medikationsplantx",
+    "nth": 1,
+    "grund": "Id ohne Bindestrich vor tx."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-bundle-geplanteabgaben-tx.html",
+    "zitat": "at-elga-emed-bundle-geplanteabgaben-tx",
+    "nth": 1,
+    "grund": "Vergleich: Schema mit „-tx“."
+   }
+  ],
+  "fehlerstatus": "teilweise_falsch",
+  "fehler": [
+   {
+    "aussage": "\"id\" : \"at-elga-emed-bundle-medikationsplan-tx\"",
+    "warum": "Die Beobachtung ist richtig, die vorgeschlagene Id aber technisch problematisch. Der Name ist durch ein automatisch erzeugtes Fragment des Profils at-elga-emed-bundle-medikationsplan belegt.",
+    "beleg": "temp/pages/_includes/StructureDefinition-at-elga-emed-bundle-medikationsplan-tx.xhtml; Git-Commit c5ad998 „Change file name back to at-elga-emed-bundle-medikationsplantx“"
+   }
+  ],
+  "zusammenhaenge": [
+   {
+    "id": 1,
+    "art": "verwandt",
+    "text": "Allgemeine Namenskonvention."
+   },
+   {
+    "id": 38,
+    "art": "verwandt",
+    "text": "Einheitliche Titel und Ids."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Nicht wie vorgeschlagen umbenennen. Zu entscheiden ist, ob alle Transaction Bundles eine neue, einheitliche Bezeichnung bekommen; das schlägt die interne Notiz vor. Die Alternative ist, die Ausnahme beizubehalten. Bei einer Umbenennung Ids, sushi-config.yaml, Intro-Seiten und Links gemeinsam ändern, auch die Links in design_choices.md.",
+   "begruendung": "Die Abweichung vom Schema stimmt. Die vorgeschlagene Id kollidiert aber: Der IG Publisher erzeugt für das bestehende Profil at-elga-emed-bundle-medikationsplan ein Fragment mit der Endung „-tx“, also genau mit dem gewünschten Namen. Laut Git-Historie war die Id schon einmal „…-medikationsplan-tx“ und wurde zurückgeändert. Bei den beiden anderen Bundles gibt es kein Profil ohne „-tx“, daher tritt das Problem dort nicht auf.",
+   "sicherheit": "mittel",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Die Notiz nennt Build-Fehler durch die Endung „-tx“ und schlägt eine generelle Umbenennung vor. Die Namenskollision ist im Arbeitsstand nachweisbar; das neue Schema ist noch nicht festgelegt.",
+  "extern_zu_pruefen": [
+   "Der Build-Fehler selbst wurde nicht nachgestellt."
+  ],
+  "offene_fragen": [
+   "Welche Endung soll das neue Schema verwenden?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 37,
+  "kurzfassung": "Die Schritte 4 bis 7 im Diagramm Journey-01 sollen entfallen, weil der leere Plan schon nach Schritt 3 bekannt ist.",
+  "stellen": [
+   {
+    "seite": "patient_journey.html",
+    "bild": "plantuml/patient_journey_01.svg",
+    "grund": "Schritte 4 bis 7: Abruf Geplanter und Durchgeführter Abgaben."
+   },
+   {
+    "seite": "patient_journey.html",
+    "zitat": "des Patienten ab, um einen Überblick über seine aktuelle Medikation zu erhalten",
+    "nth": 1,
+    "grund": "Textliche Beschreibung der drei Abrufe."
+   },
+   {
+    "seite": "Sub_UC_eMed_05.html",
+    "zitat": "Over-The-Counter(OTC)-Abgaben (unabhängig davon, ob wechselwirkungsrelevant oder nicht)",
+    "nth": 1,
+    "grund": "Abgaben sind auch ohne Planeintrag möglich."
+   }
+  ],
+  "fehlerstatus": "teilweise_falsch",
+  "fehler": [
+   {
+    "aussage": "Reduktion von Transaktionen die keinen weiteren Nutzen zu haben scheinen.",
+    "warum": "Trifft auf die Geplanten Abgaben (4, 5) zu, nicht auf die Durchgeführten Abgaben (6, 7). Diese können ohne Planeintrag bestehen und sind für die Ärztin relevant.",
+    "beleg": "input/pagecontent/Sub_UC_eMed_05.md:155-163 (OTC-Abgaben ohne Geplante Abgabe und ohne Planeintrag); input/fsh/profiles/at-elga-emed-medicationdispense-durchgefuehrteabgabe.fsh:145 (authorizingPrescription 0..2)"
+   }
+  ],
+  "zusammenhaenge": [
+   {
+    "id": 39,
+    "art": "verwandt",
+    "text": "Überarbeitung der gesamten Patient Journey."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen_mit_anpassung",
+   "vorschlag": "Schritte 6 und 7 (Durchgeführte Abgaben) beibehalten und den Grund im Text ergänzen. Schritte 4 und 5 (Geplante Abgaben) liefern hier tatsächlich nichts Neues. Sie können im Beispiel bleiben, weil sie den vollständigen Abruf zeigen; der Hinweis macht das klar.",
+   "begruendung": "Durchgeführte Abgaben gibt es auch ohne Plan, zum Beispiel OTC-Abgaben (authorizingPrescription 0..2). Ein leerer Plan sagt darüber nichts aus. Eine Geplante Abgabe braucht dagegen immer einen Planeintrag (basedOn 1..1). Bei emptyReason = notstarted kann es daher keine geben. Das entspricht design_choices.md („Übersicht der Relevanten Ressourcen“): Geplante Abgaben entstehen auf Basis der Planeinträge.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "und die Information, dass der Medikationsplan noch nicht gestartet wurde (*EmptyReason = notstarted*). ",
+     "nachher": "und die Information, dass der Medikationsplan noch nicht gestartet wurde (*EmptyReason = notstarted*).\n\nDie *Durchgeführten Abgaben* werden trotz leerem Medikationsplan abgerufen, da sie auch ohne Bezug zu einem Planeintrag bestehen können (z.B. OTC-Abgaben). *Geplante Abgaben* setzen dagegen immer einen Planeintrag voraus. Ihr Abruf liefert hier daher ein leeres Ergebnis und ist nur der Vollständigkeit halber dargestellt."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 39,
+  "kurzfassung": "Alle Schritte der Patient Journey sollen wie Journey 01 mit Diagramm, Use-Case-Links und Request/Response-Beispielen vervollständigt werden.",
+  "stellen": [
+   {
+    "seite": "patient_journey.html",
+    "zitat": "Bundle in Arbeit.",
+    "nth": 1,
+    "grund": "Journey-04: alle drei Beispiele fehlen."
+   },
+   {
+    "seite": "patient_journey.html",
+    "zitat": "Referenz auf Wirkstoffangabe im Medikationsplan: in Arbeit.",
+    "nth": 1,
+    "grund": "Journey-06: Verweis fehlt."
+   },
+   {
+    "seite": "patient_journey.html",
+    "zitat": "Abgelaufener Planeintrag: zu verlinken.",
+    "nth": 1,
+    "grund": "Journey-07: Verweis fehlt."
+   },
+   {
+    "seite": "patient_journey.html",
+    "zitat": "Durchgeführte Abgaben erstellen (Teilabgabe): in Arbeit.",
+    "nth": 1,
+    "grund": "Schritte nach Journey-07 ohne Kapitel, Diagramm und Beispiele."
+   },
+   {
+    "seite": "patient_journey.html",
+    "bild": "plantuml/patient_journey_07.svg",
+    "grund": "Falsche Operation und falsche Anzahl Geplanter Abgaben."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 97,
+    "art": "verwandt",
+    "text": "Darstellung wie bei der e-Diagnose."
+   },
+   {
+    "id": 206,
+    "art": "abhaengig",
+    "text": "Datumswerte und Arzneimittelname."
+   },
+   {
+    "id": 178,
+    "art": "verwandt",
+    "text": "Beispiel Journey-03: type FFC statt RFC wird dort gelöst."
+   },
+   {
+    "id": 180,
+    "art": "verwandt",
+    "text": "Beispiel zum abgelaufenen Planeintrag 2 wird dort gelöst."
+   },
+   {
+    "id": 36,
+    "art": "verwandt",
+    "text": "Akzeptiert: Beispiele auch in die Notes der OperationDefinitions einbinden, eigene .md-Datei pro Beispiel."
+   },
+   {
+    "id": 37,
+    "art": "verwandt",
+    "text": "Schritte im Diagramm Journey-01."
+   },
+   {
+    "id": 248,
+    "art": "verwandt",
+    "text": "Tippfehler auf derselben Seite."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Hauptlösung für die Beispiele. (1) Vorhandene Fehler korrigieren, siehe Änderungen. (2) Für Journey-02 bis 07 Request- und Response-Tabs wie in Journey-01 ergänzen. (3) Journey-04 mit den drei Such- bzw. Lese-Bundles füllen. (4) Die Schritte nach Journey-07 als eigene Kapitel mit Diagramm und Beispielen anlegen, sobald ihre Datumswerte feststehen (#206). (5) Den Schritt vom 20.6.2026 (Löschen) zurückstellen, bis das Löschkonzept festgelegt ist. Die Korrektur der Ärztin in Journey-07-03 steht bei #60.",
+   "begruendung": "Diagramme und Use-Case-Links gibt es bereits für Journey-01 bis 07. Vollständige Request- und Response-Beispiele hat nur Journey-01. Mehrere Beispiele widersprechen der Erzählung oder den Regeln des IG. Diese Fehler sollen vor dem Ausbau behoben werden. Das Löschen am 20.6.2026 ist laut design_choices.md noch in Diskussion.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "plantuml/patient_journey_07.plantuml",
+     "vorher": "$dispense-write",
+     "nachher": "$prescription-write",
+     "hinweis": "Danach SVG neu erzeugen."
+    },
+    {
+     "datei": "plantuml/patient_journey_07.plantuml",
+     "vorher": "Arzt_3 -> Arzt_3: 2 Geplante Abgabe erstellen\\n(Magelan-Tropfen)",
+     "nachher": "Arzt_3 -> Arzt_3: Geplante Abgabe erstellen\\n(2 Packungen Metagelan-Tropfen)"
+    },
+    {
+     "datei": "plantuml/patient_journey_overview.plantuml",
+     "vorher": "Arzt_3 -> eMed_FA: 2 Geplante Abgabe erstellen\\n(Magelan-Tropfen)",
+     "nachher": "Arzt_3 -> eMed_FA: Geplante Abgabe erstellen\\n(2 Packungen Metagelan-Tropfen)",
+     "hinweis": "Danach SVG neu erzeugen."
+    },
+    {
+     "datei": "input/fsh/examples/journey/journey-07-03/at-emed-journey-07-03-mr-geplante-abgabe-03.fsh",
+     "vorher": "* extension[effectiveDosePeriod].valuePeriod.start = \"2026-03-19\"",
+     "nachher": "* extension[effectiveDosePeriod].valuePeriod.start = \"2026-03-22\""
+    },
+    {
+     "datei": "input/fsh/examples/journey/journey-07-03/at-emed-journey-07-03-mr-geplante-abgabe-03.fsh",
+     "vorher": "* groupIdentifier.value = \"WYE82A2G8EEW\"",
+     "nachher": "* groupIdentifier.value = \"<neuer e-Med GroupIdentifier>\"",
+     "hinweis": "Platzhalter: Den Beispielwert vergibt das Team."
+    },
+    {
+     "datei": "input/fsh/examples/journey/Plan/Medikationsplan-v02-tx.fsh",
+     "vorher": "* source.identifier.value = \"urn:oid:1.2.40.0.34.99.4613.4\"",
+     "nachher": "* source.identifier.value = \"urn:oid:1.2.40.0.34.99.4613.1\""
+    },
+    {
+     "datei": "input/fsh/examples/journey/journey-02-01/at-emed-journey-02-01-md-durchgefuehrte-abgabe-01.fsh",
+     "vorher": "\"1-0-0-1 | Täglich: 1-0-0-0\"",
+     "nachher": "\"1-0-0-0 | Täglich: 1-0-0-0\""
+    },
+    {
+     "datei": "input/fsh/examples/journey/at-emed-example-organization-03.fsh",
+     "vorher": "* name = \"Amadeus Apotheke\"",
+     "nachher": "* name = \"Krankenhaus\"",
+     "hinweis": "Bezeichnung laut Description des Beispiels."
+    },
+    {
+     "datei": "input/fsh/examples/journey/Plan/Medikationsplan-v5-tx.fsh",
+     "vorher": "Description: \"Beispiel eines Medikationsplans mit 1 geänderten, 1 unveränderten und 1 neuen Planeintrag.\"",
+     "nachher": "Description: \"Beispiel eines Medikationsplans mit 1 unveränderten, 1 entfernten (abgelaufenen) und 1 geänderten Planeintrag.\""
+    },
+    {
+     "datei": "input/fsh/examples/journey/Plan/Medikationsplan-v5.fsh",
+     "vorher": "Description: \"Beispiel eines Medikationsplans mit 1 geänderten, 1 unveränderten und 1 neuen Planeintrag.\"",
+     "nachher": "Description: \"Beispiel eines Medikationsplans mit 1 unveränderten, 1 entfernten (abgelaufenen) und 1 geänderten Planeintrag.\""
+    },
+    {
+     "datei": "input/fsh/examples/journey/journey-07-02/at-emed-journey-07-02-bundle-medikationsplan-tx.fsh",
+     "vorher": "mit 1 geänderten, 1 abgelaufenen und 1 neuen Planeintrag beinhaltet",
+     "nachher": "mit 1 unveränderten, 1 entfernten (abgelaufenen) und 1 geänderten Planeintrag beinhaltet"
+    },
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "Abgelaufener Planeintrag: zu verlinken.",
+     "nachher": "<a href=\"Sub_UC_eMed_02.html#sub_uc_emed_02_09---abgelaufenen-planeintrag-weiterverordnen-oder-beenden\">Sub_UC_eMed_02_09 - Abgelaufenen Planeintrag weiterverordnen oder beenden</a>"
+    }
+   ]
+  },
+  "verhaeltnis_intern": "Die Notiz „soll umgesetzt werden“ stimmt mit dem Vorschlag überein.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Welche Nummerierung gilt: Seite (Journey-05-01, 07-01, 07-02) oder Diagramme und Beispiele (05-02, 07-02, 07-03)?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Journey-07: Operation für die Geplante Abgabe",
+    "fundstellen": [
+     {
+      "datei": "plantuml/patient_journey_07.plantuml",
+      "text": "Arzt_3 -> eMed_FA: Geplante Abgabe speichern: $dispense-write"
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_04.md",
+      "text": "mittels **POST** [$prescription-write](Sub_UC_eMed_04.html#custom-operations) an die Fachanwendung übermittelt"
+     }
+    ],
+    "grundlage": "Use Case und OperationDefinition gelten: Geplante Abgaben werden mit $prescription-write gespeichert.",
+    "aenderung": "Diagramm auf $prescription-write ändern und SVG neu erzeugen."
+   },
+   {
+    "titel": "Journey-07: eine oder zwei Geplante Abgaben",
+    "fundstellen": [
+     {
+      "datei": "plantuml/patient_journey_07.plantuml",
+      "text": "2 Geplante Abgabe erstellen"
+     },
+     {
+      "datei": "input/pagecontent/patient_journey.md",
+      "text": "eine *Geplante Abgabe* für zwei Packungen Magelan-Tropfen"
+     }
+    ],
+    "grundlage": "Seite und Beispiel stimmen überein: eine Geplante Abgabe mit quantity 2.",
+    "aenderung": "Beide Diagramme (07 und Übersicht) anpassen."
+   },
+   {
+    "titel": "Journey-07: Ersteller der Geplanten Abgabe",
+    "fundstellen": [
+     {
+      "datei": "input/fsh/examples/journey/journey-07-03/at-emed-journey-07-03-mr-geplante-abgabe-03.fsh",
+      "text": "* requester = Reference(At-Emed-Example-Practitioner-01) \"Dr. Hausärztin\""
+     },
+     {
+      "datei": "input/pagecontent/patient_journey.md",
+      "text": "Zuletzt erstellt Dr. Urlaubsvertretung eine *Geplante Abgabe*"
+     }
+    ],
+    "grundlage": "Die Erzählung gilt. Auch Plan v5 vom selben Tag nennt Dr. Urlaubsvertretung.",
+    "aenderung": "requester auf At-Emed-Example-Practitioner-04 ändern."
+   },
+   {
+    "titel": "Journey-07: GroupIdentifier eines anderen Rezepts",
+    "fundstellen": [
+     {
+      "datei": "input/fsh/examples/journey/journey-07-03/at-emed-journey-07-03-mr-geplante-abgabe-03.fsh",
+      "text": "* groupIdentifier.value = \"WYE82A2G8EEW\""
+     },
+     {
+      "datei": "input/fsh/examples/journey/journey-01-03/at-emed-journey-01-03-mr-geplante-abgabe-01.fsh",
+      "text": "* groupIdentifier.value = \"WYE82A2G8EEW\""
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_04.md",
+      "text": "Alle *Geplanten Abgaben*, die zum selben e-Rezept gehören, müssen den selben *e-Med GroupIdentifier* tragen"
+     }
+    ],
+    "grundlage": "Der GroupIdentifier klammert die Geplanten Abgaben eines Rezepts. Das Rezept vom 22.3. ist nicht jenes vom 27.2.",
+    "aenderung": "Im Beispiel Journey-07-03 einen neuen Wert verwenden."
+   },
+   {
+    "titel": "Journey-07: Beginn des Einnahmezeitraums in der Vergangenheit",
+    "fundstellen": [
+     {
+      "datei": "input/fsh/examples/journey/journey-07-03/at-emed-journey-07-03-mr-geplante-abgabe-03.fsh",
+      "text": "* extension[effectiveDosePeriod].valuePeriod.start = \"2026-03-19\""
+     },
+     {
+      "datei": "input/fsh/examples/journey/journey-07-03/at-emed-journey-07-03-mr-geplante-abgabe-03.fsh",
+      "text": "* authoredOn = \"2026-03-22T16:10:00+00:00\""
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_04.md",
+      "text": "Beginn: aktuelles Datum oder Datum in der Zukunft"
+     }
+    ],
+    "grundlage": "Die Regel in Sub_UC_eMed_04_01 gilt.",
+    "aenderung": "Beginn im Beispiel auf 2026-03-22 setzen."
+   },
+   {
+    "titel": "Journey-01-02: GDA-OID im Plan-Write-Request",
+    "fundstellen": [
+     {
+      "datei": "input/fsh/examples/journey/Plan/Medikationsplan-v02-tx.fsh",
+      "text": "* source.identifier.value = \"urn:oid:1.2.40.0.34.99.4613.4\""
+     },
+     {
+      "datei": "input/fsh/examples/journey/Plan/Medikationsplan-v02.fsh",
+      "text": "* source.identifier.value = \"urn:oid:1.2.40.0.34.99.4613.1\""
+     }
+    ],
+    "grundlage": "Dr. Hausärztin hat laut Practitioner-01 die OID …4613.1. …4613.4 gehört Dr. Urlaubsvertretung.",
+    "aenderung": "OID im Request auf …4613.1 ändern."
+   },
+   {
+    "titel": "Journey-02: Dosierungstext gegen strukturierte Dosierung",
+    "fundstellen": [
+     {
+      "datei": "input/fsh/examples/journey/journey-02-01/at-emed-journey-02-01-md-durchgefuehrte-abgabe-01.fsh",
+      "text": "\"1-0-0-1 | Täglich: 1-0-0-0\""
+     },
+     {
+      "datei": "input/fsh/examples/journey/journey-02-01/at-emed-journey-02-01-md-durchgefuehrte-abgabe-01.fsh",
+      "text": "* dosageInstruction[standardDosage].timing.repeat.frequency = 1"
+     }
+    ],
+    "grundlage": "Die strukturierte Dosierung (1 x morgens) gilt; auch Planeintrag und Geplante Abgabe nennen 1-0-0-0.",
+    "aenderung": "Text auf „1-0-0-0 | Täglich: 1-0-0-0“ ändern."
+   },
+   {
+    "titel": "Krankenhaus trägt den Namen der Apotheke",
+    "fundstellen": [
+     {
+      "datei": "input/fsh/examples/journey/at-emed-example-organization-03.fsh",
+      "text": "Description: \"Beispiel Organisation: Krankenhaus.\""
+     },
+     {
+      "datei": "input/fsh/examples/journey/at-emed-example-organization-03.fsh",
+      "text": "* name = \"Amadeus Apotheke\""
+     }
+    ],
+    "grundlage": "Titel, Beschreibung und OID …4613.3 gehören zum Krankenhaus.",
+    "aenderung": "Namen im Beispiel ändern."
+   },
+   {
+    "titel": "Plan v5: Beschreibung gegen Einträge",
+    "fundstellen": [
+     {
+      "datei": "input/fsh/examples/journey/Plan/Medikationsplan-v5.fsh",
+      "text": "1 geänderten, 1 unveränderten und 1 neuen Planeintrag"
+     },
+     {
+      "datei": "input/fsh/examples/journey/Plan/Medikationsplan-v5.fsh",
+      "text": "ElgaListEntryFlagCS#removed \"Planeintrag entfernt\""
+     }
+    ],
+    "grundlage": "Die Einträge gelten: unchanged, removed, changed. Ein neuer Eintrag ist nicht enthalten.",
+    "aenderung": "Beschreibungen von List v5, v5-tx und Bundle 07-02 anpassen."
+   }
+  ]
+ },
+ {
+  "id": 97,
+  "kurzfassung": "Die Patient Journey soll ähnlich wie bei der e-Diagnose gestaltet werden.",
+  "stellen": [
+   {
+    "seite": "patient_journey.html",
+    "zitat": "Am Beispiel einer fiktiven Patient Journey wird veranschaulicht",
+    "nth": 1,
+    "grund": "Betroffene Seite als Ganzes."
+   },
+   {
+    "seite": "patient_journey.html",
+    "zitat": "Eine fachliche Übersicht mit reduziertem Detailgrad findet sich am Ende dieses Kapitels",
+    "nth": 1,
+    "grund": "Der Überblick steht erst am Ende."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 39,
+    "art": "verwandt",
+    "text": "Inhaltliche Vervollständigung, Hauptlösung dort."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Das Team soll anhand der e-Diagnose-Seite festlegen, welche Elemente der Darstellung übernommen werden. Der inhaltliche Ausbau läuft über #39 und ist davon unabhängig.",
+   "begruendung": "Der e-Diagnose-IG liegt nicht im Repo. Der Vergleich kann daher hier nicht beurteilt werden. Der Kommentar nennt keine einzelnen Merkmale.",
+   "sicherheit": "mittel",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Die Notiz „soll umgesetzt werden“ ist eine Absicht. Wie die Seite aussehen soll, ist nicht festgelegt.",
+  "extern_zu_pruefen": [
+   "Gestaltung der Patient Journey im e-Diagnose-IG."
+  ],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 206,
+  "kurzfassung": "OP-Datum (24.3. gegen 17.3.2026) und Arzneimittelname (Metagelan gegen Magelan) vereinheitlichen.",
+  "stellen": [
+   {
+    "seite": "patient_journey.html",
+    "zitat": "Bei Herrn Mustermann steht am 24.3.2026 eine geplante Leistenbruchoperation an.",
+    "nth": 1,
+    "grund": "Falsches OP-Datum."
+   },
+   {
+    "seite": "patient_journey.html",
+    "zitat": "Journey-06-01: 17.3.2026 - Geplante Operation",
+    "nth": 1,
+    "grund": "Tatsächliches OP-Datum in Journey, Diagrammen und Beispielen."
+   },
+   {
+    "seite": "patient_journey.html",
+    "zitat": "Metagelan 500 mg/ml-Tropfen, 40 Tropfen 4-mal täglich",
+    "nth": 1,
+    "grund": "Richtiger Name."
+   },
+   {
+    "seite": "patient_journey.html",
+    "zitat": "für zwei Packungen Magelan-Tropfen",
+    "nth": 1,
+    "grund": "Abweichender Name."
+   },
+   {
+    "seite": "patient_journey.html",
+    "zitat": "12.3.2026: Nachkontrolle bei Dr. Hausärztin",
+    "nth": 1,
+    "grund": "Liegt vor der Operation, wird aber danach erzählt."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 39,
+    "art": "verwandt",
+    "text": "Ausbau der Journey, weitere Beispielfehler."
+   },
+   {
+    "id": 248,
+    "art": "verwandt",
+    "text": "Tippfehler auf derselben Seite."
+   },
+   {
+    "id": 249,
+    "art": "verwandt",
+    "text": "Verwendet ebenfalls die Bezeichnung Magelan."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "OP-Datum in Journey-05 auf 17.3.2026 ändern. Überall „Metagelan“ verwenden. Zusätzlich das Abrufdatum im Diagramm Journey-04 und das Ende des Spitalsaufenthalts angleichen. Die vier Schritte nach Journey-07 (7.3., 9.3., 12.3., 20.3.) brauchen neue Datumswerte; diese legt das Team fest.",
+   "begruendung": "17.3. steht in der Überschrift von Journey-06 und in den Diagrammen. Dazu passt die Entlassung am 19.3. im Beispiel. Der Name METAGELAN steht in der ASP-Liste-Codierung der Beispiele. Die Schritte nach Journey-07 stammen aus einer früheren Zeitlinie und liegen vor dem 22.3.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "steht am 24.3.2026 eine geplante Leistenbruchoperation an",
+     "nachher": "steht am 17.3.2026 eine geplante Leistenbruchoperation an"
+    },
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "### Journey-06: 17.3.2026 bis 21.3.2026 - Stationärer Krankenhausaufenthalt",
+     "nachher": "### Journey-06: 17.3.2026 bis 19.3.2026 - Stationärer Krankenhausaufenthalt"
+    },
+    {
+     "datei": "plantuml/patient_journey_06.plantuml",
+     "vorher": "17.3.2026 bis 21.3.2026",
+     "nachher": "17.3.2026 bis 19.3.2026"
+    },
+    {
+     "datei": "plantuml/patient_journey_overview.plantuml",
+     "vorher": "17.3.2026 bis 21.3.2026",
+     "nachher": "17.3.2026 bis 19.3.2026"
+    },
+    {
+     "datei": "plantuml/patient_journey_04.plantuml",
+     "vorher": "2.3.2026 · Patient ruft Medikationsplan ab",
+     "nachher": "7.3.2026 · Patient ruft Medikationsplan ab",
+     "hinweis": "Danach alle geänderten SVG neu erzeugen."
+    },
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "für zwei Packungen Magelan-Tropfen",
+     "nachher": "für zwei Packungen Metagelan-Tropfen"
+    },
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "möchte in der Apotheke die Magelan-Tropfen abholen und übergibt legt e-Rezept der Apothekerin vor",
+     "nachher": "möchte in der Apotheke die Metagelan-Tropfen abholen und legt der Apothekerin das e-Rezept vor"
+    },
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "Es ist nur noch eine Packung Magelan-Tropfen verfügbar.",
+     "nachher": "Es ist nur noch eine Packung Metagelan-Tropfen verfügbar."
+    },
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "dass die Magelan-Tropfen nun verfügbar sind",
+     "nachher": "dass die Metagelan-Tropfen nun verfügbar sind"
+    },
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "übergibt dem Patienten die Magelan-Tropfen",
+     "nachher": "übergibt dem Patienten die Metagelan-Tropfen"
+    },
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "die Magelandosis für einen begrenzten Zeitraum weiterverodnet, die Dosis aber reduziert. Magelan-Tropfen:",
+     "nachher": "Metagelan für einen begrenzten Zeitraum weiterverordnet, die Dosis aber reduziert. Metagelan-Tropfen:"
+    },
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "Der Planeintrag für Magelan wird daher beendet.",
+     "nachher": "Der Planeintrag für Metagelan wird daher beendet."
+    },
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "vom 22.3.2026 (Magelan-Tropfen)",
+     "nachher": "vom 22.3.2026 (Metagelan-Tropfen)"
+    },
+    {
+     "datei": "input/fsh/examples/journey/journey-07-03/at-emed-journey-07-03-mr-geplante-abgabe-03.fsh",
+     "vorher": "Geplante Abgabe von Magelan-Tropfen",
+     "nachher": "Geplante Abgabe von Metagelan-Tropfen"
+    },
+    {
+     "datei": "input/fsh/examples/journey/Planeintrag-03-Wirkstoff-Metamizol/Planeintrag-03-Wirkstoff-Metamizol-v2.fsh",
+     "vorher": "Arzneimittel (Magelan-Tropfen)",
+     "nachher": "Arzneimittel (Metagelan-Tropfen)"
+    },
+    {
+     "datei": "input/fsh/examples/journey/Planeintrag-03-Wirkstoff-Metamizol/Planeintrag-03-Wirkstoff-Metamizol-v2-tx.fsh",
+     "vorher": "Arzneimittel (Magelan-Tropfen)",
+     "nachher": "Arzneimittel (Metagelan-Tropfen)"
+    },
+    {
+     "datei": "input/fsh/examples/journey/at-emed-journey-medication-metagelan.fsh",
+     "vorher": "Title: \"Beispiel Wirkstoffangaben (Magelan)\"",
+     "nachher": "Title: \"Beispiel Medikation Metagelan\""
+    },
+    {
+     "datei": "plantuml/patient_journey_07.plantuml",
+     "vorher": "Arzneimittel (Magelan-Tropfen) ersetzen",
+     "nachher": "Arzneimittel (Metagelan-Tropfen) ersetzen"
+    },
+    {
+     "datei": "plantuml/patient_journey_overview.plantuml",
+     "vorher": "Wirkstoff Metamizol zu Magelan-Tropfen",
+     "nachher": "Wirkstoff Metamizol zu Metagelan-Tropfen"
+    },
+    {
+     "datei": "plantuml/patient_journey_overview.plantuml",
+     "vorher": "Neuer Medikationsplan mit Magelan-Tropfen",
+     "nachher": "Neuer Medikationsplan mit Metagelan-Tropfen",
+     "hinweis": "Weitere Magelan-Stellen in beiden Diagrammen: siehe #39."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "Die Notiz (Namen prüfen, OP-Datum anpassen) stimmt überein.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Welche neuen Datumswerte erhalten Teilabgabe, Abschluss, Nachkontrolle und Kontrolltermin? Laut Text ist die Nachkontrolle „eine Woche nach der Operation“, das wäre der 24.3.2026."
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "OP-Datum",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/patient_journey.md",
+      "text": "steht am 24.3.2026 eine geplante Leistenbruchoperation an"
+     },
+     {
+      "datei": "input/pagecontent/patient_journey.md",
+      "text": "#### Journey-06-01: 17.3.2026 - Geplante Operation"
+     }
+    ],
+    "grundlage": "17.3.2026 passt zu Überschrift, Diagrammen und Beispieldaten (Entlassung 19.3.).",
+    "aenderung": "24.3.2026 in Journey-05 auf 17.3.2026 ändern."
+   },
+   {
+    "titel": "Arzneimittelname Metagelan oder Magelan",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/patient_journey.md",
+      "text": "**Metagelan 500 mg/ml-Tropfen, 40 Tropfen 4-mal täglich**"
+     },
+     {
+      "datei": "input/pagecontent/patient_journey.md",
+      "text": "für zwei Packungen Magelan-Tropfen"
+     },
+     {
+      "datei": "input/fsh/examples/journey/at-emed-journey-medication-metagelan.fsh",
+      "text": "\"METAGELAN TR 500MG/ML\""
+     }
+    ],
+    "grundlage": "Die Codierung aus der ASP-Liste gilt: Metagelan.",
+    "aenderung": "„Magelan“ in Seite, Beispielen und Diagrammen ersetzen."
+   },
+   {
+    "titel": "Datum des Planabrufs durch den Patienten",
+    "fundstellen": [
+     {
+      "datei": "plantuml/patient_journey_04.plantuml",
+      "text": "2.3.2026 · Patient ruft Medikationsplan ab"
+     },
+     {
+      "datei": "input/pagecontent/patient_journey.md",
+      "text": "### Journey-04: 7.3.2026 - Patient ruft Medikationsplan ab"
+     }
+    ],
+    "grundlage": "Seite und Übersichtsdiagramm nennen den 7.3.2026.",
+    "aenderung": "Diagramm Journey-04 auf 7.3.2026 ändern."
+   },
+   {
+    "titel": "Ende des Spitalsaufenthalts",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/patient_journey.md",
+      "text": "### Journey-06: 17.3.2026 bis 21.3.2026 - Stationärer Krankenhausaufenthalt"
+     },
+     {
+      "datei": "input/pagecontent/patient_journey.md",
+      "text": "#### Journey-06-02: 19.3.2026 - Entlassung"
+     }
+    ],
+    "grundlage": "Der Text „Zwei Tage nach der Operation“ und das Beispiel (List.date 19.3.2026) sprechen für den 19.3.",
+    "aenderung": "Zeitraum in Überschrift und beiden Diagrammen auf „bis 19.3.2026“ ändern."
+   },
+   {
+    "titel": "Schritte nach Journey-07 liegen zeitlich davor",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/patient_journey.md",
+      "text": "### Journey-07: 22.3.2026 - Termin bei Dr. Urlaubsvertretung"
+     },
+     {
+      "datei": "input/pagecontent/patient_journey.md",
+      "text": "**7.3.2026: Teilabgabe in der Apotheke**"
+     },
+     {
+      "datei": "input/pagecontent/patient_journey.md",
+      "text": "**12.3.2026: Nachkontrolle bei Dr. Hausärztin**"
+     }
+    ],
+    "grundlage": "Die Abgabe setzt das Rezept vom 22.3. voraus, daher können 7.3., 9.3., 12.3. und 20.3. nicht stimmen. Die neuen Werte sind nicht festgelegt.",
+    "aenderung": "Neue Datumswerte nach dem 22.3.2026 festlegen und eintragen."
+   }
+  ]
+ },
+ {
+  "id": 248,
+  "kurzfassung": "Tippfehler „Schermzmittel“ in Journey-07 korrigieren.",
+  "stellen": [
+   {
+    "seite": "patient_journey.html",
+    "zitat": "um sich für das Schermzmittel ein Rezept ausstellen zu lassen",
+    "nth": 1,
+    "grund": "Tippfehler."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 206,
+    "art": "verwandt",
+    "text": "Namen und Datumswerte auf derselben Seite."
+   },
+   {
+    "id": 39,
+    "art": "verwandt",
+    "text": "Überarbeitung der Patient Journey."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Tippfehler korrigieren. Weitere eindeutige Schreibfehler der Seite und ihrer Diagramme gleich mitnehmen.",
+   "begruendung": "Eindeutiger Schreibfehler. Die übrigen Stellen wurden beim Lesen derselben Seite gefunden.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "für das Schermzmittel ein Rezept",
+     "nachher": "für das Schmerzmittel ein Rezept"
+    },
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "das entsprechende Arzneimttelprodukt Metagelan",
+     "nachher": "das entsprechende Arzneimittel Metagelan"
+    },
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "beim nächsten Abruf nicht mehr in Plan enthalten sein",
+     "nachher": "beim nächsten Abruf nicht mehr im Plan enthalten sein"
+    },
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "passendes Arzneimittel zur Wirkstoffeangabe verodnen",
+     "nachher": "passendes Arzneimittel zur Wirkstoffangabe verordnen"
+    },
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "Neuer Planeintrag 3: Wirstoff Metamizol",
+     "nachher": "Neuer Planeintrag 3: Wirkstoff Metamizol"
+    },
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "Er pausiert den Planeintrag und dokumentiert",
+     "nachher": "Sie pausiert den Planeintrag und dokumentiert",
+     "hinweis": "Handelnde Person ist Dr. Hausärztin."
+    },
+    {
+     "datei": "plantuml/patient_journey_07.plantuml",
+     "vorher": "Wirkstoff Mtamizol",
+     "nachher": "Wirkstoff Metamizol",
+     "hinweis": "SVG neu erzeugen."
+    },
+    {
+     "datei": "plantuml/patient_journey_02.plantuml",
+     "vorher": "Vollständge Abgabe",
+     "nachher": "Vollständige Abgabe",
+     "hinweis": "SVG neu erzeugen."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "Entspricht dem Lösungsvorschlag AKL/ASW (Tippfehler ausbessern).",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 57,
+  "kurzfassung": "List.identifier soll erlaubt und befüllt werden.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-list-medikationsplan.html",
+    "zitat": "List.identifier",
+    "nth": 1,
+    "grund": "Im Snapshot vorhanden, nicht ausgeschlossen."
+   },
+   {
+    "seite": "scope_and_content.html",
+    "zitat": "sind zulässig, werden aber nicht verarbeitet",
+    "nth": 1,
+    "grund": "Regel für Elemente ohne MS-Kennzeichnung."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Liegt keine fachliche Entscheidung zur Verwendung eines Elements vor, bleibt dessen Definition unverändert.",
+    "nth": 1,
+    "grund": "Designregel, die auf List.identifier zutrifft."
+   }
+  ],
+  "fehlerstatus": "falsch",
+  "fehler": [
+   {
+    "aussage": "wurde weg profiliert",
+    "warum": "Das Profil schränkt List.identifier nicht ein. Weder der Arbeitsstand noch der Ballot-Stand enthält eine Regel dazu. Das Element ist nur nicht als Must Support gekennzeichnet.",
+    "beleg": "input/fsh/profiles/at-elga-emed-list-medikationsplan.fsh (keine Regel zu identifier auf Ebene List); gerenderte Profilseite: List.identifier 0..* „Business identifier“"
+   }
+  ],
+  "zusammenhaenge": [],
+  "loesung": {
+   "entscheidung": "ablehnen",
+   "vorschlag": "Keine Änderung. Der Kommentar wurde laut Excel nach Rücksprache mit dem Einmelder zurückgezogen und gilt als erledigt.",
+   "begruendung": "List.identifier wurde nicht entfernt. Nach design_choices.md („Kennzeichnung der relevanten Elemente“) bleibt ein Element ohne fachliche Entscheidung unverändert zulässig. Ohne Must Support wird es ignoriert und im OperationOutcome gemeldet. Laut AKL/ASW wird für die Protokollierung die id verwendet.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Übereinstimmung mit „Vorgeschlagene Lösung“ (zurückgezogen), „Kommentar akzeptiert: Nein“ und „Erledigt: wird nicht korrigiert“.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 105,
+  "kurzfassung": "Drei ValueSets haben den Status draft; es soll geklärt werden, wann sie active werden.",
+  "stellen": [
+   {
+    "seite": "ValueSet-at-elga-emed-valueset-listentryflag-vs.html",
+    "zitat": "Draft",
+    "nth": 1,
+    "grund": "Status des ValueSets."
+   },
+   {
+    "seite": "ValueSet-at-elga-emed-valueset-medicationdispense-performer-function-vs.html",
+    "zitat": "Draft",
+    "nth": 1,
+    "grund": "Status des ValueSets."
+   },
+   {
+    "seite": "ValueSet-at-elga-emed-valueset-medicationrequestcategory-vs.html",
+    "zitat": "Draft",
+    "nth": 1,
+    "grund": "Status des ValueSets."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 1,
+    "art": "verwandt",
+    "text": "Eine spätere Umbenennung der Codes beträfe auch diese Terminologie."
+   },
+   {
+    "id": 233,
+    "art": "verwandt",
+    "text": "Das ebenfalls als active gekennzeichnete CodeSystem der OperationOutcome-Details enthält noch keine Codes."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen_mit_anpassung",
+   "vorschlag": "Den Status in den drei ValueSets wie bei allen übrigen auf active setzen. Antwort: „Bei den drei ValueSets fehlte die Statusangabe; sie wurde ergänzt. Der IG selbst ist weiterhin ein Entwurf (Version 0.1.0, draft).“",
+   "begruendung": "In allen anderen lokalen ValueSets und in allen lokalen CodeSystems steht ^status = #active. Nur in diesen drei fehlt die Zeile, dadurch gilt der IG-weite Wert draft. Auch die zugehörigen CodeSystems sind active. Das spricht für ein Versehen und nicht für eine bewusste Einstufung.",
+   "sicherheit": "mittel",
+   "aenderungen": [
+    {
+     "datei": "input/fsh/terminology/at-elga-emed-valueset-listEntryFlag.fsh",
+     "vorher": "Description: \"ValueSet für zulässige Ausprägungen Ausprägungen des Flags eines List.Entries in ELGA.\"\n* ^experimental = false",
+     "nachher": "Description: \"ValueSet für zulässige Ausprägungen des Flags eines List.Entries in ELGA.\"\n* ^status = #active\n* ^experimental = false",
+     "hinweis": "Entfernt auch das doppelte Wort."
+    },
+    {
+     "datei": "input/fsh/terminology/at-elga-emed-valueset-medicationdispense-performer-function.fsh",
+     "vorher": "Description: \"ValueSet für zulässige Ausprägungen der MedicationDispense Performer Function.\"\n* ^experimental = false",
+     "nachher": "Description: \"ValueSet für zulässige Ausprägungen der MedicationDispense Performer Function.\"\n* ^status = #active\n* ^experimental = false"
+    },
+    {
+     "datei": "input/fsh/terminology/at-elga-emed-valueset-medicationRequestCategory.fsh",
+     "vorher": "Description: \"ValueSet für zulässige Ausprägungen der MedicationRequest Kategorie. Dient der Unterscheidung von Geplanten Abgaben und Medikationsplaneinträgen\"\n* ^experimental = false",
+     "nachher": "Description: \"ValueSet für zulässige Ausprägungen der MedicationRequest Kategorie. Dient der Unterscheidung von Geplanten Abgaben und Medikationsplaneinträgen.\"\n* ^status = #active\n* ^experimental = false"
+    }
+   ]
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Ist active für lokale Terminologie gewollt, solange der IG den Status draft hat?",
+   "Wann übernimmt der ELGA-Terminologieserver diese ValueSets?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 118,
+  "kurzfassung": "Die Invariante at-emed-list-same-patient soll gleiche Patienten für alle zulässigen Referenzformen zuverlässig prüfen.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-list-medikationsplan.html",
+    "zitat": "Alle in der Liste referenzierten Patienten müssen gleich sein",
+    "nth": 1,
+    "grund": "Beschreibung der Invariante."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-list-medikationsplan.html",
+    "zitat": "all(subject.identifier.system = %context.subject.identifier.system and subject.identifier.value = %context.subject.identifier.value)",
+    "nth": 1,
+    "grund": "Der Ausdruck vergleicht nur Identifier."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Die Identität ist über die logische Referenz (bPK-GH bzw. OID) dauerhaft festgelegt",
+    "nth": 1,
+    "grund": "Festgelegte Grundlage für den Patientenvergleich."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 144,
+    "art": "verwandt",
+    "text": "Personen ohne bPK: Dann fehlt die Grundlage des Vergleichs."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Grundlage ist festgelegt (design_choices.md, „Informationen über GDA und Patienten“): Clients geben den Patienten über die logische Referenz (bPK-GH) an, und diese bleibt beim Speichern erhalten. Der Vergleich über subject.identifier passt dazu. Offen ist, ob subject.identifier mit system und value im Profil verpflichtend wird und wie nicht auflösbare Planeinträge behandelt werden. Bis dahin nur die Beschreibung der Invariante präzisieren.",
+   "begruendung": "Die Fälle des Kommentars ergeben: (a) Beide haben nur Patient/p1 ohne Identifier: Der Vergleich ist leer, die Prüfung schlägt fehl, obwohl der Patient gleich ist. (b) Patient/p2 ohne Identifier: wird abgelehnt, aber aus demselben Grund. (c) Nicht auflösbare Referenz: Der Eintrag fällt aus der Prüfung, sie ist erfüllt. Das betrifft auch das Transaction Bundle, weil unveränderte Planeinträge dort nur referenziert sind. Nur (c) kann einen falschen Patienten durchlassen; hier muss die Fachanwendung prüfen.",
+   "sicherheit": "mittel",
+   "aenderungen": [
+    {
+     "datei": "input/fsh/profiles/at-elga-emed-list-medikationsplan.fsh",
+     "vorher": "Description: \"Alle in der Liste referenzierten Patienten müssen gleich sein\"",
+     "nachher": "Description: \"Alle in der Liste referenzierten Planeinträge müssen denselben Patienten betreffen wie die Liste. Verglichen wird die logische Referenz (subject.identifier, bPK-GH). Geprüft werden nur auflösbare Planeinträge.\"",
+     "hinweis": "Beschreibt das bestehende Verhalten, ändert keine Regel."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "FHIRPath: all() gilt als nicht erfüllt, wenn das Kriterium leer ist. resolve() lässt nicht auflösbare Referenzen weg. Mit dem Validator an den drei Prüffällen bestätigen."
+  ],
+  "offene_fragen": [
+   "Werden subject.identifier, system und value in List und MedicationRequest 1..1?",
+   "Mit welchem Fehler lehnt die Fachanwendung einen Planeintrag eines anderen Patienten ab?",
+   "Im FSH steht bei der Invariante noch „TODO Invariante prüfen“."
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 119,
+  "kurzfassung": "Die Abhängigkeit zu AT Core soll auf eine feste Version statt „current“ zeigen.",
+  "stellen": [
+   {
+    "seite": "dependencies.html",
+    "zitat": "hl7.at.fhir.core.r4#2.1.0",
+    "nth": 1,
+    "grund": "Zuletzt aufgelöster Stand; in der Definition steht nur „current“."
+   },
+   {
+    "seite": "dependencies.html",
+    "zitat": "An Implementation Guide for the HL7® Austria FHIR® Core Profiles.",
+    "nth": 1,
+    "grund": "Paketbeschreibung mit Build-Datum."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [],
+  "loesung": {
+   "entscheidung": "uebernehmen_mit_anpassung",
+   "vorschlag": "Feste Version eintragen. Der letzte Build hat „current“ als 2.1.0 aufgelöst. Voraussetzung ist, dass 2.1.0 als Paket veröffentlicht ist; sonst die letzte veröffentlichte Version verwenden. Danach neu bauen und den QA-Report vergleichen.",
+   "begruendung": "In sushi-config.yaml steht „current“. Damit kann jeder Build andere geerbte Regeln für Patient und GDA ergeben. Die zweite Abhängigkeit hl7.fhir.uv.xver-r5.r4 ist bereits fest auf 0.1.0 gesetzt.",
+   "sicherheit": "mittel",
+   "aenderungen": [
+    {
+     "datei": "sushi-config.yaml",
+     "vorher": "hl7.at.fhir.core.r4: current",
+     "nachher": "hl7.at.fhir.core.r4: 2.1.0",
+     "hinweis": "Entwurf: vorher prüfen, ob 2.1.0 veröffentlicht ist."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "Ist hl7.at.fhir.core.r4 2.1.0 in der Paket-Registry veröffentlicht? Entspricht es dem verwendeten CI-Stand?"
+  ],
+  "offene_fragen": [
+   "Soll während der Entwicklung weiter „current“ gelten und nur für Ballot und Release fixiert werden?",
+   "Gilt das auch für das Template hl7.at.fhir.elga.ig.template#current in ig.ini?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 165,
+  "kurzfassung": "Speicherfristen, ihre Rechtsgrundlage und das Verhalten nach Fristablauf sollen im IG geregelt werden.",
+  "stellen": [
+   {
+    "seite": "challenges.html",
+    "zitat": "Zugleich bestimmen Aufbewahrungs- und Archivierungsfristen, wie lange Alt-Daten lesbar bleiben müssen.",
+    "nth": 1,
+    "grund": "Einzige Erwähnung von Fristen, ohne Werte."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Die Fachanwendung speichert alle e-Medikation-Ressourcen versioniert",
+    "nth": 1,
+    "grund": "Versionierung ohne Angabe einer Speicherdauer."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 98,
+    "art": "abhaengig",
+    "text": "Übergangsregel für Bestandsdaten."
+   },
+   {
+    "id": 181,
+    "art": "verwandt",
+    "text": "Bedeutung der Datumselemente, wichtig für das „Erstelldatum“."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "(1), (2), (4): ELGA GmbH und Rechtsabteilung müssen Fristen, Rechtsgrundlage, Fristbeginn und Übergang festlegen. (3) zurückstellen und mit dem Löschkonzept behandeln. Dort sind horizontales und vertikales Löschen sowie zwei Varianten für historische Versionen zur Diskussion gestellt (design_choices.md, „Löschen und Stornieren von versionierten Ressourcen“). Automatischer Fristablauf kommt darin nicht vor und ist als offene Frage aufzunehmen.",
+   "begruendung": "Der IG nennt keine Speicherfrist, die Aussage stimmt. Die genannten Fristen stehen in fachlichen Use Cases und im Gesetz, beide liegen nicht im Repo. Die Forderung zu PatientModified passt zur bestehenden Definition: Die Extension kennzeichnet Änderungen, die der Patient veranlasst hat.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "UC_eMed_02, UC_eMed_04, UC_eMed_05 (PDF): 120 Jahre nach Geburt, 30 Jahre nach Sterbedatum, 5 Jahre nach Erstelldatum.",
+   "§ 20 Abs. 4 GTelG 2012: Löschung 18 Monate nach Abgabe."
+  ],
+  "offene_fragen": [
+   "Welches Element ist das „Erstelldatum“ einer Abgabe?",
+   "Gilt die Frist des Plans auch für alle Planeintragsversionen?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 175,
+  "kurzfassung": "Pflichten der GDA-Systeme, Abgleich mit lokalen Plänen und Umgang mit mehreren Einträgen desselben Arzneimittels oder Wirkstoffs sollen festgelegt werden.",
+  "stellen": [
+   {
+    "seite": "scope_and_content.html",
+    "zitat": "die Einbettung in lokale Arbeitsabläufe sind nicht Gegenstand dieses Implementation Guides",
+    "nth": 1,
+    "grund": "Grenzt lokale Pläne aus."
+   },
+   {
+    "seite": "dosages.html",
+    "zitat": "Unterschiedliche Tageszeiten oder Wochentage erfordern daher keine unterschiedlichen sequence-Werte",
+    "nth": 1,
+    "grund": "Verschiedene Wochentage sind in einem Planeintrag abbildbar."
+   },
+   {
+    "seite": "background.html",
+    "zitat": "Jeder Planeintrag dokumentiert genau ein verordnetes Arzneimittel samt Dosierung",
+    "nth": 1,
+    "grund": "Ein zweiter Eintrag desselben Arzneimittels ist damit weder erlaubt noch verboten."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Aktuellen Medikationsplan abrufen",
+    "nth": 1,
+    "grund": "Vor jedem Plan-Write ist ein Plan-Read vorgesehen."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 172,
+    "art": "abhaengig",
+    "text": "Im Kommentar als „Nr. 10“ genannt: wirkstoffgleiche Präparate und PZN."
+   },
+   {
+    "id": 182,
+    "art": "verwandt",
+    "text": "Ablauf und Aufrufe bei Hausapotheken."
+   },
+   {
+    "id": 163,
+    "art": "verwandt",
+    "text": "Allgemeine Kritik an fehlenden Vorgaben für Hersteller."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Zu entscheiden sind: (1) rechtliche Pflichten zum Lesen und Schreiben, (2) Grundsätze für lokale Pläne, (3) ob unterschiedliche Einnahmezeiten in einem Eintrag stehen müssen, (4) Warnung bei gleichem Wirkstoff. (5) wird mit #172 gelöst. Zuständig sind das fachliche Team und für (1) ELGA GmbH.",
+   "begruendung": "Technisch ist ein Teil von (1) bereits vorgegeben: Plan-Write verlangt den ETag aus Plan-Read, und eine Geplante Abgabe verlangt einen Planeintrag. Für (2) bleibt die id eines Planeintrags über alle Versionen gleich und eignet sich als Zuordnung. Für (3) zeigt der IG den Weg mit mehreren Dosierungsanweisungen, schreibt ihn aber nicht vor. Zu (4) gibt es keine Regel. Der ETag-Ablauf und die gleichbleibende id stehen in design_choices.md („Optimistisches Locking mit ETags“, „ID-Management“).",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "UC_eMed_01 (4.1.6), UC_eMed_02 (4.1.5, 4.1.6), UC_eMed_04 (4.1.7) (PDF): Abgleich, Duplikate, Ablehnung identer Einträge."
+  ],
+  "offene_fragen": [
+   "Gehören Pflichten der GDA in den IG oder in die ELGA-Verordnung?",
+   "Darf dasselbe Arzneimittel zweimal im Plan stehen?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 197,
+  "kurzfassung": "Hinweis, dass die folgenden Punkte des Einmelders mit Claude Code erstellt und nicht im Detail geprüft wurden.",
+  "stellen": [],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 198,
+    "art": "verwandt",
+    "text": "Nächster Kommentar desselben Einmelders. Vermutlich beginnt dort die Reihe der angekündigten Punkte."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "nur_antwort",
+   "vorschlag": "Antwortentwurf: „Danke für den Hinweis zur Herkunft. Die Punkte werden wie alle anderen Kommentare einzeln fachlich und technisch geprüft.“ Keine Änderung am IG.",
+   "begruendung": "Der Eintrag enthält keine Forderung und keinen Bezug zu einer Stelle im IG.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Welche Kommentare genau gemeint sind, geht aus dem Text nicht hervor."
+  ],
+  "ig_widersprueche": [],
+  "keine_stelle_grund": "Reiner Begleittext zu weiteren Kommentaren, ohne Bezug zu einer Seite oder einem Element."
+ },
+ {
+  "id": 209,
+  "kurzfassung": "Bei Augentropfen soll die Seite (rechtes, linkes Auge) strukturiert und im Anzeigetext eindeutig sein; ophthalmologische Beispiele werden angeregt.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-dosage-dosierung.html",
+    "zitat": "Körperstelle, an der das Medikament angewendet wird, z.B. Haut, Auge, Ohr etc.",
+    "nth": 1,
+    "grund": "Element für die Anwendungsstelle, ohne Aussage zur Seite."
+   },
+   {
+    "seite": "dosages.html",
+    "zitat": "Der finale Algorithmus für die Generierung der menschenlesbaren Textdarstellungen",
+    "nth": 1,
+    "grund": "Ob die Körperstelle im Text erscheint, ist offen."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 208,
+    "art": "verwandt",
+    "text": "Gleiche Einmeldung, Punkt 1."
+   },
+   {
+    "id": 210,
+    "art": "verwandt",
+    "text": "Gleiche Einmeldung, Punkt 3."
+   },
+   {
+    "id": 207,
+    "art": "verwandt",
+    "text": "Fehlende Begründung („TODO“) bei Dosage.site.text."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Zu entscheiden sind das ValueSet für Dosage.site und ob es seitenbezogene Codes enthält. Festgelegt ist, dass die Fachanwendung den Anzeigetext erzeugt und strukturierte Angaben berücksichtigt (design_choices.md, „Befüllung der Narrativen Teile“). Der Algorithmus dafür ist dort als offen gekennzeichnet; die Seitenangabe als Anforderung mitgeben. Danach ein Beispiel mit unterschiedlicher Dosierung je Auge ergänzen.",
+   "begruendung": "Dosage.site ist unterstützt (0..1), verlangt genau ein Coding und verbietet Freitext. Ein ValueSet fehlt; im FSH steht dazu ein TODO. Die Seite muss daher im Code selbst enthalten sein. Unterschiedliche Dosierungen je Auge lassen sich mit mehreren parallelen Dosierungsanweisungen abbilden.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "Verfügbarkeit seitenbezogener Körperstellen-Codes am ELGA-Terminologieserver."
+  ],
+  "offene_fragen": [
+   "Ist Freitext in site.text zu Recht ausgeschlossen, solange kein ValueSet festgelegt ist?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 210,
+  "kurzfassung": "Medikamentöse und nichtmedikamentöse Therapien (z.B. Okklusion) sollen bei künftigen Projekten gemeinsam gedacht werden.",
+  "stellen": [
+   {
+    "seite": "scope_and_content.html",
+    "zitat": "Dieser Implementation Guide beschreibt die technische Umsetzung der ELGA e-Medikation (Version 4)",
+    "nth": 1,
+    "grund": "Der Umfang ist auf Arzneimittel beschränkt."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 208,
+    "art": "verwandt",
+    "text": "Gleiche Einmeldung, Punkt 1."
+   },
+   {
+    "id": 209,
+    "art": "verwandt",
+    "text": "Gleiche Einmeldung, Punkt 2."
+   },
+   {
+    "id": 211,
+    "art": "verwandt",
+    "text": "Gleiche Einmeldung, Punkt 4."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "nur_antwort",
+   "vorschlag": "Antwortentwurf: „Danke für die Anregung. Nichtmedikamentöse Maßnahmen und Medizinprodukte sind nicht Teil dieses Leitfadens. Die Anregung wird für künftige ELGA-Vorhaben weitergegeben.“ Keine Änderung am IG.",
+   "begruendung": "Der Kommentar stellt selbst fest, dass die Maßnahmen nicht unmittelbar Gegenstand der e-Medikation sind. Der Umfang des IG nennt nur Plan, Abgaben, Arzneimittel und Dosierungen.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "§§ 16-18 MTD-Gesetz 2024: Kompetenzen und Verordnungsmöglichkeiten."
+  ],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 229,
+  "kurzfassung": "Die Fachanwendung soll den Medikationsplan zentral als PDF liefern (z.B. $plan-print), mit Mindestinhalt und Stand.",
+  "stellen": [
+   {
+    "seite": "design_choices.html",
+    "zitat": "wird die menschenlesbare Darstellung (Resource.text) zentral durch die Fachanwendung erzeugt",
+    "nth": 1,
+    "grund": "Zentrale Texte ja, Ausdruck nein."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Ziel ist eine einheitliche und nachvollziehbare Darstellung der wesentlichen Ressourceninhalte.",
+    "nth": 1,
+    "grund": "Nennt den Zweck der Narrative."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Der finale Algorithmus für die Generierung der menschenlesbaren Textdarstellungen der einzelnen Ressourcen und Dosierschemata wird noch erarbeitet",
+    "nth": 1,
+    "grund": "Voraussetzung für einen einheitlichen Ausdruck."
+   },
+   {
+    "seite": "background.html",
+    "zitat": "automatisch generiertes, konsolidiertes On-Demand-Dokument aus Verordnungen und Abgaben",
+    "nth": 1,
+    "grund": "Bisherige Medikationsliste."
+   }
+  ],
+  "fehlerstatus": "teilweise_falsch",
+  "fehler": [
+   {
+    "aussage": "wofür diese gedacht sind, sagt der Leitfaden aber nicht",
+    "warum": "Der Leitfaden nennt den Zweck, teils sogar im vom Kommentar zitierten Satz. Richtig ist, dass er nichts zur Verwendung für einen Ausdruck sagt.",
+    "beleg": "input/pagecontent/design_choices.md („Ziel ist eine einheitliche und nachvollziehbare Darstellung der wesentlichen Ressourceninhalte.“); input/pagecontent/dosages.md:347 („Die Textdarstellung unterstützt die menschliche Lesbarkeit“)"
+   }
+  ],
+  "zusammenhaenge": [
+   {
+    "id": 209,
+    "art": "verwandt",
+    "text": "Auch dort ist der fehlende Textalgorithmus entscheidend."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Ein Ausdruck ist nicht festgelegt. Festgelegt ist nur, dass die Fachanwendung Narrative und Dosierungstexte zentral erzeugt (design_choices.md, „Befüllung der Narrativen Teile“); der Algorithmus ist dort noch offen. Zu entscheiden ist, ob es einen zentralen Ausdruck gibt und wer ihn erzeugt: Fachanwendung, Portal oder GDA-Software. Erst danach Operation, Inhalt und Layout beschreiben.",
+   "begruendung": "Im IG gibt es keine Operation und keine Regel für einen Ausdruck. Das Anliegen ist nachvollziehbar, weil die CDA-Lösung ein serverseitiges Dokument lieferte. Eine neue Operation wäre eine Designentscheidung. Der Hinweis zu gelöschten Einträgen auf Papier gehört in das Löschkonzept.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Reicht ein Ausdruck aus dem ELGA-Portal, oder braucht ihn auch die GDA-Software?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 235,
+  "kurzfassung": "$plan-read soll keinen Plan mehr anlegen; die Initialanlage soll vom Lesen getrennt werden.",
+  "stellen": [
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-plan-read.html",
+    "zitat": "Existiert noch kein Medikationsplan, wird eine initiale List-Ressource mit List.emptyReason = notstarted erstellt",
+    "nth": 1,
+    "grund": "Seiteneffekt beim Lesen."
+   },
+   {
+    "seite": "Sub_UC_eMed_01.html",
+    "zitat": "Die Initialisierung kann sowohl durch ein GDA-System als auch durch den ELGA-Teilnehmer über das Zugangsportal ausgelöst werden.",
+    "nth": 1,
+    "grund": "Bestätigt, dass auch ein Portalaufruf Daten erzeugt."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Diese wird von der Fachanwendung angelegt (List.emptyReason = notstarted).",
+    "nth": 1,
+    "grund": "Pro Teilnehmer genau eine List."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 218,
+    "art": "abhaengig",
+    "text": "Verlangt, dass bei Widerspruch kein Plan automatisch angelegt wird. Gemeinsam entscheiden."
+   },
+   {
+    "id": 37,
+    "art": "verwandt",
+    "text": "Journey-01 zeigt die Initialanlage."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Festgelegt ist: Pro ELGA-Teilnehmer gibt es genau eine List, die Fachanwendung legt sie an, Clients ändern sie nur über PUT (design_choices.md, „ID-Management“). Den Auslöser nennt das Kapitel nicht; OperationDefinition und Use Case sehen derzeit den ersten Plan-Read vor. Ein Entwicklerkommentar nennt als Alternative die Anlage über das Berechtigungssystem, dann affectsState = false. ELGA GmbH und Fachanwendung müssen das gemeinsam mit dem Opt-out (#218) entscheiden. Bis dahin keine Änderung.",
+   "begruendung": "Die Beschreibung ist richtig: affectsState = true schließt GET aus. Eine nur virtuelle leere List widerspricht aber dem Locking: Der ETag bezieht sich auf die persistierte List und ist beim Plan-Write Pflicht (design_choices.md, „Optimistisches Locking mit ETags“). Eine Trennung von Lesen und Anlegen ist damit vereinbar, wenn die List vorher angelegt wird.",
+   "sicherheit": "mittel",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "FHIR R4: Operationen mit affectsState = true dürfen nicht per GET aufgerufen werden."
+  ],
+  "offene_fragen": [
+   "Welche Stelle löst die Anlage aus: Plan-Read, Berechtigungssystem oder Migration?",
+   "Wie verhindert die Fachanwendung zwei Listen bei parallelen Erstzugriffen?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 255,
+  "kurzfassung": "Medikamente sollen ausschließlich nach ATC-Code gereiht werden.",
+  "stellen": [
+   {
+    "seite": "design_choices.html",
+    "zitat": "Manche Arzneimittel müssen gemeinsam oder in einem festgelegten zeitlichen Abstand zueinander eingenommen werden.",
+    "nth": 1,
+    "grund": "Thema von 5.2.3 ist die gemeinsame Einnahme, nicht die Reihung."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-list-medikationsplan.html",
+    "zitat": "Die Reihenfolge der Medikationsplaneinträge ist fachlich relevant und wird durch den Ersteller",
+    "nth": 1,
+    "grund": "Festgelegte Reihung."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Der GDA kann die Reihenfolge der Planeinträge ändern.",
+    "nth": 1,
+    "grund": "Eigener Use Case zur Reihung."
+   }
+  ],
+  "fehlerstatus": "falsch",
+  "fehler": [
+   {
+    "aussage": "Diskussionsaufforderung zur Reihung von Medikamentengruppen",
+    "warum": "Kapitel 5.2.3 fragt, ob und wie der Zusammenhang gemeinsam einzunehmender Arzneimittel abgebildet wird. Eine Frage zur Reihung stellt es nicht.",
+    "beleg": "input/pagecontent/design_choices.md, Abschnitt „Gruppierung von Medikamenten“; Reihung festgelegt in input/fsh/profiles/at-elga-emed-list-medikationsplan.fsh:104"
+   }
+  ],
+  "zusammenhaenge": [
+   {
+    "id": 172,
+    "art": "verwandt",
+    "text": "Sieht ATC höchstens ergänzend zur Klassifikation vor."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "ablehnen",
+   "vorschlag": "Keine Änderung. Antwortentwurf: „Kapitel 5.2.3 behandelt die gemeinsame oder zeitlich versetzte Einnahme mehrerer Arzneimittel, nicht deren Reihung. Zur Diskussion stehen dort Freitext je Planeintrag (Variante A, aktuell) und ein übergeordneter MedicationRequest (Variante B). Die Reihenfolge im Medikationsplan legt der GDA fest.“",
+   "begruendung": "Die Reihenfolge ist im List-Profil und in Sub_UC_eMed_02_10 festgelegt; design_choices.md („Versionierung“) nennt ihre Änderung als Anlass für einen Plan-Write. Eine ausschließliche ATC-Reihung würde dem widersprechen. Zudem ist der ATC-Code im Medication-Profil optional; alternativ genügt ein AGES-Wirkstoffcode.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "War der Kommentar als Vorschlag für eine Sortierung in der Anzeige gemeint?"
+  ],
+  "ig_widersprueche": []
+ }
+]

@@ -1,0 +1,1759 @@
+[
+ {
+  "id": 5,
+  "kurzfassung": "Planeintrag, Geplante Abgabe und Durchgeführte Abgabe sollen Medikationseintrag, Verschreibung und Abgabe heißen.",
+  "stellen": [
+   {
+    "seite": "design_choices.html",
+    "zitat": "Zentrale Ressource ist der Medikationsplan (List), der die einzelnen Planeinträge (MedicationRequest) referenziert. Auf Basis der Planeinträge werden Geplante Abgaben (MedicationRequest) erstellt.",
+    "nth": 1,
+    "grund": "Einleitung zur Grafik mit den drei Bezeichnungen."
+   },
+   {
+    "seite": "design_choices.html",
+    "bild": "Uebersicht_e_Medikation_Ressourcen.svg",
+    "grund": "Die Grafik verwendet die beanstandeten Begriffe."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Medikationsplaneintrag bzw. Planeintrag",
+    "nth": 1,
+    "grund": "Der IG verwendet bereits zwei Bezeichnungen für den Planeintrag."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-geplanteabgabe.html",
+    "zitat": "Sie repräsentiert den Auftrag zur Abgabe eines Arzneimittels sowie die entsprechende Autorisierung durch den Verfasser.",
+    "nth": 1,
+    "grund": "Stützt das Argument, dass das Objekt fachlich eine Verschreibung ist."
+   }
+  ],
+  "fehlerstatus": "teilweise_falsch",
+  "fehler": [
+   {
+    "aussage": "authorizingPrescription optional ist (0..1)",
+    "warum": "Die Kardinalität von authorizingPrescription ist 0..2. Nur die beiden Slices geplanteAbgabe und planeintrag sind je 0..1. Die Schlussfolgerung (Abgabe ohne Verschreibung ist möglich) bleibt richtig.",
+    "beleg": "input/fsh/profiles/at-elga-emed-medicationdispense-durchgefuehrteabgabe.fsh:138-145"
+   }
+  ],
+  "zusammenhaenge": [
+   {
+    "id": 150,
+    "art": "duplikat",
+    "text": "Gleiche Forderung und gleiche Begründung in Stichworten."
+   },
+   {
+    "id": 184,
+    "art": "widerspruch",
+    "text": "#184 verlangt „Verordnung“ statt „Geplante Abgabe“, hier wird „Verschreibung“ verlangt. „Abgabe“ statt „Durchgeführte Abgabe“ wollen beide."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Die Benennung ist nicht entschieden. Das Team muss die drei Begriffe gemeinsam für #5, #150 und #184 festlegen und Verordnung und Verschreibung definieren. Danach sind Seiten, Kurztexte, Titel, Grafiken und Beispiele einheitlich umzustellen. Ob auch Profil-IDs und der Kategorie-Code GeplAbgabe geändert werden, ist gesondert zu entscheiden, weil das die Schnittstelle betrifft.",
+   "begruendung": "Im Arbeitsstand gelten durchgehend Planeintrag, Geplante Abgabe und Durchgeführte Abgabe. Die Kommentare verlangen für die Geplante Abgabe zwei verschiedene Begriffe. „Verordnet“ wird im IG auch für den Planeintrag benutzt (siehe Widerspruch bei #184).",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "AKL/ASW: „Fachliche Entscheidung“. Leitkreis: Das Wording Verschreibung wird geklärt, Durchgeführte Abgabe könnte nur Abgabe heißen. Beides ist kein Beschluss und deckt sich mit der Einstufung hier.",
+  "extern_zu_pruefen": [
+   "Begriffsgebrauch in Rezeptpflichtgesetz und e-Rezept."
+  ],
+  "offene_fragen": [
+   "Welche Bezeichnungen gelten für Planeintrag, Geplante Abgabe und Durchgeführte Abgabe, und wie sind Verordnung und Verschreibung definiert?",
+   "Werden nur Anzeigenamen geändert oder auch Profil-IDs und Codes?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 150,
+  "kurzfassung": "Gleiche Umbenennung wie #5: Medikationseintrag, Verschreibung, Abgabe.",
+  "stellen": [
+   {
+    "seite": "design_choices.html",
+    "zitat": "Zentrale Ressource ist der Medikationsplan (List), der die einzelnen Planeinträge (MedicationRequest) referenziert. Auf Basis der Planeinträge werden Geplante Abgaben (MedicationRequest) erstellt.",
+    "nth": 1,
+    "grund": "Einleitung zur Grafik mit den drei Bezeichnungen."
+   },
+   {
+    "seite": "design_choices.html",
+    "bild": "Uebersicht_e_Medikation_Ressourcen.svg",
+    "grund": "Die Grafik verwendet die beanstandeten Begriffe."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Medikationsplaneintrag bzw. Planeintrag",
+    "nth": 1,
+    "grund": "Der IG verwendet bereits zwei Bezeichnungen für den Planeintrag."
+   }
+  ],
+  "fehlerstatus": "teilweise_falsch",
+  "fehler": [
+   {
+    "aussage": "Die Referenz authorizingPrescription ist optional (0..1).",
+    "warum": "Die Kardinalität von authorizingPrescription ist 0..2. Nur die beiden Slices geplanteAbgabe und planeintrag sind je 0..1. Die Schlussfolgerung (Abgabe ohne Verschreibung ist möglich) bleibt richtig.",
+    "beleg": "input/fsh/profiles/at-elga-emed-medicationdispense-durchgefuehrteabgabe.fsh:138-145"
+   }
+  ],
+  "zusammenhaenge": [
+   {
+    "id": 5,
+    "art": "duplikat",
+    "text": "Inhaltlich gleich; die Lösung steht bei #5."
+   },
+   {
+    "id": 184,
+    "art": "widerspruch",
+    "text": "#184 verlangt „Verordnung“ statt „Verschreibung“."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Wie #5: Benennung gemeinsam festlegen, danach einheitlich umstellen.",
+   "begruendung": "Gleiche Forderung wie #5. Die Benennung ist nicht festgelegt.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "AKL/ASW verweist auf #5 und #184. Übereinstimmung.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Welche Bezeichnungen gelten für Planeintrag, Geplante Abgabe und Durchgeführte Abgabe, und wie sind Verordnung und Verschreibung definiert?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 184,
+  "kurzfassung": "„Geplante Abgabe“ soll „Verordnung“ und „Durchgeführte Abgabe“ soll „Abgabe“ heißen, sonst ist die Wahl zu begründen und abzugrenzen.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-geplanteabgabe.html",
+    "zitat": "Sie enthält genau das im zugehörigen Planeintrag verordnete Arzneimittel mit dessen Dosierung und dient somit der Nachvollziehbarkeit der rezeptierten Arzneimittel in der e-Medikation.",
+    "nth": 1,
+    "grund": "„Verordnet“ bezieht sich hier auf den Planeintrag, nicht auf die Geplante Abgabe."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Eine geplante Ausgabe eines Arzneimittels wird durch eine MedicationRequest-Ressource der Kategorie Geplante Abgabe abgebildet",
+    "nth": 1,
+    "grund": "Definition der beanstandeten Bezeichnung."
+   },
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "Die Abgabe kann in diesem Fall ohne Verordnungsbezug in e-Medikation gespeichert werden.",
+    "nth": 1,
+    "grund": "Hier meint „Verordnung“ die Geplante Abgabe."
+   },
+   {
+    "seite": "background.html",
+    "zitat": "Rezept (mit genau einer Verordnung je Arzneimittel; das Rezept bildet die Klammer über die Verordnungen)",
+    "nth": 1,
+    "grund": "Belegt den Begriff in der bestehenden e-Medikation."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 5,
+    "art": "widerspruch",
+    "text": "#5 verlangt „Verschreibung“, #184 „Verordnung“ für dasselbe Objekt."
+   },
+   {
+    "id": 150,
+    "art": "widerspruch",
+    "text": "Wie #5."
+   },
+   {
+    "id": 190,
+    "art": "verwandt",
+    "text": "#190 beanstandet, dass Planeinträge als „verordnete Medikation“ beschrieben sind."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Gemeinsam mit #5 und #150 entscheiden. Unabhängig vom Ergebnis braucht der IG eine Definition von „Verordnung“, weil das Wort derzeit für zwei verschiedene Objekte steht.",
+   "begruendung": "Die Benennung ist nicht festgelegt. Würde die Geplante Abgabe „Verordnung“ heißen, müssten alle Stellen geändert werden, die den Planeintrag als „verordnet“ beschreiben.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Leitkreis: „Verordnung“ wird hier anders verwendet, Klärung wie #5; die Definition kommt in die fachlichen Use Cases. AKL/ASW verweist auf #5 und #150. Übereinstimmung, aber noch kein Beschluss.",
+  "extern_zu_pruefen": [
+   "Aussage aus UC_eMed_04, wonach die Geplante Abgabe das medizinische SOLL abbildet. Im IG ist das SOLL der Medikationsplan (background.md:30-36).",
+   "Wortlaut der ELGA-Verordnung 2015, § 14."
+  ],
+  "offene_fragen": [
+   "Welche Bezeichnungen gelten für Planeintrag, Geplante Abgabe und Durchgeführte Abgabe, und wie sind Verordnung und Verschreibung definiert?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "„Verordnung“ steht für zwei verschiedene Objekte",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/design_choices.md",
+      "text": "Die Ressource enthält genau ein verordnetes Arzneimittel mit der zugehörigen Dosierung."
+     },
+     {
+      "datei": "input/pagecontent/workflowmanagement.md",
+      "text": "Die Abgabe kann in diesem Fall ohne Verordnungsbezug in e-Medikation gespeichert werden."
+     }
+    ],
+    "grundlage": "nicht festgelegt. In design_choices.md ist der Planeintrag verordnet, in workflowmanagement.md ist mit Verordnung die Geplante Abgabe gemeint. Eine Abgabe ohne Geplante Abgabe kann trotzdem auf einen Planeintrag verweisen (Sub_UC_eMed_05.md:162).",
+    "aenderung": "Begriff definieren. Danach in workflowmanagement.md (zwei Stellen) „ohne Verordnungsbezug“ durch die gewählte Bezeichnung ersetzen, zum Beispiel „ohne Bezug zu einer Geplanten Abgabe“."
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "kurzfassung": "Speichern und unchanged sollen keine ärztliche Prüfung oder Verträglichkeitsgarantie bedeuten; Kenntnisnahme soll eine eigene Handlung sein.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Die Verträglichkeit der neu hinzugefügten/geänderten Medikation mit dem bestehenden Medikationsplan gilt mit der Erstellung einer neuen Medikationsplanversion als bestätigt.",
+    "nth": 1,
+    "grund": "Kernaussage, auf die sich der Kommentar bezieht."
+   },
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "Sie gelten somit als zur Kenntnis genommen.",
+    "nth": 1,
+    "grund": "Automatisch auf unchanged gesetzte Einträge gelten beim Schreiben als zur Kenntnis genommen."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "// unverändert (verantwortlicher GDA, Datum, Status der vorhergehenden Bearbeitung bleiben unverändert)",
+    "nth": 1,
+    "grund": "Bei unveränderten Einträgen bleibt der bisherige GDA verantwortlich."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-list-medikationsplan.html",
+    "zitat": "Ersteller des Medikationsplans und für den Inhalt verantwortlich. Device nur für initiale Erstellung durch die Fachanwendung.",
+    "nth": 1,
+    "grund": "Weist dem letzten Ersteller den Inhalt des gesamten Plans zu."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Der GDA kann die Reihenfolge der Planeinträge ändern. Die Einträge selbst bleiben dabei unverändert.",
+    "nth": 1,
+    "grund": "Betrifft die geforderte Ausnahme für Sortieränderungen."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Dies gilt auch dann, wenn alle Planeinträge unverändert übernommen werden (List.entry.flag = unchanged), etwa um die Reihenfolge der bestehenden Medikation zu verändern.",
+    "nth": 1,
+    "grund": "Festgelegt: Auch eine reine Umreihung erzeugt eine neue Planversion."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "List.entry.flag new und changed werden als unchanged ausgeliefert.",
+    "nth": 1,
+    "grund": "Festgelegt: Die Fachanwendung setzt unchanged beim Plan-Read."
+   }
+  ],
+  "fehlerstatus": "teilweise_falsch",
+  "fehler": [
+   {
+    "aussage": "Mit jeder neuen Planversion gilt die Verträglichkeit derzeit als bestätigt",
+    "warum": "Der IG beschränkt die Bestätigung auf neu hinzugefügte und geänderte Medikation. Eine neue Planversion, in der alle Einträge unverändert sind (z.B. Umreihung), bestätigt nach diesem Text keine Verträglichkeit.",
+    "beleg": "input/pagecontent/Sub_UC_eMed_02.md:30"
+   }
+  ],
+  "zusammenhaenge": [
+   {
+    "id": 151,
+    "art": "duplikat",
+    "text": "Gleiche Forderung in Stichworten."
+   },
+   {
+    "id": 227,
+    "art": "abhaengig",
+    "text": "Die Klarstellung des Satzes zur Verträglichkeit steht bei #227."
+   },
+   {
+    "id": 90,
+    "art": "verwandt",
+    "text": "#90 will den ungeprüften Zustand über einen neuen Flag-Code abbilden."
+   },
+   {
+    "id": 89,
+    "art": "abhaengig",
+    "text": "Der Widerspruch zur Verantwortung (List.source gegen requester) steht bei #89."
+   },
+   {
+    "id": 168,
+    "art": "verwandt",
+    "text": "Bestätigung durch Assistenzpersonal."
+   },
+   {
+    "id": 17,
+    "art": "verwandt",
+    "text": "#17 lehnt eine pauschale Bestätigung durch den letzten Bearbeiter auch bei der Migration ab."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Zu entscheiden sind der Umfang der Verantwortung und die Bedeutung von unchanged. Beides sollte in einem eigenen Abschnitt zu Verantwortungen beschrieben werden. Bereits erfüllt ist: Die Verträglichkeit gilt nur für neue und geänderte Medikation als bestätigt, und der verantwortliche GDA unveränderter Einträge bleibt bestehen. Offen bleibt die Kenntnisnahme, die derzeit auch bei einer reinen Umreihung eintritt.",
+   "begruendung": "Der IG setzt unchanged mit „zur Kenntnis genommen“ gleich, sagt aber nicht, was daraus folgt. Eine eigene Kenntnisnahme wäre eine neue Festlegung. Die gewünschte GTelG-Novelle liegt außerhalb des IG. Laut design_choices.md:261 erzeugt auch eine reine Umreihung eine neue Planversion; ob das so bleiben soll, ist dort als Frage offen (Zeile 276, Option: neue Version nur bei geänderten Planeinträgen). Dass die Fachanwendung new und changed als unchanged ausliefert, steht in Zeile 84; auch dazu gibt es eine offene Frage (Zeile 93).",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "AKL/ASW: fachlich zu klären. Leitkreis diskutiert: Verantwortung nur für eigene Änderungen und die Verträglichkeit neuer Einträge mit den bestehenden, eventuell Umreihung nur zusammen mit einer Änderung, eigenes Kapitel zu Verantwortungen. Das ist Diskussionsstand, kein Beschluss.",
+  "extern_zu_pruefen": [
+   "Gesetzliche Klarstellung im GTelG."
+  ],
+  "offene_fragen": [
+   "Wofür übernimmt der schreibende GDA Verantwortung: nur für eigene neue oder geänderte Einträge samt deren Verträglichkeit oder für den gesamten Plan?",
+   "Was bedeutet „zur Kenntnis genommen“ bei unchanged, und braucht es dafür eine eigene Handlung?",
+   "Ist eine reine Umreihung ohne Änderung eines Planeintrags weiterhin zulässig?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 81,
+  "kurzfassung": "Frage, ob die angenommene Verträglichkeit eine Wechselwirkungsprüfung bei allen GDA voraussetzt und dadurch GDA ausschließt.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Die Verträglichkeit der neu hinzugefügten/geänderten Medikation mit dem bestehenden Medikationsplan gilt mit der Erstellung einer neuen Medikationsplanversion als bestätigt.",
+    "nth": 1,
+    "grund": "Der zitierte Satz."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 227,
+    "art": "verwandt",
+    "text": "#227 will festhalten, dass der GDA prüft und nicht die Fachanwendung; dort steht die Textänderung."
+   },
+   {
+    "id": 6,
+    "art": "verwandt",
+    "text": "Umfang der Bestätigung."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Antwort nach heutigem Stand: Der IG schreibt keine technische Wechselwirkungsprüfung im GDA-System vor. Er sagt nur, dass die Verträglichkeit als bestätigt gilt. Ob und wie der GDA prüfen muss, ist rechtlich zu formulieren. Die sprachliche Klarstellung steht bei #227.",
+   "begruendung": "Im IG gibt es keine Anforderung an ein Prüfmodul. Der Satz lässt aber offen, wer bestätigt und worauf die Bestätigung beruht. Auch design_choices.md enthält keine Festlegung zu einer Wechselwirkungsprüfung.",
+   "sicherheit": "mittel",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "AKL/ASW: Verordnende GDA müssen selbst prüfen, rechtliche Formulierung einholen. Das ist noch kein Beschluss; die Antwort hier greift dem nicht vor.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Rechtliche Formulierung zur Prüfpflicht des GDA."
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 89,
+  "kurzfassung": "List.source 1..1 unterstellt, dass eine Person die Gesamtverantwortung für alle Medikamente trägt.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-list-medikationsplan.html",
+    "zitat": "Ersteller des Medikationsplans und für den Inhalt verantwortlich. Device nur für initiale Erstellung durch die Fachanwendung.",
+    "nth": 1,
+    "grund": "Beanstandete Rollenbeschreibung."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html",
+    "zitat": "GDA, welcher den Planeintrag zuletzt bearbeitet hat und für den Inhalt verantwortlich ist.",
+    "nth": 1,
+    "grund": "Die Verantwortung je Eintrag liegt laut Planeintrag beim letzten Bearbeiter des Eintrags."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "// unverändert (verantwortlicher GDA, Datum, Status der vorhergehenden Bearbeitung bleiben unverändert)",
+    "nth": 1,
+    "grund": "Bei unveränderten Einträgen wechselt der verantwortliche GDA nicht."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Die Referenz verweist auf die aktuelle, unveränderte Version.",
+    "nth": 1,
+    "grund": "Festgelegt: Bei unveränderten Einträgen bleibt die bisherige Planeintragsversion samt verantwortlichem GDA gültig."
+   }
+  ],
+  "fehlerstatus": "teilweise_falsch",
+  "fehler": [
+   {
+    "aussage": "Vorschlag für Lösung siehe Kommentar #3",
+    "warum": "Kommentar Nr. 3 derselben Liste behandelt das dauerhafte Löschen und enthält keinen Vorschlag zu List.source. Gemeint ist vermutlich Nr. 2 (#90, Erweiterung des ValueSets).",
+    "beleg": "ballot-review/data/comments.json: #90 (Referenz-Nr 2) und #91 (Referenz-Nr 3)"
+   }
+  ],
+  "zusammenhaenge": [
+   {
+    "id": 90,
+    "art": "abhaengig",
+    "text": "#90 baut auf diesem Kommentar auf („Geht einher mit Kommentar #1“) und enthält den Lösungsvorschlag."
+   },
+   {
+    "id": 91,
+    "art": "verwandt",
+    "text": "Der Kommentar verweist auf Nr. 3 derselben Liste, das ist #91 zum Löschen. Dort steht keine Lösung für List.source."
+   },
+   {
+    "id": 6,
+    "art": "verwandt",
+    "text": "Verantwortung des zuletzt speichernden GDA."
+   },
+   {
+    "id": 88,
+    "art": "verwandt",
+    "text": "Der hier eingetragene interne Lösungsvorschlag passt inhaltlich zu #88 ($reference-plan)."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Zu entscheiden ist, wofür List.source verantwortlich ist. Danach den Kurztext von List.source anpassen. Die Kardinalität 1..1 ist nicht das Problem: Es gibt immer genau einen GDA, der die Planversion schreibt.",
+   "begruendung": "Der Kommentar trifft einen Widerspruch im IG: List.source trägt den Inhalt des ganzen Plans, die einzelnen Planeinträge haben aber eigene Verantwortliche. Welche Aussage gilt, ist nicht festgelegt. Laut design_choices.md:288 und 302 verweist der Plan bei unveränderten Einträgen auf die bestehende Version, der dort dokumentierte GDA bleibt also erhalten.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Abweichung: Lösungsvorschlag AKL/ASW, Notiz und Gruppierung (AI-42 $reference-plan) behandeln das nachträgliche Verknüpfen von Abgaben. Sie gehören offenbar zu #88 und sind in der Excel-Zeile verrutscht. Bitte prüfen.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Wofür übernimmt der schreibende GDA Verantwortung: nur für eigene neue oder geänderte Einträge samt deren Verträglichkeit oder für den gesamten Plan?",
+   "Gehört der eingetragene Lösungsvorschlag zu #88?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Verantwortung für den Inhalt: Planersteller oder Bearbeiter des Eintrags",
+    "fundstellen": [
+     {
+      "datei": "input/fsh/profiles/at-elga-emed-list-medikationsplan.fsh",
+      "text": "* source ^short = \"Ersteller des Medikationsplans und für den Inhalt verantwortlich. Device nur für initiale Erstellung durch die Fachanwendung.\""
+     },
+     {
+      "datei": "input/fsh/profiles/at-elga-emed-medicationrequest-planeintrag.fsh",
+      "text": "* requester ^short = \"GDA, welcher den Planeintrag zuletzt bearbeitet hat und für den Inhalt verantwortlich ist.\""
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+      "text": "// unverändert (verantwortlicher GDA, Datum, Status der vorhergehenden Bearbeitung bleiben unverändert)"
+     }
+    ],
+    "grundlage": "nicht festgelegt. Bei einem unveränderten Eintrag eines anderen GDA nennen beide Profile je einen anderen Verantwortlichen für denselben Inhalt.",
+    "aenderung": "Verantwortung festlegen und danach den Kurztext von List.source eingrenzen oder jenen von requester ändern. Sub_UC_eMed_02.md spricht bei List.source nur vom „für die Bearbeitung“ verantwortlichen GDA."
+   }
+  ]
+ },
+ {
+  "id": 90,
+  "kurzfassung": "Das ValueSet zu List.entry.flag soll einen Code wie „not validated“ für übernommene, aber nicht geprüfte Einträge erhalten.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-list-medikationsplan.html",
+    "zitat": "unchanged: Bestehender Planeintrag wird beibehalten und zur Kenntnis genommen",
+    "nth": 1,
+    "grund": "Beanstandete Bedeutung von unchanged."
+   },
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "Sie gelten somit als zur Kenntnis genommen.",
+    "nth": 1,
+    "grund": "Gleiche Aussage im Workflow."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "// unverändert (verantwortlicher GDA, Datum, Status der vorhergehenden Bearbeitung bleiben unverändert)",
+    "nth": 1,
+    "grund": "Der ursprüngliche GDA bleibt im Eintrag als verantwortlich dokumentiert."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Die Referenz verweist auf die aktuelle, unveränderte Version.",
+    "nth": 1,
+    "grund": "Festgelegt: Bei unveränderten Einträgen bleibt die bisherige Planeintragsversion samt verantwortlichem GDA gültig."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 89,
+    "art": "abhaengig",
+    "text": "Ausgangspunkt ist die Gesamtverantwortung von List.source."
+   },
+   {
+    "id": 6,
+    "art": "verwandt",
+    "text": "#6 will unchanged als „unverändert übernommen“ definieren. Dann wäre ein zusätzlicher Code nicht nötig."
+   },
+   {
+    "id": 151,
+    "art": "verwandt",
+    "text": "Wie #6."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Zuerst klären, was „zur Kenntnis genommen“ bedeutet (siehe #6). Erst danach ist zu entscheiden, ob ein zusätzlicher Code gebraucht wird. Einen neuen Code hier nicht vorwegnehmen.",
+   "begruendung": "Das Flag beschreibt die Art der Änderung und ist über Konsistenzregeln an den Status des Planeintrags gebunden. „Nicht geprüft“ wäre eine andere Aussage und beträfe diese Regeln. Der IG behauptet bei unchanged keine fachliche Prüfung, und der verantwortliche GDA im Planeintrag bleibt gleich. Laut design_choices.md:302 verweist unchanged auf die unveränderte Planeintragsversion, und die Fachanwendung setzt den Wert schon beim Plan-Read (Zeile 84).",
+   "sicherheit": "mittel",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "AKL/ASW: Klarstellen, dass die Verantwortung beim eintragerstellenden GDA bleibt und nur die Verträglichkeit neuer oder geänderter Einträge bestätigt wird. Das passt zu Sub_UC_eMed_02, ist aber noch nicht beschlossen.",
+  "extern_zu_pruefen": [
+   "Bindungsstärke von List.entry.flag im Basisstandard (nach Kenntnis: example)."
+  ],
+  "offene_fragen": [
+   "Was bedeutet „zur Kenntnis genommen“ bei unchanged, und braucht es dafür eine eigene Handlung?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 151,
+  "kurzfassung": "Wie #6: Speichern und unchanged sind keine ärztliche Prüfung.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Die Verträglichkeit der neu hinzugefügten/geänderten Medikation mit dem bestehenden Medikationsplan gilt mit der Erstellung einer neuen Medikationsplanversion als bestätigt.",
+    "nth": 1,
+    "grund": "Kernaussage, auf die sich der Kommentar bezieht."
+   },
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "Sie gelten somit als zur Kenntnis genommen.",
+    "nth": 1,
+    "grund": "Automatisch auf unchanged gesetzte Einträge gelten beim Schreiben als zur Kenntnis genommen."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "// unverändert (verantwortlicher GDA, Datum, Status der vorhergehenden Bearbeitung bleiben unverändert)",
+    "nth": 1,
+    "grund": "Bei unveränderten Einträgen bleibt der bisherige GDA verantwortlich."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Dies gilt auch dann, wenn alle Planeinträge unverändert übernommen werden (List.entry.flag = unchanged), etwa um die Reihenfolge der bestehenden Medikation zu verändern.",
+    "nth": 1,
+    "grund": "Festgelegt: Auch eine reine Umreihung erzeugt eine neue Planversion."
+   }
+  ],
+  "fehlerstatus": "teilweise_falsch",
+  "fehler": [
+   {
+    "aussage": "Mit jeder neuen Planversion gilt die Verträglichkeit als bestätigt",
+    "warum": "Der IG beschränkt die Bestätigung auf neu hinzugefügte und geänderte Medikation. Eine neue Planversion, in der alle Einträge unverändert sind (z.B. Umreihung), bestätigt nach diesem Text keine Verträglichkeit.",
+    "beleg": "input/pagecontent/Sub_UC_eMed_02.md:30"
+   }
+  ],
+  "zusammenhaenge": [
+   {
+    "id": 6,
+    "art": "duplikat",
+    "text": "Inhaltlich gleich; die Lösung steht bei #6."
+   },
+   {
+    "id": 227,
+    "art": "abhaengig",
+    "text": "Klarstellung des Satzes zur Verträglichkeit."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Wie #6: Umfang der Verantwortung und Bedeutung von unchanged festlegen.",
+   "begruendung": "Gleiche Forderung wie #6. Die Designentscheidungen zu Umreihung und Plan-Read (design_choices.md:84 und 261) und die offenen Fragen dazu sind bei #6 genannt.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "AKL/ASW: fachlich zu klären, wie #6. Übereinstimmung.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Wofür übernimmt der schreibende GDA Verantwortung: nur für eigene neue oder geänderte Einträge samt deren Verträglichkeit oder für den gesamten Plan?",
+   "Was bedeutet „zur Kenntnis genommen“ bei unchanged, und braucht es dafür eine eigene Handlung?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 168,
+  "kurzfassung": "Das Speichern durch Assistenzpersonal soll nicht als deren medizinische Bestätigung gelten; eventuell soll die erfassende Person dokumentiert werden.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Die Verträglichkeit der neu hinzugefügten/geänderten Medikation mit dem bestehenden Medikationsplan gilt mit der Erstellung einer neuen Medikationsplanversion als bestätigt.",
+    "nth": 1,
+    "grund": "Der Satz nennt nicht, wer bestätigt."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "requester: für die Erstellung veranwortlicher GDA",
+    "nth": 1,
+    "grund": "Dokumentiert wird der verantwortliche GDA, nicht die eingebende Person."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html",
+    "zitat": "GDA, welcher den Planeintrag zuletzt bearbeitet hat und für den Inhalt verantwortlich ist.",
+    "nth": 1,
+    "grund": "Verantwortung im Profil."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Es genügt, diese über ihren Identifier als logische Referenz (Reference.identifier) anzugeben:",
+    "nth": 1,
+    "grund": "Festgelegt: Personen werden nur über ihre OID im GDA-Index referenziert."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 227,
+    "art": "abhaengig",
+    "text": "Die Textänderung bei #227 benennt den GDA als bestätigende Stelle und deckt Punkt 1 im Grundsatz ab."
+   },
+   {
+    "id": 6,
+    "art": "verwandt",
+    "text": "Umfang der Bestätigung."
+   },
+   {
+    "id": 187,
+    "art": "verwandt",
+    "text": "Handelnde Person und Einrichtung unterscheiden."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "(1) Verantwortlich ist nach dem IG der GDA; die Klarstellung im Satz zur Verträglichkeit steht bei #227. (2) Im IG kommt „Benutzer:in bestätigt“ nicht vor, zu ändern wäre der fachliche Use Case. (3) Ob die erfassende Person dokumentiert wird, muss fachlich und datenschutzrechtlich entschieden werden.",
+   "begruendung": "MedicationRequest.recorder ist im Profil nur als auskommentiertes TODO vorhanden. Das Element ist zulässig, wird ohne Must Support aber ignoriert. Laut design_choices.md:186 meldet die Response ignorierte Elemente. Eine erfassende Person müsste nach Zeile 432-434 als logische Referenz mit GDA-OID angegeben werden; Clients dürfen keine eigenen Practitioner-Ressourcen übermitteln.",
+   "sicherheit": "mittel",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "AKL/ASW: offen; im CDA kann ein DataEnterer dokumentiert werden, das ist nicht mehr vorgesehen. Übereinstimmung mit der Einstufung als offen.",
+  "extern_zu_pruefen": [
+   "Wortlaut von UC_eMed_02 (4.1.2, 4.1.5).",
+   "Rechtliche Pflicht, die Schreibkraft zu dokumentieren."
+  ],
+  "offene_fragen": [
+   "Soll die erfassende Person (recorder) dokumentiert werden?",
+   "Hat Assistenzpersonal eine OID im GDA-Index? Ohne OID wäre es nach design_choices.md nicht referenzierbar."
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 227,
+  "kurzfassung": "Der Leitfaden soll sagen, dass der GDA die Verträglichkeit prüft und nicht die Fachanwendung.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Die Verträglichkeit der neu hinzugefügten/geänderten Medikation mit dem bestehenden Medikationsplan gilt mit der Erstellung einer neuen Medikationsplanversion als bestätigt.",
+    "nth": 1,
+    "grund": "Der Satz nennt nicht, wer bestätigt."
+   },
+   {
+    "seite": "patient_journey.html",
+    "zitat": "prüft die Medikation hinsichtlich Wechselwirkungen",
+    "nth": 1,
+    "grund": "Einzige Stelle im IG, die eine Wechselwirkungsprüfung beschreibt. Sie erfolgt dort durch die Apothekerin."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 81,
+    "art": "verwandt",
+    "text": "Frage nach der Voraussetzung einer Wechselwirkungsprüfung."
+   },
+   {
+    "id": 6,
+    "art": "verwandt",
+    "text": "Umfang der Bestätigung."
+   },
+   {
+    "id": 151,
+    "art": "verwandt",
+    "text": "Umfang der Bestätigung."
+   },
+   {
+    "id": 168,
+    "art": "verwandt",
+    "text": "Bestätigung durch den GDA, nicht durch Assistenzpersonal."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen_mit_anpassung",
+   "vorschlag": "Im Satz den schreibenden GDA als bestätigende Stelle nennen. Den zusätzlichen Hinweis, dass die Fachanwendung keine Wechselwirkungen oder Doppelverordnungen prüft, erst nach Bestätigung durch das Team aufnehmen.",
+   "begruendung": "Der Satz steht unter „Für GDA gilt zusätzlich“, die Bestätigung ist also schon jetzt dem GDA zugeordnet. Die Prüfliste der Fachanwendung enthält keine Wechselwirkungsprüfung, ist aber als „mindestens“ und als noch nicht final gekennzeichnet.",
+   "sicherheit": "mittel",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+     "vorher": "* Die Verträglichkeit der neu hinzugefügten/geänderten Medikation mit dem bestehenden Medikationsplan gilt mit der Erstellung einer neuen Medikationsplanversion als bestätigt.",
+     "nachher": "* Mit der Erstellung einer neuen Medikationsplanversion gilt die Verträglichkeit der neu hinzugefügten/geänderten Medikation mit dem bestehenden Medikationsplan als durch den schreibenden GDA bestätigt.",
+     "hinweis": "Nur das Subjekt wird ergänzt. Umfang und rechtliche Wirkung bleiben offen (#6, #81)."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "AKL/ASW will ausdrücklich festhalten, dass lokal geprüft wird und die Fachanwendung nicht prüft. Die Änderung hier geht in diese Richtung, übernimmt den zweiten Teil aber nicht, weil er nicht beschlossen ist.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Bestätigt das Team, dass die Fachanwendung weder Wechselwirkungen noch Doppelverordnungen prüft und keine Hinweise liefert?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 8,
+  "kurzfassung": "Eigene Verordnung, Fremdverordnung und Selbstmedikation sollen getrennt abgebildet werden, ebenso Verordner, Quelle, erfassender GDA und Bestätigung.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html",
+    "zitat": "Ein Planeintrag ist eine autorisierte ärztliche Anordnung und stellt eine verbindliche Einnahmeanweisung für den Patienten dar.",
+    "nth": 1,
+    "grund": "Gilt nach dem Wortlaut für jeden Planeintrag."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html",
+    "zitat": "Kennzeichnet, ob die Medikationsinformation berichtet wurde. Bedeutung: false: Verordnung durch den Planeintrag erstellenden GDA | true: Fremdmedikation oder Eigenmedikation des Patienten.",
+    "nth": 1,
+    "grund": "Fremd- und Eigenmedikation fallen unter denselben Wert."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html",
+    "zitat": "GDA, welcher den Planeintrag zuletzt bearbeitet hat und für den Inhalt verantwortlich ist.",
+    "nth": 1,
+    "grund": "Der letzte Bearbeiter ist für den Inhalt verantwortlich."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Dabei muss er dokumentieren, ob dieser von ihm selbst stammt oder nicht (Fremdmedikation durch einen anderen GDA bzw. Eigenmedikation des Patienten).",
+    "nth": 1,
+    "grund": "Beschreibt beide Fälle getrennt, ohne sie getrennt abzubilden."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Die Ressource enthält genau ein verordnetes Arzneimittel mit der zugehörigen Dosierung.",
+    "nth": 1,
+    "grund": "Beschreibt jeden Planeintrag als verordnet, auch berichtete Medikation."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Der verordnende GDA soll die vorgesehene Medikation nicht ausschließlich in der Geplanten Abgabe dokumentieren, sondern erforderliche Änderungen auch im zugehörigen Planeintrag vornehmen.",
+    "nth": 1,
+    "grund": "Festgelegt: Vor einer Geplanten Abgabe wird der Planeintrag angepasst."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 153,
+    "art": "duplikat",
+    "text": "Gleiche Forderung in Stichworten."
+   },
+   {
+    "id": 190,
+    "art": "verwandt",
+    "text": "#190 verlangt dasselbe mit konkreten Elementen und Beispielen."
+   },
+   {
+    "id": 134,
+    "art": "verwandt",
+    "text": "#134 verlangt eine Erläuterung derselben Semantik."
+   },
+   {
+    "id": 6,
+    "art": "verwandt",
+    "text": "Verantwortung des letzten Bearbeiters."
+   },
+   {
+    "id": 17,
+    "art": "verwandt",
+    "text": "Gleiche Unterscheidung bei der Migration."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Zu entscheiden ist zuerst, ob ein Eintrag mit reportedBoolean = true eine Anordnung des erfassenden GDA ist. Danach ist festzulegen, ob weitere Angaben zu Quelle und ursprünglichem Verordner nötig sind. Bis dahin bleibt es bei der Kennzeichnung über reportedBoolean.",
+   "begruendung": "Der Kommentar gibt den IG richtig wieder. Festgelegt ist nur die Unterscheidung über reportedBoolean, zusätzliche Elemente wären eine neue Festlegung. Vorgaben zur Anzeige sind nicht Gegenstand des IG (scope_and_content.md:17-18). Laut design_choices.md:47-49 müssen Arzneimittel und Dosierung vor einer Geplanten Abgabe im Planeintrag stimmen. Der Vergleichsumfang (Zeilen 56-61) sagt nichts zu reportedBoolean; die im Leitkreis überlegte Regel, reported vorher zu entfernen, wäre daher neu.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "AKL/ASW: Berichtete Medikation nur dokumentieren, wenn der GDA davon überzeugt ist; die Verantwortung liegt bei ihm, der Eintrag gilt als Einnahmeanweisung. Der Leitkreis (bei #6) diskutiert das Gegenteil: Bei reported liegt die Verantwortung nicht beim eintragenden GDA. Es gibt also keinen einheitlichen Stand.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Was bedeutet reportedBoolean = true: Ist der Planeintrag dann trotzdem eine Anordnung des erfassenden GDA?",
+   "Sollen Fremd- und Eigenmedikation unterscheidbar sein, und soll der ursprüngliche Verordner angegeben werden können?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Jeder Planeintrag ist eine ärztliche Anordnung, kann aber auch Eigenmedikation sein",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/StructureDefinition-at-elga-emed-medicationrequest-planeintrag-intro.md",
+      "text": "Ein Planeintrag ist eine autorisierte ärztliche Anordnung und stellt eine verbindliche Einnahmeanweisung für den Patienten dar."
+     },
+     {
+      "datei": "input/fsh/profiles/at-elga-emed-medicationrequest-planeintrag.fsh",
+      "text": "true: Fremdmedikation oder Eigenmedikation des Patienten."
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+      "text": "Der GDA kann dem Medikationsplan ein oder mehrere Planeinträge hinzufügen (neu einzunehmende, verordnete Medikation)."
+     },
+     {
+      "datei": "input/pagecontent/design_choices.md",
+      "text": "Die Ressource enthält genau ein verordnetes Arzneimittel mit der zugehörigen Dosierung."
+     }
+    ],
+    "grundlage": "nicht festgelegt. Ob berichtete Medikation durch die Aufnahme zur Anordnung des erfassenden GDA wird, wird intern unterschiedlich gesehen.",
+    "aenderung": "Bedeutung von reportedBoolean = true festlegen. Danach den Einleitungssatz des Planeintrags anpassen: entweder auf reportedBoolean = false eingrenzen oder erklären, dass auch berichtete Medikation als Anordnung gilt."
+   }
+  ]
+ },
+ {
+  "id": 134,
+  "kurzfassung": "Die Bedeutung von berichtender Quelle, ursprünglichem Verordner und erfassendem GDA soll anhand von Beispielen erläutert werden.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html",
+    "zitat": "Kennzeichnet, ob die Medikationsinformation berichtet wurde. Bedeutung: false: Verordnung durch den Planeintrag erstellenden GDA | true: Fremdmedikation oder Eigenmedikation des Patienten.",
+    "nth": 1,
+    "grund": "Fremd- und Eigenmedikation fallen unter einen Wert."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html",
+    "zitat": "GDA, welcher den Planeintrag zuletzt bearbeitet hat und für den Inhalt verantwortlich ist.",
+    "nth": 1,
+    "grund": "requester ist verpflichtend und immer der letzte Bearbeiter."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html",
+    "zitat": "Fixer Wert: \"order\".",
+    "nth": 1,
+    "grund": "intent ist fest auf order gesetzt."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html",
+    "zitat": "Ein Planeintrag ist eine autorisierte ärztliche Anordnung und stellt eine verbindliche Einnahmeanweisung für den Patienten dar.",
+    "nth": 1,
+    "grund": "Lässt auch berichtete Medikation als Anordnung erscheinen."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Der verordnende GDA soll die vorgesehene Medikation nicht ausschließlich in der Geplanten Abgabe dokumentieren, sondern erforderliche Änderungen auch im zugehörigen Planeintrag vornehmen.",
+    "nth": 1,
+    "grund": "Betrifft die Weiterverordnung berichteter Medikation."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 8,
+    "art": "verwandt",
+    "text": "Dort stehen Entscheidungsbedarf und Widerspruch."
+   },
+   {
+    "id": 153,
+    "art": "verwandt",
+    "text": "Wie #8."
+   },
+   {
+    "id": 190,
+    "art": "verwandt",
+    "text": "Gleiche Lücke, mit Vorschlägen für Elemente."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Nach der Entscheidung zu #8 die Bedeutung von reportedBoolean und requester auf der Profilseite erklären. Dazu ein Beispiel mit reportedBoolean = true ergänzen, etwa von Angehörigen berichtete Medikation.",
+   "begruendung": "Der Befund stimmt. Alle vorhandenen Planeintrag-Beispiele haben reportedBoolean = false, der berichtete Fall ist nirgends gezeigt. Ein richtiges Beispiel lässt sich erst nach der Festlegung schreiben. Zur Weiterverordnung legt design_choices.md:47-61 nur die Übereinstimmung von Arzneimittel und Dosierung fest. Was dabei mit reportedBoolean geschieht, ist nicht geregelt.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "In der Ballot-Datei ist zu diesem Kommentar kein Lösungsvorschlag AKL/ASW, keine Leitkreisdiskussion und keine vorgeschlagene Lösung eingetragen.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Was bedeutet reportedBoolean = true: Ist der Planeintrag dann trotzdem eine Anordnung des erfassenden GDA?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 153,
+  "kurzfassung": "Wie #8: Eigene, fremde und berichtete Medikation unterscheiden.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html",
+    "zitat": "Ein Planeintrag ist eine autorisierte ärztliche Anordnung und stellt eine verbindliche Einnahmeanweisung für den Patienten dar.",
+    "nth": 1,
+    "grund": "Gilt nach dem Wortlaut für jeden Planeintrag."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html",
+    "zitat": "Kennzeichnet, ob die Medikationsinformation berichtet wurde. Bedeutung: false: Verordnung durch den Planeintrag erstellenden GDA | true: Fremdmedikation oder Eigenmedikation des Patienten.",
+    "nth": 1,
+    "grund": "Fremd- und Eigenmedikation fallen unter denselben Wert."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html",
+    "zitat": "GDA, welcher den Planeintrag zuletzt bearbeitet hat und für den Inhalt verantwortlich ist.",
+    "nth": 1,
+    "grund": "Der letzte Bearbeiter ist für den Inhalt verantwortlich."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Die Ressource enthält genau ein verordnetes Arzneimittel mit der zugehörigen Dosierung.",
+    "nth": 1,
+    "grund": "Beschreibt jeden Planeintrag als verordnet."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 8,
+    "art": "duplikat",
+    "text": "Inhaltlich gleich; die Lösung steht bei #8."
+   },
+   {
+    "id": 190,
+    "art": "verwandt",
+    "text": "Konkrete Ausgestaltung derselben Forderung."
+   },
+   {
+    "id": 134,
+    "art": "verwandt",
+    "text": "Erläuterung der Semantik."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Wie #8: zuerst die Bedeutung von reportedBoolean = true festlegen.",
+   "begruendung": "Gleiche Forderung wie #8. Die Designentscheidung zum Abgleich mit der Geplanten Abgabe (design_choices.md:47-61) ist bei #8 eingeordnet.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "AKL/ASW: wie #8. Übereinstimmung.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Was bedeutet reportedBoolean = true: Ist der Planeintrag dann trotzdem eine Anordnung des erfassenden GDA?",
+   "Sollen Fremd- und Eigenmedikation unterscheidbar sein, und soll der ursprüngliche Verordner angegeben werden können?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 190,
+  "kurzfassung": "Fremd- und Eigenmedikation sollen unterscheidbar sein, der ursprüngliche Verordner angebbar und Planeinträge ohne Rezept ausdrücklich zulässig.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Der GDA kann dem Medikationsplan ein oder mehrere Planeinträge hinzufügen (neu einzunehmende, verordnete Medikation).",
+    "nth": 1,
+    "grund": "Beschreibt neue Einträge nur als verordnete Medikation (Punkt d)."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Dabei muss er dokumentieren, ob dieser von ihm selbst stammt oder nicht (Fremdmedikation durch einen anderen GDA bzw. Eigenmedikation des Patienten).",
+    "nth": 1,
+    "grund": "Nennt beide Fälle (Punkt a)."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html",
+    "zitat": "Kennzeichnet, ob die Medikationsinformation berichtet wurde. Bedeutung: false: Verordnung durch den Planeintrag erstellenden GDA | true: Fremdmedikation oder Eigenmedikation des Patienten.",
+    "nth": 1,
+    "grund": "Ein Wert für beide Fälle."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "wird auf Übereinstimmung mit List.source geprüft",
+    "nth": 1,
+    "grund": "requester ist damit immer der erfassende GDA (Punkt b)."
+   },
+   {
+    "seite": "background.html",
+    "zitat": "auch Medikamente außerhalb der ELGA-Prozesse sind damit Teil des Plans",
+    "nth": 1,
+    "grund": "Belegt, dass Einträge ohne ELGA-Rezept vorgesehen sind."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Die Ressource enthält genau ein verordnetes Arzneimittel mit der zugehörigen Dosierung.",
+    "nth": 1,
+    "grund": "Beschreibt den Planeintrag ebenfalls als verordnet (Punkt d)."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Es genügt, diese über ihren Identifier als logische Referenz (Reference.identifier) anzugeben:",
+    "nth": 1,
+    "grund": "Gilt auch für einen ursprünglichen Verordner, falls er angegeben werden soll."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 8,
+    "art": "verwandt",
+    "text": "Gleiche Grundfrage, dort steht der Widerspruch."
+   },
+   {
+    "id": 153,
+    "art": "verwandt",
+    "text": "Wie #8."
+   },
+   {
+    "id": 134,
+    "art": "verwandt",
+    "text": "Semantik von reportedBoolean und requester."
+   },
+   {
+    "id": 184,
+    "art": "verwandt",
+    "text": "Verwendung des Begriffs „verordnet“."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "(1) und (2) sind offen und gemeinsam mit #8 zu entscheiden. (3) lässt sich sofort klarstellen: Ein Planeintrag setzt kein Rezept voraus. Eine eigene Angabe zur Herkunft des Arzneimittels ist nicht festgelegt; bis dahin bleibt das Freitextfeld note.",
+   "begruendung": "Laut background.md:32 dokumentiert ein Planeintrag ein Arzneimittel unabhängig davon, ob und auf welchem Weg es abgegeben wurde. Abgabedetails sind im Planeintrag ausgeschlossen. Die Klarstellung zu (3) ändert daher keine Regel. design_choices.md:28 sagt, dass der Planeintrag als Grundlage für eine Geplante Abgabe dienen kann, nicht muss. Ein ursprünglicher Verordner müsste nach Zeile 432-434 über seine GDA-OID referenziert werden.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+     "vorher": "Der GDA kann dem Medikationsplan ein oder mehrere Planeinträge hinzufügen (neu einzunehmende, verordnete Medikation).",
+     "nachher": "Der GDA kann dem Medikationsplan ein oder mehrere Planeinträge hinzufügen (neu einzunehmende, verordnete Medikation). Ein Planeintrag setzt weder ein Rezept noch eine *Geplante Abgabe* voraus.",
+     "hinweis": "„verordnete“ bleibt stehen, weil auch design_choices.md:26 den Planeintrag so beschreibt. Ob das für berichtete Medikation gilt, ist bei #8 zu klären."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "AKL/ASW fragt nach dem Mehrwert von (a) und (b), weil Angaben zur Fremdmedikation ungesichert wären, und lässt offen, ob ein Eintrag mit reported als verordnet gilt. Hier ebenfalls als offen eingestuft.",
+  "extern_zu_pruefen": [
+   "UC_eMed_02 (4.1.5) zu Fremd- und Eigenmedikation.",
+   "informationSource ist nach Kenntnis ein R5-Element von MedicationRequest. In R4 kann reported[x] auch eine Referenz sein; das Profil lässt nur den Boolean zu."
+  ],
+  "offene_fragen": [
+   "Was bedeutet reportedBoolean = true: Ist der Planeintrag dann trotzdem eine Anordnung des erfassenden GDA?",
+   "Sollen Fremd- und Eigenmedikation unterscheidbar sein, und soll der ursprüngliche Verordner angegeben werden können?",
+   "Soll die Herkunft des Arzneimittels (z.B. Ärztemuster) strukturiert erfasst werden?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 123,
+  "kurzfassung": "Eine Durchgeführte Abgabe soll immer den abgebenden GDA enthalten; nur referenceGDA darf nicht genügen.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationdispense-durchgefuehrteabgabe.html",
+    "zitat": "GDA, der die Abgabe durchführt und verantwortet.",
+    "nth": 1,
+    "grund": "dispenseGDA ist im Profil 0..1."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationdispense-durchgefuehrteabgabe.html",
+    "zitat": "GDA, der nachträglich eine Referenz zu einem Planeintrag herstellt.",
+    "nth": 1,
+    "grund": "referenceGDA kann allein die Mindestanzahl von performer erfüllen."
+   },
+   {
+    "seite": "Sub_UC_eMed_05.html",
+    "zitat": "durchführender, für die Abgabe verantwortlicher GDA (performer:dispenseGDA mit dispenseGDA.function = \"dispenseGDA\")",
+    "nth": 1,
+    "grund": "Der Use Case führt dispenseGDA an, nennt es aber nicht ausdrücklich verpflichtend."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 243,
+    "art": "verwandt",
+    "text": "Beschreibung von $reference-plan mit dispenseGDA und referenceGDA."
+   },
+   {
+    "id": 187,
+    "art": "verwandt",
+    "text": "Person und Einrichtung beim abgebenden GDA."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Zu entscheiden ist, ob dispenseGDA in jeder gespeicherten Durchgeführten Abgabe verpflichtend ist. Zur Diskussion steht der Vorschlag AKL/ASW, die Kardinalität auf 1..1 zu setzen. Bis dahin bleibt die Kardinalität unverändert. Unabhängig davon ist das Binding von performer.function zu berichtigen.",
+   "begruendung": "Der Befund stimmt: Nach dem Profil genügt ein performer mit referenceGDA. Sub_UC_eMed_05.md:47 führt den abgebenden GDA als performer:dispenseGDA an, eine ausdrückliche Pflicht steht weder dort noch im Profil. design_choices.md enthält dazu keine Festlegung. Alle drei vorhandenen Beispiele enthalten dispenseGDA.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/fsh/profiles/at-elga-emed-medicationdispense-durchgefuehrteabgabe.fsh",
+     "vorher": "* performer.function from AtElgaEmedValueSetMedicationDispensePerformerFunctionVS",
+     "hinweis": "Nebenbefund: Diese Zeile steht nach dem Slicing. Im gerenderten Snapshot zeigen die Slices deshalb noch das Beispiel-Binding von HL7. Die Zeile vor „performer contains“ verschieben."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "AKL/ASW schlägt 1..1 für performer:dispenseGDA vor. Das ist Stand der Diskussion, kein Beschluss.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Ist der abgebende GDA (dispenseGDA) in jeder Durchgeführten Abgabe verpflichtend?",
+   "Gilt 1..1 auch, wenn eine Abgabe ohne ermittelbaren abgebenden GDA übernommen wird, z.B. bei einer Migration?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 135,
+  "kurzfassung": "Für Änderungen durch Vertretungen sollen die zuständige Spezifikation genannt und Herkunft und Berechtigung getrennt werden.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-extension-patient-modified.html",
+    "zitat": "ob in einer Ressource eine Änderung vom Patienten veranlasst wurde",
+    "nth": 1,
+    "grund": "Die Extension enthält nur einen Boolean."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-list-medikationsplan.html",
+    "zitat": "Boolean der angibt, ob diese Version des Plans durch Aktionen des Patienten verändert wurde (z.B. Einträge entfernt).",
+    "nth": 1,
+    "grund": "Verwendung im Medikationsplan."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Für ELGA-Teilnehmer (bzw. deren Vertretungen) erfolgt der schreibende Zugriff im Rahmen der Ausübung von Teilnehmerrechten ausschließlich über das ELGA-Zugangsportal.",
+    "nth": 1,
+    "grund": "Vertretungen sind vorgesehen, in den Daten aber nicht erkennbar."
+   },
+   {
+    "seite": "scope_and_content.html",
+    "zitat": "Patientenkontakt und Zugriffssteuerung: Wie der Kontext eines ELGA-Teilnehmers hergestellt und der Zugriff berechtigt wird, ist in der Lösungsarchitektur beschrieben.",
+    "nth": 1,
+    "grund": "Berechtigungen sind nicht Teil des IG."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 142,
+    "art": "verwandt",
+    "text": "Auch dort geht es um die Abgrenzung zur Berechtigungsspezifikation."
+   },
+   {
+    "id": 111,
+    "art": "verwandt",
+    "text": "Rollen und Rechte außerhalb des IG."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen_mit_anpassung",
+   "vorschlag": "In der Beschreibung der Extension festhalten, was der Boolean nicht aussagt, und auf UC_eMed_06 und die Lösungsarchitektur verweisen. Ob die Vertretung in den Daten erkennbar sein soll, ist nicht festgelegt. Soweit es um das Löschen durch Teilnehmer geht, wird das mit dem Löschkonzept behandelt.",
+   "begruendung": "Der IG verweist an anderer Stelle bereits auf beide Dokumente und nimmt die Zugriffssteuerung aus. An der Extension fehlt dieser Hinweis.",
+   "sicherheit": "mittel",
+   "aenderungen": [
+    {
+     "datei": "input/fsh/extensions/at-elga-emed-extension-patientModified.fsh",
+     "vorher": "Description: \"AT ELGA e-Medikation Extension, die Angibt, ob in einer Ressource eine Änderung vom Patienten veranlasst wurde.\"",
+     "nachher": "Description: \"AT ELGA e-Medikation Extension, die angibt, ob in einer Ressource eine Änderung vom Patienten veranlasst wurde. Die Extension sagt nicht aus, ob der Patient selbst oder eine Vertretung gehandelt hat, und belegt keine Berechtigung. Die Ausübung der Teilnehmerrechte ist in UC_eMed_06 (Teilnehmerrechte ausüben) beschrieben, die Zugriffssteuerung in der Lösungsarchitektur (https://dev.elga.gv.at/apis/emed/latest/emed-fhir-anbindung/).\""
+    }
+   ]
+  },
+  "verhaeltnis_intern": "In der Ballot-Datei ist zu diesem Kommentar kein Lösungsvorschlag AKL/ASW, keine Leitkreisdiskussion und keine vorgeschlagene Lösung eingetragen.",
+  "extern_zu_pruefen": [
+   "Ob UC_eMed_06 und Lösungsarchitektur bevollmächtigte Personen, Erwachsenenvertretung und Obsorge tatsächlich beschreiben."
+  ],
+  "offene_fragen": [
+   "Muss in den Daten erkennbar sein, dass eine Vertretung gehandelt hat, oder genügt die Protokollierung?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 187,
+  "kurzfassung": "Bei Abgabe und Verordnung sollen Person und Einrichtung dokumentiert, die OID-Abbildung festgelegt und die Beispiele angepasst werden.",
+  "stellen": [
+   {
+    "seite": "design_choices.html",
+    "zitat": "Aktuell wird in einer AG des TC FHIR daran gearbeitet",
+    "nth": 1,
+    "grund": "Die Abbildung der GDA-OID auf Practitioner, PractitionerRole und Organization ist offen."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-practitionerrole.html",
+    "zitat": "Organization where the roles are available",
+    "nth": 1,
+    "grund": "Über PractitionerRole.organization ist die Einrichtung abbildbar, aber nicht verpflichtend."
+   },
+   {
+    "seite": "MedicationDispense-At-Emed-Journey-03-01-Md-Durchgefuehrte-Abgabe-02.html",
+    "zitat": "Amadeus Apotheke",
+    "nth": 1,
+    "grund": "Der Name der Apotheke steht an einer Referenz auf eine Person."
+   },
+   {
+    "seite": "Practitioner-At-Emed-Example-Practitioner-02.html",
+    "zitat": "1.2.40.0.34.99.4613.2",
+    "nth": 1,
+    "grund": "OID der Apothekerin."
+   },
+   {
+    "seite": "Organization-At-Emed-Example-Organization-02.html",
+    "zitat": "1.2.40.0.34.99.4613.2",
+    "nth": 1,
+    "grund": "Dieselbe OID bei der Apotheke."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 123,
+    "art": "verwandt",
+    "text": "Verpflichtender abgebender GDA."
+   },
+   {
+    "id": 142,
+    "art": "verwandt",
+    "text": "Trennung von Person, Rolle und Organisation."
+   },
+   {
+    "id": 228,
+    "art": "abhaengig",
+    "text": "Beide hängen am GDA-Index."
+   },
+   {
+    "id": 168,
+    "art": "verwandt",
+    "text": "Handelnde Person gegenüber verantwortlichem GDA."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "(1) bis (3) hängen vom Ergebnis der AG des TC FHIR ab und sind dort einzubringen. Hinweis für die Entscheidung: PractitionerRole erlaubt schon heute eine Einrichtung ohne Person, weil practitioner und organization je 0..1 sind. (4) Unterschiedliche OIDs in den Beispielen erst danach vergeben. Eindeutige Fehler in den Beispielen können sofort behoben werden. Die Korrektur der Ärztin in Journey-07-03 steht bei #60.",
+   "begruendung": "Der Befund zu Profilen und Beispielen stimmt. Die OID-Abbildung ist im IG ausdrücklich als offen gekennzeichnet. List.source kann laut Kommentar im Profil keine Organization sein, deshalb wurde sie auch beim requester ausgeschlossen.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/fsh/examples/journey/journey-03-01/at-emed-journey-03-01-md-durchgefuehrte-abgabe-02.fsh",
+     "vorher": "* performer[dispenseGDA].actor = Reference(At-Emed-Example-Practitioner-02) \"Amadeus Apotheke\"  //oid",
+     "nachher": "* performer[dispenseGDA].actor = Reference(At-Emed-Example-Practitioner-02) \"Dr. Apothekerin\"  //oid"
+    },
+    {
+     "datei": "input/fsh/examples/journey/at-emed-example-organization-03.fsh",
+     "vorher": "* name = \"Amadeus Apotheke\"",
+     "nachher": "* name = \"Krankenhaus\""
+    },
+    {
+     "datei": "input/fsh/examples/journey/at-emed-example-organization-03.fsh",
+     "vorher": "* type = $cs-hl7-at-organizationtype#311 \"Öffentliche Apotheke\"",
+     "hinweis": "Code für eine Krankenanstalt aus elga-gtelvogdarollen einsetzen. Das CodeSystem liegt nicht im Repo, der Code ist nachzuschlagen."
+    },
+    {
+     "datei": "input/fsh/examples/journey/Plan/Medikationsplan-v02-tx.fsh",
+     "vorher": "* source.identifier.value = \"urn:oid:1.2.40.0.34.99.4613.4\"",
+     "nachher": "* source.identifier.value = \"urn:oid:1.2.40.0.34.99.4613.1\""
+    }
+   ]
+  },
+  "verhaeltnis_intern": "In der Ballot-Datei ist zu diesem Kommentar kein Lösungsvorschlag AKL/ASW, keine Leitkreisdiskussion und keine vorgeschlagene Lösung eingetragen.",
+  "extern_zu_pruefen": [
+   "Dokumentation von assignedPerson und representedOrganization im CDA-Leitfaden 2.06.6.",
+   "Zulässige Referenztypen in FHIR R4: Organization bei MedicationDispense.performer.actor und MedicationRequest.requester.",
+   "Code für Krankenanstalt in elga-gtelvogdarollen."
+  ],
+  "offene_fragen": [
+   "Ergebnis der AG des TC FHIR zur Abbildung der GDA-OID.",
+   "Müssen immer Person und Einrichtung dokumentiert werden, und ist eine Einrichtung allein zulässig?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Organisation Krankenhaus ist als Apotheke beschrieben",
+    "fundstellen": [
+     {
+      "datei": "input/fsh/examples/journey/at-emed-example-organization-03.fsh",
+      "text": "Description: \"Beispiel Organisation: Krankenhaus.\""
+     },
+     {
+      "datei": "input/fsh/examples/journey/at-emed-example-organization-03.fsh",
+      "text": "* name = \"Amadeus Apotheke\""
+     }
+    ],
+    "grundlage": "Der Titel und die Beschreibung gelten; Name und Typ sind offenbar aus Organization-02 kopiert.",
+    "aenderung": "Name und Typ in Organization-03 berichtigen."
+   },
+   {
+    "titel": "Apothekenname an einer Personenreferenz",
+    "fundstellen": [
+     {
+      "datei": "input/fsh/examples/journey/journey-03-01/at-emed-journey-03-01-md-durchgefuehrte-abgabe-02.fsh",
+      "text": "Reference(At-Emed-Example-Practitioner-02) \"Amadeus Apotheke\""
+     },
+     {
+      "datei": "input/fsh/examples/journey/at-emed-example-practitioner-02.fsh",
+      "text": "* name.family = \"Apothekerin\""
+     }
+    ],
+    "grundlage": "Die referenzierte Ressource gilt: Practitioner-02 ist eine Person.",
+    "aenderung": "Anzeigetext auf den Namen der Person ändern."
+   },
+   {
+    "titel": "Ersteller der Geplanten Abgabe in Journey-07",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/patient_journey.md",
+      "text": "Zuletzt erstellt Dr. Urlaubsvertretung eine *Geplante Abgabe* für zwei Packungen Magelan-Tropfen."
+     },
+     {
+      "datei": "input/fsh/examples/journey/journey-07-03/at-emed-journey-07-03-mr-geplante-abgabe-03.fsh",
+      "text": "* requester = Reference(At-Emed-Example-Practitioner-01) \"Dr. Hausärztin\""
+     }
+    ],
+    "grundlage": "Der Ablauf der Patient Journey gilt; auch die Planversion 5 desselben Termins stammt von Dr. Urlaubsvertretung.",
+    "aenderung": "requester auf Practitioner-04 ändern."
+   },
+   {
+    "titel": "Ersteller von Planversion 2 im Transaction Bundle",
+    "fundstellen": [
+     {
+      "datei": "input/fsh/examples/journey/Plan/Medikationsplan-v02-tx.fsh",
+      "text": "* source.identifier.value = \"urn:oid:1.2.40.0.34.99.4613.4\""
+     },
+     {
+      "datei": "input/fsh/examples/journey/Plan/Medikationsplan-v02.fsh",
+      "text": "* source.identifier.value = \"urn:oid:1.2.40.0.34.99.4613.1\""
+     },
+     {
+      "datei": "input/fsh/examples/journey/Planeintrag-01-Ramipril/Planeintrag-01-Ramipril-vPOST.fsh",
+      "text": "* requester.identifier.value = \"urn:oid:1.2.40.0.34.99.4613.1\""
+     }
+    ],
+    "grundlage": "Es gilt .1 (Dr. Hausärztin): So steht es in der gespeicherten Version und in den neuen Planeinträgen. requester wird auf Übereinstimmung mit List.source geprüft (Sub_UC_eMed_02.md:143), das Beispiel würde also abgelehnt.",
+    "aenderung": "OID in Medikationsplan-v02-tx.fsh auf .1 ändern."
+   }
+  ]
+ },
+ {
+  "id": 111,
+  "kurzfassung": "Die Pflege soll im Rollen- und Rechtekonzept der GDA berücksichtigt werden.",
+  "stellen": [
+   {
+    "seite": "actors.html",
+    "zitat": "Die Akteure im Rahmen der e-Medikation werden in der Beschreibung der fachlichen Use Cases beschrieben.",
+    "nth": 1,
+    "grund": "Der IG verweist für die Akteure auf die externe Seite."
+   },
+   {
+    "seite": "background.html",
+    "zitat": "für die Akteure Arztpraxis, Krankenanstalt, Apotheke, Pflegeeinrichtung sowie ELGA-Teilnehmer und deren Vertretungen",
+    "nth": 1,
+    "grund": "Bestätigt, dass Pflegeeinrichtungen Akteure der bestehenden e-Medikation sind."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 212,
+    "art": "verwandt",
+    "text": "DGKP als GDA nennen."
+   },
+   {
+    "id": 142,
+    "art": "verwandt",
+    "text": "Rollen- und Berechtigungsspezifikation mit Pflegebeispielen."
+   },
+   {
+    "id": 211,
+    "art": "verwandt",
+    "text": "Zugriff weiterer Berufsgruppen."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "nur_antwort",
+   "vorschlag": "Den Kommentar an die Verantwortlichen der verlinkten ELGA-Seite weitergeben. Der IG selbst nennt keine Rechte je Berufsgruppe und wird nicht geändert.",
+   "begruendung": "Akteure und Zugriffsrechte sind laut IG in den fachlichen Use Cases und in der Lösungsarchitektur beschrieben. Der IG unterscheidet bei den Transaktionen nur GDA und PAT.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "AKL/ASW: Muss im DevPortal ergänzt werden. Übereinstimmung.",
+  "extern_zu_pruefen": [
+   "Inhalt der verlinkten ELGA-Seite (nur generische Rollen, keine Rechte-Matrix, keine Pflege)."
+  ],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 142,
+  "kurzfassung": "Die zuständige Rollen- und Berechtigungsspezifikation soll referenziert werden, weil aus PractitionerRole keine Berechtigung folgt.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-practitionerrole.html",
+    "zitat": "Profil für die Struktur der PractitionerRole Ressource",
+    "nth": 1,
+    "grund": "Die Profilseite enthält keinen Hinweis zur Bedeutung für Berechtigungen."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-practitionerrole.html",
+    "zitat": "Roles which this practitioner may perform",
+    "nth": 1,
+    "grund": "Der Kurztext von code könnte als Berechtigung gelesen werden."
+   },
+   {
+    "seite": "scope_and_content.html",
+    "zitat": "Patientenkontakt und Zugriffssteuerung: Wie der Kontext eines ELGA-Teilnehmers hergestellt und der Zugriff berechtigt wird, ist in der Lösungsarchitektur beschrieben.",
+    "nth": 1,
+    "grund": "Hier gehört die Abgrenzung hin."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 135,
+    "art": "verwandt",
+    "text": "Gleiche Abgrenzung bei Vertretungen."
+   },
+   {
+    "id": 111,
+    "art": "verwandt",
+    "text": "Pflege im Rollenkonzept."
+   },
+   {
+    "id": 212,
+    "art": "verwandt",
+    "text": "DGKP als GDA."
+   },
+   {
+    "id": 187,
+    "art": "verwandt",
+    "text": "Person, Rolle und Organisation."
+   },
+   {
+    "id": 211,
+    "art": "verwandt",
+    "text": "Lesezugriff und Verordnungsbefugnis trennen."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen_mit_anpassung",
+   "vorschlag": "Im Abschnitt „Nicht im Umfang“ klarstellen, dass aus den Rollenangaben keine Berechtigung folgt. Der Verweis auf die Lösungsarchitektur besteht bereits. Beispiele aus Pflege und Psychiatrie gehören in die Berechtigungsspezifikation, nicht in den IG.",
+   "begruendung": "Der IG nimmt die Zugriffssteuerung ausdrücklich aus. Die Berechtigung prüft die Fachanwendung vor jeder schreibenden Operation gesondert (schreibende-operations-allgemein.md:17). Die Klarstellung fügt keine neue Regel hinzu.",
+   "sicherheit": "mittel",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/scope_and_content.md",
+     "vorher": "Die Requests werden in diesem IG daher ab dem `/[type]` dargestellt (siehe [Transaktionen](interactions.html)).",
+     "nachher": "Die Requests werden in diesem IG daher ab dem `/[type]` dargestellt (siehe [Transaktionen](interactions.html)). Aus den Rollenangaben in den Ressourcen (z.B. `PractitionerRole.code`) lässt sich keine Berechtigung zum Lesen, Verordnen, Ändern oder Abgeben ableiten."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "In der Ballot-Datei ist zu diesem Kommentar kein Lösungsvorschlag AKL/ASW, keine Leitkreisdiskussion und keine vorgeschlagene Lösung eingetragen.",
+  "extern_zu_pruefen": [
+   "Ob die Lösungsarchitektur die Rollen und zulässigen Aktionen tatsächlich beschreibt."
+  ],
+  "offene_fragen": [
+   "Welches Dokument ist die maßgebliche Rollen- und Berechtigungsspezifikation?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 208,
+  "kurzfassung": "Stellungnahme zur Bedeutung der Medikationsdaten für die Orthoptik; verordnet, abgegeben und angewendet sollen unterscheidbar bleiben.",
+  "stellen": [
+   {
+    "seite": "design_choices.html",
+    "zitat": "Diese bilden die Grundlage für die Dokumentation der tatsächlich erfolgten Durchgeführten Abgaben (MedicationDispense).",
+    "nth": 1,
+    "grund": "Verordnete und abgegebene Medikation sind im IG getrennte Ressourcen."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 211,
+    "art": "verwandt",
+    "text": "Fortsetzung derselben Stellungnahme zum Zugriff."
+   },
+   {
+    "id": 133,
+    "art": "verwandt",
+    "text": "Abgrenzung zur Dokumentation der tatsächlichen Einnahme."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "nur_antwort",
+   "vorschlag": "Zustimmend beantworten: Der IG trennt vorgesehene Medikation (Planeintrag), Geplante Abgabe und Durchgeführte Abgabe. Die tatsächliche Anwendung wird nicht dokumentiert. Keine Änderung nötig.",
+   "begruendung": "Der Kommentar verlangt keine Änderung. Der Medikationsplan bildet laut IG das medizinische SOLL ab, nicht die Einnahme.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "In der Ballot-Datei ist zu diesem Kommentar kein Lösungsvorschlag AKL/ASW, keine Leitkreisdiskussion und keine vorgeschlagene Lösung eingetragen.",
+  "extern_zu_pruefen": [
+   "Aussagen zu §§ 16 bis 18 MTD-Gesetz 2024."
+  ],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 211,
+  "kurzfassung": "Für Orthoptist:innen soll zwischen Lesezugriff und Dokumentations- bzw. Verordnungsbefugnis unterschieden werden.",
+  "stellen": [
+   {
+    "seite": "scope_and_content.html",
+    "zitat": "Patientenkontakt und Zugriffssteuerung: Wie der Kontext eines ELGA-Teilnehmers hergestellt und der Zugriff berechtigt wird, ist in der Lösungsarchitektur beschrieben.",
+    "nth": 1,
+    "grund": "Zugriffsrechte sind nicht Teil des IG."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 208,
+    "art": "verwandt",
+    "text": "Gleiche Stellungnahme, fachliche Begründung."
+   },
+   {
+    "id": 111,
+    "art": "verwandt",
+    "text": "Berücksichtigung der Pflege."
+   },
+   {
+    "id": 212,
+    "art": "verwandt",
+    "text": "Berücksichtigung der DGKP."
+   },
+   {
+    "id": 142,
+    "art": "verwandt",
+    "text": "Klarstellung zu Rollen und Berechtigungen."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "nur_antwort",
+   "vorschlag": "Antworten, dass der IG keine Zugriffsrechte je Berufsgruppe festlegt, und das Anliegen an die für ELGA-Berechtigungen zuständige Stelle weitergeben.",
+   "begruendung": "Der Kommentar hält selbst fest, dass der IG die Zugriffsrechte nicht allein regeln kann. Lesende und schreibende Operationen sind technisch getrennt, eine Unterscheidung der Rechte ist daher möglich.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "In der Ballot-Datei ist zu diesem Kommentar kein Lösungsvorschlag AKL/ASW, keine Leitkreisdiskussion und keine vorgeschlagene Lösung eingetragen.",
+  "extern_zu_pruefen": [
+   "Rechtslage für den ELGA-Zugriff der MTD-Berufe."
+  ],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 212,
+  "kurzfassung": "Diplomierte Gesundheits- und Krankenpflegepersonen sollen als GDA genannt werden.",
+  "stellen": [
+   {
+    "seite": "actors.html",
+    "zitat": "Die Akteure im Rahmen der e-Medikation werden in der Beschreibung der fachlichen Use Cases beschrieben.",
+    "nth": 1,
+    "grund": "Der IG zählt selbst keine Berufsgruppen auf."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html",
+    "zitat": "Ein Planeintrag ist eine autorisierte ärztliche Anordnung und stellt eine verbindliche Einnahmeanweisung für den Patienten dar.",
+    "nth": 1,
+    "grund": "„Ärztliche“ Anordnung schließt andere verordnungsbefugte Berufe sprachlich aus."
+   },
+   {
+    "seite": "publication_info.html",
+    "zitat": "Gesundheits- und Krankenpflegegesetz",
+    "nth": 1,
+    "grund": "Das GuKG ist unter den maßgeblichen Gesetzen genannt."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 111,
+    "art": "verwandt",
+    "text": "Pflege im Rollenkonzept."
+   },
+   {
+    "id": 142,
+    "art": "verwandt",
+    "text": "Rollen und Berechtigungen."
+   },
+   {
+    "id": 211,
+    "art": "verwandt",
+    "text": "Gleiches Anliegen für Orthoptist:innen."
+   },
+   {
+    "id": 8,
+    "art": "verwandt",
+    "text": "Derselbe Einleitungssatz des Planeintrags ist dort betroffen."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "nur_antwort",
+   "vorschlag": "Antworten, dass der IG allgemein von GDA spricht und keine Berufsgruppen aufzählt; die Akteure stehen in den fachlichen Use Cases. Das Wort „ärztliche“ in der Einleitung des Planeintrags ist gesondert zu klären, siehe Widerspruch.",
+   "begruendung": "Der Befund stimmt, die Einbindung einer Berufsgruppe wird aber nicht im IG geregelt.",
+   "sicherheit": "mittel",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "In der Ballot-Datei ist zu diesem Kommentar kein Lösungsvorschlag AKL/ASW, keine Leitkreisdiskussion und keine vorgeschlagene Lösung eingetragen.",
+  "extern_zu_pruefen": [
+   "Verordnungsbefugnis nach § 15b GuKG.",
+   "Ob DGKP als GDA in ELGA zugriffsberechtigt sind."
+  ],
+  "offene_fragen": [
+   "Dürfen nur Ärzt:innen Planeinträge erstellen oder alle berechtigten GDA?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Planeintrag als ärztliche Anordnung oder als Eintrag eines GDA",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/StructureDefinition-at-elga-emed-medicationrequest-planeintrag-intro.md",
+      "text": "Ein Planeintrag ist eine autorisierte ärztliche Anordnung und stellt eine verbindliche Einnahmeanweisung für den Patienten dar."
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+      "text": "* **GDA** können in der **aktuellen Version des Medikationsplans**"
+     }
+    ],
+    "grundlage": "nicht festgelegt. Use Case, Profil (requester) und Transaktionen sprechen durchgehend von GDA. Welche Berufsgruppen Planeinträge erstellen dürfen, sagt der IG nicht.",
+    "aenderung": "Klären, welche GDA Planeinträge erstellen dürfen. Sind es nicht nur Ärzt:innen, in der Einleitung „ärztliche“ streichen."
+   }
+  ]
+ },
+ {
+  "id": 44,
+  "kurzfassung": "Die Aussage zur vollständigen Rekonstruktion früherer Planzustände stimmt nicht, weil Stammdaten nicht versioniert referenziert werden.",
+  "stellen": [
+   {
+    "seite": "background.html",
+    "zitat": "Versionierte Ressourcen und versionierte Referenzen ermöglichen die Rekonstruktion jedes früheren Zustands des Medikationsplans.",
+    "nth": 1,
+    "grund": "Beanstandeter Satz."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Die angezeigten Stammdaten (z.B. Name, Fachrichtung, Organisation) entsprechen jedoch dem aktuellen Stand der jeweiligen Ressource und nicht zwingend dem Stand zum Zeitpunkt der Dokumentation.",
+    "nth": 1,
+    "grund": "Widerspricht dem Satz im Hintergrundkapitel."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 228,
+    "art": "verwandt",
+    "text": "Gleiche Lücke, mit Blick auf aufgelöste GDA und deren OID."
+   },
+   {
+    "id": 187,
+    "art": "verwandt",
+    "text": "Abbildung der GDA-Stammdaten."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen_mit_anpassung",
+   "vorschlag": "Den Satz im Hintergrundkapitel einschränken und auf die Regel in den Designentscheidungen verweisen. Die Alternative, Stammdaten zu versionieren, wäre eine neue Festlegung und wird nicht übernommen.",
+   "begruendung": "design_choices.md:333 legt fest, dass Referenzen auf Patient und GDA nicht versioniert sind und der aktuelle Stand angezeigt wird. Der allgemeine Satz im Hintergrundkapitel passt nicht dazu. Der Textvorschlag wurde gekürzt, inhaltlich ist er übernommen.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/background.md",
+     "vorher": "* **Historie als Basisfunktion:** Versionierte Ressourcen und versionierte Referenzen ermöglichen die Rekonstruktion jedes früheren Zustands des Medikationsplans.",
+     "nachher": "* **Historie als Basisfunktion:** Versionierte Ressourcen und versionierte Referenzen ermöglichen die Rekonstruktion früherer medizinischer Zustände des Medikationsplans. Stammdaten zu Patienten und GDA sind davon ausgenommen: Angezeigt wird ihr aktueller Stand, nicht zwingend der Stand zum Zeitpunkt der Dokumentation (siehe [Versionierte Referenzen](design_choices.html#versionierte-referenzen))."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "Kein Lösungsvorschlag AKL/ASW eingetragen, nur die Notiz „siehe #228“. Der Zusammenhang ist berücksichtigt.",
+  "extern_zu_pruefen": [
+   "Rechtliche Folgen, wenn historische Stammdaten nicht rekonstruierbar sind."
+  ],
+  "offene_fragen": [
+   "Ist es rechtlich ausreichend, wenn historische GDA-Stammdaten nicht rekonstruierbar sind?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Rekonstruktion jedes früheren Zustands gegen aktuelle Stammdaten",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/background.md",
+      "text": "Versionierte Ressourcen und versionierte Referenzen ermöglichen die Rekonstruktion jedes früheren Zustands des Medikationsplans."
+     },
+     {
+      "datei": "input/pagecontent/design_choices.md",
+      "text": "Die angezeigten Stammdaten (z.B. Name, Fachrichtung, Organisation) entsprechen jedoch dem aktuellen Stand der jeweiligen Ressource und nicht zwingend dem Stand zum Zeitpunkt der Dokumentation."
+     }
+    ],
+    "grundlage": "design_choices.md gilt: Dort ist die Regel ausdrücklich beschrieben, background.md ist eine Zusammenfassung.",
+    "aenderung": "Satz in background.md einschränken, siehe Änderung."
+   }
+  ]
+ },
+ {
+  "id": 228,
+  "kurzfassung": "Eine GDA-OID darf nach dem Ende des GDA nicht gelöscht oder neu vergeben werden; ihr Lebenszyklus soll beschrieben werden.",
+  "stellen": [
+   {
+    "seite": "design_choices.html",
+    "zitat": "Die Identität ist über die logische Referenz (bPK-GH bzw. OID) dauerhaft festgelegt",
+    "nth": 1,
+    "grund": "Setzt voraus, dass die OID dauerhaft gültig und eindeutig bleibt."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "OID des GDA laut GDA-Index (GDA-I)",
+    "nth": 1,
+    "grund": "Zitierte Stelle."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Die übermittelten logischen Referenzen (Reference.identifier) dürfen dabei nicht ersetzt werden, sondern bleiben unverändert erhalten.",
+    "nth": 1,
+    "grund": "Die OID selbst bleibt in den Daten auch bei aufgelöstem GDA erhalten."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-organization.html",
+    "zitat": "Whether the organization's record is still in active use",
+    "nth": 1,
+    "grund": "Organization.active ist im Profil auf 0..0 gesetzt."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 44,
+    "art": "verwandt",
+    "text": "Fehlender historischer Stand der Stammdaten."
+   },
+   {
+    "id": 187,
+    "art": "abhaengig",
+    "text": "Abbildung der GDA-Index-OID ist in Arbeit."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Mit dem Betreiber des GDA-Index klären, ob OIDs nach Beendigung erhalten, abrufbar und von der Wiedervergabe ausgeschlossen sind. Das Ergebnis danach als Voraussetzung bei „Informationen über GDA und Patienten“ aufnehmen. Ob Organization.active oder identifier.period gebraucht werden, ist erst dann zu entscheiden.",
+   "begruendung": "Die Vergabe der OID liegt außerhalb des IG. Der IG setzt ihre Dauerhaftigkeit aber voraus, ohne sie zu belegen. Er regelt auch nicht, was die Fachanwendung bei einer nicht mehr auflösbaren OID tut.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Kein Lösungsvorschlag AKL/ASW eingetragen, nur die Notiz „siehe #44“. Laut Einstufung wird keine IG-Änderung erwartet.",
+  "extern_zu_pruefen": [
+   "Lebenszyklus der OID im GDA-Index: Löschung, Inaktivierung, Wiedervergabe, Abfrage beendeter GDA."
+  ],
+  "offene_fragen": [
+   "Bleiben beendete GDA im GDA-Index dauerhaft abrufbar und werden ihre OIDs nie neu vergeben?",
+   "Was tut die Fachanwendung, wenn eine OID nicht mehr auflösbar ist?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Organization.active ist ohne Begründung ausgeschlossen",
+    "fundstellen": [
+     {
+      "datei": "input/fsh/profiles/Stammdaten/at-elga-emed-organization.fsh",
+      "text": "* active 0..0"
+     },
+     {
+      "datei": "input/pagecontent/scope_and_content.md",
+      "text": "Die Begründung für den Ausschluss ist jeweils in der Kurzbeschreibung (*short*) des Elements als „Fachliche Begründung: …“ dokumentiert."
+     }
+    ],
+    "grundlage": "Die Dokumentationsregel gilt (auch design_choices.md:158). Ob der Ausschluss von active fachlich gewollt ist, ist nicht festgelegt; bei Practitioner und PractitionerRole ist active nicht ausgeschlossen.",
+    "aenderung": "Fachliche Begründung im Kurztext von Organization.active ergänzen oder den Ausschluss zurücknehmen."
+   }
+  ]
+ }
+]

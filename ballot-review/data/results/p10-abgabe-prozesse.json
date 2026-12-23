@@ -1,0 +1,1835 @@
+[
+ {
+  "id": 124,
+  "kurzfassung": "Für die Leerabgabe soll es ein vollständiges Beispiel geben, das Menge und Zeitpunkt eindeutig regelt.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationdispense-durchgefuehrteabgabe.html",
+    "zitat": "Der Zeitpunkt, zu dem das Arzneimittel aushändigt wurde.",
+    "nth": 1,
+    "grund": "Pflichtelement whenHandedOver; für eine Leerabgabe ohne Aushändigung ist kein Wert definiert."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationdispense-durchgefuehrteabgabe.html",
+    "zitat": "Abgegebene Packungsanzahl.",
+    "nth": 1,
+    "grund": "Pflichtelement quantity; die Beschreibung nennt den Wert 0 nicht."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationdispense-durchgefuehrteabgabe.html",
+    "zitat": "cancelled: Leerabgabe wird durchgeführt",
+    "nth": 1,
+    "grund": "Status der Leerabgabe."
+   },
+   {
+    "seite": "Sub_UC_eMed_05.html",
+    "zitat": "Mit einer Leerabgabe dokumentiert der GDA (Apotheker bzw. Arzt mit Hausapotheke), dass der Patient ein Arzneimittel einer Geplanten Abgabe nicht benötigt",
+    "nth": 1,
+    "grund": "Hier sind Status, type und Menge festgelegt, der Zeitpunkt nicht."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Fehlt ein verpflichtendes Element oder wird die zulässige maximale Anzahl von Wiederholungen überschritten, MUSS die Operation abgelehnt werden.",
+    "nth": 1,
+    "grund": "whenHandedOver (1..1) kann derzeit auch bei einer Leerabgabe nicht weggelassen werden."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 179,
+    "art": "verwandt",
+    "text": "#179 stellt dieselbe Frage zu whenHandedOver bei Menge 0, auch für den Besorgerprozess. Beide gemeinsam entscheiden."
+   },
+   {
+    "id": 167,
+    "art": "verwandt",
+    "text": "Wirkung der Leerabgabe auf die Geplante Abgabe; auch dort wird ein Beispiel verlangt."
+   },
+   {
+    "id": 133,
+    "art": "verwandt",
+    "text": "Auch dort: Die Abgabedokumentation darf nicht als Einnahme gelesen werden."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Festgelegt sind status = cancelled, type = FFC bzw. RFC und quantity = 0. Offen ist nur, was whenHandedOver bei Menge 0 aussagt. Das ist gemeinsam mit #179 zu entscheiden; danach ein Beispiel für die Leerabgabe ergänzen. Schon jetzt kann die Beschreibung von quantity auf die bestehende 0-Regel hinweisen.",
+   "begruendung": "Die Menge ist im Use Case eindeutig geregelt, im Profil fehlt nur der Hinweis. Der Zeitpunkt ist mit 1..1 verpflichtend, aber für Leerabgaben nirgends erklärt. Ein Beispiel ohne diese Entscheidung müsste einen fiktiven Zeitpunkt enthalten, genau das kritisiert der Kommentar. Laut Designentscheidungen („Kardinalitäten“) wird eine Abgabe ohne Pflichtelement abgelehnt; whenHandedOver kann derzeit also nicht einfach entfallen.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/fsh/profiles/at-elga-emed-medicationdispense-durchgefuehrteabgabe.fsh",
+     "vorher": "* quantity ^short = \"Abgegebene Packungsanzahl.\"",
+     "nachher": "* quantity ^short = \"Abgegebene Packungsanzahl. Beim Besorgerprozess (noch keine Aushändigung) und bei einer Leerabgabe ist 0 anzugeben.\"",
+     "hinweis": "Gibt nur die Regeln aus Sub_UC_eMed_05_01_03 und 05_01_04 wieder."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Welche Bedeutung hat whenHandedOver bei Packungsanzahl 0 (siehe #179)?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 167,
+  "kurzfassung": "Es soll einheitlich gelten, dass eine Leerabgabe nur einen Einlösevorgang betrifft; Status, Storno und Abgrenzung zum Besorgerprozess sollen geklärt werden.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_05.html",
+    "zitat": "Die Anzahl der möglichen Einlösungen einer Geplanten Abgabe reduziert sich nach einer Leerabgabe, d.h. sie bleibt weiterhin active wenn weitere Einlösungen möglich sind.",
+    "nth": 1,
+    "grund": "Kernregel des IG, auf die sich der Kommentar bezieht."
+   },
+   {
+    "seite": "Sub_UC_eMed_05.html",
+    "zitat": "Dieser Einlösevorgang ist damit beendet.",
+    "nth": 1,
+    "grund": "Bezug auf den einzelnen Einlösevorgang; in der Quelldatei mit einem TODO versehen."
+   },
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "wenn alle Durchgeführten Abgaben den Status cancelled erhalten haben",
+    "nth": 1,
+    "grund": "Zählt Abgaben statt Einlösungen."
+   },
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "Leerabgabe beendet Einzelabgabe",
+    "nth": 1,
+    "grund": "Tabellenzeile ohne den Fall „weitere Einlösungen möglich“."
+   },
+   {
+    "seite": "Sub_UC_eMed_04.html",
+    "zitat": "Sonderfall: Wird die letzte Durchgeführte Abgabe im Anschluss storniert (Status entered-in-error), wird der Status der Geplanten Abgabe durch die Fachanwendung wieder auf active gesetzt.",
+    "nth": 1,
+    "grund": "Status nach Storno einer Leerabgabe (Punkt 5) ist im IG geregelt."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 124,
+    "art": "verwandt",
+    "text": "Beispiel und Zeitsemantik der Leerabgabe."
+   },
+   {
+    "id": 185,
+    "art": "verwandt",
+    "text": "Dieselbe Frage nach der Unterscheidung „bestellt“ und „nicht abgegeben“."
+   },
+   {
+    "id": 189,
+    "art": "verwandt",
+    "text": "Status der Geplanten Abgabe nach Storno."
+   },
+   {
+    "id": 237,
+    "art": "verwandt",
+    "text": "Dieselbe Tabelle: Statusspalte der Zeile „Letzte Teilabgabe“."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Punkte 1 bis 3: Der IG beschreibt die Regel bereits je Einlösevorgang. Die Stellen, die davon abweichen, sind anzugleichen; das Team soll die Regel bestätigen und das versteckte TODO in Sub_UC_eMed_05_01_04 entfernen. Punkt 5 ist im IG geregelt (Geplante Abgabe wird wieder active), offen ist nur das Beispiel. Nicht festgelegt sind Punkt 4 (nicht abgegebene Positionen eines Rezepts), Punkt 6 (Wirkung auf das e-Rezept) und Punkt 7 (alle restlichen Einlösungen beenden). Die fachlichen Use Cases sind außerhalb des IG anzupassen.",
+   "begruendung": "Use Case, Ablaufdiagramm der Abgabearten und Sub_UC_eMed_04_06 stützen die Regel „je Einlösung“. Im IG steht FFP mit Menge 0 nur für „bestellt oder in Zubereitung“; „nicht benötigt“ ist cancelled mit FFC oder RFC. Für die Punkte 4, 6 und 7 gibt es im IG keine Grundlage. Die Designentscheidungen enthalten keine Regel zur Leerabgabe.",
+   "sicherheit": "mittel",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/workflowmanagement.md",
+     "vorher": "<td>cancelled</td>\n        <td>wenn alle möglichen Einlösungen mit <em>cancelled</em> gespeichert wurden, wird die zugehörige <em>Geplante Abgabe</em> automatisch auf <em>cancelled</em> gesetzt, sonst auf <em>completed</em>.",
+     "nachher": "<td>active<br><br>wenn keine weitere Einlösung möglich: cancelled oder completed</td>\n        <td><em>Geplante Abgabe</em> bleibt <em>active</em>, solange weitere Einlösungen möglich sind. Sind keine weiteren Einlösungen möglich: Wenn alle möglichen Einlösungen mit <em>cancelled</em> gespeichert wurden, wird die zugehörige <em>Geplante Abgabe</em> automatisch auf <em>cancelled</em> gesetzt, sonst auf <em>completed</em>.",
+     "hinweis": "Zeile „Leerabgabe beendet Einzelabgabe“. Regel: Sub_UC_eMed_05_01_04 (bleibt active, solange Einlösungen möglich; cancelled nur, wenn alle möglichen Einlösungen cancelled)."
+    },
+    {
+     "datei": "input/pagecontent/workflowmanagement.md",
+     "vorher": "<td>completed oder cancelled</td>\n        <td>wenn alle möglichen Einlösungen mit <em>cancelled</em> gespeichert wurden, wird die zugehörige <em>Geplante Abgabe</em> automatisch auf <em>cancelled</em> gesetzt, sonst auf <em>completed</em>.",
+     "nachher": "<td>active<br><br>wenn keine weitere Einlösung möglich: completed oder cancelled</td>\n        <td><em>Geplante Abgabe</em> bleibt <em>active</em>, solange weitere Einlösungen möglich sind. Sind keine weiteren Einlösungen möglich: Wenn alle möglichen Einlösungen mit <em>cancelled</em> gespeichert wurden, wird die zugehörige <em>Geplante Abgabe</em> automatisch auf <em>cancelled</em> gesetzt, sonst auf <em>completed</em>.",
+     "hinweis": "Zeile „Leerabgabe beendet Teilabgabe“. Regel: Sub_UC_eMed_05_01_04 (bleibt active, solange Einlösungen möglich; cancelled nur, wenn alle möglichen Einlösungen cancelled)."
+    },
+    {
+     "datei": "input/pagecontent/workflowmanagement.md",
+     "vorher": "wenn alle *Durchgeführten Abgaben* den Status *cancelled* erhalten haben.",
+     "nachher": "wenn alle möglichen Einlösungen als Leerabgabe (*Durchgeführte Abgabe* mit Status *cancelled*) gespeichert wurden.",
+     "hinweis": "Statustabelle der Geplanten Abgabe. Regel: Sub_UC_eMed_05_01_04 (bleibt active, solange Einlösungen möglich; cancelled nur, wenn alle möglichen Einlösungen cancelled)."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "Aussagen über UC_eMed_04 (4.1.6) und UC_eMed_05 (4.1.5): PDFs liegen nicht im Repo.",
+   "CDA-Leitfaden 2.06.6, Kap. 4.4.2.2.4."
+  ],
+  "offene_fragen": [
+   "Eine Einlösung besteht aus einer Teilabgabe (completed) und einer abschließenden Leerabgabe (cancelled): Zählt sie als cancelled oder als completed? Die Tabelle lässt beides zu („completed oder cancelled“).",
+   "Soll es einen Weg geben, alle restlichen Einlösungen auf einmal als nicht benötigt zu dokumentieren?",
+   "Verändert eine Leerabgabe das e-Rezept?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Leerabgabe bei mehreren Einlösungen: active fehlt in der Tabelle",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_05.md",
+      "text": "d.h. sie bleibt weiterhin *active* wenn weitere Einlösungen möglich sind."
+     },
+     {
+      "datei": "input/pagecontent/workflowmanagement.md",
+      "text": "<td>Leerabgabe beendet Einzelabgabe</td>\n        <td>cancelled</td>\n        <td>wenn alle möglichen Einlösungen mit <em>cancelled</em> gespeichert wurden, wird die zugehörige <em>Geplante Abgabe</em> automatisch auf <em>cancelled</em> gesetzt, sonst auf <em>completed</em>."
+     }
+    ],
+    "grundlage": "Es gilt Sub_UC_eMed_05_01_04. Die Beschreibung des Status active („solange noch (Teil-)Abgaben offen sind“) und das Ablaufdiagramm („wenn weitere Einlösevorgänge möglich: Geplante Abgabe: active“) sagen dasselbe.",
+    "aenderung": "In workflowmanagement.md bei beiden Leerabgabe-Zeilen den Fall „weitere Einlösungen möglich: active“ ergänzen."
+   },
+   {
+    "titel": "Geplante Abgabe cancelled: alle Abgaben oder alle Einlösungen",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/workflowmanagement.md",
+      "text": "wenn alle *Durchgeführten Abgaben* den Status *cancelled* erhalten haben"
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_05.md",
+      "text": "Nur wenn alle möglichen Einlösungen mit *cancelled* gespeichert wurden"
+     }
+    ],
+    "grundlage": "Es gelten die möglichen Einlösungen: Nach dem ersten Text wäre ein Privatrezept schon nach der ersten Leerabgabe cancelled, obwohl es laut Use Case active bleibt. Wie eine Einlösung aus Teilabgabe und Leerabgabe zählt, ist nicht festgelegt.",
+    "aenderung": "Statustabelle in workflowmanagement.md auf „alle möglichen Einlösungen“ umstellen. Den Mischfall fachlich entscheiden."
+   }
+  ]
+ },
+ {
+  "id": 178,
+  "kurzfassung": "Das Beispiel Journey-03 schließt einen Besorgerprozess mit FFC statt RFC ab; Beispiel und Text sollen korrigiert werden.",
+  "stellen": [
+   {
+    "seite": "MedicationDispense-At-Emed-Journey-03-01-Md-Durchgefuehrte-Abgabe-02.html",
+    "zitat": "type: FFC",
+    "nth": 1,
+    "grund": "Fehler im Beispiel: nach FFP muss RFC folgen."
+   },
+   {
+    "seite": "patient_journey.html",
+    "zitat": "MedicationDispense.type = RFC (Refill – Complete)",
+    "nth": 1,
+    "grund": "Der Begleittext nennt den richtigen Code und widerspricht damit dem Beispiel."
+   },
+   {
+    "seite": "Sub_UC_eMed_05.html",
+    "zitat": "Die type-Sequenz FFP → RFP → RFC muss dabei konsistent gehalten werden.",
+    "nth": 1,
+    "grund": "Regel, gegen die das Beispiel verstößt."
+   },
+   {
+    "seite": "Sub_UC_eMed_05.html",
+    "zitat": "Wird das bestellte/zubereitete Arzneimittel ausgehändigt, wird dies in Form einer Teilabgabe mit der abgegebenen Packungsanzahl dokumentiert",
+    "nth": 1,
+    "grund": "Hier fehlt der type der Aushändigung."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 179,
+    "art": "verwandt",
+    "text": "Dort geht es um den Zeitpunkt im zugehörigen Beispiel Journey-02."
+   },
+   {
+    "id": 39,
+    "art": "verwandt",
+    "text": "Vervollständigung der Journey-Beispiele."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Punkte 1 und 2 übernehmen: Beispiel auf RFC ändern und den type der Aushändigung im Abschnitt Besorgerprozess nennen. Punkt 3: Die Beispiele wurden für dieses Paket gegen die Regeln geprüft; dabei fiel zusätzlich ein falscher Dosierungstext in Journey-02 auf. Eine automatische Prüfung der Sequenz im Build ist mit Profil-Invarianten nicht möglich und wäre gesondert zu entscheiden.",
+   "begruendung": "Use Case, Tabelle der Abgabearten und Begleittext der Journey sind einheitlich, nur das Beispiel weicht ab. Die Sequenz betrifft mehrere Ressourcen. Eine Invariante auf einer einzelnen Durchgeführten Abgabe sieht die vorherige Abgabe nicht.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/fsh/examples/journey/journey-03-01/at-emed-journey-03-01-md-durchgefuehrte-abgabe-02.fsh",
+     "vorher": "* type = #FFC",
+     "nachher": "* type = #RFC",
+     "hinweis": "Regel: Sub_UC_eMed_05_01_02 und 05_01_03 (letzte Teilabgabe = RFC)."
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_05.md",
+     "vorher": "Wird das bestellte/zubereitete Arzneimittel ausgehändigt, wird dies in Form einer Teilabgabe mit der abgegebenen Packungsanzahl dokumentiert (siehe [Sub_UC_eMed_05_01_02 - Teilabgaben erfassen](Sub_UC_eMed_05.html#sub_uc_emed_05_01_02---teilabgaben-erfassen)).",
+     "nachher": "Wird das bestellte/zubereitete Arzneimittel ausgehändigt, wird dies in Form einer Teilabgabe mit der abgegebenen Packungsanzahl dokumentiert (siehe [Sub_UC_eMed_05_01_02 - Teilabgaben erfassen](Sub_UC_eMed_05.html#sub_uc_emed_05_01_02---teilabgaben-erfassen)).\n* bei vollständiger Aushändigung: ***type*** = *RFC (Refill – Complete)*\n* bei einer weiteren, noch nicht vollständigen Aushändigung: ***type*** = *RFP (Refill – Part Fill)*\n",
+     "hinweis": "Folgt aus den Regeln für Teilabgaben (Sub_UC_eMed_05_01_02)."
+    },
+    {
+     "datei": "input/fsh/examples/journey/journey-02-01/at-emed-journey-02-01-md-durchgefuehrte-abgabe-01.fsh",
+     "vorher": "\"1-0-0-1 | Täglich: 1-0-0-0\"",
+     "nachher": "\"1-0-0-0 | Täglich: 1-0-0-0\"",
+     "hinweis": "Strukturierte Dosierung und Geplante Abgabe 1 enthalten nur „morgens“. Regel: renderedDosageInstruction gibt die strukturierte Dosierung wieder (Seite Dosierungen: wird immer von der Fachanwendung daraus generiert)."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "Dass der IG Publisher Beispiele einzeln gegen Profile prüft und keine Regeln über mehrere Instanzen hinweg."
+  ],
+  "offene_fragen": [
+   "Soll es eine zusätzliche automatische Prüfung der Journey-Beispiele geben (außerhalb der Profile)?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Journey-03: Abschluss des Besorgerprozesses mit FFC statt RFC",
+    "fundstellen": [
+     {
+      "datei": "input/fsh/examples/journey/journey-03-01/at-emed-journey-03-01-md-durchgefuehrte-abgabe-02.fsh",
+      "text": "* type = #FFC"
+     },
+     {
+      "datei": "input/pagecontent/patient_journey.md",
+      "text": "*MedicationDispense.type = RFC (Refill – Complete)*"
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_05.md",
+      "text": "bei der **letzten** Teilabgabe, d.h. sobald die in der *Geplanten Abgabe* verordnete Arzneimenge (für eine Einlösung) vollständig abgegeben wurde: *RFC (Refill – Complete)*"
+     }
+    ],
+    "grundlage": "Es gilt RFC (Sub_UC_eMed_05_01_02 und 05_01_03).",
+    "aenderung": "Im Beispiel type auf RFC ändern."
+   },
+   {
+    "titel": "Journey-02: Dosierungstext der Ramipril-Abgabe",
+    "fundstellen": [
+     {
+      "datei": "input/fsh/examples/journey/journey-02-01/at-emed-journey-02-01-md-durchgefuehrte-abgabe-01.fsh",
+      "text": "\"1-0-0-1 | Täglich: 1-0-0-0\""
+     },
+     {
+      "datei": "input/fsh/examples/journey/journey-02-01/at-emed-journey-02-01-md-durchgefuehrte-abgabe-01.fsh",
+      "text": "* dosageInstruction[standardDosage].timing.repeat.frequency = 1"
+     },
+     {
+      "datei": "input/fsh/examples/journey/journey-01-03/at-emed-journey-01-03-mr-geplante-abgabe-01.fsh",
+      "text": "\"1-0-0-0 | Täglich: 1-0-0-0\""
+     }
+    ],
+    "grundlage": "Es gilt die strukturierte Dosierung: 1x täglich morgens.",
+    "aenderung": "renderedDosageInstruction auf „1-0-0-0 | Täglich: 1-0-0-0“ ändern."
+   }
+  ]
+ },
+ {
+  "id": 179,
+  "kurzfassung": "Die Bedeutung von whenHandedOver soll geklärt werden, besonders bei Menge 0 und bei unbekanntem Zeitpunkt; die Beschreibung von recorded ist falsch.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationdispense-durchgefuehrteabgabe.html",
+    "zitat": "Der Zeitpunkt, zu dem das Arzneimittel aushändigt wurde.",
+    "nth": 1,
+    "grund": "Pflichtelement, dessen Bedeutung bei Menge 0 offen ist."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationdispense-durchgefuehrteabgabe.html",
+    "zitat": "Datum und Uhrzeit, zu denen die Geplante Abgabe erfasst wurde.",
+    "nth": 1,
+    "grund": "Falsche Beschreibung von extension:recorded."
+   },
+   {
+    "seite": "Sub_UC_eMed_05.html",
+    "zitat": "Zeitpunkt der Arzneimittelaushändigung (whenHandedOver), kann vom Zeitpunkt der Erstellung der Durchgeführten Abgabe (extension:recorded) abweichen",
+    "nth": 1,
+    "grund": "Allgemeine Regel zum Verhältnis der beiden Zeitpunkte."
+   },
+   {
+    "seite": "Sub_UC_eMed_05.html",
+    "zitat": "es findet noch keine Abgabe statt",
+    "nth": 1,
+    "grund": "Besorgerprozess: Es gibt keinen Aushändigungszeitpunkt."
+   },
+   {
+    "seite": "MedicationDispense-At-Emed-Journey-02-01-Md-Durchgefuehrte-Abgabe-02.html",
+    "zitat": "whenHandedOver: 2026-02-28 11:00:00+0000",
+    "nth": 1,
+    "grund": "Beispiel mit Menge 0 und trotzdem angegebenem Aushändigungszeitpunkt."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Spätere Änderungen erfolgen über eigene Operations auf die bestehende Ressource",
+    "nth": 1,
+    "grund": "Punkt 4: Für eine Korrektur ohne Storno wäre eine eigene Operation nötig; keine ist festgelegt."
+   }
+  ],
+  "fehlerstatus": "teilweise_falsch",
+  "fehler": [
+   {
+    "aussage": "Im Beispiel der Journey-02 trägt die Durchgeführte Abgabe FFP mit Packungsanzahl 0 denselben Aushändigungszeitpunkt wie die tatsächliche Aushändigung.",
+    "warum": "Die Salbe wird erst am 1.3.2026 um 15:15 ausgehändigt (Journey-03), das Beispiel mit Menge 0 trägt 28.2.2026, 11:00. Gleich ist der Zeitpunkt nur mit dem der Ramipril-Abgabe und dem Erfassungszeitpunkt. Der Kern der Kritik bleibt richtig: Bei Menge 0 ist ein Aushändigungszeitpunkt angegeben.",
+    "beleg": "input/fsh/examples/journey/journey-02-01/at-emed-journey-02-01-md-durchgefuehrte-abgabe-02.fsh:26 (2026-02-28T11:00) gegen input/fsh/examples/journey/journey-03-01/at-emed-journey-03-01-md-durchgefuehrte-abgabe-02.fsh:30 (2026-03-01T15:15)"
+   }
+  ],
+  "zusammenhaenge": [
+   {
+    "id": 124,
+    "art": "verwandt",
+    "text": "Gleiche Frage zur Leerabgabe."
+   },
+   {
+    "id": 181,
+    "art": "verwandt",
+    "text": "Dort: Wer setzt extension:recorded und andere Zeitstempel?"
+   },
+   {
+    "id": 189,
+    "art": "verwandt",
+    "text": "Fristen und Reihenfolge beim Storno, das derzeit der einzige Weg für eine Korrektur ist."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Sofort zu korrigieren ist die Beschreibung von extension:recorded. Offen und fachlich mit den Apotheken zu entscheiden sind: Bedeutung von whenHandedOver bei Menge 0 (Punkt 2), Zeitpunkt der Speicherung (1), ungefährer oder unbekannter Zeitpunkt (3) und Korrektur ohne Storno (4). Das Beispiel Journey-02 (5) folgt dieser Entscheidung. Punkt 6 betrifft den fachlichen Use Case.",
+   "begruendung": "Der Kommentar trifft eine echte Lücke: Das Profil verlangt einen Aushändigungszeitpunkt auch dann, wenn laut Use Case nichts ausgehändigt wird. Der IG legt keine Lösung fest. Derzeit bleibt für eine Korrektur nur Storno und neue Erfassung. Laut Designentscheidungen erfolgen spätere Änderungen an Abgaben nur über eigene Operations („ID-Management“); für den Aushändigungszeitpunkt gibt es keine. whenPrepared ist nicht Must Support und wird deshalb ignoriert („Serverhalten bei Elementen ohne MS Markierung“).",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/fsh/profiles/at-elga-emed-medicationdispense-durchgefuehrteabgabe.fsh",
+     "vorher": "\"Datum und Uhrzeit, zu denen die Geplante Abgabe erfasst wurde.\"",
+     "nachher": "\"Datum und Uhrzeit, zu denen die Durchgeführte Abgabe erfasst wurde.\"",
+     "hinweis": "Regel: Sub_UC_eMed_05_01 (recorded: Datum der Erstellung der Durchgeführten Abgabe)."
+    },
+    {
+     "datei": "input/fsh/profiles/at-elga-emed-medicationdispense-durchgefuehrteabgabe.fsh",
+     "vorher": "Der Zeitpunkt, zu dem das Arzneimittel aushändigt wurde.",
+     "nachher": "Der Zeitpunkt, zu dem das Arzneimittel ausgehändigt wurde.",
+     "hinweis": "Tippfehler."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "Praxisabläufe in Hausapotheken und Apotheken; Bezug zu UC_eMed_05 (4.1)."
+  ],
+  "offene_fragen": [
+   "Was ist in whenHandedOver anzugeben, wenn die Packungsanzahl 0 ist, oder soll das Element dann entfallen?",
+   "Ist eine Durchgeführte Abgabe bei Bereitstellung, Freigabe oder Aushändigung zu speichern?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Beschreibung von extension:recorded nennt die falsche Ressource",
+    "fundstellen": [
+     {
+      "datei": "input/fsh/profiles/at-elga-emed-medicationdispense-durchgefuehrteabgabe.fsh",
+      "text": "Datum und Uhrzeit, zu denen die Geplante Abgabe erfasst wurde."
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_05.md",
+      "text": "extension:recorded: Datum der Erstellung der Durchgeführten Abgabe"
+     }
+    ],
+    "grundlage": "Es gilt der Use Case: Das Element gehört zur Durchgeführten Abgabe.",
+    "aenderung": "Kurzbeschreibung im Profil korrigieren."
+   },
+   {
+    "titel": "Aushändigungszeitpunkt verpflichtend, obwohl nichts ausgehändigt wird",
+    "fundstellen": [
+     {
+      "datei": "input/fsh/profiles/at-elga-emed-medicationdispense-durchgefuehrteabgabe.fsh",
+      "text": "* whenHandedOver 1..1 MS"
+     },
+     {
+      "datei": "input/fsh/profiles/at-elga-emed-medicationdispense-durchgefuehrteabgabe.fsh",
+      "text": "Der Zeitpunkt, zu dem das Arzneimittel aushändigt wurde."
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_05.md",
+      "text": "(es findet noch **keine Abgabe** statt)"
+     }
+    ],
+    "grundlage": "nicht festgelegt",
+    "aenderung": "Entweder die Bedeutung von whenHandedOver bei Menge 0 beschreiben oder die Pflicht für diese Fälle aufheben. Danach Beispiel Journey-02 und ein Beispiel für die Leerabgabe anpassen."
+   }
+  ]
+ },
+ {
+  "id": 185,
+  "kurzfassung": "Die Bindung eines Rezepts an eine Apotheke soll nur im e-Rezept stehen; „nicht abgegeben“ und „bestellt“ sollen unterscheidbar sein.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_05.html",
+    "zitat": "Sobald eine Teilabgabe durchgeführt wurde (Part Fill), ist die Einlösung einer weiteren Teilabgabe in einer anderen Apotheke nicht mehr möglich",
+    "nth": 1,
+    "grund": "Bindung an die Apotheke bei Teilabgaben."
+   },
+   {
+    "seite": "Sub_UC_eMed_05.html",
+    "zitat": "Die Geplanten Abgabe kann daraufhin nicht mehr in einer anderen Apotheke eingelöst werden.",
+    "nth": 1,
+    "grund": "Bindung an die Apotheke beim Besorgerprozess."
+   },
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "1× (kann nur in 1 Apotheke eingelöst werden)",
+    "nth": 1,
+    "grund": "Regel für Kassenrezepte."
+   },
+   {
+    "seite": "Sub_UC_eMed_05.html",
+    "zitat": "Die Gültigkeit einer Geplanten Abgabe verlängert sich im Zuge von Teilabgaben",
+    "nth": 1,
+    "grund": "Steht im Widerspruch zur Tabelle der Rezeptarten."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 167,
+    "art": "verwandt",
+    "text": "Punkt 4 dort stellt dieselbe Frage zur Unterscheidung."
+   },
+   {
+    "id": 188,
+    "art": "verwandt",
+    "text": "Pflicht, zu jeder Verordnung eines Kassenrezepts eine Abgabe zu speichern."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Offen ist, ob der IG die Bindung an eine Apotheke überhaupt beschreiben soll. Zwei versteckte Anmerkungen in Sub_UC_eMed_05 stellen dieselbe Frage. Zu entscheiden mit den Verantwortlichen des e-Rezepts. Die Pflicht, auch für nicht abgegebene Arzneimittel FFP mit Menge 0 zu speichern, steht nicht im IG. Unabhängig davon ist die Aussage zur Verlängerung der Gültigkeit zu korrigieren.",
+   "begruendung": "Im IG steht FFP mit Menge 0 nur für „bestellt oder in Zubereitung“, „nicht benötigt“ wird als cancelled gespeichert. Die vom Kommentar beschriebene Doppelbedeutung kommt aus UC_eMed_05. Laut den versteckten Anmerkungen verhindert die Fachanwendung eine Einlösung in einer anderen Apotheke nicht. Auch die Designentscheidungen enthalten keine Regel zur Bindung an eine Apotheke.",
+   "sicherheit": "mittel",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_05.md",
+     "vorher": "Die Gültigkeit einer *Geplanten Abgabe* verlängert sich im Zuge von Teilabgaben (siehe",
+     "nachher": "Bei Kassenrezepten verlängert sich die Gültigkeit einer *Geplanten Abgabe* im Zuge des Besorgerprozesses bei einer gespeicherten Teilabgabe (siehe",
+     "hinweis": "Regel: Tabelle „Gültigkeit von Geplanten Abgaben basierend auf der Rezeptart“."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "Aussagen über UC_eMed_04 und UC_eMed_05 (4.1.6).",
+   "Regeln des e-Rezepts zur Einlösung in mehreren Apotheken."
+  ],
+  "offene_fragen": [
+   "Soll der IG die Bindung an eine Apotheke nennen, obwohl die Fachanwendung sie nicht durchsetzt?",
+   "Gilt die Verlängerung bei jeder Teilabgabe oder nur beim Besorgerprozess?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Verlängerung der Gültigkeit bei Teilabgaben",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_05.md",
+      "text": "Die Gültigkeit einer *Geplanten Abgabe* verlängert sich im Zuge von Teilabgaben"
+     },
+     {
+      "datei": "input/pagecontent/workflowmanagement.md",
+      "text": "<td>Keine Verlängerung möglich.</td>"
+     }
+    ],
+    "grundlage": "Es gilt die Tabelle der Rezeptarten, auf die der Use Case selbst verweist: Verlängerung nur beim Kassenrezept, nicht beim Privat- und Substitutionsrezept.",
+    "aenderung": "Satz in Sub_UC_eMed_05_01_02 auf Kassenrezepte einschränken."
+   }
+  ]
+ },
+ {
+  "id": 189,
+  "kurzfassung": "Es soll beschrieben werden, wann eine Durchgeführte Abgabe storniert wird und was mit einer inzwischen abgelaufenen Geplanten Abgabe geschieht.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_05.html",
+    "zitat": "aufgrund eines Fehlers innerhalb von 21 Tagen stornieren",
+    "nth": 1,
+    "grund": "Einziger im IG genannter Anlass für ein Storno."
+   },
+   {
+    "seite": "Sub_UC_eMed_05.html",
+    "zitat": "Wird die letztmögliche Durchgeführte Abgabe storniert, wird der Status der zugehörigen Geplanten Abgabe durch die Fachanwendung wieder auf active gesetzt.",
+    "nth": 1,
+    "grund": "Regel ohne Ausnahme für abgelaufene Rezepte."
+   },
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "Sonderfall: Sollte im Anschluss eine Durchgeführte Abgabe den Status entered-in-error erhalten, setzt die Fachanwendung gegebenfalls die Geplante Abgabe automatisch wieder auf active.",
+    "nth": 1,
+    "grund": "Dieselbe Regel, hier mit „gegebenenfalls“."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-parameters-out-dispense-discard.html",
+    "zitat": "Ist eine Geplante Abgabe enthalten, wurde sie durch die Stornierung der Durchgeführten Abgabe wieder aktiviert und muss daher den Status 'active' haben.",
+    "nth": 1,
+    "grund": "Die genannte Invariante."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Beim Stornieren wird ein fachlicher Sachverhalt zurückgenommen beziehungsweise als nicht mehr gültig gekennzeichnet.",
+    "nth": 1,
+    "grund": "Allgemeine Beschreibung, was ein Storno bedeutet."
+   }
+  ],
+  "fehlerstatus": "teilweise_falsch",
+  "fehler": [
+   {
+    "aussage": "die Invariante at-emed-dispense-discard-out-geplanteabgabe-status verlangt dies ausnahmslos",
+    "warum": "Die Invariante gilt nur, wenn eine Geplante Abgabe in der Antwort enthalten ist. Das ist optional (0..1) und nur vorgesehen, wenn sich ihr Status geändert hat. Bleibt eine abgelaufene Geplante Abgabe unverändert, fehlt sie in der Antwort und die Invariante ist erfüllt. Die Frage zum Ablauf selbst ist berechtigt.",
+    "beleg": "input/fsh/profiles/Parameters/at-elga-emed-parameters-out-dispense-discard.fsh: „geplanteAbgabe 0..1 MS“ und „sofern ihr Status durch die Stornierung der Durchgeführten Abgabe geändert wurde“"
+   }
+  ],
+  "zusammenhaenge": [
+   {
+    "id": 167,
+    "art": "verwandt",
+    "text": "Status nach Storno einer Leerabgabe."
+   },
+   {
+    "id": 179,
+    "art": "verwandt",
+    "text": "Storno als einziger Weg zur Korrektur des Aushändigungszeitpunkts."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Offen ist der Fall „Geplante Abgabe completed oder cancelled, Gültigkeit inzwischen abgelaufen, dann Storno“. Fachlich zu entscheiden: bleibt sie unverändert, wird sie active oder stopped? Erst danach Text und gegebenenfalls Invariante ändern. Bleibt sie unverändert, ist an der Invariante nichts zu ändern. Beispiele für Storno-Anlässe sind von der Fachseite zu liefern; der IG nennt nur „aufgrund eines Fehlers“.",
+   "begruendung": "Der IG regelt die Rückkehr auf active, aber nicht das Zusammentreffen mit dem Ablauf. Eine bereits abgelaufene Geplante Abgabe (stopped) ist laut Statusdiagramm ein Endzustand und wird nicht reaktiviert. Das Problem betrifft daher nur bereits abgeschlossene Geplante Abgaben. Die Designentscheidungen („Löschen und Stornieren“) bestätigen: Beim Stornieren bleibt die Ressource erhalten und nur der Status ändert sich. Zum Status der Geplanten Abgabe sagen sie nichts.",
+   "sicherheit": "mittel",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "Ausnahme für abgelaufene Geplante Abgaben laut UC_eMed_04 (Status) und UC_eMed_05 (Funk02)."
+  ],
+  "offene_fragen": [
+   "Welchen Status erhält eine abgeschlossene Geplante Abgabe nach dem Storno, wenn ihre Gültigkeit bereits abgelaufen ist?",
+   "Ist ein nicht abgeholtes Arzneimittel ein Fall für ein Storno?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 191,
+  "kurzfassung": "Die Fälle einer Abgabe ohne Bezug (besonders die Notabgabe) sollen unterscheidbar sein; außerdem soll klar sein, dass die Speicherung nichts über die Zulässigkeit aussagt.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_05.html",
+    "zitat": "In folgenden Fällen liegt bei der Erfassung einer Durchgeführte Abgaben keine zugehörige Geplante Abgabe vor:",
+    "nth": 1,
+    "grund": "Alle Fälle werden gleich mit FFC erfasst."
+   },
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "Das Einlösen eines Rezepts nach Ablauf der Gültigkeit wird durch e-Medikation nicht verhindert.",
+    "nth": 1,
+    "grund": "Vom Kommentar genannte Fußnote [2]."
+   },
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "Das Medikament wurde ohne zugrundeliegende Geplante Abgabe abgegeben.",
+    "nth": 1,
+    "grund": "Tabellenzeile Notabgabe mit type FFC."
+   },
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "Zu abgelaufenen Geplanten Abgaben können keine Abgaben mehr gespeichert werden.",
+    "nth": 1,
+    "grund": "Betrifft Punkt 3."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationdispense-durchgefuehrteabgabe.html",
+    "zitat": "EM: Emergency Supply.",
+    "nth": 1,
+    "grund": "EM ist zulässig, aber für die e-Medikation nicht erklärt."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Die tatsächliche Ausgabe eines Arzneimittels wird mit einer Durchgeführte Abgaben in einer MedicationDispense-Ressource dokumentiert",
+    "nth": 1,
+    "grund": "Grundlage für die Klarstellung zu Punkt 2."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 222,
+    "art": "widerspruch",
+    "text": "#222 will EM streichen, #191 will EM für Notabgaben verwenden. Beides zugleich geht nicht; in beiden Lösungen bleibt die Frage offen."
+   },
+   {
+    "id": 176,
+    "art": "verwandt",
+    "text": "Katalog der Fehler- und Hinweiscodes."
+   },
+   {
+    "id": 217,
+    "art": "verwandt",
+    "text": "Leeres CodeSystem für OperationOutcome-Details."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Punkt 1: Ob EM verwendet wird, ist fachlich zu entscheiden, gemeinsam mit #222. Punkt 2: Der IG sagt bereits, dass Durchgeführte Abgaben tatsächlich erfolgte Abgaben sind; das kann in der Fußnote wiederholt werden. Eine ausdrückliche Aussage zur Zulässigkeit ist noch zu bestätigen. Punkt 3: Eine Abgabe kann laut IG nicht zu einer abgelaufenen Geplanten Abgabe gespeichert werden, nur ohne Bezug. Ob dabei ein Hinweis zurückkommt, ist nicht festgelegt. Außerdem sind die beiden Fußnoten vertauscht.",
+   "begruendung": "Festgelegt ist im Text FFC für alle Abgaben ohne Bezug, im ValueSet zusätzlich EM ohne Regel. Aussagen zur rechtlichen Zulässigkeit oder Verantwortung gibt es im IG nicht; sie werden daher nicht ergänzt. Die Designentscheidungen beschreiben die Durchgeführte Abgabe als Dokumentation der tatsächlichen Ausgabe; eine Unterscheidung der Abgabefälle enthalten sie nicht.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/workflowmanagement.md",
+     "vorher": "[1] Die Anzahl der Einlösungen gibt an",
+     "nachher": "[2] Die Anzahl der Einlösungen gibt an",
+     "hinweis": "Nummern tauschen; danach die beiden Zeilen in die Reihenfolge [1], [2] bringen."
+    },
+    {
+     "datei": "input/pagecontent/workflowmanagement.md",
+     "vorher": "[2] Ist der Gültigkeitszeitraum überschritten",
+     "nachher": "[1] Ist der Gültigkeitszeitraum überschritten"
+    },
+    {
+     "datei": "input/pagecontent/workflowmanagement.md",
+     "vorher": "Das Einlösen eines Rezepts nach Ablauf der Gültigkeit wird durch e-Medikation nicht verhindert.",
+     "nachher": "Das Einlösen eines Rezepts nach Ablauf der Gültigkeit wird durch e-Medikation nicht verhindert. Eine *Durchgeführte Abgabe* dokumentiert die tatsächlich erfolgte Abgabe.",
+     "hinweis": "Wiederholt nur Festgelegtes: Startseite („tatsächlich erfolgte Abgaben“) und Designentscheidungen („tatsächliche Ausgabe“)."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "Punkt 1 deckt sich: Lösungsvorschlag AKL/ASW stellt EM ebenfalls als fachliche Frage dar. Punkt 2: gleiche Richtung, der dortige Satz zur Verantwortung des abgebenden GDA ist nicht beschlossen und hier weggelassen. Punkt 3: AKL/ASW schlägt Übernahme vor; das ist nicht festgelegt und bleibt hier offen.",
+  "extern_zu_pruefen": [
+   "§ 4 Abs. 4 und Abs. 6 RezPG."
+  ],
+  "offene_fragen": [
+   "Wird EM für Notabgaben verwendet oder entfernt (mit #222)?",
+   "Soll die Fachanwendung auf eine abgelaufene Geplante Abgabe hinweisen, wenn eine Abgabe ohne Bezug gespeichert wird? Wie würde sie das erkennen?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Fußnoten [1] und [2] der Rezeptart-Tabelle vertauscht",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/workflowmanagement.md",
+      "text": "<th>Gültigkeit<sup>[1]</sup></th>"
+     },
+     {
+      "datei": "input/pagecontent/workflowmanagement.md",
+      "text": "<th>Einlösungen<sup>[2]</sup></th>"
+     },
+     {
+      "datei": "input/pagecontent/workflowmanagement.md",
+      "text": "[1] Die Anzahl der Einlösungen gibt an, wie oft ein Rezept eingelöst werden darf."
+     },
+     {
+      "datei": "input/pagecontent/workflowmanagement.md",
+      "text": "[2] Ist der Gültigkeitszeitraum überschritten"
+     }
+    ],
+    "grundlage": "Der Inhalt der Fußnoten zeigt eindeutig, zu welcher Spalte sie gehören.",
+    "aenderung": "Nummern der beiden Fußnoten tauschen."
+   }
+  ]
+ },
+ {
+  "id": 222,
+  "kurzfassung": "EM soll aus dem ValueSet entfernt werden; Notabgaben sollen als FFC ohne Verordnung gespeichert werden.",
+  "stellen": [
+   {
+    "seite": "ValueSet-at-elga-emed-valueset-medicationdispense-type-vs.html",
+    "zitat": "Emergency Supply",
+    "nth": 1,
+    "grund": "Der betroffene Code im ValueSet."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationdispense-durchgefuehrteabgabe.html",
+    "zitat": "EM: Emergency Supply.",
+    "nth": 1,
+    "grund": "EM wird auch in der Beschreibung von type genannt."
+   },
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "Das Medikament wurde ohne zugrundeliegende Geplante Abgabe abgegeben.",
+    "nth": 1,
+    "grund": "Tabellenzeile Notabgabe, dort mit type FFC."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 191,
+    "art": "widerspruch",
+    "text": "#191 will EM für Notabgaben verwenden, #222 will EM streichen. Beide Lösungen lassen die Frage offen."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Fachlich zu entscheiden: Braucht die e-Medikation eine eigene Kennzeichnung der Notabgabe? Wenn ja, sind Use Case und Tabelle auf EM umzustellen. Wenn nein, ist EM aus ValueSet und Beschreibung von type zu entfernen. Bis dahin keine Änderung. Gemeinsam mit #191 entscheiden.",
+   "begruendung": "Die Beobachtung stimmt: Der Text sieht für Notabgaben FFC vor, das ValueSet erlaubt zusätzlich EM. Welche Seite gilt, legt der IG nicht fest. Die Designentscheidungen enthalten dazu nichts.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Der Lösungsvorschlag AKL/ASW (Verweis auf #191) sieht EM ebenfalls als fachliche Frage. Kein Beschluss.",
+  "extern_zu_pruefen": [
+   "Kennzeichnung der Notabgabe für die Verrechnung im e-Rezept."
+  ],
+  "offene_fragen": [
+   "Wird EM für Notabgaben verwendet oder entfernt (mit #191)?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Notabgabe: EM im ValueSet, FFC in der Tabelle",
+    "fundstellen": [
+     {
+      "datei": "input/fsh/terminology/at-elga-emed-valueset-medicationDispense-type.fsh",
+      "text": "* $cs-medication-dispense-type#EM"
+     },
+     {
+      "datei": "input/pagecontent/workflowmanagement.md",
+      "text": "<td>keine <em>Geplante Abgabe</em> vorhanden</td>\n        <td>type: FFC (First Fill - Complete)<br>quantity: x Packungen<br>status: „completed“</td>\n        <td>Das Medikament wurde ohne zugrundeliegende <em>Geplante Abgabe</em> abgegeben."
+     }
+    ],
+    "grundlage": "nicht festgelegt",
+    "aenderung": "Entweder EM in Sub_UC_eMed_05_01_05 und der Tabelle für Notabgaben vorsehen oder EM aus dem ValueSet und aus type ^short im Profil entfernen."
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "kurzfassung": "Für die kassenbedingte Umstellung von Spitalspräparaten soll es einen eigenen Ablauf geben; die Entlassungsmedikation soll als Verordnung im Plan stehen.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Die Änderung des Planeintrags kann alle Inhalte umfassen",
+    "nth": 1,
+    "grund": "Bestehender Weg für die Umstellung: Änderung des Planeintrags."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Bei fehlender fachlicher Kontinuität der Bearbeitung eines Planeintrages",
+    "nth": 1,
+    "grund": "Regel, wann stattdessen ein neuer Planeintrag nötig ist."
+   },
+   {
+    "seite": "patient_journey.html",
+    "zitat": "Dr. Krankenhaus dokumentiert dies in einem neuen Planeintrag",
+    "nth": 1,
+    "grund": "Das Krankenhaus führt die Entlassungsmedikation direkt im Plan."
+   },
+   {
+    "seite": "patient_journey.html",
+    "zitat": "ändert den Planeintrag mit der Wirkstoffangabe und Dosierung (Metamizol) auf das entsprechende Arzneimttelprodukt Metagelan",
+    "nth": 1,
+    "grund": "Nachfolgender GDA stellt den Eintrag des Krankenhauses um."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html",
+    "zitat": "Fixer Wert: \"order\".",
+    "nth": 1,
+    "grund": "Jeder Planeintrag ist bereits als Verordnung gekennzeichnet, nicht als Empfehlung."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "sondern erforderliche Änderungen auch im zugehörigen Planeintrag vornehmen",
+    "nth": 1,
+    "grund": "Festgelegt: Die Umstellung erfolgt im Planeintrag, nicht nur in der Geplanten Abgabe."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Eine strukturierte Verknüpfung zwischen Planeinträgen ist derzeit nicht vorgesehen",
+    "nth": 1,
+    "grund": "Betrifft den Wunsch, neuen und ersetzten Eintrag zu verknüpfen."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 161,
+    "art": "duplikat",
+    "text": "Inhaltlich gleicher Kommentar."
+   },
+   {
+    "id": 195,
+    "art": "widerspruch",
+    "text": "#195 will Empfehlungen der Krankenanstalt (z.B. intent = proposal), #16 verlangt eine Verordnung statt einer Empfehlung. Festgelegt ist intent = order."
+   },
+   {
+    "id": 194,
+    "art": "verwandt",
+    "text": "Codes für Umstellung und Verweis auf den ersetzten Eintrag."
+   },
+   {
+    "id": 175,
+    "art": "verwandt",
+    "text": "Hinweis bei wirkstoffgleichen Einträgen."
+   },
+   {
+    "id": 102,
+    "art": "verwandt",
+    "text": "Umstellung von Wirkstoff auf Präparat."
+   },
+   {
+    "id": 15,
+    "art": "verwandt",
+    "text": "Erstattungsstatus und Dokumentation im Plan."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Schon abgedeckt: Das Krankenhaus schreibt die Entlassungsmedikation als Verordnung (intent = order) mit Ersteller in den Plan. Der weiterbehandelnde GDA kann den Eintrag ändern, ohne ihn neu anzulegen; die frühere Version bleibt in der Historie. Nicht festgelegt sind: codierter Umstellungsgrund (z.B. Erstattung), Verknüpfung mit einem ersetzten Eintrag, Hinweis bei gleichem Wirkstoff sowie die Grenze der „fachlichen Kontinuität“ bei Wechsel innerhalb einer Wirkstoffgruppe. Darüber muss die Fachseite entscheiden.",
+   "begruendung": "Der Kern des Wunsches (Übernahme ohne Neueingabe, kein Absetzen) ist mit „Planeintrag ändern“ möglich. Ein eigener Ablauf mit neuem, verknüpftem Eintrag wäre eine neue Designentscheidung. Journey-06 und Journey-07 zeigen den Weg für eine Wirkstoffangabe, nicht für eine kassenbedingte Umstellung. Die Designentscheidung „Abhängigkeit von Planeintrag und Geplanter Abgabe“ verlangt, dass der verordnende GDA Änderungen im Planeintrag vornimmt, bevor er rezeptiert. Eine strukturierte Verknüpfung zwischen Planeinträgen ist laut Designentscheidungen („Gruppierung von Medikamenten“, aktueller Stand) nicht vorgesehen.",
+   "sicherheit": "mittel",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Stimmt mit dem Lösungsvorschlag AKL/ASW überein: Anpassung des Planeintrags durch den Hausarzt, Vorversion bleibt abrufbar, keine Prüfung auf Doppelmedikation. Die dortige Frage, ob Abrechnung im Fokus ist, ist nicht beschlossen.",
+  "extern_zu_pruefen": [
+   "Erstattungsregeln; Dokument D6.1, Kap. 9.2 (ISO IDMP)."
+  ],
+  "offene_fragen": [
+   "Ist der Wechsel auf ein anderes Präparat derselben Wirkstoffgruppe eine Änderung oder ein neuer Planeintrag?",
+   "Soll der Grund einer Umstellung codiert werden?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 132,
+  "kurzfassung": "Ein Übergabeszenario zwischen Sektoren soll zeigen, wie Aufnahme, Entlassung und Verlegung samt fachlichem Abgleich nachvollziehbar sind.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-list-medikationsplan.html",
+    "zitat": "Fachliche Begründung: Es wird derzeit kein Behandlungskontext dokumentiert.",
+    "nth": 1,
+    "grund": "List.encounter ist ausgeschlossen."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-list-medikationsplan.html",
+    "zitat": "Ersteller des Medikationsplans und für den Inhalt verantwortlich.",
+    "nth": 1,
+    "grund": "List.source: wer die Planversion verantwortet."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Die Verträglichkeit der neu hinzugefügten/geänderten Medikation mit dem bestehenden Medikationsplan gilt mit der Erstellung einer neuen Medikationsplanversion als bestätigt.",
+    "nth": 1,
+    "grund": "Einzige Aussage des IG zu einem fachlichen Abgleich."
+   },
+   {
+    "seite": "patient_journey.html",
+    "zitat": "Zusätzlich wird die pausierte Ramipril Medikation wieder aufgenommen, aber in der Dosis erhöht",
+    "nth": 1,
+    "grund": "Vorhandenes Beispiel für eine Entlassung."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "führt jeder erfolgreiche Plan-Write zu einer neuen Medikationsplanversion",
+    "nth": 1,
+    "grund": "Auch eine reine Kenntnisnahme ist als Planversion mit Datum und Verantwortlichem nachvollziehbar."
+   }
+  ],
+  "fehlerstatus": "teilweise_falsch",
+  "fehler": [
+   {
+    "aussage": "Die Definitionen allein unterscheiden nicht zwischen bloßer Übernahme, fachlich geprüftem Medikationsabgleich und einer tatsächlich neuen Anordnung.",
+    "warum": "Für Übernahme und geprüften Abgleich stimmt das. Eine neue Anordnung ist aber unterscheidbar: List.entry.flag = new statt unchanged, und reportedBoolean = false kennzeichnet die eigene Verordnung des Erstellers.",
+    "beleg": "input/fsh/terminology/at-elga-emed-valueset-listEntryFlag.fsh („new“ Neuer Planeintrag, „unchanged“ Planeintrag beibehalten); input/fsh/profiles/at-elga-emed-medicationrequest-planeintrag.fsh, reportedBoolean ^short"
+   }
+  ],
+  "zusammenhaenge": [
+   {
+    "id": 195,
+    "art": "verwandt",
+    "text": "Entlassung und Verhältnis zum Entlassungsbrief."
+   },
+   {
+    "id": 16,
+    "art": "verwandt",
+    "text": "Umstellung nach der Entlassung."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Die Patient Journey zeigt bereits pausierte (05), geänderte, neue und beibehaltene (06) sowie abgelaufene Einträge (07). Nicht enthalten sind Verlegung, Pflege und offene Rückfragen. Ob ein solches Szenario in den IG kommt und wie ein fachlich geprüfter Abgleich dokumentiert wird, muss die Fachseite entscheiden. Neue Elemente werden dafür nicht vorgeschlagen.",
+   "begruendung": "Verantwortung und Zeitpunkt sind über List.source und List.date je Planversion erkennbar. Zwischen bloßer Übernahme und geprüftem Abgleich unterscheidet das Modell nicht: In beiden Fällen bleibt der Eintrag unchanged. Der Behandlungskontext ist bewusst ausgeschlossen. Laut Designentscheidungen („Versionierung“) erzeugt jeder Plan-Write eine neue Planversion, auch wenn alle Einträge unverändert bleiben; ob das so bleibt, ist dort als offene Frage angeführt.",
+   "sicherheit": "mittel",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Soll ein fachlich geprüfter Medikationsabgleich eigens erkennbar sein?",
+   "Soll die Journey um Verlegung oder Pflege erweitert werden?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 161,
+  "kurzfassung": "Wie #16: eigener Ablauf für die kassenbedingte Umstellung und Entlassungsmedikation als Verordnung.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Die Änderung des Planeintrags kann alle Inhalte umfassen",
+    "nth": 1,
+    "grund": "Bestehender Weg für die Umstellung."
+   },
+   {
+    "seite": "patient_journey.html",
+    "zitat": "Dr. Krankenhaus dokumentiert dies in einem neuen Planeintrag",
+    "nth": 1,
+    "grund": "Entlassungsmedikation direkt im Plan."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 16,
+    "art": "duplikat",
+    "text": "Gleicher Inhalt; vollständige Lösung dort."
+   },
+   {
+    "id": 195,
+    "art": "widerspruch",
+    "text": "#195 will Empfehlungen (z.B. intent = proposal), #161 eine Verordnung statt einer Empfehlung. Festgelegt ist intent = order."
+   },
+   {
+    "id": 160,
+    "art": "verwandt",
+    "text": "Dokumentation unabhängig von der Erstattung."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Siehe #16. Gemeinsam beantworten.",
+   "begruendung": "Inhaltlich gleich wie #16. Einschlägige Designentscheidung („Abhängigkeit von Planeintrag und Geplanter Abgabe“) siehe dort.",
+   "sicherheit": "mittel",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "Dokument D6.1, Kap. 9.2 (ISO IDMP)."
+  ],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 195,
+  "kurzfassung": "Das Verhältnis von Medikationsplan und Entlassungsbrief soll geklärt werden; Empfehlungen des Krankenhauses und die Umstellung sollen abbildbar sein.",
+  "stellen": [
+   {
+    "seite": "patient_journey.html",
+    "zitat": "Journey-06-02: 19.3.2026 - Entlassung",
+    "nth": 1,
+    "grund": "Einziger Entlassungsfall im IG."
+   },
+   {
+    "seite": "patient_journey.html",
+    "zitat": "Dr. Krankenhaus dokumentiert dies in einem neuen Planeintrag",
+    "nth": 1,
+    "grund": "Das Krankenhaus schreibt direkt in den Plan."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html",
+    "zitat": "Fixer Wert: \"order\".",
+    "nth": 1,
+    "grund": "Empfehlungen (proposal) sind nicht zulässig."
+   },
+   {
+    "seite": "background.html",
+    "zitat": "Fremde Verordnungen (u.a. nachgetragene Auslandsrezepte, Medikation aus Krankenanstalten) können als Planeintrag unverändert zur Kenntnis genommen werden",
+    "nth": 1,
+    "grund": "Aussage zur Medikation aus Krankenanstalten."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Der Medikationsplan soll dadurch die zum Zeitpunkt der Verordnung vorgesehene Medikation widerspiegeln.",
+    "nth": 1,
+    "grund": "Festgelegte Rolle des Medikationsplans; zum Entlassungsbrief gibt es keine Aussage."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 16,
+    "art": "widerspruch",
+    "text": "#16 verlangt eine Verordnung statt einer Empfehlung, #195 will Empfehlungen abbilden. Festgelegt ist intent = order."
+   },
+   {
+    "id": 161,
+    "art": "widerspruch",
+    "text": "Wie #16."
+   },
+   {
+    "id": 132,
+    "art": "verwandt",
+    "text": "Übergaben zwischen Sektoren."
+   },
+   {
+    "id": 194,
+    "art": "verwandt",
+    "text": "Vom Kommentar als „Nr. 32“ genannt: Verweis auf ersetzte Einträge."
+   },
+   {
+    "id": 172,
+    "art": "verwandt",
+    "text": "Arzneimittel unabhängig von Packung und Hersteller im Plan."
+   },
+   {
+    "id": 206,
+    "art": "verwandt",
+    "text": "Datumsfehler in der Patient Journey."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Punkt 1: Der IG sagt nichts zum Entlassungsbrief. Welche Angabe gilt, ist fachlich zu entscheiden. Punkt 2: Festgelegt ist intent = order für jeden Planeintrag; eine Empfehlung wäre eine neue Designentscheidung und widerspricht #16 und #161. Bis zu einer Entscheidung bleibt es bei order. Punkt 3: siehe #16. Unabhängig davon sind die Datumsangaben in Journey-06 zu vereinheitlichen.",
+   "begruendung": "Der Kommentar beschreibt den Stand richtig. Medikation, die nicht vom Ersteller stammt, kann mit reportedBoolean = true gekennzeichnet werden; das ist aber keine Empfehlung. Laut Designentscheidungen soll der Plan die zum Zeitpunkt der Verordnung vorgesehene Medikation widerspiegeln, und Änderungen sind vor dem Rezeptieren im Planeintrag vorzunehmen. Das gilt auch für die Umstellung durch den weiterbehandelnden Arzt.",
+   "sicherheit": "mittel",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "Protokoll AG eMed v3 vom 16.09.2024, Folie 35.",
+   "Erstattungskodex und Richtlinien über die ökonomische Verschreibweise."
+  ],
+  "offene_fragen": [
+   "Welche Angabe ist maßgeblich, wenn Medikationsplan und Entlassungsbrief abweichen?",
+   "Soll es Empfehlungen als Planeinträge geben?",
+   "Entlassung am 19.3. oder am 21.3.2026?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Entlassungsdatum in Journey-06",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/patient_journey.md",
+      "text": "### Journey-06: 17.3.2026 bis 21.3.2026 - Stationärer Krankenhausaufenthalt"
+     },
+     {
+      "datei": "input/pagecontent/patient_journey.md",
+      "text": "#### Journey-06-02: 19.3.2026 - Entlassung"
+     },
+     {
+      "datei": "input/pagecontent/patient_journey.md",
+      "text": "Zwei Tage nach der Operation kann Herr Mustermann entlassen werden."
+     }
+    ],
+    "grundlage": "19.3.2026 gilt: „zwei Tage nach der Operation“ (17.3.) und List.date der Planversion 4 sagen dasselbe (siehe #206).",
+    "aenderung": "Siehe #206."
+   }
+  ]
+ },
+ {
+  "id": 249,
+  "kurzfassung": "Gibt die Apotheke ein anderes Präparat ab, soll der Medikationsplan angepasst werden, damit er zum erhaltenen Arzneimittel passt.",
+  "stellen": [
+   {
+    "seite": "design_choices.html",
+    "zitat": "Wie bleibt der Medikationsplan verständlich, wenn das abgegebene Arzneimittel vom Präparat im Planeintrag abweicht?",
+    "nth": 1,
+    "grund": "Der IG stellt genau diese Frage selbst als offen dar."
+   },
+   {
+    "seite": "Sub_UC_eMed_05.html",
+    "zitat": "Die Medikation der Durchgeführten Abgabe weicht dann von der Medikation in Planeintrag und Geplanter Abgabe ab.",
+    "nth": 1,
+    "grund": "Derzeitige Regel: Die Abweichung steht nur in der Abgabe."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Abweichungen möglich, dokumentiert in der Durchgeführten Abgabe",
+    "nth": 1,
+    "grund": "Fachliche Vorgabe für das Verhältnis der Ebenen."
+   },
+   {
+    "seite": "patient_journey.html",
+    "zitat": "Zuletzt erstellt Dr. Urlaubsvertretung eine Geplante Abgabe für zwei Packungen Magelan-Tropfen.",
+    "nth": 1,
+    "grund": "Genannte Stelle der Journey; Beispiel und Diagramm weichen davon ab."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 196,
+    "art": "verwandt",
+    "text": "Gleiche Frage: Wie macht der Plan das abgegebene Präparat sichtbar?"
+   },
+   {
+    "id": 186,
+    "art": "verwandt",
+    "text": "Substitution nur implizit erkennbar."
+   },
+   {
+    "id": 259,
+    "art": "verwandt",
+    "text": "Explizites Kennzeichen für Substitution."
+   },
+   {
+    "id": 16,
+    "art": "verwandt",
+    "text": "Umstellung des Präparats durch den verordnenden Arzt."
+   },
+   {
+    "id": 206,
+    "art": "verwandt",
+    "text": "Magelan/Metagelan und Datumsfehler in der Journey."
+   },
+   {
+    "id": 187,
+    "art": "verwandt",
+    "text": "Verantwortliche Person oder Einrichtung in den Beispielen."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Derzeit bleibt der Plan bei einem Austausch unverändert. Präparat und Dosierung der Abgabe stehen in der Durchgeführten Abgabe, die auf den Planeintrag verweist. Ob und durch wen der Plan nachgezogen wird, ist im IG ausdrücklich als offene Frage gekennzeichnet und gemeinsam mit #196 zu entscheiden. Unabhängig davon sind drei Fehler in Journey-07 zu korrigieren. Die Korrektur der Ärztin in Journey-07-03 steht bei #60.",
+   "begruendung": "Eine automatische Änderung des Plans durch die Abgabe widerspräche dem Aufbau: Der Plan ist das SOLL, die Abgabe das IST. Beim Zugriff nur mit e-Med GroupIdentifier hat die Apotheke zudem keinen Zugriff auf den Plan (Sub_UC_eMed_05, Variante B). Das genannte Risiko einer Verwechslung ist nachvollziehbar. Laut Designentscheidungen („Abgrenzung der drei Ebenen“) sind Abweichungen der Abgabe zulässig und werden nur in der Durchgeführten Abgabe dokumentiert.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "plantuml/patient_journey_07.plantuml",
+     "vorher": "Geplante Abgabe speichern: $dispense-write",
+     "nachher": "Geplante Abgabe speichern: $prescription-write",
+     "hinweis": "Danach input/images/plantuml/patient_journey_07.svg neu erzeugen. Regel: Sub_UC_eMed_04_01."
+    },
+    {
+     "datei": "plantuml/patient_journey_07.plantuml",
+     "vorher": "2 Geplante Abgabe erstellen\\n(Magelan-Tropfen)",
+     "nachher": "1 Geplante Abgabe erstellen\\n(Metagelan-Tropfen, 2 Packungen)",
+     "hinweis": "Schreibweise des Präparats mit #206 vereinheitlichen. Regel: Journey-Text und Beispiel-Bundle 07-03 (eine Geplante Abgabe, 2 Packungen)."
+    },
+    {
+     "datei": "input/fsh/examples/journey/journey-07-03/at-emed-journey-07-03-mr-geplante-abgabe-03.fsh",
+     "vorher": "* groupIdentifier.value = \"WYE82A2G8EEW\"",
+     "nachher": "* groupIdentifier.value = \"<neuer e-Med GroupIdentifier>\"",
+     "hinweis": "Platzhalter: Den Beispielwert vergibt das Team."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Wer passt den Planeintrag an, wenn die Apotheke ein anderes Präparat abgibt, und ist das verpflichtend?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Journey-07: falsche Operation und Anzahl im Diagramm",
+    "fundstellen": [
+     {
+      "datei": "plantuml/patient_journey_07.plantuml",
+      "text": "Geplante Abgabe speichern: $dispense-write"
+     },
+     {
+      "datei": "plantuml/patient_journey_07.plantuml",
+      "text": "2 Geplante Abgabe erstellen"
+     },
+     {
+      "datei": "input/pagecontent/patient_journey.md",
+      "text": "Zuletzt erstellt Dr. Urlaubsvertretung eine *Geplante Abgabe* für zwei Packungen Magelan-Tropfen."
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_04.md",
+      "text": "mittels **POST** [$prescription-write]"
+     }
+    ],
+    "grundlage": "Es gelten Sub_UC_eMed_04_01 ($prescription-write) und das Beispiel-Bundle mit einer Geplanten Abgabe über 2 Packungen.",
+    "aenderung": "Diagramm korrigieren und SVG neu erzeugen."
+   },
+   {
+    "titel": "Journey-07: Geplante Abgabe mit falscher Ärztin",
+    "fundstellen": [
+     {
+      "datei": "input/fsh/examples/journey/journey-07-03/at-emed-journey-07-03-mr-geplante-abgabe-03.fsh",
+      "text": "* requester = Reference(At-Emed-Example-Practitioner-01) \"Dr. Hausärztin\""
+     },
+     {
+      "datei": "input/pagecontent/patient_journey.md",
+      "text": "Zuletzt erstellt Dr. Urlaubsvertretung eine *Geplante Abgabe*"
+     }
+    ],
+    "grundlage": "Es gilt der Text der Journey; Medikationsplan v5 und Planeintrag 3 v2 nennen ebenfalls die OID der Urlaubsvertretung.",
+    "aenderung": "requester auf Practitioner-04 ändern."
+   },
+   {
+    "titel": "Journey-07: e-Med GroupIdentifier des ersten Rezepts wiederverwendet",
+    "fundstellen": [
+     {
+      "datei": "input/fsh/examples/journey/journey-07-03/at-emed-journey-07-03-mr-geplante-abgabe-03.fsh",
+      "text": "* groupIdentifier.value = \"WYE82A2G8EEW\""
+     },
+     {
+      "datei": "input/fsh/examples/journey/journey-01-03/at-emed-journey-01-03-mr-geplante-abgabe-01.fsh",
+      "text": "* groupIdentifier.value = \"WYE82A2G8EEW\""
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_04.md",
+      "text": "Er bleibt gültig, solange mindestens eine der zugehörigen *Geplanten Abgaben* den Status *active* hat."
+     }
+    ],
+    "grundlage": "Es gilt Sub_UC_eMed_04_01: Beide Geplanten Abgaben des ersten Rezepts sind seit 1.3.2026 completed, der Wert ist am 22.3.2026 nicht mehr gültig.",
+    "aenderung": "Im Beispiel 07-03 einen eigenen e-Med GroupIdentifier verwenden."
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "kurzfassung": "Die tatsächliche Einnahme durch Patient:innen soll optional mit MedicationAdministration dokumentierbar sein.",
+  "stellen": [
+   {
+    "seite": "scope_and_content.html",
+    "zitat": "Nicht im Umfang",
+    "nth": 1,
+    "grund": "Vom Kommentar genannter Abschnitt; die Einnahmedokumentation ist dort nicht angeführt."
+   },
+   {
+    "seite": "scope_and_content.html",
+    "zitat": "die Durchgeführten Abgaben,",
+    "nth": 1,
+    "grund": "Letzter dokumentierter Schritt im Umfang des IG."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 133,
+    "art": "verwandt",
+    "text": "#133 will nur eine klare Abgrenzung und ausdrücklich keine neue Funktion, #3 will die Erweiterung."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Die Einnahme- und Verabreichungsdokumentation gehört derzeit nicht zum beschriebenen Umfang. Ob sie später dazukommt, muss das Anwendungsmanagement entscheiden. Für diesen IG kein neues Profil; #133 stellt nur klar, was eine Durchgeführte Abgabe aussagt.",
+   "begruendung": "Der IG umfasst Medikationsplan, Geplante und Durchgeführte Abgaben. MedicationAdministration kommt im IG nicht vor. Eine Erweiterung ist eine Entscheidung über den Umfang der Anwendung. Auch die Designentscheidungen („Übersicht der Relevanten Ressourcen“) enden bei der Durchgeführten Abgabe.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Lösungsvorschlag AKL/ASW verweist auf #133, die Notiz richtet die Frage an das Anwendungsmanagement. Das deckt sich mit diesem Vorschlag.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Ist eine Einnahmedokumentation in der e-Medikation geplant?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 133,
+  "kurzfassung": "Es soll klar beschrieben sein, dass eine Abgabe weder Verabreichung noch Einnahme belegt.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationdispense-durchgefuehrteabgabe.html",
+    "zitat": "Sie enthält das abgegebe Arzneimittel mit dessen Dosierung und dient somit der Nachvollziehbarkeit der rezeptierten Arzneimittel in der e-Medikation.",
+    "nth": 1,
+    "grund": "Einleitung des Profils ohne Abgrenzung zur Einnahme."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Die tatsächliche Ausgabe eines Arzneimittels wird mit einer Durchgeführte Abgaben in einer MedicationDispense-Ressource dokumentiert",
+    "nth": 1,
+    "grund": "Beschreibt die Abgabe, nicht die Einnahme."
+   },
+   {
+    "seite": "scope_and_content.html",
+    "zitat": "Nicht im Umfang",
+    "nth": 1,
+    "grund": "Hier fehlt die Abgrenzung."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 3,
+    "art": "verwandt",
+    "text": "#3 will die Einnahme zusätzlich dokumentieren, #133 will nur die Grenze beschrieben haben."
+   },
+   {
+    "id": 124,
+    "art": "verwandt",
+    "text": "Leerabgabe nicht mit Einnahme oder Therapieende gleichsetzen."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen_mit_anpassung",
+   "vorschlag": "Klarstellung in der Einleitung des Profils ergänzen. Ein Eintrag unter „Nicht im Umfang“ folgt erst, wenn das Anwendungsmanagement den Umfang bestätigt (#3). Eine zuständige Spezifikation kann nicht genannt werden, weil im IG keine festgelegt ist. Das gewünschte Beispiel mit späterer Gabe und Auslassung würde den Umfang verlassen und entfällt.",
+   "begruendung": "Die Klarstellung gibt nur wieder, was der IG schon beschreibt: Abgaben, keine Einnahme. Ob sich der Umfang künftig ändert, klärt #3.",
+   "sicherheit": "mittel",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/StructureDefinition-at-elga-emed-medicationdispense-durchgefuehrteabgabe-intro.md",
+     "vorher": "Der aktuelle Status einer *Durchgeführten Abgabe* wird mittels",
+     "nachher": "Eine *Durchgeführte Abgabe* dokumentiert die Abgabe des Arzneimittels. Sie sagt nichts darüber aus, ob das Arzneimittel verabreicht oder eingenommen wurde.\n\nDer aktuelle Status einer *Durchgeführten Abgabe* wird mittels",
+     "hinweis": "Folgt aus den Designentscheidungen: Die Durchgeführte Abgabe dokumentiert die tatsächliche Ausgabe."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "AKL/ASW verweist auf #3; Notiz: Frage an Anwendungsmanagement. Die Klarstellung greift dieser Antwort nicht vor, sie beschreibt nur den heutigen Umfang.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Gibt es eine zuständige Spezifikation für die Verabreichungsdokumentation, auf die verwiesen werden soll?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 15,
+  "kurzfassung": "Es soll klar sein, dass auch selbst bezahlte oder nicht bewilligte Medikation im Plan dokumentiert werden kann.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Der GDA kann dem Medikationsplan ein oder mehrere Planeinträge hinzufügen (neu einzunehmende, verordnete Medikation).",
+    "nth": 1,
+    "grund": "Der Klammerzusatz klingt nach „nur verordnete Medikation“."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Dabei muss er dokumentieren, ob dieser von ihm selbst stammt oder nicht (Fremdmedikation durch einen anderen GDA bzw. Eigenmedikation des Patienten).",
+    "nth": 1,
+    "grund": "Der nächste Satz lässt Eigenmedikation ausdrücklich zu."
+   },
+   {
+    "seite": "background.html",
+    "zitat": "Jeder Planeintrag dokumentiert genau ein verordnetes Arzneimittel samt Dosierung",
+    "nth": 1,
+    "grund": "Gleiche Einschränkung im Hintergrundkapitel."
+   },
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "Rezeptfreies Medikament wurde abgegeben. Ein Planeintrag kann nacherfasst werden.",
+    "nth": 1,
+    "grund": "Auch rezeptfreie Medikation kann in den Plan."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Die Ressource enthält genau ein verordnetes Arzneimittel mit der zugehörigen Dosierung.",
+    "nth": 1,
+    "grund": "Gleiche Formulierung in den Designentscheidungen."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 160,
+    "art": "duplikat",
+    "text": "Inhaltlich gleicher Kommentar."
+   },
+   {
+    "id": 16,
+    "art": "verwandt",
+    "text": "Präparatewechsel nach der Entlassung (M12)."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Der IG kennt keine Bewilligung als Voraussetzung und kein Element zur Kostenübernahme. Eigenmedikation ist im Profil vorgesehen (reportedBoolean = true). Mehrere Textstellen sprechen dagegen nur von „verordneter“ Medikation. Ob berichtete Medikation als Anordnung des erfassenden GDA gilt, ist bei #8 zu klären; danach sind die Stellen einheitlich anzupassen. Welche „Bewilligung“ der fachliche Use Case meint, ist dort zu klären.",
+   "begruendung": "Profil, Use Case und Workflow-Tabelle lassen Eigenmedikation und rezeptfreie Medikation im Plan zu. Die Formulierungen mit „verordnet“ widersprechen dem und erzeugen das Missverständnis.",
+   "sicherheit": "mittel",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Gleiche Richtung wie AKL/ASW: Kostenübernahme hat keinen Einfluss auf den Plan. Abweichung im Wortlaut: Der dortige Satz („neu einzunehmende oder zu ergänzende verordnete Medikation“) behält „verordnete“ und damit den Widerspruch zur Eigenmedikation.",
+  "extern_zu_pruefen": [
+   "Fachlicher Anwendungsfall, S. 8 („bewilligte, verordnete Medikamente“): PDF nicht im Repo, der Begriff Bewilligung kommt im IG nicht vor."
+  ],
+  "offene_fragen": [],
+  "ig_widersprueche": [
+   {
+    "titel": "Planeintrag: nur verordnete Medikation oder auch Eigenmedikation",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+      "text": "(neu einzunehmende, verordnete Medikation)"
+     },
+     {
+      "datei": "input/pagecontent/background.md",
+      "text": "Jeder Planeintrag dokumentiert genau ein verordnetes Arzneimittel samt Dosierung"
+     },
+     {
+      "datei": "input/pagecontent/design_choices.md",
+      "text": "Die Ressource enthält genau ein verordnetes Arzneimittel mit der zugehörigen Dosierung."
+     },
+     {
+      "datei": "input/fsh/profiles/at-elga-emed-medicationrequest-planeintrag.fsh",
+      "text": "true: Fremdmedikation oder Eigenmedikation des Patienten."
+     }
+    ],
+    "grundlage": "nicht festgelegt (siehe #8)",
+    "aenderung": "Nach der Klärung bei #8 die drei Textstellen mit „verordnet“ an die Bedeutung von reportedBoolean anpassen."
+   }
+  ]
+ },
+ {
+  "id": 160,
+  "kurzfassung": "Wie #15: Medikation soll unabhängig von Bewilligung und Erstattung im Plan dokumentierbar sein.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Der GDA kann dem Medikationsplan ein oder mehrere Planeinträge hinzufügen (neu einzunehmende, verordnete Medikation).",
+    "nth": 1,
+    "grund": "Missverständliche Einschränkung auf verordnete Medikation."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 15,
+    "art": "duplikat",
+    "text": "Gleicher Inhalt; Lösung und Textänderungen dort."
+   },
+   {
+    "id": 161,
+    "art": "verwandt",
+    "text": "Präparatewechsel nach Entlassung. Der Verweis „siehe M11“ im Kommentar meint vermutlich M12, also #161."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Siehe #15 und #8. Eigenmedikation ist im Profil bereits vorgesehen (reportedBoolean = true).",
+   "begruendung": "Inhaltlich gleich wie #15.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "Fachlicher Anwendungsfall, S. 8: PDF nicht im Repo."
+  ],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 170,
+  "kurzfassung": "Das Verhalten jeder Operation bei Opt-out und GDA-Sperre samt Rechtsgrundlage soll festgelegt werden.",
+  "stellen": [
+   {
+    "seite": "scope_and_content.html",
+    "zitat": "Wie der Kontext eines ELGA-Teilnehmers hergestellt und der Zugriff berechtigt wird, ist in der Lösungsarchitektur beschrieben.",
+    "nth": 1,
+    "grund": "Der IG lagert Zugriff und Berechtigung aus."
+   },
+   {
+    "seite": "interactions.html",
+    "zitat": "Der konkrete Zugriff wird in der Lösungsarchitektur beschrieben.",
+    "nth": 1,
+    "grund": "Gleicher Verweis auf der Seite Transaktionen."
+   },
+   {
+    "seite": "Sub_UC_eMed_03.html",
+    "zitat": "erhält ein berechtigter GDA einen eingeschränkten ELGA-Zugriff.",
+    "nth": 1,
+    "grund": "Zugriff ohne Kontakt; Opt-out ist nicht erwähnt."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationdispense-durchgefuehrteabgabe.html",
+    "zitat": "ELGA-Teilnehmer, für den die Durchgeführte Abgabe dokumentiert wird.",
+    "nth": 1,
+    "grund": "Pflichtelement subject (Punkt 5)."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Es genügt, diese über ihren Identifier als logische Referenz (Reference.identifier) anzugeben:",
+    "nth": 1,
+    "grund": "Punkt 5: So wird subject befüllt; die Herkunft des bPK bei Opt-out ist nicht geregelt."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 188,
+    "art": "verwandt",
+    "text": "Situatives Opt-out."
+   },
+   {
+    "id": 218,
+    "art": "verwandt",
+    "text": "$plan-read bei Widerspruch."
+   },
+   {
+    "id": 154,
+    "art": "verwandt",
+    "text": "Leerzustand bei Opt-out."
+   },
+   {
+    "id": 176,
+    "art": "verwandt",
+    "text": "Fehlercodes, auch für Opt-out."
+   },
+   {
+    "id": 217,
+    "art": "verwandt",
+    "text": "Fehlerbeispiel für Opt-out."
+   },
+   {
+    "id": 128,
+    "art": "verwandt",
+    "text": "Patientenkontext und Verweis auf die zuständige Spezifikation."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Der IG enthält keine Regel zu Opt-out oder GDA-Sperre. Zu entscheiden sind zuerst Rechtsgrundlage und Umgang mit bestehenden Daten (Recht, Anwendungsmanagement), dann das technische Verhalten je Operation (Architektur). Danach festlegen, was im IG und was in der Lösungsarchitektur steht. Soweit es um das Löschen von Daten bei Widerspruch geht, ist der Punkt mit dem Löschkonzept zurückgestellt. Die Designentscheidungen beschreiben dazu horizontales und vertikales Löschen als Diskussionsstand, nicht als Festlegung.",
+   "begruendung": "Der Kommentar beschreibt die Lücke richtig. Zugriffssteuerung ist im IG ausdrücklich ausgenommen; wie sich ein Opt-out in den Antworten der Operationen zeigt, ist aber eine Schnittstellenfrage. Ohne Rechtsgrundlage lässt sich keine Änderung formulieren. Zu Punkt 5: Laut Designentscheidungen genügt für subject das bPK-GH als logische Referenz. Woher der Client es bei einem Opt-out bekommt, ist offen.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "§ 15 Abs. 3 GTelG 2012.",
+   "UC_eMed_03, UC_eMed_05 und UC_eMed_06 (4.4.5) zum Opt-out.",
+   "Stand der Lösungsarchitektur emed-fhir-anbindung."
+  ],
+  "offene_fragen": [
+   "Bleiben Daten nach einem Opt-out erhalten, und auf welcher Rechtsgrundlage?",
+   "Darf ein GDA zwischen Opt-out und Sperre unterscheiden können?",
+   "Woher kommt das bPK für subject, wenn die Geplante Abgabe nicht gelesen werden kann?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 188,
+  "kurzfassung": "Das situative Opt-out soll beschrieben und die Aussage zur Vollständigkeit des Medikationsplans eingeschränkt werden.",
+  "stellen": [
+   {
+    "seite": "index.html",
+    "zitat": "Der Medikationsplan bietet Behandler:innen und Patient:innen eine vollständige, strukturierte Übersicht über die aktuelle und historische Medikation.",
+    "nth": 1,
+    "grund": "Uneingeschränkte Aussage zur Vollständigkeit."
+   },
+   {
+    "seite": "background.html",
+    "zitat": "Vollständigkeit durch Kenntnisnahme:",
+    "nth": 1,
+    "grund": "Auch im Hintergrundkapitel wird Vollständigkeit zugesagt."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Das fachliche Stornieren durch einen GDA ist vom Löschen auf Veranlassung von ELGA-Teilnehmer:innen zu unterscheiden.",
+    "nth": 1,
+    "grund": "Punkt 3: Ein GDA kann stornieren, das entfernt die Daten aber nicht."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 170,
+    "art": "verwandt",
+    "text": "Allgemeines Opt-out und Rechtsgrundlage."
+   },
+   {
+    "id": 218,
+    "art": "verwandt",
+    "text": "$plan-read bei Widerspruch."
+   },
+   {
+    "id": 185,
+    "art": "verwandt",
+    "text": "Pflicht, zu jeder Verordnung eines Kassenrezepts eine Abgabe zu speichern."
+   },
+   {
+    "id": 194,
+    "art": "verwandt",
+    "text": "Beendete und fehlende Einträge sind nicht unterscheidbar."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Punkte 1 und 2 sind im IG nicht festgelegt und mit Recht und Anwendungsmanagement zu klären, gemeinsam mit #170. Wird das situative Opt-out bestätigt, ist die Aussage „vollständige“ auf der Startseite einzuschränken. Punkt 3 (Entfernen gespeicherter Daten nach nachträglichem Widerspruch) ist Teil des noch nicht festgelegten Löschkonzepts und zurückgestellt. Die Designentscheidungen beschreiben dort horizontales Löschen (ein Eintrag über alle Versionen) und vertikales Löschen (eine Planversion) sowie eine Kennzeichnung PatientModified. Alles ist als Diskussionsstand markiert.",
+   "begruendung": "Der Kommentar ist nachvollziehbar: Das situative Opt-out kommt im IG nicht vor, die Vollständigkeit wird aber ohne Einschränkung genannt. Die rechtliche Grundlage liegt außerhalb des Repos. Zu Punkt 3: Die Designentscheidungen trennen Stornieren durch GDA (Daten bleiben erhalten) und Löschen auf Veranlassung der ELGA-Teilnehmer:innen. Ein Entfernen durch den GDA selbst ist nicht beschrieben.",
+   "sicherheit": "mittel",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "§ 16 Abs. 2 Z 2 GTelG 2012.",
+   "UC_eMed_06 (6. Abgrenzungen), UC_eMed_04 (6.), UC_eMed_05 (4.1.6).",
+   "FAQ e-Medikation, 2.2.2.2."
+  ],
+  "offene_fragen": [
+   "Soll für Folge-GDA erkennbar sein, dass der Plan unvollständig sein kann?",
+   "Wie werden Rezepte behandelt, von denen nur ein Teil gespeichert werden darf?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 218,
+  "kurzfassung": "Es soll festgelegt werden, was $plan-read bei einem Widerspruch liefert; dann soll kein Plan automatisch angelegt werden.",
+  "stellen": [
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-plan-read.html",
+    "zitat": "wird eine initiale List-Ressource mit List.emptyReason = notstarted erstellt",
+    "nth": 1,
+    "grund": "Regel ohne Ausnahme für einen Widerspruch."
+   },
+   {
+    "seite": "Sub_UC_eMed_01.html",
+    "zitat": "Existiert noch kein Medikationsplan, erstellt die Fachanwendung initial eine List-Ressource mit emptyReason = notstarted.",
+    "nth": 1,
+    "grund": "Gleiche Regel im Use Case."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Diese wird von der Fachanwendung angelegt (List.emptyReason = notstarted).",
+    "nth": 1,
+    "grund": "Designentscheidung ohne Ausnahme für einen Widerspruch."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 170,
+    "art": "verwandt",
+    "text": "Verhalten aller Operationen bei Opt-out."
+   },
+   {
+    "id": 188,
+    "art": "verwandt",
+    "text": "Situatives Opt-out."
+   },
+   {
+    "id": 154,
+    "art": "verwandt",
+    "text": "Eigener Leerzustand für Opt-out."
+   },
+   {
+    "id": 173,
+    "art": "verwandt",
+    "text": "Bedeutung von emptyReason."
+   },
+   {
+    "id": 176,
+    "art": "verwandt",
+    "text": "Fehlercodes, auch für Opt-out."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Festgelegt ist nur: Existiert kein Plan, legt $plan-read einen mit notstarted an. Ob das bei einem Widerspruch gilt und welche Antwort dann kommt, ist gemeinsam mit #170 zu entscheiden. Danach die Ausnahme in der Business-Logik von $plan-read und in Sub_UC_eMed_01_01_01 ergänzen.",
+   "begruendung": "Der Hinweis ist berechtigt: Der IG macht für einen Widerspruch keine Ausnahme und erwähnt ihn nicht. Dass ein Widerspruch wie ein leerer Plan aussieht, ist damit nicht ausgeschlossen. Der Wunsch „kein automatisches Anlegen“ weicht von der Designentscheidung „ID-Management“ ab: Pro ELGA-Teilnehmer gibt es genau eine List, angelegt von der Fachanwendung. Eine Ausnahme bei Widerspruch müsste auch dort ergänzt werden.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "Rechtliche Vorgaben zum Widerspruch gegen die e-Medikation."
+  ],
+  "offene_fragen": [
+   "Liefert $plan-read bei Widerspruch einen Fehler oder einen eigenen Zustand?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 144,
+  "kurzfassung": "Es soll auf die Spezifikation verwiesen werden, die die Zuordnung lokaler und ausländischer Kennungen zum bPK regelt.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-patient.html",
+    "zitat": "OID for the bPK in Austria",
+    "nth": 1,
+    "grund": "Slice bPK, im e-Med-Profil mit 1..1 verpflichtend."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Es genügt, diese über ihren Identifier als logische Referenz (Reference.identifier) anzugeben:",
+    "nth": 1,
+    "grund": "Clients übermitteln keine Patient-Ressource, nur den Identifier."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Die e-Medikation-Fachanwendung löst diese Identifier gegen den GDA-I bzw. den Zentralen Patientenindex (ZPI) auf.",
+    "nth": 1,
+    "grund": "Zuordnung liegt bei Fachanwendung und ZPI."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 223,
+    "art": "verwandt",
+    "text": "Format und Bedeutung des bPK-GH."
+   },
+   {
+    "id": 128,
+    "art": "verwandt",
+    "text": "Zuständige Spezifikation für den Patientenkontext."
+   },
+   {
+    "id": 143,
+    "art": "verwandt",
+    "text": "EHDS-Bezug."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Festgelegt ist: Clients geben den Patienten mit dem bPK-GH als logische Referenz an, die Fachanwendung löst es über den ZPI auf und legt die Patient-Ressource an. Lokale Kennungen muss daher das GDA-System vorher zuordnen. Offen und mit der Architektur zu klären ist, ob Daten für Personen ohne bPK gespeichert werden können und welche Spezifikation das Matching und den Fehlerpfad regelt.",
+   "begruendung": "Der IG verlangt das bPK (1..1) und beschreibt nur die Auflösung im ZPI. Fälle ohne bPK, eIDAS und EKVK kommen nicht vor. Eine zuständige Spezifikation ist im IG nicht genannt.",
+   "sicherheit": "mittel",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Die Notiz stellt dieselben offenen Fragen (Pflicht zum bPK, Abstimmung mit Architektur und e-Diagnose). Kein Beschluss vorhanden. Dass die Patient-Ressource nur von der Fachanwendung angelegt wird, steht bereits im IG.",
+  "extern_zu_pruefen": [
+   "eIDAS2, EKVK und Matching-Regeln des ZPI.",
+   "Lösung in der e-Diagnose."
+  ],
+  "offene_fragen": [
+   "Können Daten für Personen ohne bPK gespeichert werden?",
+   "Welches Dokument regelt die Zuordnung und den Fehlerfall?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 223,
+  "kurzfassung": "Es soll definiert werden, ob das Präfix „GH:“ immer Teil des bPK-Werts ist.",
+  "stellen": [
+   {
+    "seite": "design_choices.html",
+    "zitat": "Patient: bereichsspezifisches Personenkennzeichen Gesundheit (bPK-GH)",
+    "nth": 1,
+    "grund": "Festlegung auf den Bereich Gesundheit."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-patient.html",
+    "zitat": "OID for the bPK in Austria",
+    "nth": 1,
+    "grund": "Profil nennt nur das bPK allgemein, ohne GH."
+   },
+   {
+    "seite": "Patient-At-Emed-Example-Patient-01.html",
+    "zitat": "GH:oeLdSEb0l+8kSdJWjOYyYmnYki0=",
+    "nth": 1,
+    "grund": "Beispielwert mit Präfix."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 144,
+    "art": "verwandt",
+    "text": "Pflicht zum bPK und Zuordnung von Kennungen."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Festgelegt ist, dass das bPK des Bereichs Gesundheit gemeint ist; das kann im Patient-Profil sofort klargestellt werden. Ob „GH:“ verpflichtender Teil des Werts ist, steht nirgends als Regel. Alle Beispiele verwenden das Präfix. Die Regel soll mit AT Core und der Architektur abgestimmt und dann im Profil festgehalten werden.",
+   "begruendung": "Die Beobachtung ist richtig. Der gerenderte Snapshot des Patient-Profils gibt für das bPK nur das System (OID) vor und beschreibt das Format des Werts nicht. Beispiele sind keine Regel.",
+   "sicherheit": "mittel",
+   "aenderungen": [
+    {
+     "datei": "input/fsh/profiles/Stammdaten/at-elga-emed-patient.fsh",
+     "vorher": "* identifier[bPK] 1..1 MS",
+     "nachher": "* identifier[bPK] 1..1 MS\n* identifier[bPK] ^short = \"Bereichsspezifisches Personenkennzeichen Gesundheit (bPK-GH).\"",
+     "hinweis": "Gibt die Festlegung aus den Designentscheidungen wieder. Zum Präfix „GH:“ erst nach Entscheidung ergänzen."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "In der Referenz steht der Hinweis „Aus AT-Core übernehmen“, die Notiz verweist auf #144. Beides ist kein Beschluss; der aus AT Core übernommene Snapshot enthält keine Formatregel für den Wert.",
+  "extern_zu_pruefen": [
+   "Amtliche Vorgabe zum Format des bPK mit Bereichskürzel.",
+   "Ob AT Core an anderer Stelle eine Regel zum Präfix „GH:“ enthält."
+  ],
+  "offene_fragen": [
+   "Ist „GH:“ immer Teil von Identifier.value? Soll die Regel im AT Core oder nur hier stehen?"
+  ],
+  "ig_widersprueche": []
+ }
+]

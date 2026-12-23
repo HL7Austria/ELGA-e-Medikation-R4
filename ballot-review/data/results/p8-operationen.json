@@ -1,0 +1,2050 @@
+[
+ {
+  "id": 109,
+  "kurzfassung": "Die Fehlercodes für issue.details sollen vor dem Release definiert werden.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-operationoutcome.html",
+    "zitat": "Additional details about the error",
+    "nth": 1,
+    "grund": "issue.details ist required an das leere ValueSet gebunden."
+   },
+   {
+    "seite": "CodeSystem-at-elga-emed-codesystem-operationoutcome-details-cs.html",
+    "zitat": "defines the following codes:",
+    "nth": 1,
+    "grund": "Darunter folgt eine leere Tabelle: Das CodeSystem hat keine Codes."
+   }
+  ],
+  "fehlerstatus": "teilweise_falsch",
+  "fehler": [
+   {
+    "aussage": "Das Codesystem ist aber nicht angegeben",
+    "warum": "Das CodeSystem ist angegeben und über das ValueSet eingebunden. Es enthält aber keine Codes.",
+    "beleg": "input/fsh/terminology/at-elga-emed-valueset-operationOutcomeDetails.fsh:1-18"
+   }
+  ],
+  "zusammenhaenge": [
+   {
+    "id": 233,
+    "art": "duplikat",
+    "text": "Gleiche Forderung, dort mit konkreter Codeliste."
+   },
+   {
+    "id": 117,
+    "art": "duplikat",
+    "text": "Gleicher Befund, dort alternativ eine gelockerte Bindung."
+   },
+   {
+    "id": 176,
+    "art": "duplikat",
+    "text": "Gleiche Forderung, zusätzlich HTTP-Status und Beispiele."
+   },
+   {
+    "id": 217,
+    "art": "duplikat",
+    "text": "Gleiche Forderung, zusätzlich Fehlerbeispiele."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Siehe #233: Der Fehlerkatalog muss vor dem Release feststehen, die Codes sind noch nicht festgelegt. Unabhängig davon die abgebrochene Beschreibung des Profils vervollständigen.",
+   "begruendung": "Das CodeSystem trägt im Quelltext den Vermerk „TODO Codes einfügen“. Die Profilbeschreibung endet mitten im Satz. Festgelegt ist nur, dass eine Ablehnung durch ein OperationOutcome begründet sein muss (design_choices.md, Kardinalitäten).",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/fsh/profiles/at-elga-emed-operationoutcome.fsh",
+     "vorher": "Description: \"Dieses Profil gibt vor, welche Details im Rahmen der e-Medikation im Fehlerfall...\"",
+     "nachher": "Description: \"Dieses Profil legt fest, wie Fehler und Hinweise der e-Medikation-Fachanwendung übermittelt werden. issue.details ist an das ValueSet der e-Medikation-Fehlercodes gebunden.\""
+    }
+   ]
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 117,
+  "kurzfassung": "Das CodeSystem für issue.details ist leer: Codes bereitstellen oder die Bindung vorläufig anpassen.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-operationoutcome.html",
+    "zitat": "Additional details about the error",
+    "nth": 1,
+    "grund": "issue.details ist required an das leere ValueSet gebunden."
+   },
+   {
+    "seite": "CodeSystem-at-elga-emed-codesystem-operationoutcome-details-cs.html",
+    "zitat": "defines the following codes:",
+    "nth": 1,
+    "grund": "Darunter folgt eine leere Tabelle: Das CodeSystem hat keine Codes."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 233,
+    "art": "duplikat",
+    "text": "Gleicher Befund. Dort ausführliche Codeliste; beide nennen eine gelockerte Bindung als Übergang."
+   },
+   {
+    "id": 109,
+    "art": "duplikat",
+    "text": "Gleicher Befund."
+   },
+   {
+    "id": 176,
+    "art": "duplikat",
+    "text": "Gleicher Befund."
+   },
+   {
+    "id": 217,
+    "art": "duplikat",
+    "text": "Gleicher Befund."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Siehe #233. Zu entscheiden ist, ob der Katalog bis zum Release fertig ist oder die Bindung bis dahin gelockert wird.",
+   "begruendung": "Der Befund stimmt: CodeSystem ohne Konzepte, Bindung required. Weder Codes noch eine Übergangsbindung sind festgelegt. design_choices.md verlangt das OperationOutcome bei Ablehnung und bei ignorierten Elementen, nennt aber keine Codes.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "Nach FHIR R4 muss bei einer required-Bindung auf CodeableConcept mindestens ein Coding aus dem ValueSet stammen."
+  ],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 176,
+  "kurzfassung": "Verlangt Fehlerkatalog, HTTP-Status je Operation, Regeln für Warnungen, Fehlerbeispiele, Zuordnung der alten Fehlercodes und Must Support im OperationOutcome.",
+  "stellen": [
+   {
+    "seite": "CodeSystem-at-elga-emed-codesystem-operationoutcome-details-cs.html",
+    "zitat": "defines the following codes:",
+    "nth": 1,
+    "grund": "Darunter folgt eine leere Tabelle: Das CodeSystem hat keine Codes."
+   },
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-plan-write.html",
+    "zitat": "Bei Ablehnung einer schreibenden Operation MUSS ein passender HTTP-Fehlerstatus zurückgegeben werden.",
+    "nth": 1,
+    "grund": "Festgelegt ist ein HTTP-Fehlerstatus, aber nicht welcher."
+   },
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-plan-write.html",
+    "zitat": "Die genaue Struktur des OperationOutcome im Fehlerfall ist noch zu definieren.",
+    "nth": 1,
+    "grund": "Der IG kennzeichnet die Fehlerstruktur selbst als offen."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-parameters-out-plan-write.html",
+    "zitat": "Im Fehlerfall enthält die Antwort ausschließlich ein OperationOutcome",
+    "nth": 1,
+    "grund": "Beschreibt das OperationOutcome als Inhalt der Parameters-Ressource, nennt aber keinen HTTP-Status."
+   }
+  ],
+  "fehlerstatus": "teilweise_falsch",
+  "fehler": [
+   {
+    "aussage": "ob ein Fehler als OperationOutcome im Parameters-Out-Ergebnis mit HTTP 200 geliefert wird",
+    "warum": "HTTP 200 ist bei Ablehnung ausgeschlossen: Der IG verlangt einen passenden HTTP-Fehlerstatus. Offen ist nur, welcher.",
+    "beleg": "input/pagecontent/schreibende-operations-allgemein.md:35; input/pagecontent/OperationDefinition-at-elga-emed-operation-plan-read-intro.md:40-41"
+   }
+  ],
+  "zusammenhaenge": [
+   {
+    "id": 233,
+    "art": "duplikat",
+    "text": "Gleicher Fehlerkatalog, dort mit Codes und HTTP-Status."
+   },
+   {
+    "id": 217,
+    "art": "duplikat",
+    "text": "Auch dort werden Fehlerbeispiele verlangt."
+   },
+   {
+    "id": 109,
+    "art": "duplikat",
+    "text": "Gleiche Forderung nach Codes."
+   },
+   {
+    "id": 117,
+    "art": "duplikat",
+    "text": "Gleiche Forderung nach Codes."
+   },
+   {
+    "id": 101,
+    "art": "verwandt",
+    "text": "Verlangt HTTP-Status und Code speziell für den Versionskonflikt."
+   },
+   {
+    "id": 120,
+    "art": "verwandt",
+    "text": "Betrifft das Zusammenspiel von Ergebnis und Warnungen (Punkt 3)."
+   },
+   {
+    "id": 174,
+    "art": "abhaengig",
+    "text": "Braucht einen Fehlercode für fehlende Planeinträge."
+   },
+   {
+    "id": 166,
+    "art": "abhaengig",
+    "text": "Das Verhalten bei Duplikaten bestimmt, ob es dafür einen Fehlercode gibt."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Offen sind Codes (1), konkrete HTTP-Status je Operation (2) und die Weitergeltung der bisherigen Codes (5); das müssen Fachanwendung und Leitkreis festlegen. Beispiele (4) und Must Support (6) folgen danach. Punkt 3 ist für ignorierte Elemente schon geregelt: OperationOutcome mit severity information neben dem Ergebnis.",
+   "begruendung": "Der IG legt für Ablehnungen einen HTTP-Fehlerstatus fest, nennt aber keine Werte. Die Struktur des OperationOutcome ist als offen gekennzeichnet. Das Verhalten bei ignorierten Elementen legt design_choices.md fest (Serverhalten bei Elementen ohne MS Markierung).",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "Fehlercodes ZS-2200056 und EMED-021054 sowie der Fehlercode-Katalog im Berechtigungssystem v5.5 (nicht im Repo)."
+  ],
+  "offene_fragen": [
+   "Kommt das OperationOutcome bei einem HTTP-Fehlerstatus direkt im Body oder verpackt im Parameter operationOutcome? Die allgemeine Business-Logik lässt beides zu, die Parameters-Profile sehen die Verpackung vor."
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 217,
+  "kurzfassung": "Das CodeSystem für Fehlerdetails soll befüllt und um Fehlerbeispiele ergänzt werden.",
+  "stellen": [
+   {
+    "seite": "CodeSystem-at-elga-emed-codesystem-operationoutcome-details-cs.html",
+    "zitat": "defines the following codes:",
+    "nth": 1,
+    "grund": "Darunter folgt eine leere Tabelle: Das CodeSystem hat keine Codes."
+   },
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-plan-write.html",
+    "zitat": "Die genaue Struktur des OperationOutcome im Fehlerfall ist noch zu definieren.",
+    "nth": 1,
+    "grund": "Der IG kennzeichnet die Fehlerstruktur selbst als offen."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 233,
+    "art": "duplikat",
+    "text": "Gleiche Forderung mit konkreter Codeliste."
+   },
+   {
+    "id": 176,
+    "art": "duplikat",
+    "text": "Gleiche Forderung, auch nach Beispielen."
+   },
+   {
+    "id": 109,
+    "art": "duplikat",
+    "text": "Gleicher Befund."
+   },
+   {
+    "id": 117,
+    "art": "duplikat",
+    "text": "Gleicher Befund."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Siehe #233. Nach Festlegung der Codes je ein Beispiel für Konflikt, Validierung, Berechtigung und Opt-out aufnehmen.",
+   "begruendung": "Der Befund stimmt: keine Codes, und in input/fsh/examples gibt es kein OperationOutcome. Welche Fälle ein OperationOutcome auslösen, steht in design_choices.md (Kardinalitäten, Serverhalten bei Elementen ohne MS Markierung, Optimistisches Locking).",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 233,
+  "kurzfassung": "Verlangt einen normativen Fehlerkatalog mit konkreten Codes und HTTP-Status, bis dahin eine Bindung extensible.",
+  "stellen": [
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-plan-write.html",
+    "zitat": "Die genaue Struktur des OperationOutcome im Fehlerfall ist noch zu definieren.",
+    "nth": 1,
+    "grund": "Der IG kennzeichnet die Fehlerstruktur selbst als offen."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-operationoutcome.html",
+    "zitat": "Additional details about the error",
+    "nth": 1,
+    "grund": "issue.details ist required an das leere ValueSet gebunden."
+   },
+   {
+    "seite": "CodeSystem-at-elga-emed-codesystem-operationoutcome-details-cs.html",
+    "zitat": "defines the following codes:",
+    "nth": 1,
+    "grund": "Darunter folgt eine leere Tabelle: Das CodeSystem hat keine Codes."
+   },
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-plan-write.html",
+    "zitat": "Werden Elemente übermittelt, welche im IG nicht als MS markiert sind",
+    "nth": 1,
+    "grund": "Legt für ignorierte Elemente severity information fest; der Vorschlag nennt warning."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 109,
+    "art": "duplikat",
+    "text": "Gleiche Forderung ohne Codeliste."
+   },
+   {
+    "id": 117,
+    "art": "duplikat",
+    "text": "Gleicher Befund und ebenfalls Lockerung der Bindung als Übergang."
+   },
+   {
+    "id": 176,
+    "art": "duplikat",
+    "text": "Gleicher Katalog, zusätzlich Zuordnung der alten Codes."
+   },
+   {
+    "id": 217,
+    "art": "duplikat",
+    "text": "Gleicher Befund, zusätzlich Beispiele."
+   },
+   {
+    "id": 101,
+    "art": "verwandt",
+    "text": "Fehlercode für den Versionskonflikt."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Die Liste als Arbeitsgrundlage für den Fehlerkatalog nehmen; Codes, HTTP-Status und Übergangsbindung müssen Fachanwendung und Leitkreis festlegen. ELEMENT_IGNORED müsste severity information statt warning haben, weil der IG das so festlegt. Sofort zu bereinigen ist der Widerspruch, welche Elemente ignoriert werden.",
+   "begruendung": "Kein Code und kein konkreter HTTP-Status ist festgelegt. design_choices.md legt aber fest, wann abgelehnt wird: verletzte Kardinalität einschließlich 0..0 (Kardinalitäten), fehlendes oder abweichendes If-Match (Optimistisches Locking), fehlende oder falsche Resource.id bei PUT (ID-Management). Elemente ohne Must Support führen nicht zur Ablehnung, sondern zu einem Hinweis mit severity information.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/fsh/profiles/Parameters/at-elga-emed-parameters-out-plan-write.fsh",
+     "vorher": "Hinweise zu ignorierten Must-Support Elementen (bei Erfolg)",
+     "nachher": "Hinweise zu ignorierten Elementen ohne Must-Support-Kennzeichnung (bei Erfolg)"
+    },
+    {
+     "datei": "input/fsh/profiles/Parameters/at-elga-emed-parameters-out-prescription-write.fsh",
+     "vorher": "Hinweise zu ignorierten Must-Support Elementen (bei Erfolg)",
+     "nachher": "Hinweise zu ignorierten Elementen ohne Must-Support-Kennzeichnung (bei Erfolg)"
+    },
+    {
+     "datei": "input/fsh/profiles/Parameters/at-elga-emed-parameters-out-dispense-write.fsh",
+     "vorher": "Hinweise zu ignorierten Must-Support Elementen (bei Erfolg)",
+     "nachher": "Hinweise zu ignorierten Elementen ohne Must-Support-Kennzeichnung (bei Erfolg)"
+    },
+    {
+     "datei": "input/pagecontent/StructureDefinition-at-elga-emed-parameters-out-plan-write-intro.md",
+     "vorher": "OperationOutcome(s) mit Hinweisen zu übermittelten Must-Support Elementen, die vom Server ignoriert wurden",
+     "nachher": "OperationOutcome(s) mit Hinweisen zu übermittelten Elementen ohne Must-Support-Kennzeichnung, die vom Server ignoriert wurden"
+    },
+    {
+     "datei": "input/pagecontent/StructureDefinition-at-elga-emed-parameters-out-prescription-write-intro.md",
+     "vorher": "OperationOutcome(s) mit Hinweisen zu übermittelten Must-Support Elementen, die vom Server ignoriert wurden",
+     "nachher": "OperationOutcome(s) mit Hinweisen zu übermittelten Elementen ohne Must-Support-Kennzeichnung, die vom Server ignoriert wurden"
+    },
+    {
+     "datei": "input/pagecontent/StructureDefinition-at-elga-emed-parameters-out-dispense-write-intro.md",
+     "vorher": "OperationOutcome(s) mit Hinweisen zu übermittelten Must-Support Elementen, die vom Server ignoriert wurden",
+     "nachher": "OperationOutcome(s) mit Hinweisen zu übermittelten Elementen ohne Must-Support-Kennzeichnung, die vom Server ignoriert wurden"
+    },
+    {
+     "datei": "input/pagecontent/StructureDefinition-at-elga-emed-parameters-out-prescription-discard-intro.md",
+     "vorher": "OperationOutcome(s) mit Hinweisen zu ignorierten Must-Support Elementen",
+     "nachher": "OperationOutcome(s) mit Hinweisen zu ignorierten Elementen ohne Must-Support-Kennzeichnung"
+    },
+    {
+     "datei": "input/pagecontent/StructureDefinition-at-elga-emed-parameters-out-dispense-discard-intro.md",
+     "vorher": "OperationOutcome(s) mit Hinweisen zu ignorierten Must-Support Elementen",
+     "nachher": "OperationOutcome(s) mit Hinweisen zu ignorierten Elementen ohne Must-Support-Kennzeichnung"
+    },
+    {
+     "datei": "input/pagecontent/StructureDefinition-at-elga-emed-parameters-out-reference-plan-intro.md",
+     "vorher": "OperationOutcome(s) mit Hinweisen zu ignorierten Must-Support Elementen",
+     "nachher": "OperationOutcome(s) mit Hinweisen zu ignorierten Elementen ohne Must-Support-Kennzeichnung"
+    }
+   ]
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "Nach FHIR R4 muss bei einer required-Bindung auf CodeableConcept mindestens ein Coding aus dem ValueSet stammen; damit ist issue.details derzeit nicht gültig befüllbar."
+  ],
+  "offene_fragen": [],
+  "ig_widersprueche": [
+   {
+    "titel": "Ignoriert werden Elemente ohne Must Support, nicht Must-Support-Elemente",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/schreibende-operations-allgemein.md",
+      "text": "Werden Elemente übermittelt, welche im IG nicht als MS markiert sind, so ist in einem OperationOutcome"
+     },
+     {
+      "datei": "input/pagecontent/design_choices.md",
+      "text": "Werden Elemente ohne Must-Support-Kennzeichnung übermittelt, MUSS die zentrale Fachanwendung diese Elemente ignorieren."
+     },
+     {
+      "datei": "input/fsh/profiles/Parameters/at-elga-emed-parameters-out-plan-write.fsh",
+      "text": "Hinweise zu ignorierten Must-Support Elementen (bei Erfolg)"
+     },
+     {
+      "datei": "input/pagecontent/StructureDefinition-at-elga-emed-parameters-out-plan-write-intro.md",
+      "text": "OperationOutcome(s) mit Hinweisen zu übermittelten Must-Support Elementen, die vom Server ignoriert wurden"
+     }
+    ],
+    "grundlage": "Es gelten schreibende-operations-allgemein.md und design_choices.md: Must-Support-Elemente MÜSSEN verarbeitet werden. Die Texte der Parameters-Profile sagen das Gegenteil.",
+    "aenderung": "Texte in drei Parameters-Profilen und sechs Intro-Seiten korrigieren (siehe Änderungen)."
+   }
+  ]
+ },
+ {
+  "id": 120,
+  "kurzfassung": "Die Ergebnis-Invarianten sollen Ergebnis und Fehler (error/fatal) gleichzeitig ausschließen.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-parameters-out-plan-write.html",
+    "zitat": "Im Fehlerfall enthält die Antwort ausschließlich ein OperationOutcome",
+    "nth": 1,
+    "grund": "Der Text schließt die Mischform aus, die Invariante nicht."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-parameters-out-plan-write.html",
+    "zitat": "parameter.resource.ofType(Bundle).exists() or (parameter.resource.ofType(OperationOutcome).count() >= 1",
+    "nth": 1,
+    "grund": "Die Regel ist schon wegen des Bundles erfüllt, auch bei gleichzeitigem Fehler."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-parameters-out-dispense-discard.html",
+    "zitat": "parameter.resource.ofType(MedicationDispense).exists() or",
+    "nth": 1,
+    "grund": "Gleiche Lücke bei $dispense-discard."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 176,
+    "art": "verwandt",
+    "text": "Fragt, wie Warnungen bei erfolgreicher Speicherung übermittelt werden."
+   },
+   {
+    "id": 233,
+    "art": "verwandt",
+    "text": "Gleiche Antwortstruktur, dort die Codes."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Die Invariante in sechs Parameters-Profilen an den eigenen Beschreibungstext angleichen: $plan-write, $prescription-write, $dispense-write, $prescription-discard, $dispense-discard, $reference-plan. Danach gilt: Ergebnis mit error/fatal ist ungültig, Fehler ohne Ergebnis gültig, Ergebnis mit warning nur bei den drei $…-write-Operationen gültig.",
+   "begruendung": "Die Intro-Texte legen die Trennung bereits fest („im Fehlerfall ausschließlich“, beim Stornieren „genau einen Parameter“). $plan-read, $groupidentifier-search und $groupidentifier-create prüfen sie schon richtig und dienen als Muster. Hinweise mit severity information neben dem Ergebnis verlangt design_choices.md (Serverhalten bei Elementen ohne MS Markierung); sie bleiben zulässig.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/fsh/profiles/Parameters/at-elga-emed-parameters-out-plan-write.fsh",
+     "vorher": "Description: \"Ist kein Bundle mit dem persistierten Medikationsplan enthalten (Fehlerfall), muss mindestens ein OperationOutcome mit einem Issue der Schwere 'error' oder 'fatal' enthalten sein.\"\n* severity = #error\n* expression = \"parameter.resource.ofType(Bundle).exists() or (parameter.resource.ofType(OperationOutcome).count() >= 1 and parameter.resource.ofType(OperationOutcome).issue.where(severity = 'error' or severity = 'fatal').exists())\"",
+     "nachher": "Description: \"Es ist entweder das Bundle mit dem persistierten Medikationsplan (Erfolgsfall) oder mindestens ein OperationOutcome mit einem Issue der Schwere 'error' oder 'fatal' (Fehlerfall) enthalten, nicht beides. Im Erfolgsfall dürfen OperationOutcomes nur Issues der Schwere 'information' oder 'warning' enthalten.\"\n* severity = #error\n* expression = \"(parameter.resource.ofType(Bundle).exists() and parameter.resource.ofType(OperationOutcome).issue.where(severity = 'error' or severity = 'fatal').empty()) or (parameter.resource.ofType(Bundle).empty() and parameter.resource.ofType(OperationOutcome).issue.where(severity = 'error' or severity = 'fatal').exists())\""
+    },
+    {
+     "datei": "input/fsh/profiles/Parameters/at-elga-emed-parameters-out-prescription-write.fsh",
+     "vorher": "Description: \"Ist kein Bundle mit persistierten Geplanten Abgaben enthalten (Fehlerfall), muss mindestens ein OperationOutcome mit einem Issue der Schwere 'error' oder 'fatal' enthalten sein.\"\n* severity = #error\n* expression = \"parameter.resource.ofType(Bundle).exists() or (parameter.resource.ofType(OperationOutcome).count() >= 1 and parameter.resource.ofType(OperationOutcome).issue.where(severity = 'error' or severity = 'fatal').exists())\"",
+     "nachher": "Description: \"Es ist entweder das Bundle mit den persistierten Geplanten Abgaben (Erfolgsfall) oder mindestens ein OperationOutcome mit einem Issue der Schwere 'error' oder 'fatal' (Fehlerfall) enthalten, nicht beides. Im Erfolgsfall dürfen OperationOutcomes nur Issues der Schwere 'information' oder 'warning' enthalten.\"\n* severity = #error\n* expression = \"(parameter.resource.ofType(Bundle).exists() and parameter.resource.ofType(OperationOutcome).issue.where(severity = 'error' or severity = 'fatal').empty()) or (parameter.resource.ofType(Bundle).empty() and parameter.resource.ofType(OperationOutcome).issue.where(severity = 'error' or severity = 'fatal').exists())\""
+    },
+    {
+     "datei": "input/fsh/profiles/Parameters/at-elga-emed-parameters-out-dispense-write.fsh",
+     "vorher": "Description: \"Ist kein Bundle mit persistierten Durchgeführten Abgaben enthalten (Fehlerfall), muss mindestens ein OperationOutcome mit einem Issue der Schwere 'error' oder 'fatal' enthalten sein.\"\n* severity = #error\n* expression = \"parameter.resource.ofType(Bundle).exists() or (parameter.resource.ofType(OperationOutcome).count() >= 1 and parameter.resource.ofType(OperationOutcome).issue.where(severity = 'error' or severity = 'fatal').exists())\"",
+     "nachher": "Description: \"Es ist entweder das Bundle mit den persistierten Durchgeführten Abgaben (Erfolgsfall) oder mindestens ein OperationOutcome mit einem Issue der Schwere 'error' oder 'fatal' (Fehlerfall) enthalten, nicht beides. Im Erfolgsfall dürfen OperationOutcomes nur Issues der Schwere 'information' oder 'warning' enthalten.\"\n* severity = #error\n* expression = \"(parameter.resource.ofType(Bundle).exists() and parameter.resource.ofType(OperationOutcome).issue.where(severity = 'error' or severity = 'fatal').empty()) or (parameter.resource.ofType(Bundle).empty() and parameter.resource.ofType(OperationOutcome).issue.where(severity = 'error' or severity = 'fatal').exists())\""
+    },
+    {
+     "datei": "input/fsh/profiles/Parameters/at-elga-emed-parameters-out-prescription-discard.fsh",
+     "vorher": "Description: \"Ist keine stornierte Geplante Abgabe enthalten (Fehlerfall), muss ein OperationOutcome mit einem Issue der Schwere 'error' oder 'fatal' enthalten sein.\"\n* severity = #error\n* expression = \"parameter.resource.ofType(MedicationRequest).exists() or parameter.resource.ofType(OperationOutcome).issue.where(severity = 'error' or severity = 'fatal').exists()\"",
+     "nachher": "Description: \"Es ist entweder die stornierte Geplante Abgabe (Erfolgsfall) oder mindestens ein OperationOutcome mit einem Issue der Schwere 'error' oder 'fatal' (Fehlerfall) enthalten, nicht beides. Im Erfolgsfall ist kein OperationOutcome enthalten.\"\n* severity = #error\n* expression = \"(parameter.resource.ofType(MedicationRequest).exists() and parameter.resource.ofType(OperationOutcome).empty()) or (parameter.resource.ofType(MedicationRequest).empty() and parameter.resource.ofType(OperationOutcome).issue.where(severity = 'error' or severity = 'fatal').exists())\""
+    },
+    {
+     "datei": "input/fsh/profiles/Parameters/at-elga-emed-parameters-out-dispense-discard.fsh",
+     "vorher": "Description: \"Es ist entweder die stornierte Durchgeführte Abgabe (Erfolgsfall) oder mindestens ein OperationOutcome mit einem Issue der Schwere 'error' oder 'fatal' (Fehlerfall) enthalten.\"\n* severity = #error\n* expression = \"parameter.resource.ofType(MedicationDispense).exists()  or (parameter.resource.ofType(MedicationDispense).empty() and parameter.resource.ofType(OperationOutcome).issue.where(severity = 'error' or severity = 'fatal').exists())\"",
+     "nachher": "Description: \"Es ist entweder die stornierte Durchgeführte Abgabe (Erfolgsfall) oder mindestens ein OperationOutcome mit einem Issue der Schwere 'error' oder 'fatal' (Fehlerfall) enthalten, nicht beides. Im Erfolgsfall ist kein OperationOutcome enthalten.\"\n* severity = #error\n* expression = \"(parameter.resource.ofType(MedicationDispense).exists() and parameter.resource.ofType(OperationOutcome).empty()) or (parameter.resource.ofType(MedicationDispense).empty() and parameter.resource.ofType(OperationOutcome).issue.where(severity = 'error' or severity = 'fatal').exists())\""
+    },
+    {
+     "datei": "input/fsh/profiles/Parameters/at-elga-emed-parameters-out-reference-plan.fsh",
+     "vorher": "Description: \"Es ist entweder die Durchgeführte Abgabe (Erfolgsfall) oder mindestens ein OperationOutcome mit einem Issue der Schwere 'error' oder 'fatal' (Fehlerfall) enthalten.\"\n* severity = #error\n* expression = \"parameter.resource.ofType(MedicationDispense).exists() or (parameter.resource.ofType(MedicationDispense).empty() and parameter.resource.ofType(OperationOutcome).issue.where(severity = 'error' or severity = 'fatal').exists())\"",
+     "nachher": "Description: \"Es ist entweder die Durchgeführte Abgabe (Erfolgsfall) oder mindestens ein OperationOutcome mit einem Issue der Schwere 'error' oder 'fatal' (Fehlerfall) enthalten, nicht beides. Im Erfolgsfall ist kein OperationOutcome enthalten.\"\n* severity = #error\n* expression = \"(parameter.resource.ofType(MedicationDispense).exists() and parameter.resource.ofType(OperationOutcome).empty()) or (parameter.resource.ofType(MedicationDispense).empty() and parameter.resource.ofType(OperationOutcome).issue.where(severity = 'error' or severity = 'fatal').exists())\""
+    }
+   ]
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "Neue Invarianten nach der Änderung mit dem Validator gegen die vorhandenen Beispiele prüfen (hier kein Build)."
+  ],
+  "offene_fragen": [],
+  "ig_widersprueche": [
+   {
+    "titel": "Ergebnis und Fehler zugleich: Text schließt es aus, Invariante erlaubt es",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/StructureDefinition-at-elga-emed-parameters-out-plan-write-intro.md",
+      "text": "Im Fehlerfall enthält die Antwort ausschließlich ein OperationOutcome mit dem Fehler"
+     },
+     {
+      "datei": "input/fsh/profiles/Parameters/at-elga-emed-parameters-out-plan-write.fsh",
+      "text": "parameter.resource.ofType(Bundle).exists() or (parameter.resource.ofType(OperationOutcome).count() >= 1"
+     },
+     {
+      "datei": "input/pagecontent/StructureDefinition-at-elga-emed-parameters-out-prescription-discard-intro.md",
+      "text": "Die Antwort enthält daher immer genau einen Parameter"
+     },
+     {
+      "datei": "input/fsh/profiles/Parameters/at-elga-emed-parameters-out-prescription-discard.fsh",
+      "text": "parameter.resource.ofType(MedicationRequest).exists() or parameter.resource.ofType(OperationOutcome).issue"
+     }
+    ],
+    "grundlage": "Es gilt der Text der Intro-Seiten; bei $plan-read ist die Invariante schon so umgesetzt.",
+    "aenderung": "Sechs Invarianten verschärfen (siehe Änderungen)."
+   }
+  ]
+ },
+ {
+  "id": 130,
+  "kurzfassung": "Es fehlt eine Regel, was bei einer Wiederholung nach verlorener Antwort gilt.",
+  "stellen": [
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-dispense-write.html",
+    "zitat": "Dieser Teil der Spezifikation wird noch erarbeitet und im nächsten Ballot zur Verfügung gestellt.",
+    "nth": 1,
+    "grund": "Die spezifische Business-Logik fehlt, also auch eine Wiederholungsregel."
+   },
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-prescription-write.html",
+    "zitat": "Dieser Teil der Spezifikation wird noch erarbeitet und im nächsten Ballot zur Verfügung gestellt.",
+    "nth": 1,
+    "grund": "Gleiches gilt für $prescription-write."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 101,
+    "art": "duplikat",
+    "text": "Gleiche Frage nach dem Verhalten bei Timeout, dort auch für $plan-write."
+   },
+   {
+    "id": 182,
+    "art": "verwandt",
+    "text": "Ausfall- und Fehlerverhalten über die ganze Kette."
+   },
+   {
+    "id": 235,
+    "art": "verwandt",
+    "text": "Wiederholung nach Timeout beim ersten $plan-read."
+   },
+   {
+    "id": 166,
+    "art": "verwandt",
+    "text": "Dort geht es um inhaltliche Duplikate im Plan."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Für $prescription-write und $dispense-write ist festzulegen, wie die Fachanwendung eine Wiederholung erkennt und wie der Client den Stand prüft. Das müssen Fachanwendung und Technik entscheiden. Für $plan-write lässt sich antworten: Ein zweiter Aufruf mit demselben ETag wird abgelehnt, weil der erste eine neue List-Version erzeugt hat.",
+   "begruendung": "Der IG enthält keine Wiederholungsregel für die POST-basierten Operationen. Der ETag schützt nur den Medikationsplan (design_choices.md, Optimistisches Locking). Ein Locking für Geplante und Durchgeführte Abgaben ist dort nicht beschrieben. Als Alternative zum Header nennt der Abschnitt Bundle.entry.request.ifMatch; das ändert an der Antwort nichts.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Kann der Client den Stand nach einem Abbruch verbindlich über Prescription-Search bzw. Dispense-Search feststellen?",
+   "Erkennt die Fachanwendung Wiederholungen anhand des e-Med GroupIdentifiers oder anders?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 182,
+  "kurzfassung": "Verlangt Regeln für Ausfall, teilweises Scheitern, Versionskonflikt und Hausapotheken sowie die Unabhängigkeit des Rezeptierens.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_04.html",
+    "zitat": "Liefert die e-Medikation Fachanwendung einen Fehler zurück, kann nach Fehlerkorrektur erneut ein Prescription-Write erfolgen",
+    "nth": 1,
+    "grund": "Regelt den Fall, dass das e-Rezept gespeichert ist, die Geplante Abgabe aber nicht."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Vor einem erneuten Schreibversuch muss der Medikationsplan mittels",
+    "nth": 1,
+    "grund": "Regelt das Vorgehen nach einer Ablehnung wegen zwischenzeitlicher Änderung."
+   },
+   {
+    "seite": "Sub_UC_eMed_05.html",
+    "zitat": "Bei der Nacherfassung bereits abgegebener Arzneimittel",
+    "nth": 1,
+    "grund": "Nacherfassung ist für Durchgeführte Abgaben beschrieben."
+   }
+  ],
+  "fehlerstatus": "teilweise_falsch",
+  "fehler": [
+   {
+    "aussage": "wie ein Client während der Konsultation mit einer abgelehnten Speicherung wegen zwischenzeitlicher Änderung durch einen anderen GDA umgehen soll",
+    "warum": "Das Vorgehen ist festgelegt: erneut $plan-read, dann auf Basis der aktuellen Version bearbeiten.",
+    "beleg": "input/pagecontent/Sub_UC_eMed_02.md:76; input/pagecontent/design_choices.md (Optimistisches Locking mit ETags)"
+   },
+   {
+    "aussage": "das e-Rezept, nicht aber die e-Medikation gespeichert wurde",
+    "warum": "Dieser Fall ist beschrieben: Prescription-Write nach Korrektur wiederholen oder das e-Rezept vom e-Med GroupIdentifier entkoppeln.",
+    "beleg": "input/pagecontent/Sub_UC_eMed_04.md (Variante A: Fehlerfall); plantuml/UC_eMed_04_01_a_fehler.plantuml:113-122"
+   }
+  ],
+  "zusammenhaenge": [
+   {
+    "id": 130,
+    "art": "verwandt",
+    "text": "Wiederholung nach verlorener Antwort ist ein Teil dieses Themas."
+   },
+   {
+    "id": 101,
+    "art": "verwandt",
+    "text": "Verhalten bei Timeout und Versionskonflikt."
+   },
+   {
+    "id": 176,
+    "art": "abhaengig",
+    "text": "Clients brauchen Fehlercodes, um die Fälle zu unterscheiden."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Beantwortbar sind: Für Geplante Abgaben gibt es keine Nacherfassung (a); Fehler zwischen e-Rezept und e-Medikation regelt Sub_UC_eMed_04_02 (Teil von b); bei Versionskonflikt neu lesen und auf dieser Basis bearbeiten (c, Punkt 5). Offen und fachlich zu entscheiden sind die Unabhängigkeit des Rezeptierens, die Geltung der FAQ 2.2.12, der Zustand nach erfolgreichem $plan-write ohne $prescription-write und der Ablauf der Hausapotheke. Eine gemeinsame Operation für beide Schreibvorgänge ist nicht vorgesehen.",
+   "begruendung": "Die Antworten folgen aus Sub_UC_eMed_02_01, Sub_UC_eMed_04_02 und der Festlegung zur Nacherfassung. Zu den übrigen Punkten enthält der IG keine Regel. design_choices.md (Abhängigkeit von Planeintrag und Geplanter Abgabe) verknüpft die Geplante Abgabe bewusst mit einem aktuellen Planeintrag. Ein Rezeptieren in der e-Medikation ohne Plan-Aktualisierung ist damit nicht vorgesehen.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "FAQ e-Medikation 2.2.12.",
+   "UC_eMed_04 (6. Abgrenzungen): Rezeptieren darf nicht von der e-Medikations-Anbindung abhängen."
+  ],
+  "offene_fragen": [
+   "Bleibt der Planeintrag bestehen, wenn $plan-write gelingt und $prescription-write endgültig scheitert?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 35,
+  "kurzfassung": "In-/Out-Profile sollen über OperationDefinition.inputProfile und outputProfile angegeben werden.",
+  "stellen": [
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-plan-write.html",
+    "zitat": "Der return Parameter enthält je nach Erfolg der Operation OperationOutcome(s)",
+    "nth": 1,
+    "grund": "Das Antwortprofil hängt am Parameter return statt an outputProfile."
+   },
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-plan-write.html",
+    "zitat": "Der medikationsplan Parameter dient der Übermittlung der Medikationsplandaten des Patienten.",
+    "nth": 1,
+    "grund": "Das Bundle-Profil hängt am Parameter; ein Profil für den gesamten Request gibt es nicht."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 36,
+    "art": "verwandt",
+    "text": "Beispiele auf denselben Seiten."
+   },
+   {
+    "id": 110,
+    "art": "verwandt",
+    "text": "Vervollständigung derselben OperationDefinitions."
+   },
+   {
+    "id": 66,
+    "art": "verwandt",
+    "text": "Dort fiel der abweichende Name des Out-Parameters bei $plan-write auf."
+   },
+   {
+    "id": 220,
+    "art": "verwandt",
+    "text": "Unklar, ob Bundle, Ressource oder Parameters zurückkommt."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Technisch zu entscheiden ist, wie die OperationDefinitions Anfrage und Antwort beschreiben. design_choices.md (Profile für die Abbildung von Operation In & Output) stellt dazu zwei Ansätze zur Diskussion: eigene Profile für Eingabe und Ausgabe oder gemeinsame Profile mit operationsspezifischen Regeln. Für die Antwort gibt es bereits Parameters-Profile, für die Anfrage nicht. In derselben Entscheidung die Namen der Out-Parameter klären: Alle neun OperationDefinitions nennen nur return, die Parameters-Profile und Beispiele andere Namen.",
+   "begruendung": "Ob inputProfile/outputProfile verwendet werden, ist nicht festgelegt. Aufrufebene, In-Parameter und Ressourcentyp stimmen bei allen neun Operationen zwischen OperationDefinition, interactions.md, Use Cases und vorhandenen Beispielen überein.",
+   "sicherheit": "mittel",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Stand der Diskussion: Bewertung „Zustimmung mit Vorschlag“, die Notiz hält den Nutzen von inputProfile gegenüber der Parameterliste aber für unklar und kündigt ein Ticket für R6 an. Kein Beschluss.",
+  "extern_zu_pruefen": [
+   "FHIR R4, OperationDefinition: inputProfile und outputProfile gelten für die gesamte Parameters-Ressource.",
+   "FHIR R4, opd-3: targetProfile ist nur bei den Typen Reference und canonical erlaubt; hier steht es bei Bundle und Resource. Die QA-Seite (output/qa.html) meldet dazu nichts.",
+   "FHIR R4, Operations: Ein einziger Out-Parameter return vom Typ Ressource wird direkt als Body geliefert. Nach dieser Lesart wäre return die gesamte Parameters-Ressource, und die Namensabweichung wäre formal zulässig."
+  ],
+  "offene_fragen": [
+   "Ist return als gesamte Parameters-Ressource gemeint oder als einzelner Parameter darin?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Out-Parameter: OperationDefinition nennt return, Parameters-Profil andere Namen (alle neun Operationen)",
+    "fundstellen": [
+     {
+      "datei": "input/fsh/operations/at-elga-emed-operation-plan-read.fsh",
+      "text": "* parameter[=].name = #return"
+     },
+     {
+      "datei": "input/fsh/profiles/Parameters/at-elga-emed-parameters-out-plan-read.fsh",
+      "text": "* parameter[medikationsplan].name = \"medikationsplan\""
+     },
+     {
+      "datei": "input/fsh/operations/at-elga-emed-operation-plan-write.fsh",
+      "text": "* parameter[=].name = #return"
+     },
+     {
+      "datei": "input/fsh/profiles/Parameters/at-elga-emed-parameters-out-plan-write.fsh",
+      "text": "* parameter[medikationsplan].name = \"medikationsplan\""
+     },
+     {
+      "datei": "input/fsh/operations/at-elga-emed-operation-prescription-write.fsh",
+      "text": "* parameter[=].name = #return"
+     },
+     {
+      "datei": "input/fsh/profiles/Parameters/at-elga-emed-parameters-out-prescription-write.fsh",
+      "text": "* parameter[geplanteAbgaben].name = \"geplanteAbgaben\""
+     },
+     {
+      "datei": "input/fsh/operations/at-elga-emed-operation-dispense-write.fsh",
+      "text": "* parameter[=].name = #return"
+     },
+     {
+      "datei": "input/fsh/profiles/Parameters/at-elga-emed-parameters-out-dispense-write.fsh",
+      "text": "* parameter[durchgefuehrteAbgaben].name = \"durchgefuehrteAbgaben\""
+     },
+     {
+      "datei": "input/fsh/operations/at-elga-emed-operation-prescription-discard.fsh",
+      "text": "* parameter[=].name = #return"
+     },
+     {
+      "datei": "input/fsh/profiles/Parameters/at-elga-emed-parameters-out-prescription-discard.fsh",
+      "text": "* parameter[geplanteAbgabe].name = \"geplanteAbgabe\""
+     },
+     {
+      "datei": "input/fsh/operations/at-elga-emed-operation-dispense-discard.fsh",
+      "text": "* parameter[=].name = #return"
+     },
+     {
+      "datei": "input/fsh/profiles/Parameters/at-elga-emed-parameters-out-dispense-discard.fsh",
+      "text": "* parameter[durchgefuehrteAbgabe].name = \"durchgefuehrteAbgabe\""
+     },
+     {
+      "datei": "input/fsh/operations/at-elga-emed-operation-reference-plan.fsh",
+      "text": "* parameter[=].name = #return"
+     },
+     {
+      "datei": "input/fsh/profiles/Parameters/at-elga-emed-parameters-out-reference-plan.fsh",
+      "text": "* parameter[durchgefuehrteAbgabe].name = \"durchgefuehrteAbgabe\""
+     },
+     {
+      "datei": "input/fsh/operations/at-elga-emed-operation-groupidentifier-create.fsh",
+      "text": "* parameter[=].name = #return"
+     },
+     {
+      "datei": "input/fsh/profiles/Parameters/at-elga-emed-parameters-out-groupidentifier-create.fsh",
+      "text": "* parameter[groupIdentifier].name = \"groupIdentifier\""
+     },
+     {
+      "datei": "input/fsh/operations/at-elga-emed-operation-groupidentifer-search.fsh",
+      "text": "* parameter[=].name = #return"
+     },
+     {
+      "datei": "input/fsh/profiles/Parameters/at-elga-emed-parameters-out-groupidentifier-search.fsh",
+      "text": "* parameter[groupIdentifierSearchResult].name = \"groupIdentifierSearchResult\""
+     }
+    ],
+    "grundlage": "Nicht festgelegt. Auflösbar nur, wenn return die ganze Parameters-Ressource meint (FHIR-Regel, extern zu prüfen). Im IG steht das nicht, und der Dokumentationstext beschreibt return als Parameter mit OperationOutcome(s) und Ressourcen.",
+    "aenderung": "Entscheiden und für alle neun Operationen gleich umsetzen: entweder in der OperationDefinition dieselben Out-Parameter wie im Parameters-Profil anführen, oder return behalten und ausdrücklich erklären, dass der Body die Parameters-Ressource laut Profil ist."
+   }
+  ]
+ },
+ {
+  "id": 36,
+  "kurzfassung": "Auf den Seiten der OperationDefinitions sollen Request- und Response-Beispiele verlinkt werden.",
+  "stellen": [
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-plan-write.html",
+    "zitat": "Der medikationsplan Parameter dient der Übermittlung der Medikationsplandaten des Patienten.",
+    "nth": 1,
+    "grund": "Die Parametertabelle hat keinen Bezug zum vorhandenen Request-Beispiel."
+   },
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-prescription-write.html",
+    "zitat": "Der geplanteAbgaben Parameter dient der Übermittlung der Geplanten Abgaben die geschrieben werden sollen.",
+    "nth": 1,
+    "grund": "Auch hier fehlt der Bezug zum vorhandenen Beispiel."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 110,
+    "art": "verwandt",
+    "text": "Ergänzt dieselben Seiten um Business-Logik."
+   },
+   {
+    "id": 35,
+    "art": "verwandt",
+    "text": "Gleiche OperationDefinitions."
+   },
+   {
+    "id": 217,
+    "art": "verwandt",
+    "text": "Verlangt zusätzlich Beispiele für Fehlerfälle."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Wie beschlossen je Operation eine Notes-Seite mit einem Request- und Response-Beispiel und einem Link auf die Patient Journey anlegen, jedes Beispiel in einer eigenen .md-Datei. Für $plan-read, $plan-write, $prescription-write und $groupidentifier-create gibt es Beispiele. Zu ergänzen sind Parameters-Beispiele für $dispense-write, $prescription-discard, $dispense-discard, $reference-plan und $groupidentifier-search.",
+   "begruendung": "Der Kommentar ist akzeptiert und die Lösung festgelegt. Für $dispense-write gibt es bisher nur Transaction Bundles (journey-02-01, journey-03-01), keine Parameters.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/example-plan-read-response.md",
+     "neu": true,
+     "nachher": "{% fragment Parameters/At-Emed-Journey-01-02-Parameters-Out-Plan-Read JSON %}"
+    },
+    {
+     "datei": "input/pagecontent/OperationDefinition-at-elga-emed-operation-plan-read-notes.md",
+     "neu": true,
+     "nachher": "### Beispiel\n\n#### Request\n\n`POST [base]/List/$plan-read`\n\nDie Operation besitzt keine Eingabeparameter, der Request enthält keinen Body.\n\n#### Response\n\n{% include example-plan-read-response.md %}\n\nWeitere Beispiele zeigt die [Patient Journey](patient_journey.html)."
+    },
+    {
+     "datei": "input/pagecontent/example-plan-write-request.md",
+     "neu": true,
+     "nachher": "{% fragment Parameters/At-Emed-Journey-01-02-Parameters-In-Plan-Write JSON %}"
+    },
+    {
+     "datei": "input/pagecontent/example-plan-write-response.md",
+     "neu": true,
+     "nachher": "{% fragment Parameters/At-Emed-Journey-01-02-Parameters-Out-Plan-Write JSON %}"
+    },
+    {
+     "datei": "input/pagecontent/OperationDefinition-at-elga-emed-operation-plan-write-notes.md",
+     "neu": true,
+     "nachher": "### Beispiel\n\n#### Request\n\n`POST [base]/List/$plan-write`\n\n{% include example-plan-write-request.md %}\n\n#### Response\n\n{% include example-plan-write-response.md %}\n\nWeitere Beispiele zeigt die [Patient Journey](patient_journey.html)."
+    },
+    {
+     "datei": "input/pagecontent/example-prescription-write-request.md",
+     "neu": true,
+     "nachher": "{% fragment Parameters/At-Emed-Journey-01-03-Parameters-In-Prescription-Write JSON %}"
+    },
+    {
+     "datei": "input/pagecontent/example-prescription-write-response.md",
+     "neu": true,
+     "nachher": "{% fragment Parameters/At-Emed-Journey-01-03-Parameters-Out-Prescription-Write JSON %}"
+    },
+    {
+     "datei": "input/pagecontent/OperationDefinition-at-elga-emed-operation-prescription-write-notes.md",
+     "neu": true,
+     "nachher": "### Beispiel\n\n#### Request\n\n`POST [base]/MedicationRequest/$prescription-write`\n\n{% include example-prescription-write-request.md %}\n\n#### Response\n\n{% include example-prescription-write-response.md %}\n\nWeitere Beispiele zeigt die [Patient Journey](patient_journey.html)."
+    },
+    {
+     "datei": "input/pagecontent/example-groupidentifier-create-response.md",
+     "neu": true,
+     "nachher": "{% fragment Parameters/At-Emed-Journey-01-03-Parameters-Out-GroupIdentifier-Create JSON %}"
+    },
+    {
+     "datei": "input/pagecontent/OperationDefinition-at-elga-emed-operation-groupidentifier-create-notes.md",
+     "neu": true,
+     "nachher": "### Beispiel\n\n#### Request\n\n`POST [base]/$groupidentifier-create`\n\nDie Operation besitzt keine Eingabeparameter, der Request enthält keinen Body.\n\n#### Response\n\n{% include example-groupidentifier-create-response.md %}\n\nWeitere Beispiele zeigt die [Patient Journey](patient_journey.html)."
+    },
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "{% fragment Parameters/At-Emed-Journey-01-02-Parameters-Out-Plan-Read JSON %}",
+     "nachher": "{% include example-plan-read-response.md %}"
+    },
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "{% fragment Parameters/At-Emed-Journey-01-02-Parameters-In-Plan-Write JSON %}",
+     "nachher": "{% include example-plan-write-request.md %}"
+    },
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "{% fragment Parameters/At-Emed-Journey-01-02-Parameters-Out-Plan-Write JSON %}",
+     "nachher": "{% include example-plan-write-response.md %}"
+    },
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "{% fragment Parameters/At-Emed-Journey-01-03-Parameters-In-Prescription-Write JSON %}",
+     "nachher": "{% include example-prescription-write-request.md %}"
+    },
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "{% fragment Parameters/At-Emed-Journey-01-03-Parameters-Out-Prescription-Write JSON %}",
+     "nachher": "{% include example-prescription-write-response.md %}"
+    },
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "{% fragment Parameters/At-Emed-Journey-01-03-Parameters-Out-GroupIdentifier-Create JSON %}",
+     "nachher": "{% include example-groupidentifier-create-response.md %}"
+    }
+   ]
+  },
+  "verhaeltnis_intern": "Folgt der Vorgeschlagenen Lösung (akzeptiert). Die offene Frage im Lösungsvorschlag AKL/ASW (Einbettung oder nur Links) ist damit entschieden: Einbettung in die Notes.",
+  "extern_zu_pruefen": [
+   "Beim ersten Build prüfen, ob der IG Publisher {% fragment %} in eingebundenen Dateien verarbeitet. Bisher steht es nur direkt in patient_journey.md."
+  ],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 110,
+  "kurzfassung": "Die spezifische Business-Logik der Operationen soll aus den Use Cases übernommen und eingetragen werden.",
+  "stellen": [
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-dispense-write.html",
+    "zitat": "Dieser Teil der Spezifikation wird noch erarbeitet und im nächsten Ballot zur Verfügung gestellt.",
+    "nth": 1,
+    "grund": "Platzhalter statt Regeln."
+   },
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-prescription-write.html",
+    "zitat": "Dieser Teil der Spezifikation wird noch erarbeitet und im nächsten Ballot zur Verfügung gestellt.",
+    "nth": 1,
+    "grund": "Platzhalter statt Regeln."
+   },
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-prescription-discard.html",
+    "zitat": "Dieser Teil der Spezifikation wird noch erarbeitet und im nächsten Ballot zur Verfügung gestellt.",
+    "nth": 1,
+    "grund": "Platzhalter statt Regeln."
+   },
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-groupidentifier-search.html",
+    "zitat": "Dieser Teil der Spezifikation wird noch erarbeitet und im nächsten Ballot zur Verfügung gestellt.",
+    "nth": 1,
+    "grund": "Platzhalter statt Regeln."
+   },
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-reference-plan.html",
+    "zitat": "Dieser Teil der Spezifikation wird noch erarbeitet und im nächsten Ballot zur Verfügung gestellt.",
+    "nth": 1,
+    "grund": "Derselbe Vermerk steht auch hier, unter drei bereits eingetragenen Regeln."
+   }
+  ],
+  "fehlerstatus": "teilweise_falsch",
+  "fehler": [
+   {
+    "aussage": "Außer bei plan-read und reference-plan steht bei den Operationen noch der Vermerk \"wird noch erarbeitet\".",
+    "warum": "Bei $reference-plan steht der Vermerk ebenfalls, zusätzlich zu drei eingetragenen Regeln. Nur $plan-read hat ihn nicht.",
+    "beleg": "input/pagecontent/OperationDefinition-at-elga-emed-operation-reference-plan-intro.md:8-10"
+   }
+  ],
+  "zusammenhaenge": [
+   {
+    "id": 35,
+    "art": "verwandt",
+    "text": "Formale Vervollständigung derselben OperationDefinitions."
+   },
+   {
+    "id": 36,
+    "art": "verwandt",
+    "text": "Beispiele auf denselben Seiten."
+   },
+   {
+    "id": 127,
+    "art": "verwandt",
+    "text": "Fehlende Regeln bei $reference-plan."
+   },
+   {
+    "id": 213,
+    "art": "verwandt",
+    "text": "Nennt die nicht spezifizierten Operationen $history-search, $history-delete und $planentry-delete."
+   },
+   {
+    "id": 198,
+    "art": "verwandt",
+    "text": "Verlangt die fehlenden OperationDefinitions zum Löschen."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen_mit_anpassung",
+   "vorschlag": "Die in den Use Cases bereits festgelegten Regeln in die Intro-Seiten übernehmen (siehe Änderungen). Nicht festgelegte Punkte bleiben als offen gekennzeichnet. Für $history-search, $history-delete und $planentry-delete gibt es noch keine OperationDefinition; die FSH-Dateien enthalten nur „//TODO“.",
+   "begruendung": "Alle Regeln stammen aus Sub_UC_eMed_02 bis 05 und design_choices.md. Es werden keine neuen Regeln eingeführt. Die Regel zum ETag entspricht design_choices.md (Optimistisches Locking); die dort genannte Alternative Bundle.entry.request.ifMatch ist nicht beschlossen.",
+   "sicherheit": "mittel",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/OperationDefinition-at-elga-emed-operation-plan-write-intro.md",
+     "vorher": "### Operation spezifische Business Logik",
+     "nachher": "### Operation spezifische Business Logik\n\n- Der Client MUSS den beim $plan-read gelieferten ETag im HTTP-Header `If-Match` übermitteln. Fehlt er oder weicht er vom ETag der aktuell persistierten List-Version ab, wird der Schreibvorgang abgelehnt.\n- Neue, geänderte und zu entfernende Planeinträge MÜSSEN im Transaction Bundle enthalten sein. Unveränderte Planeinträge werden in der List nur referenziert.\n- Die Fachanwendung prüft die [Konsistenzregeln zwischen List.entry.flags und MedicationRequest-Status](workflowmanagement.html#konsistenzregeln-zwischen-listentryflags-und-medicationrequest-status).\n",
+     "hinweis": "Der Vermerk „wird noch erarbeitet“ bleibt stehen, bis die Regeln vollständig sind."
+    },
+    {
+     "datei": "input/pagecontent/OperationDefinition-at-elga-emed-operation-prescription-write-intro.md",
+     "vorher": "### Operation spezifische Business Logik",
+     "nachher": "### Operation spezifische Business Logik\n\n- Arzneimittel und Dosierung MÜSSEN mit dem über `basedOn` referenzierten Planeintrag identisch sein.\n- Der Status jeder Geplanten Abgabe MUSS *active* sein.\n- Entweder alle oder keine der Geplanten Abgaben im Bundle enthalten einen e-Med GroupIdentifier. Fehlt er, vergibt die Fachanwendung einen gemeinsamen.\n",
+     "hinweis": "Der Vermerk „wird noch erarbeitet“ bleibt stehen, bis die Regeln vollständig sind."
+    },
+    {
+     "datei": "input/pagecontent/OperationDefinition-at-elga-emed-operation-prescription-discard-intro.md",
+     "vorher": "### Operation spezifische Business Logik",
+     "nachher": "### Operation spezifische Business Logik\n\n- Ein GDA kann nur selbst erfasste Geplante Abgaben innerhalb von 30 Tagen stornieren.\n- Es darf keine zugehörige Durchgeführte Abgabe geben, außer alle zugehörigen wurden zuvor storniert.\n- Die Fachanwendung setzt den Status auf *entered-in-error*.\n",
+     "hinweis": "Der Vermerk „wird noch erarbeitet“ bleibt stehen, bis die Regeln vollständig sind."
+    },
+    {
+     "datei": "input/pagecontent/OperationDefinition-at-elga-emed-operation-dispense-write-intro.md",
+     "vorher": "### Operation spezifische Business Logik",
+     "nachher": "### Operation spezifische Business Logik\n\n- Die Fachanwendung prüft, ob `type` einen zulässigen Wert hat.\n- Die Anzahl der Durchgeführten Abgaben mit `type` FFC oder RFC darf die laut Geplanter Abgabe zulässigen Einlösungen nicht überschreiten.\n- Sind keine weiteren Einlösungen möglich, setzt die Fachanwendung die Geplante Abgabe auf *completed*, oder auf *cancelled*, wenn alle Einlösungen Leerabgaben waren.\n- Beim Zugriff ohne ELGA-Kontaktbestätigung sind nur Durchgeführte Abgaben zum vorliegenden e-Med GroupIdentifier zulässig.\n",
+     "hinweis": "Der Vermerk „wird noch erarbeitet“ bleibt stehen, bis die Regeln vollständig sind."
+    },
+    {
+     "datei": "input/pagecontent/OperationDefinition-at-elga-emed-operation-dispense-discard-intro.md",
+     "vorher": "### Operation spezifische Business Logik",
+     "nachher": "### Operation spezifische Business Logik\n\n- Ein GDA kann nur von ihm erstellte Durchgeführte Abgaben im Status *completed* oder *cancelled* innerhalb von 21 Tagen stornieren.\n- Es kann immer nur die zuletzt gespeicherte Durchgeführte Abgabe storniert werden.\n- Die Fachanwendung setzt den Status auf *entered-in-error* und dokumentiert das Datum in `extension:statusChanged`.\n- Wird die letztmögliche Durchgeführte Abgabe storniert, setzt die Fachanwendung die Geplante Abgabe wieder auf *active*.\n",
+     "hinweis": "Der Vermerk „wird noch erarbeitet“ bleibt stehen, bis die Regeln vollständig sind."
+    },
+    {
+     "datei": "input/pagecontent/OperationDefinition-at-elga-emed-operation-groupidentifier-search-intro.md",
+     "vorher": "### Operation spezifische Business Logik",
+     "nachher": "### Operation spezifische Business Logik\n\n- Die Fachanwendung prüft den e-Med GroupIdentifier und liefert nur die ihm zugeordneten Geplanten und Durchgeführten Abgaben.\n- Ein Zugriff auf den Medikationsplan oder auf weitere Abgaben ist damit nicht möglich.\n",
+     "hinweis": "Der Vermerk „wird noch erarbeitet“ bleibt stehen, bis die Regeln vollständig sind."
+    },
+    {
+     "datei": "input/fsh/operations/at-elga-emed-operation-groupidentifer-search.fsh",
+     "vorher": "Die $groupidentifier-prescription-search Operation wird aufgerufen",
+     "nachher": "Die $groupidentifier-search Operation wird aufgerufen"
+    },
+    {
+     "datei": "plantuml/patient_journey_07.plantuml",
+     "vorher": "Geplante Abgabe speichern: $dispense-write",
+     "nachher": "Geplante Abgabe speichern: $prescription-write",
+     "hinweis": "SVG neu erzeugen."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "Entspricht dem Lösungsvorschlag AKL/ASW, die spezifische Business-Logik in allen Operationen zu ergänzen.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": [
+   {
+    "titel": "Falscher Operationsname in der Beschreibung von $groupidentifier-search",
+    "fundstellen": [
+     {
+      "datei": "input/fsh/operations/at-elga-emed-operation-groupidentifer-search.fsh",
+      "text": "Die $groupidentifier-prescription-search Operation wird aufgerufen"
+     },
+     {
+      "datei": "input/fsh/operations/at-elga-emed-operation-groupidentifer-search.fsh",
+      "text": "* code = #groupidentifier-search"
+     }
+    ],
+    "grundlage": "Es gilt der Code $groupidentifier-search; so heißt die Operation auch in interactions.md und Sub_UC_eMed_03.",
+    "aenderung": "Beschreibung korrigieren (siehe Änderungen)."
+   },
+   {
+    "titel": "Diagramm Journey-07 schreibt eine Geplante Abgabe mit $dispense-write",
+    "fundstellen": [
+     {
+      "datei": "plantuml/patient_journey_07.plantuml",
+      "text": "Geplante Abgabe speichern: $dispense-write"
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_04.md",
+      "text": "mittels **POST** [$prescription-write](Sub_UC_eMed_04.html#custom-operations) an die Fachanwendung übermittelt"
+     }
+    ],
+    "grundlage": "Es gilt Sub_UC_eMed_04: Geplante Abgaben werden mit $prescription-write geschrieben.",
+    "aenderung": "Diagramm korrigieren und SVG neu erzeugen."
+   }
+  ]
+ },
+ {
+  "id": 128,
+  "kurzfassung": "Die Übermittlung und Prüfung des Patientenkontexts soll mit konkretem Abschnitt referenziert werden.",
+  "stellen": [
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-plan-read.html",
+    "zitat": "Die e-Medikation-Fachanwendung erzeugt aus der aktuellen Version",
+    "nth": 1,
+    "grund": "Hier fehlt der Hinweis, woher die Operation den Patienten kennt."
+   },
+   {
+    "seite": "interactions.html",
+    "zitat": "Der konkrete Zugriff wird in der Lösungsarchitektur beschrieben.",
+    "nth": 1,
+    "grund": "Der Verweis existiert, aber nur auf dieser Seite."
+   },
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-plan-write.html",
+    "zitat": "Alle patientenbezogenen Ressourcen des fachlichen Schreibvorgangs MÜSSEN demselben ELGA-Teilnehmer zugeordnet sein.",
+    "nth": 1,
+    "grund": "Prüfregel innerhalb der Nutzdaten; der Abgleich mit dem Kontext ist nicht genannt."
+   }
+  ],
+  "fehlerstatus": "teilweise_falsch",
+  "fehler": [
+   {
+    "aussage": "ein Widerspruch zwischen Kontext und Bundle.subject",
+    "warum": "Bundle hat kein Element subject. Der Patient steht in List.subject bzw. im subject der enthaltenen Ressourcen.",
+    "beleg": "input/fsh/profiles/at-elga-emed-list-medikationsplan.fsh:56-58"
+   }
+  ],
+  "zusammenhaenge": [
+   {
+    "id": 33,
+    "art": "verwandt",
+    "text": "Berichtigt im selben Hinweis „Patientenkontakt“ auf „Patientenkontext“ (akzeptiert)."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen_mit_anpassung",
+   "vorschlag": "In der Beschreibung von $plan-read auf die Lösungsarchitektur verweisen, wie es interactions.md schon tut. Ob und wie die Fachanwendung bei fehlendem Kontext oder bei Abweichung zu List.subject reagiert, muss die Lösungsarchitektur festlegen.",
+   "begruendung": "Der IG verweist für den Patientenkontext bereits auf die Lösungsarchitektur und nimmt ihn vom Ballot aus. Der Satz macht das an der gesuchten Stelle sichtbar.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/OperationDefinition-at-elga-emed-operation-plan-read-intro.md",
+     "vorher": "### Operation spezifische Business Logik\nDie e-Medikation-Fachanwendung erzeugt aus der aktuellen Version",
+     "nachher": "### Operation spezifische Business Logik\n$plan-read benötigt keinen Eingabeparameter zur Identifikation des Patienten. Die Umsetzung des Patientenkontexts wird in der [Lösungsarchitektur](https://dev.elga.gv.at/apis/emed/latest/emed-fhir-anbindung/) beschrieben.\n\nDie e-Medikation-Fachanwendung erzeugt aus der aktuellen Version"
+    }
+   ]
+  },
+  "verhaeltnis_intern": "Übernimmt den Lösungsvorschlag AKL/ASW sinngemäß. Der Vorschlag ist nicht als beschlossen gekennzeichnet.",
+  "extern_zu_pruefen": [
+   "Beschreibt die Lösungsarchitektur (dev.elga.gv.at) fehlenden und abweichenden Patientenkontext?"
+  ],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 70,
+  "kurzfassung": "Frage, ob _history beim Planeintrag ein Suchparameter ist oder über eine Operation umgesetzt wird.",
+  "stellen": [
+   {
+    "seite": "interactions.html",
+    "bild": "searchparameter_overview.png",
+    "grund": "Zeigt „_history - historisch oder aktuell“ bei Planeintrag und Medikationsplan als Suchparameter."
+   },
+   {
+    "seite": "interactions.html",
+    "zitat": "In historischen Planeintragsversionen suchen und alle",
+    "nth": 1,
+    "grund": "Die Tabelle sieht dafür die Operation $history-search vor."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 71,
+    "art": "verwandt",
+    "text": "Frage zur selben Abbildung."
+   },
+   {
+    "id": 199,
+    "art": "verwandt",
+    "text": "Verlangt vollständige Festlegung der Suche."
+   },
+   {
+    "id": 56,
+    "art": "verwandt",
+    "text": "Abgrenzung von Input- und Suchparametern."
+   },
+   {
+    "id": 198,
+    "art": "verwandt",
+    "text": "Betrifft denselben Satz in design_choices.md zum Abruf früherer Versionen."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen_mit_anpassung",
+   "vorschlag": "Antwort: _history ist kein Suchparameter. Historische Versionen werden über POST $history-search abgefragt. Die Zeile „_history“ aus der Abbildung entfernen, bei Planeintrag und bei Medikationsplan.",
+   "begruendung": "interactions.md und Sub_UC_eMed_01_03 sehen einheitlich $history-search vor. Die Details der Operation sind noch in Arbeit, die Zuordnung ist es nicht.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "mermaid/searchparameter_overview.mermaid",
+     "vorher": "+ _history - historisch oder aktuell\n        + Einnahmezeitraum",
+     "nachher": "+ Einnahmezeitraum"
+    },
+    {
+     "datei": "mermaid/searchparameter_overview.mermaid",
+     "vorher": "+ _history - historisch oder aktuell\n      + Zeitraum der Erfassung von Medikationsplanversionen",
+     "nachher": "+ Zeitraum der Erfassung von Medikationsplanversionen",
+     "hinweis": "input/images/searchparameter_overview.png neu erzeugen; das PNG weicht auch sonst leicht vom Mermaid-Stand ab."
+    },
+    {
+     "datei": "input/pagecontent/design_choices.md",
+     "vorher": "über $history abrufbar",
+     "nachher": "über $history-search abrufbar",
+     "hinweis": "Mit #198 abstimmen, betrifft denselben Satz."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": [
+   {
+    "titel": "Historie: Suchparameter _history gegen Operation $history-search",
+    "fundstellen": [
+     {
+      "datei": "mermaid/searchparameter_overview.mermaid",
+      "text": "+ _history - historisch oder aktuell"
+     },
+     {
+      "datei": "input/pagecontent/design_choices.md",
+      "text": "über $history abrufbar"
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_01.md",
+      "text": "Der Abruf erfolgt mittels POST [$history-search](Sub_UC_eMed_01.html#custom-operations-1) auf den *MedicationRequest*-Ressourcen-Endpunkt"
+     }
+    ],
+    "grundlage": "Es gelten interactions.md und Sub_UC_eMed_01: eigene Operation $history-search.",
+    "aenderung": "Abbildung und Satz in design_choices.md anpassen (siehe Änderungen)."
+   }
+  ]
+ },
+ {
+  "id": 71,
+  "kurzfassung": "Frage, ob ref() in der Suchparameter-Übersicht eine verkettete Suche bedeutet.",
+  "stellen": [
+   {
+    "seite": "interactions.html",
+    "bild": "searchparameter_overview.png",
+    "grund": "Verwendet „ref() : siehe …“ ohne Erklärung."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-list-medikationsplan.html",
+    "zitat": "medicationrequest-medication-code",
+    "nth": 1,
+    "grund": "Beim Medikationsplan sind dafür eigene Suchparameter angeführt, keine Verkettung."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 70,
+    "art": "verwandt",
+    "text": "Frage zur selben Abbildung."
+   },
+   {
+    "id": 199,
+    "art": "verwandt",
+    "text": "Verlangt Bedeutung und Kombination aller Suchparameter."
+   },
+   {
+    "id": 145,
+    "art": "verwandt",
+    "text": "Betrifft den Suchparameter, der so entstanden ist."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Antwort zum Zweck: ref() heißt, dass auch nach den Kriterien der genannten Ressource gesucht werden kann, z.B. nach Medikationsplänen mit einer bestimmten PZN. Ob das als FHIR-Verkettung oder über eigene Suchparameter umgesetzt wird, ist nur für die List erkennbar (eigene Suchparameter) und für die übrigen Ressourcen noch festzulegen. Danach eine Legende zur Abbildung ergänzen.",
+   "begruendung": "Der Zweck ergibt sich aus der Abbildung und der Suchtabelle der List. Für MedicationRequest und MedicationDispense sind die Suchabschnitte Platzhalter. Referenzen der Abgaben auf Planeinträge sind unversioniert; versionierte Referenzen als Option B müssten Suchparameter laut design_choices.md (Versionierte Referenzen) eigens berücksichtigen.",
+   "sicherheit": "mittel",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Deckt sich mit dem Lösungsvorschlag AKL/ASW zum Zweck. Dieser sagt nicht, ob Verkettung oder eigene Suchparameter gemeint sind.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 145,
+  "kurzfassung": "Der Suchumfang des PZN-Suchparameters und die Kombination mit Status und Zeitraum sollen dokumentiert werden.",
+  "stellen": [
+   {
+    "seite": "SearchParameter-at-elga-emed-searchparameter-list-mr-medication-code.html",
+    "zitat": "Suchparameter für den Code (PZN) eines Arzneimittels, das in einem MedicationRequest eines Medikationsplans (List) enthalten ist.",
+    "nth": 1,
+    "grund": "Sagt nichts über den Status der gefundenen Planeinträge."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-list-medikationsplan.html",
+    "zitat": "Status des MedicationRequest, der Teil der Liste ist",
+    "nth": 1,
+    "grund": "Der passende Statusfilter ist angeführt, die Kombination nicht beschrieben."
+   },
+   {
+    "seite": "Sub_UC_eMed_01.html",
+    "zitat": "Planentry-Search dient der gezielten Suche nach aktuellen Planeinträgen.",
+    "nth": 1,
+    "grund": "Alternative Suche auf Ebene der Planeinträge."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 199,
+    "art": "abhaengig",
+    "text": "Verlangt die unterstützten Suchkombinationen für alle Ressourcen."
+   },
+   {
+    "id": 71,
+    "art": "verwandt",
+    "text": "Bedeutung der übernommenen Suchkriterien."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Fachlich festzulegen ist, welche Kombinationen unterstützt werden; danach Beispiele für einen aktiven und einen beendeten Planeintrag ergänzen. Dabei beachten: Auf der List prüfen zwei Filter (Status und PZN) nicht zwingend denselben Planeintrag. Eindeutig ist die Kombination nur bei der Suche auf MedicationRequest.",
+   "begruendung": "Der Suchausdruck schränkt den Status tatsächlich nicht ein. Welche Kombinationen vorgesehen sind, ist nirgends festgelegt.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Der Lösungsvorschlag AKL/ASW hält die Suchparameter für kombinierbar und will die Kombinationen fachlich definieren lassen. Ergänzend: Auf der List reicht die bloße Kombination nicht aus.",
+  "extern_zu_pruefen": [
+   "FHIR R4 Search: Mehrere Parameter werden je Ressource mit UND verknüpft, ohne Bezug auf denselben List.entry."
+  ],
+  "offene_fragen": [
+   "Wer definiert die fachlich zulässigen Suchkombinationen?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 199,
+  "kurzfassung": "Verlangt CapabilityStatement, alle SearchParameter mit Bedeutung und die unterstützten Kombinationen.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationdispense-durchgefuehrteabgabe.html",
+    "zitat": "Search Parameters",
+    "nth": 1,
+    "grund": "Abschnitt ist ein Platzhalter."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-list-medikationsplan.html",
+    "zitat": "Autor der letzten Änderung des Medikationsplans",
+    "nth": 1,
+    "grund": "Bei der List ist die Suchtabelle ausgearbeitet, auch mit Autor."
+   },
+   {
+    "seite": "interactions.html",
+    "bild": "searchparameter_overview.png",
+    "grund": "Führt die Kriterien aller Ressourcen an, auch Autor, Planeintrag id und GroupIdentifier."
+   },
+   {
+    "seite": "Sub_UC_eMed_01.html",
+    "zitat": "Planteintrag",
+    "nth": 1,
+    "grund": "Falsch geschriebener Kategoriecode als Inputparameter."
+   }
+  ],
+  "fehlerstatus": "teilweise_falsch",
+  "fehler": [
+   {
+    "aussage": "die Abschnitte zur Suche in den Profilen sind Platzhalter",
+    "warum": "Das gilt für Planeintrag, Geplante und Durchgeführte Abgabe. Beim Medikationsplan (List) gibt es eine ausgearbeitete Tabelle mit Typ, Beschreibung und Ausdruck.",
+    "beleg": "input/pagecontent/StructureDefinition-at-elga-emed-list-medikationsplan-notes.md:20-145"
+   },
+   {
+    "aussage": "sind im IG nicht abgebildet",
+    "warum": "Beide Beispiele sind angeführt: der Autor des Plans als Parameter source, „Planeintrag id“ bei Geplanter und Durchgeführter Abgabe in der Übersicht. Es fehlen die formalen SearchParameter.",
+    "beleg": "input/pagecontent/StructureDefinition-at-elga-emed-list-medikationsplan-notes.md:74-77; mermaid/searchparameter_overview.mermaid"
+   }
+  ],
+  "zusammenhaenge": [
+   {
+    "id": 145,
+    "art": "verwandt",
+    "text": "Suchumfang des einzigen SearchParameters."
+   },
+   {
+    "id": 70,
+    "art": "verwandt",
+    "text": "_history in der Übersicht."
+   },
+   {
+    "id": 71,
+    "art": "verwandt",
+    "text": "Bedeutung von ref() in der Übersicht."
+   },
+   {
+    "id": 215,
+    "art": "verwandt",
+    "text": "Umgang mit _include, gehört ebenfalls in ein CapabilityStatement."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Zuerst fachlich festlegen, welche Suchkriterien und Kombinationen je Ressource unterstützt werden. Grundlage sind die Listen in Sub_UC_eMed_01 und 03, die Übersicht und die Suchtabelle der List. Daraus dann SearchParameter und CapabilityStatement ableiten. Den Tippfehler im Kategoriecode sofort korrigieren.",
+   "begruendung": "Im Repo gibt es genau einen SearchParameter und kein CapabilityStatement. Die Use Cases fragen selbst noch nach zusätzlichen Suchparametern. Ob lesende Interaktionen eigene Ausgabeprofile bekommen, ist in design_choices.md ebenfalls offen.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_01.md",
+     "vorher": "* *MedicationRequest.category* = \"Planteintrag\"",
+     "nachher": "* *MedicationRequest.category* = \"Planeintrag\""
+    }
+   ]
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "Welche der genannten Parameter FHIR R4 bereits als Standard-SearchParameter definiert.",
+   "Filterliste in den PDFs UC_eMed_01 und UC_eMed_03.",
+   "SearchParameter.name „Medication Code“ enthält ein Leerzeichen; FHIR empfiehlt einen maschinenlesbaren Namen."
+  ],
+  "offene_fragen": [],
+  "ig_widersprueche": [
+   {
+    "titel": "Kategoriecode falsch geschrieben",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_01.md",
+      "text": "* *MedicationRequest.category* = \"Planteintrag\""
+     },
+     {
+      "datei": "input/fsh/terminology/at-elga-emed-valueset-medicationRequestCategory.fsh",
+      "text": "* #Planeintrag \"Planeintrag\""
+     }
+    ],
+    "grundlage": "Es gilt das CodeSystem: Planeintrag.",
+    "aenderung": "Tippfehler korrigieren (siehe Änderungen)."
+   }
+  ]
+ },
+ {
+  "id": 215,
+  "kurzfassung": "Frage, ob _include wie bei e-Diagnose verwendet werden kann, um Patient und GDA mitzuliefern.",
+  "stellen": [
+   {
+    "seite": "interactions.html",
+    "zitat": "Directory-Search wenn der Parameter",
+    "nth": 1,
+    "grund": "Nur für $history-search ist ein Parameter include erwähnt."
+   },
+   {
+    "seite": "Sub_UC_eMed_03.html",
+    "zitat": "Die Suche nach Geplanten Abgaben erfolgt mittels GET-Request unter Angabe geeigneter Suchparameter:",
+    "nth": 1,
+    "grund": "Sagt nichts über mitgelieferte Ressourcen."
+   },
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-plan-read.html",
+    "zitat": "Dazu werden alle Referenzen rekursiv aufgelöst",
+    "nth": 1,
+    "grund": "Bei $plan-read kommen Patient und Autoren ohne Parameter mit."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "eigene Ausgabe-Bundle-Profile definiert werden sollen",
+    "nth": 1,
+    "grund": "Der Inhalt von Suchantworten ist als offene Frage beschrieben."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 199,
+    "art": "abhaengig",
+    "text": "Unterstützte _include-Werte gehören in das dort verlangte CapabilityStatement."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Antwort: $plan-read und $groupidentifier-search liefern Patient und GDA immer mit, ein _include ist nicht nötig. Für $history-search ist ein Parameter include vorgesehen, die Operation ist aber noch in Arbeit. Für die GET-Suchen ist nichts festgelegt. design_choices.md (Ausgabeprofile für weitere lesende Interaktionen) lässt offen, ob der Bundle-Typ searchset mit Beschreibung genügt oder ein eigenes Ausgabeprofil die Antwort festlegt. Gemeinsam mit #199 entscheiden.",
+   "begruendung": "Belegt durch das $plan-read-Intro, das Bundle-Profil von $groupidentifier-search und interactions.md.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "Regelung im IG e-Diagnose (nicht im Repo)."
+  ],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 166,
+  "kurzfassung": "Verlangt eine einheitliche Regel für unveränderte Pläne, definierte Vergleichskriterien und eine Duplikatsprüfung.",
+  "stellen": [
+   {
+    "seite": "design_choices.html",
+    "zitat": "führt jeder erfolgreiche Plan-Write zu einer neuen Medikationsplanversion",
+    "nth": 1,
+    "grund": "Derzeit festgelegtes Verhalten."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Welche Elemente sollen beim Vergleich auf inhaltliche Gleichheit unberücksichtigt bleiben?",
+    "nth": 1,
+    "grund": "Der IG kennzeichnet die Frage selbst als offen."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Soll ein Plan-Write, bei dem alle Planeinträge unverändert bleiben, eine neue Medikationsplanversion erzeugen",
+    "nth": 1,
+    "grund": "Der IG kennzeichnet die Frage selbst als offen."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Ist die übermittelte Ressource inhaltlich identisch mit ihrer aktuellen Version, wird keine neue Version erzeugt.",
+    "nth": 1,
+    "grund": "Allgemeine Regel, von der der Medikationsplan wegen List.date abweicht."
+   },
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "Sie gelten somit als zur Kenntnis genommen.",
+    "nth": 1,
+    "grund": "Formulierung, die laut Punkt 4 ersetzt werden soll."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 250,
+    "art": "widerspruch",
+    "text": "#250 will eine neue Version, wenn nur der letzte GDA aktualisiert wird. #166 lässt List.source beim Vergleich unberücksichtigt."
+   },
+   {
+    "id": 251,
+    "art": "widerspruch",
+    "text": "#251 will alles berücksichtigen, was der Anwender ändern kann. #166 nimmt List.source und Flags aus."
+   },
+   {
+    "id": 181,
+    "art": "abhaengig",
+    "text": "Ob List.date vom Client oder Server kommt, bestimmt den Vergleich. Der Widerspruch dazu ist dort zu behandeln."
+   },
+   {
+    "id": 6,
+    "art": "verwandt",
+    "text": "Auch dort soll unchanged keine Bestätigung bedeuten."
+   },
+   {
+    "id": 151,
+    "art": "verwandt",
+    "text": "Wie #6."
+   },
+   {
+    "id": 174,
+    "art": "verwandt",
+    "text": "Vergleichsbasis ist in beiden Fällen der ausgelieferte Stand."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Derzeit gilt design_choices.md (Versionierung): Inhaltsgleiche Ressourcen bekommen keine neue Version, der Medikationsplan aber bei jedem Plan-Write, weil die Fachanwendung List.date setzt. Als offen stehen dort: neue Planversion immer oder nur bei geänderten Planeinträgen, die beim Vergleich ausgenommenen Elemente sowie „changed“ ohne Änderung (ablehnen oder als unchanged behandeln). Der Leitkreis muss diese drei Fragen und die Duplikatsprüfung entscheiden. Bei „nur bei geänderten Planeinträgen“ ist auch die Reihenfolge zu regeln, die der IG als Grund für eine neue Version nennt. Punkt 4 gemeinsam mit #6 und #151 klären.",
+   "begruendung": "Beide Fragen stehen im IG als Fragen an die Balloters. #166, #250 und #251 geben darauf unterschiedliche Antworten.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "In der Ballot-Datei stehen kein Lösungsvorschlag und keine Leitkreisdiskussion. Die Notiz stellt dieselbe Frage (Datum, Autor, Flags, Reihenfolge). Sie verweist auf #251 und #252; #252 betrifft das Stornieren, gemeint ist wohl #250.",
+  "extern_zu_pruefen": [
+   "UC_eMed_02 (4.1.5): Ablehnung bei inhaltlich identer Version und bei identen Planeinträgen."
+  ],
+  "offene_fragen": [
+   "Gilt die im Kommentar zitierte Ablehnung laut UC_eMed_02 weiter? Sie widerspräche dem IG-Text."
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 250,
+  "kurzfassung": "Ein Plan-Write ohne Änderung soll nur dann eine neue Version erzeugen, wenn gezielt etwas dokumentiert wird, z.B. der letzte GDA.",
+  "stellen": [
+   {
+    "seite": "design_choices.html",
+    "zitat": "Soll ein Plan-Write, bei dem alle Planeinträge unverändert bleiben, eine neue Medikationsplanversion erzeugen",
+    "nth": 1,
+    "grund": "Der IG kennzeichnet die Frage selbst als offen."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "führt jeder erfolgreiche Plan-Write zu einer neuen Medikationsplanversion",
+    "nth": 1,
+    "grund": "Derzeit festgelegtes Verhalten."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 166,
+    "art": "widerspruch",
+    "text": "#166 will ohne Änderung an Einträgen oder Reihenfolge keine neue Version und lässt List.source außer Acht."
+   },
+   {
+    "id": 251,
+    "art": "verwandt",
+    "text": "Gleiche Person, gleiche Linie: Die Absicht des Anwenders zählt."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Siehe #166. Im IG stehen zwei Optionen: neue Planversion bei jedem Plan-Write (aktuell) oder nur bei geänderten Planeinträgen (design_choices.md, Versionierung). Die Rückmeldung passt zu keiner ganz: Bei der ersten entsteht auch ohne Absicht eine Version, bei der zweiten auch bei bewusster Aktualisierung keine. Das in die Entscheidung des Leitkreises mitnehmen.",
+   "begruendung": "Der IG stellt die Frage ausdrücklich zur Diskussion; eine Entscheidung gibt es nicht.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "In der Ballot-Datei stehen kein Lösungsvorschlag und keine Leitkreisdiskussion. Die Notiz verweist auf #166 und #252; #252 betrifft das Stornieren, gemeint ist wohl #251.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Woran erkennt die Fachanwendung die Absicht, wenn sich nur List.source ändert?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 251,
+  "kurzfassung": "Beim Vergleich sollen alle Inhalte zählen, die Anwender ändern können; nur Metadaten bleiben außer Acht.",
+  "stellen": [
+   {
+    "seite": "design_choices.html",
+    "zitat": "Welche Elemente sollen beim Vergleich auf inhaltliche Gleichheit unberücksichtigt bleiben?",
+    "nth": 1,
+    "grund": "Der IG kennzeichnet die Frage selbst als offen."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Beim Vergleich bleiben die serverseitig verwalteten Elemente",
+    "nth": 1,
+    "grund": "Bisherige Festlegung: Nur versionId, lastUpdated und Narrative bleiben unberücksichtigt."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 166,
+    "art": "widerspruch",
+    "text": "#166 nimmt auch List.source, List.date und Flags vom Vergleich aus."
+   },
+   {
+    "id": 250,
+    "art": "verwandt",
+    "text": "Gleiche Linie zur Frage der neuen Planversion."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Siehe #166. Die Rückmeldung stützt den bestehenden Text, der nur meta.versionId, meta.lastUpdated und die Narrative ausnimmt. Zu klären bleibt, ob List.source, List.date und die Flags als Metadaten gelten.",
+   "begruendung": "Der IG kennzeichnet die Frage als offen. Festgelegt ist dort bisher nur die Ausnahme der drei serverseitig verwalteten Elemente (design_choices.md, Versionierung).",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "In der Ballot-Datei stehen kein Lösungsvorschlag und keine Leitkreisdiskussion. Die Notiz verweist auf #251, also auf sich selbst; gemeint ist wohl #250.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 18,
+  "kurzfassung": "Frage, ob ein GDA nur einen Teil der Liste erhält und sie beim Zurückschreiben dadurch beschädigt.",
+  "stellen": [
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-plan-read.html",
+    "zitat": "sowie sämtliche direkt oder indirekt von ihr referenzierten Ressourcen",
+    "nth": 1,
+    "grund": "$plan-read liefert immer den vollständigen aktuellen Plan."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "unveränderte Ressourcen werden ausschließlich referenziert",
+    "nth": 1,
+    "grund": "Auch unveränderte Einträge bleiben in der übermittelten Liste."
+   },
+   {
+    "seite": "Sub_UC_eMed_03.html",
+    "zitat": "Ein lesender Zugriff auf weitere Geplante Abgaben oder Durchgeführte Abgaben sowie auf den Medikationsplan des ELGA-Teilnehmers ist nicht möglich.",
+    "nth": 1,
+    "grund": "Beim eingeschränkten Zugriff gibt es gar keinen Plan, auch keinen teilweisen."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 174,
+    "art": "abhaengig",
+    "text": "Behandelt, was geschieht, wenn ein Client trotzdem Einträge weglässt."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "nur_antwort",
+   "vorschlag": "Antwort: Nein, der IG sieht keine teilweise Auslieferung vor. $plan-read liefert den gesamten aktuellen Plan; es fehlen nur Einträge, die schon in der letzten Version als removed gekennzeichnet waren. Zwischenzeitliche Änderungen erkennt die Fachanwendung am ETag. Wie sie auf weggelassene Einträge reagiert, ist noch festzulegen (#174).",
+   "begruendung": "Belegt durch das $plan-read-Intro, Sub_UC_eMed_02_01 und Sub_UC_eMed_03. Der Plan wird mit POST $plan-read gelesen, nicht mit GET. design_choices.md (Automatische Statusänderungen) beschreibt die Aufbereitung und fragt noch, ob der GDA stattdessen den persistierten Originalzustand erhalten soll. Vollständig wäre der Plan in beiden Fällen.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 174,
+  "kurzfassung": "Der IG soll regeln, was geschieht, wenn ein Planeintrag im übermittelten Plan fehlt, und Entfernen nur über removed zulassen.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "unveränderte Ressourcen werden ausschließlich referenziert",
+    "nth": 1,
+    "grund": "Setzt voraus, dass alle Einträge in der Liste stehen, nennt aber keine Folge bei Fehlen."
+   },
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "sollen aus dem Medikationsplan entfernt werden.",
+    "nth": 1,
+    "grund": "Entfernen erfolgt über das Flag removed."
+   },
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "Bestehender Planeintrag wird dauerhaft gestoppt.",
+    "nth": 1,
+    "grund": "removed ist nur mit stopped oder entered-in-error zulässig."
+   },
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-plan-read.html",
+    "zitat": "wird der Planeintrag mit dem nächsten Schreibvorgang entfernt.",
+    "nth": 1,
+    "grund": "Behandlung abgelaufener Einträge."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 18,
+    "art": "verwandt",
+    "text": "Frage nach demselben Risiko."
+   },
+   {
+    "id": 180,
+    "art": "abhaengig",
+    "text": "Behandlung abgelaufener Einträge (Punkt 3) samt Widersprüchen im IG."
+   },
+   {
+    "id": 176,
+    "art": "abhaengig",
+    "text": "Der Fehlercode (Punkt 5) gehört in den Fehlerkatalog."
+   },
+   {
+    "id": 164,
+    "art": "verwandt",
+    "text": "Offene Geplante Abgaben zu nicht mehr aktuellen Planeinträgen."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Punkte 2 und 4 sind für das Entfernen schon geregelt: removed ist nur mit stopped oder entered-in-error zulässig. Festzulegen ist, ob $plan-write abgelehnt wird, wenn ein Eintrag fehlt, und mit welchem Fehler. Vergleichsbasis müsste der ausgelieferte Plan sein, weil $plan-read frühere removed-Einträge weglässt. Abgelaufene Einträge siehe #180.",
+   "begruendung": "Der IG verlangt, dass unveränderte Einträge referenziert werden, sagt aber nicht, was beim Fehlen geschieht. Eine Ablehnung wäre folgerichtig, ist aber nicht festgelegt. design_choices.md legt fest, dass zu entfernende Einträge per PUT und unveränderte als Referenz übermittelt werden. Ob $plan-read den aufbereiteten oder den Originalzustand liefert, ist dort noch offen und beeinflusst die Vergleichsbasis.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "UC_eMed_02 (4.1.5): automatisches Entfernen abgelaufener Einträge."
+  ],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 88,
+  "kurzfassung": "Nachträgliches Referenzieren oder Ändern des Planeintrags scheint der Pflicht zu widersprechen, ihn bei vorhandener Geplanter Abgabe anzugeben.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_05.html",
+    "zitat": "Sofern eine Geplante Abgabe vorliegt, muss auch der zugehörige Planeintrag über",
+    "nth": 1,
+    "grund": "Pflicht bei vorhandener Geplanter Abgabe."
+   },
+   {
+    "seite": "Sub_UC_eMed_05.html",
+    "zitat": "kann ein GDA nachträglich und unabhängig davon, welcher GDA die Abgabe erfasst hat, mittels",
+    "nth": 1,
+    "grund": "Keine Einschränkung auf Abgaben ohne Geplante Abgabe."
+   },
+   {
+    "seite": "Sub_UC_eMed_05.html",
+    "zitat": "Die Operation kann auch verwendet werden, um die Verknüpfung zwischen Durchgeführter Abgabe und Planeintrag wieder aufzuheben.",
+    "nth": 1,
+    "grund": "Würde bei vorhandener Geplanter Abgabe die Pflicht verletzen."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 204,
+    "art": "verwandt",
+    "text": "Verlangt eine Regel für die Zuordnung bei vorhandener Geplanter Abgabe."
+   },
+   {
+    "id": 127,
+    "art": "verwandt",
+    "text": "Gleiche Operation, Regeln für die Eingabe."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Der Einwand trifft zu, wenn eine Geplante Abgabe vorhanden ist: Ändern oder Aufheben der Referenz verletzt dann die Pflicht. Ohne Geplante Abgabe besteht kein Widerspruch. Festzulegen ist, ob $reference-plan bei vorhandener Geplanter Abgabe unzulässig ist oder welche Ausnahme gilt.",
+   "begruendung": "Sub_UC_eMed_05_01_05 beschreibt das nachträgliche Verknüpfen nur für Abgaben ohne Geplante Abgabe. Sub_UC_eMed_05_03 enthält diese Einschränkung nicht. design_choices.md verlangt den Bezug auf den Planeintrag für die Geplante Abgabe, regelt $reference-plan aber nicht.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Lösungsvorschlag AKL/ASW, Notiz und Gruppierung zu diesem Kommentar stehen in der Excel-Datei vermutlich in der Zeile von #89 (verrutscht). Bitte prüfen.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": [
+   {
+    "titel": "Pflichtreferenz auf den Planeintrag gegen Aufheben mit $reference-plan",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_05.md",
+      "text": "Sofern eine Geplante Abgabe vorliegt, muss auch der zugehörige Planeintrag über"
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_05.md",
+      "text": "Die Operation kann auch verwendet werden, um die Verknüpfung zwischen Durchgeführter Abgabe und Planeintrag wieder aufzuheben."
+     }
+    ],
+    "grundlage": "Nicht festgelegt, ob $reference-plan bei vorhandener Geplanter Abgabe zulässig ist.",
+    "aenderung": "In Sub_UC_eMed_05_03 und im Intro von $reference-plan den Geltungsbereich angeben, sobald er entschieden ist."
+   }
+  ]
+ },
+ {
+  "id": 127,
+  "kurzfassung": "Für $reference-plan soll eine Eingabematrix alle Kombinationen der beiden Parameter eindeutig regeln.",
+  "stellen": [
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-reference-plan.html",
+    "zitat": "Es kann immer nur einer der beiden IN Parameter befüllt sein aber nicht beide gleichzeitig.",
+    "nth": 1,
+    "grund": "Beide zugleich sind ausgeschlossen; für „keiner“ fehlt eine Regel."
+   },
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-reference-plan.html",
+    "zitat": "Wird remove-reference mit true übergeben so wird die Referenz auf den Planeintrag aus der durchgeführten Abgabe entfernt.",
+    "nth": 1,
+    "grund": "Regelt nur den Wert true."
+   },
+   {
+    "seite": "interactions.html",
+    "zitat": "Referenz auf Medikationsplan erstellen",
+    "nth": 1,
+    "grund": "Falsches Ziel: Referenziert wird ein Planeintrag."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 204,
+    "art": "duplikat",
+    "text": "Gleiche Lücke; dort zusätzlich die Zuordnung bei vorhandener Geplanter Abgabe."
+   },
+   {
+    "id": 243,
+    "art": "verwandt",
+    "text": "Fragt, was mitgeschickt werden muss."
+   },
+   {
+    "id": 88,
+    "art": "verwandt",
+    "text": "Zulässigkeit bei vorhandener Geplanter Abgabe."
+   },
+   {
+    "id": 110,
+    "art": "verwandt",
+    "text": "Business-Logik der Operationen vervollständigen."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Drei Fälle sind geregelt: nur Referenz (setzen oder ersetzen), nur remove-reference=true (entfernen), beide gleichzeitig (unzulässig). Diese Regeln auch in die OperationDefinition selbst übernehmen. Der Leitkreis muss noch entscheiden, was bei keinem Parameter und bei remove-reference=false gilt und ob die Parameter umgebaut werden.",
+   "begruendung": "Die Regeln stehen auf der Seite der Operation, aber nicht in den Parametern der Definition.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/fsh/operations/at-elga-emed-operation-reference-plan.fsh",
+     "vorher": "Referenz auf den Planeintrag mit welchem die Durchgeführte Abgabe verbunden werden soll.",
+     "nachher": "Referenz auf den Planeintrag, mit dem die Durchgeführte Abgabe verbunden werden soll. Eine bereits vorhandene Referenz wird ersetzt. Darf nicht gemeinsam mit *remove-reference* angegeben werden."
+    },
+    {
+     "datei": "input/fsh/operations/at-elga-emed-operation-reference-plan.fsh",
+     "vorher": "Parameter, um anzugeben, dass die Verlinkung zwischen Durchgeführer Abgabe und Planeintrag entfernt werden soll.",
+     "nachher": "Mit dem Wert true wird die Referenz auf den Planeintrag aus der Durchgeführten Abgabe entfernt. Darf nicht gemeinsam mit *planentry-reference* angegeben werden."
+    },
+    {
+     "datei": "input/pagecontent/interactions.md",
+     "vorher": "Referenz auf Medikationsplan erstellen",
+     "nachher": "Referenz auf einen Planeintrag herstellen, ändern oder entfernen"
+    }
+   ]
+  },
+  "verhaeltnis_intern": "Der Lösungsvorschlag AKL/ASW will die Parameter anpassen und die Variante im Leitkreis diskutieren. Hier wird keine Variante vorweggenommen.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": [
+   {
+    "titel": "Ziel von $reference-plan: Medikationsplan oder Planeintrag",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/interactions.md",
+      "text": "Referenz auf Medikationsplan erstellen"
+     },
+     {
+      "datei": "input/fsh/operations/at-elga-emed-operation-reference-plan.fsh",
+      "text": "* parameter[=].targetProfile[+] = Canonical(AtElgaEmedMedicationRequestPlaneintrag)"
+     }
+    ],
+    "grundlage": "Es gelten OperationDefinition und Sub_UC_eMed_05_03: Referenziert wird der Planeintrag.",
+    "aenderung": "Beschreibung in interactions.md korrigieren (siehe Änderungen)."
+   }
+  ]
+ },
+ {
+  "id": 204,
+  "kurzfassung": "Genau ein Eingabeparameter soll Pflicht sein, und die Zuordnung bei vorhandener Geplanter Abgabe soll geregelt werden.",
+  "stellen": [
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-reference-plan.html",
+    "zitat": "Es kann immer nur einer der beiden IN Parameter befüllt sein aber nicht beide gleichzeitig.",
+    "nth": 1,
+    "grund": "Beide zugleich sind ausgeschlossen; für „keiner“ fehlt eine Regel."
+   },
+   {
+    "seite": "Sub_UC_eMed_05.html",
+    "zitat": "einen Planeintrag referenzieren oder die bestehende Referenz ändern.",
+    "nth": 1,
+    "grund": "Ohne Einschränkung auf den Planeintrag der Geplanten Abgabe."
+   }
+  ],
+  "fehlerstatus": "teilweise_falsch",
+  "fehler": [
+   {
+    "aussage": "für den Fall, dass keiner oder beide angegeben werden, fehlt eine Regel",
+    "warum": "Für „beide“ gibt es eine Regel: Es darf immer nur einer befüllt sein. Sie fehlt nur für „keiner“.",
+    "beleg": "input/pagecontent/OperationDefinition-at-elga-emed-operation-reference-plan-intro.md:6"
+   }
+  ],
+  "zusammenhaenge": [
+   {
+    "id": 127,
+    "art": "duplikat",
+    "text": "Gleiche Forderung nach eindeutigen Eingaben, dort ausführlich."
+   },
+   {
+    "id": 88,
+    "art": "verwandt",
+    "text": "Zulässigkeit bei vorhandener Geplanter Abgabe samt Widerspruch im IG."
+   },
+   {
+    "id": 243,
+    "art": "verwandt",
+    "text": "Gleiche Operation."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Eingaberegeln siehe #127, Zuordnung bei vorhandener Geplanter Abgabe siehe #88. Zusätzlich zu entscheiden: Darf auf einen anderen Planeintrag verwiesen werden als den, auf dem die Geplante Abgabe beruht (basedOn)?",
+   "begruendung": "Beide Parameter zugleich sind schon ausgeschlossen. Die übrigen Fälle sind nicht festgelegt. design_choices.md lässt Abweichungen zwischen Geplanter und Durchgeführter Abgabe beim Arzneimittel zu, sagt aber nichts über einen abweichenden Planeintrag.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Der Lösungsvorschlag AKL/ASW verweist auf #127 und lässt die Variante im Leitkreis offen.",
+  "extern_zu_pruefen": [
+   "UC_eMed_05: direkte Zuordnung nur für Durchgeführte Abgaben ohne Geplante Abgabe."
+  ],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 243,
+  "kurzfassung": "Frage nach einer eigenen Operation, um eine Abgabe mit einem Planeintrag zu verknüpfen, und nach deren Eingaben.",
+  "stellen": [
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-reference-plan.html",
+    "zitat": "Referenz auf den Planeintrag mit welchem die Durchgeführte Abgabe verbunden werden soll.",
+    "nth": 1,
+    "grund": "Der einzige zum Verknüpfen nötige Parameter."
+   },
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-reference-plan.html",
+    "zitat": "[base]/MedicationDispense/[id]/$reference-plan",
+    "nth": 1,
+    "grund": "Die gewünschte Operation, aufgerufen auf der Abgabe."
+   },
+   {
+    "seite": "Sub_UC_eMed_05.html",
+    "zitat": "sowie der Zeitpunkt dokumentiert.",
+    "nth": 1,
+    "grund": "Für den Zeitpunkt gibt es im Profil kein passendes Element."
+   }
+  ],
+  "fehlerstatus": "teilweise_falsch",
+  "fehler": [
+   {
+    "aussage": "Immer ein Put mit dem ganzen Inhalt der Ressource",
+    "warum": "Der IG verlangt kein PUT. Verknüpft wird mit POST $reference-plan und nur der Referenz auf den Planeintrag.",
+    "beleg": "input/fsh/operations/at-elga-emed-operation-reference-plan.fsh:13-32; input/pagecontent/Sub_UC_eMed_05.md:267"
+   }
+  ],
+  "zusammenhaenge": [
+   {
+    "id": 127,
+    "art": "verwandt",
+    "text": "Überarbeitet die Eingabeparameter."
+   },
+   {
+    "id": 204,
+    "art": "verwandt",
+    "text": "Überarbeitet die Eingabeparameter."
+   },
+   {
+    "id": 123,
+    "art": "verwandt",
+    "text": "Verwendung von performer:referenceGDA."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "bereits_erledigt",
+   "vorschlag": "Antwort: Die Operation gibt es: POST [base]/MedicationDispense/[id]/$reference-plan. Zum Verknüpfen genügt planentry-reference, zum Entfernen remove-reference=true. Die Abgabe selbst wird nicht mitgeschickt, ein PUT ist nicht vorgesehen. Offene Eingabefälle behandelt #127.",
+   "begruendung": "Belegt durch die OperationDefinition und Sub_UC_eMed_05_03.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Stimmt mit dem Lösungsvorschlag AKL/ASW überein.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Bleiben bei wiederholtem Aufruf alle referenceGDA erhalten oder nur der letzte? Wird auch beim Entfernen ein referenceGDA eingetragen?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Zeitpunkt der Verknüpfung soll dokumentiert werden, das Profil hat kein Element dafür",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_05.md",
+      "text": "sowie der Zeitpunkt dokumentiert."
+     },
+     {
+      "datei": "input/fsh/profiles/at-elga-emed-medicationdispense-durchgefuehrteabgabe.fsh",
+      "text": "Dies ist nur bei einem Status von entered-in-error relevant."
+     }
+    ],
+    "grundlage": "Nicht festgelegt. statusChanged gilt laut Profil nur für das Stornieren, recorded für die Erfassung; ein Kommentar im Profil nennt das Problem selbst.",
+    "aenderung": "Entscheiden, wo der Zeitpunkt steht, oder die Angabe in Sub_UC_eMed_05_03 streichen."
+   }
+  ]
+ }
+]

@@ -1,0 +1,571 @@
+[
+ {
+  "id": 32,
+  "kurzfassung": "In der Legende „Legende Berechtigungen“ soll das Wort „Berechtigungen“ entfallen, weil nur Akteure erklärt werden.",
+  "stellen": [
+   {
+    "seite": "interactions.html",
+    "zitat": "Legende Berechtigungen:",
+    "nth": 1,
+    "grund": "Legende unter dem Schnittstellen-Diagramm. Der Link im Kommentar zeigt auf design_choices; die Legende steht auf der Seite Transaktionen."
+   },
+   {
+    "seite": "interactions.html",
+    "zitat": "Rollen",
+    "nth": 1,
+    "grund": "Spaltenüberschrift der Tabelle darunter; soll laut vorgeschlagener Lösung gleich benannt werden."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 111,
+    "art": "verwandt",
+    "text": "Auch dort geht es um Rollen und Rechte der GDA."
+   },
+   {
+    "id": 142,
+    "art": "verwandt",
+    "text": "Eine Rollenangabe ist noch keine Berechtigung; die Legende sollte keine Rechte-Aussage vortäuschen."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Beschlossen umsetzen: Legende auf „Betrifft:“ ändern und die Tabellenspalte „Rollen“ in „Betrifft“ umbenennen. Danach input/images/plantuml/interaction_overview.svg neu erzeugen, weil die Seite das fertige SVG einbindet. Dieselbe Legende gibt es auf keiner anderen Seite.",
+   "begruendung": "Kommentar akzeptiert (Ja - mit Anpassung) mit eingetragener vorgeschlagener Lösung.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "plantuml/interaction_overview.plantuml",
+     "vorher": "**Legende Berechtigungen:**",
+     "nachher": "**Betrifft:**",
+     "hinweis": "Danach input/images/plantuml/interaction_overview.svg neu rendern."
+    },
+    {
+     "datei": "input/pagecontent/interactions.md",
+     "vorher": "<th style=\"width:5%; text-align:center;\">Rollen</th>",
+     "nachher": "<th style=\"width:5%; text-align:center;\">Betrifft</th>"
+    }
+   ]
+  },
+  "verhaeltnis_intern": "Beschlossen laut „Vorgeschlagene Lösung“. Der Lösungsvorschlag AKL/ASW nennt dasselbe; seine Frage zur Spalte ist durch die vorgeschlagene Lösung beantwortet.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 33,
+  "kurzfassung": "Es wird gefragt, ob in der Note to Balloters „Patientenkontakt“ oder „Patientenkontext“ gemeint ist.",
+  "stellen": [
+   {
+    "seite": "interactions.html",
+    "zitat": "Die Umsetzung des Patientenkontakts in den Transaktionen ist nicht Teil des Ballots.",
+    "nth": 1,
+    "grund": "Gemeinte Note to Balloters. Sie steht auf der Seite Transaktionen, nicht auf design_choices (Link im Kommentar)."
+   },
+   {
+    "seite": "scope_and_content.html",
+    "zitat": "Patientenkontakt und Zugriffssteuerung:",
+    "nth": 1,
+    "grund": "Gleicher Begriff; der Satz danach spricht vom „Kontext eines ELGA-Teilnehmers“."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 128,
+    "art": "verwandt",
+    "text": "Dort: Der Patientenkontext ist aus der Operationsdefinition nicht ableitbar. Das ist genau das ausgeklammerte Thema."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Beschlossen umsetzen: „Patientenkontext“ in der Note auf der Seite Transaktionen schreiben. Dieselbe Bezeichnung auch in scope_and_content.md verwenden, wo derselbe Punkt beschrieben ist.",
+   "begruendung": "Kommentar akzeptiert (Ja) mit vorgeschlagener Lösung „Ändern auf Patientenkontext“. scope_and_content.md meint laut Folgesatz ebenfalls den Kontext eines ELGA-Teilnehmers.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/interactions.md",
+     "vorher": "Die Umsetzung des Patientenkontakts in den Transaktionen ist nicht Teil des Ballots.",
+     "nachher": "Die Umsetzung des Patientenkontexts in den Transaktionen ist nicht Teil des Ballots."
+    },
+    {
+     "datei": "input/pagecontent/scope_and_content.md",
+     "vorher": "**Patientenkontakt und Zugriffssteuerung:**",
+     "nachher": "**Patientenkontext und Zugriffssteuerung:**"
+    }
+   ]
+  },
+  "verhaeltnis_intern": "Beschlossen laut „Vorgeschlagene Lösung“. Der Hinweis AKL/ASW auf eine andere Note-Kategorie ist nicht beschlossen.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 42,
+  "kurzfassung": "Alle Grafiken sollen farblich auf die ELGA-Farben abgestimmt werden.",
+  "stellen": [
+   {
+    "seite": "index.html",
+    "bild": "e_medikation_overview_start.png",
+    "grund": "Im Kommentar genannte Grafik (Grün und Blau)."
+   },
+   {
+    "seite": "design_choices.html",
+    "bild": "Uebersicht_e_Medikation_Ressourcen.svg",
+    "grund": "Eigene Palette: Violett, Petrol, Orange, Grün, Blau."
+   },
+   {
+    "seite": "overview_sub_use_case.html",
+    "bild": "usecases_e_med4.drawio.svg",
+    "grund": "drawio-Standardfarben: Hellblau, Grau, Orange."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "bild": "plantuml/UC_eMed_02_02.svg",
+    "grund": "Stellvertretend für die Sequenzdiagramme mit eigenen COLOR_-Definitionen."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 95,
+    "art": "abhaengig",
+    "text": "Das Ressourcendiagramm nur einmal anfassen: Versionsnummern und Farben gemeinsam ändern."
+   },
+   {
+    "id": 96,
+    "art": "abhaengig",
+    "text": "Die Farblegende des Use-Case-Diagramms muss zur neuen Palette passen."
+   },
+   {
+    "id": 50,
+    "art": "verwandt",
+    "text": "Die Sequenzdiagramme ohnehin neu rendern."
+   },
+   {
+    "id": 5,
+    "art": "abhaengig",
+    "text": "Falls Begriffe im Ressourcendiagramm umbenannt werden, im selben Arbeitsschritt umfärben."
+   },
+   {
+    "id": 150,
+    "art": "abhaengig",
+    "text": "Wie #5: Umbenennung in derselben Grafik."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Offen ist, welche ELGA-Farbwerte gelten und welche Grafiken angepasst werden. Das muss das Team mit der für das ELGA-Design zuständigen Stelle festlegen. Für e_medikation_overview_start.png liegt in input/images keine bearbeitbare Quelle. Nebenbefund: Im Ressourcendiagramm liegt die Legende außerhalb der viewBox und ist nicht sichtbar.",
+   "begruendung": "Weder eine Palette noch eine Entscheidung ist im Repo oder als akzeptierte Lösung festgelegt.",
+   "sicherheit": "mittel",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Stand der Diskussion (nicht beschlossen): AKL/ASW „Grafiken anpassen“.",
+  "extern_zu_pruefen": [
+   "ELGA-Farbwerte (Corporate Design) sind nicht im Repo belegt."
+  ],
+  "offene_fragen": [
+   "Welche ELGA-Palette ist verbindlich?",
+   "Wer hat die Quelldatei von e_medikation_overview_start.png?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 47,
+  "kurzfassung": "Tippfehler in der Überschrift: „Relevanten“ soll kleingeschrieben werden.",
+  "stellen": [
+   {
+    "seite": "design_choices.html",
+    "zitat": "Übersicht der Relevanten Ressourcen",
+    "nth": 1,
+    "grund": "Eintrag im Seiten-Inhaltsverzeichnis."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Übersicht der Relevanten Ressourcen",
+    "nth": 2,
+    "grund": "Kapitelüberschrift."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Überschrift auf „Übersicht der relevanten Ressourcen“ ändern. Das Inhaltsverzeichnis folgt automatisch, der Anker bleibt gleich. Keine weitere Stelle mit „Relevanten Ressourcen“ gefunden; „Relevante Elemente“ in den Use Cases ist korrekt. Beim Korrekturlesen mitnehmen: „jewiligen“ und „Reference.identifer.system“ (design_choices.md), „veranwortlicher“, „hinzufgefügt“, „zusätzich“, „MedicationReqeuest“, „Aktumedikation“, „Arznemittelverschreibungen“ (Sub_UC_eMed_02), „Resssourcen“ (schreibende-operations-allgemein.md), „foglende“ (siehe #96).",
+   "begruendung": "Die Stelle ist im aktuellen Stand unverändert vorhanden.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/design_choices.md",
+     "vorher": "### Übersicht der Relevanten Ressourcen",
+     "nachher": "### Übersicht der relevanten Ressourcen"
+    },
+    {
+     "datei": "input/pagecontent/design_choices.md",
+     "vorher": "aus dem jewiligen `Reference.identifer.system`",
+     "nachher": "aus dem jeweiligen `Reference.identifier.system`",
+     "hinweis": "Zusätzlicher Tippfehler auf derselben Seite."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "Stand der Diskussion: AKL/ASW „Tippfehler ausbessern“. Reine Tippfehlerkorrektur.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 50,
+  "kurzfassung": "Im Ablaufdiagramm soll der Aktivitätsbalken des GDA bis Plan-Write reichen.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "bild": "plantuml/UC_eMed_02_02.svg",
+    "grund": "Der Balken von „GDA 1“ endet beim Schritt 2 (List anpassen), vor dem ref-Block Plan-Write."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 42,
+    "art": "verwandt",
+    "text": "Beim Neurendern auch die Farbanpassung berücksichtigen."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "In plantuml/UC_eMed_02_02.plantuml vor „deactivate GDA_1“ eine unsichtbare Nachricht einfügen und das SVG input/images/plantuml/UC_eMed_02_02.svg neu erzeugen. Probeweise mit dem PlantUML aus publisher.jar gerendert: Der Balken läuft dann durch den Plan-Write-Block.",
+   "begruendung": "PlantUML beendet den Balken an der letzten Nachricht. Ein ref-Block zählt nicht als Nachricht, deshalb wirkt „deactivate“ nach dem ref zu früh.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "plantuml/UC_eMed_02_02.plantuml",
+     "vorher": "operation-plan-write.html Plan-Write]]\ndeactivate GDA_1",
+     "nachher": "operation-plan-write.html Plan-Write]]\nGDA_1 -[hidden]> eMed_FA\ndeactivate GDA_1",
+     "hinweis": "Danach input/images/plantuml/UC_eMed_02_02.svg neu rendern."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "Stand der Diskussion: AKL/ASW „Änderung übernehmen“. Reine Korrektur eines Darstellungsfehlers.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 64,
+  "kurzfassung": "Bei „MUSS die Operation abgelehnt werden“ soll klar zwischen REST-Interaktion und FHIR-Operation unterschieden werden.",
+  "stellen": [
+   {
+    "seite": "design_choices.html",
+    "zitat": "Gemäß update MUSS die Operation abgelehnt werden, wenn Resource.id fehlt oder von der ID in request.url abweicht.",
+    "nth": 1,
+    "grund": "Vermischt die Interaktion update mit „Operation“."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Die Ressourcen werden in Transaction Bundles übermittelt.",
+    "nth": 1,
+    "grund": "Hier fehlt, dass die Bundles Eingabe einer Custom Operation sind."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 65,
+    "art": "verwandt",
+    "text": "Gleiches Thema: PUT im Bundle gegenüber Aufruf per POST $plan-write. Gemeinsam ändern."
+   },
+   {
+    "id": 66,
+    "art": "verwandt",
+    "text": "Gleiches Thema für die Response."
+   },
+   {
+    "id": 68,
+    "art": "verwandt",
+    "text": "Gleiche Unterscheidung beim Header If-Match."
+   },
+   {
+    "id": 21,
+    "art": "verwandt",
+    "text": "Ändert die Tabellenzeile Resource.id im selben Abschnitt."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Am Beginn des Abschnitts einmal erklären: Aufgerufen wird eine Custom Operation (POST), die Methoden POST/PUT stehen je Eintrag in Bundle.entry.request. Den Ablehnungssatz entsprechend umformulieren.",
+   "begruendung": "Die Methoden je Eintrag folgen den Interaktionen create/update; abgelehnt wird aber der gesamte Aufruf der Operation. Keine Teilverarbeitung (schreibende-operations-allgemein.md, Validierung).",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/design_choices.md",
+     "vorher": "Die Ressourcen werden in Transaction Bundles übermittelt. Dabei gelten die",
+     "nachher": "Schreibzugriffe erfolgen über Custom Operations (z.B. `POST [base]/List/$plan-write`). Die Ressourcen werden dabei in einem Transaction Bundle als Eingabeparameter übermittelt. `POST` und `PUT` bezeichnen in diesem Abschnitt die Methode des einzelnen Bundle-Eintrags (`Bundle.entry.request.method`), nicht den HTTP-Aufruf. Für die Einträge gelten die"
+    },
+    {
+     "datei": "input/pagecontent/design_choices.md",
+     "vorher": "Gemäß [update](https://hl7.org/fhir/R4/http.html#update) MUSS die Operation abgelehnt werden, wenn `Resource.id` fehlt oder von der ID in `request.url` abweicht.",
+     "nachher": "Für diese Einträge gelten die Regeln der FHIR-Interaktion [update](https://hl7.org/fhir/R4/http.html#update): Fehlt `Resource.id` oder weicht sie von der ID in `request.url` ab, MUSS die Fachanwendung den gesamten Aufruf der Operation (z.B. `$plan-write`) ablehnen. Es werden keine Teiländerungen gespeichert."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "Verhalten von update bei fehlender oder abweichender id (HTTP 400) laut FHIR R4 http.html.",
+   "Ob eine Custom Operation die Transaction Processing Rules vollständig übernimmt, ist Festlegung des IG; der Basisstandard wendet sie auf die Interaktion transaction an."
+  ],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 65,
+  "kurzfassung": "Der Satz „Clients ändern den Medikationsplan daher immer über PUT“ soll zur Operation POST $plan-write passen.",
+  "stellen": [
+   {
+    "seite": "design_choices.html",
+    "zitat": "Clients ändern den Medikationsplan daher immer über PUT.",
+    "nth": 1,
+    "grund": "Liest sich wie ein direkter REST-Aufruf PUT /List/[id]."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 64,
+    "art": "verwandt",
+    "text": "Gleiche Unterscheidung Interaktion/Operation; gemeinsam ändern."
+   },
+   {
+    "id": 66,
+    "art": "verwandt",
+    "text": "Gleicher Abschnitt."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Satz klarstellen: Änderung über $plan-write; im Bundle hat der List-Eintrag request.method = PUT.",
+   "begruendung": "Sub_UC_eMed_02: Alle schreibenden Zugriffe des GDA auf den Medikationsplan erfolgen über $plan-write. Das Profil AtElgaEmedBundleMedikationsplanTx setzt für den List-Eintrag die Methode fix auf PUT.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/design_choices.md",
+     "vorher": "Clients ändern den Medikationsplan daher immer über PUT.",
+     "nachher": "Clients ändern den Medikationsplan daher ausschließlich über [$plan-write](OperationDefinition-at-elga-emed-operation-plan-write.html) (`POST [base]/List/$plan-write`). Im übermittelten [Medikationsplan-Transaction-Bundle](StructureDefinition-at-elga-emed-bundle-medikationsplantx.html) hat der *List*-Eintrag `request.method = PUT`."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 66,
+  "kurzfassung": "Es wird gefragt, ob mit der „Response auf ein Transaction Bundle“ die Response der Operation $plan-write gemeint ist.",
+  "stellen": [
+   {
+    "seite": "design_choices.html",
+    "zitat": "Die Response auf ein Transaction Bundle ist ein Bundle vom Typ transaction-response.",
+    "nth": 1,
+    "grund": "Ungenau: Die Operation liefert laut Profil eine Parameters-Ressource, die das Bundle enthält."
+   },
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-plan-write.html",
+    "zitat": "Bei einem TransactionBundle als Input wird auch als Response ein Bundle mit allen persistierten Resssourcen zurückgegeben",
+    "nth": 1,
+    "grund": "Gleiche verkürzte Aussage in der allgemeinen Business-Logik."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 220,
+    "art": "verwandt",
+    "text": "Dort: widersprüchliche Aussagen, ob Bundle oder Einzelressource zurückkommt. Gemeinsam bereinigen."
+   },
+   {
+    "id": 232,
+    "art": "verwandt",
+    "text": "Will response.etag im Write-Response-Bundle und ergänzt die Feldliste im selben Absatz."
+   },
+   {
+    "id": 64,
+    "art": "verwandt",
+    "text": "Gleiche Unterscheidung Interaktion/Operation."
+   },
+   {
+    "id": 65,
+    "art": "verwandt",
+    "text": "Gleicher Abschnitt."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Ja, gemeint ist die Response der schreibenden Operation. Laut Profilen ist sie eine Parameters-Ressource, die das transaction-response Bundle enthält; den Absatz in design_choices.md so klarstellen. Die allgemeine Business-Logik und den Namen des Out-Parameters behandelt Paket p8 für alle Operationen gemeinsam.",
+   "begruendung": "Folgt aus den Parameters-Profilen für $plan-write, $prescription-write, $dispense-write und der OperationDefinition. Der verlinkte Beispiel-Link zeigt nur das innere Bundle.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/design_choices.md",
+     "vorher": "Die Response auf ein Transaction Bundle ist ein Bundle vom Typ *transaction-response*. Für jede Ressource enthält",
+     "nachher": "Die schreibende Operation (z.B. `$plan-write`) liefert eine *Parameters*-Ressource (siehe [Parameters Out $plan-write](StructureDefinition-at-elga-emed-parameters-out-plan-write.html)). Bei Erfolg enthält sie im Parameter `medikationsplan` (bei `$prescription-write` `geplanteAbgaben`, bei `$dispense-write` `durchgefuehrteAbgaben`) ein Bundle vom Typ *transaction-response* und optional Hinweise im Parameter `operationOutcome`. Im Fehlerfall enthält sie nur `operationOutcome`. Für jede Ressource im Response-Bundle enthält"
+    },
+    {
+     "datei": "input/pagecontent/design_choices.md",
+     "vorher": "Ein Beispiel zeigt das [plan-write Response Bundle](Bundle-At-Emed-Journey-01-02-Bundle-plan-write-response.html).",
+     "nachher": "Ein Beispiel zeigen die [$plan-write Response](Parameters-At-Emed-Journey-01-02-Parameters-Out-Plan-Write.html) und das darin enthaltene [plan-write Response Bundle](Bundle-At-Emed-Journey-01-02-Bundle-plan-write-response.html)."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": [
+   {
+    "titel": "Response von $plan-write: Bundle oder Parameters",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/design_choices.md",
+      "text": "Die Response auf ein Transaction Bundle ist ein Bundle vom Typ *transaction-response*."
+     },
+     {
+      "datei": "input/fsh/operations/at-elga-emed-operation-plan-write.fsh",
+      "text": "* parameter[=].targetProfile[+] = Canonical(AtElgaEmedParametersOutPlanWrite)"
+     },
+     {
+      "datei": "input/fsh/profiles/Parameters/at-elga-emed-parameters-out-plan-write.fsh",
+      "text": "* parameter[medikationsplan].resource only AtElgaEmedBundleMedikationsplanWriteResponse"
+     }
+    ],
+    "grundlage": "OperationDefinition und Parameters-Profil gelten: Die Antwort ist eine Parameters-Ressource, das Bundle steckt darin.",
+    "aenderung": "Absatz „Response“ in design_choices.md anpassen (siehe aenderungen)."
+   }
+  ]
+ },
+ {
+  "id": 95,
+  "kurzfassung": "Die unverständlichen Kürzel v.1 und v.2 in der Ressourcen-Grafik sollen aufgelöst werden.",
+  "stellen": [
+   {
+    "seite": "design_choices.html",
+    "bild": "Uebersicht_e_Medikation_Ressourcen.svg",
+    "grund": "Kapitel 5.1: „List v.2“, „MedicationRequest v.1“ (2x), „MedicationDispense v.1“ in den Boxtiteln."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 42,
+    "art": "abhaengig",
+    "text": "Farbanpassung derselben Grafik im selben Arbeitsschritt."
+   },
+   {
+    "id": 5,
+    "art": "abhaengig",
+    "text": "Will die Begriffe in dieser Grafik umbenennen."
+   },
+   {
+    "id": 150,
+    "art": "abhaengig",
+    "text": "Wie #5."
+   },
+   {
+    "id": 184,
+    "art": "abhaengig",
+    "text": "Gleiche Benennungsfrage (Gruppe AI-01)."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "v.1 und v.2 unter der Grafik erklären: Beispielstände der versionierten Ressourcen. Ob die Angaben stattdessen aus der Grafik entfernt werden, ist nicht beschlossen.",
+   "begruendung": "Der Kommentar verlangt das Auflösen der Kürzel. Die Versionierung samt versionierter Referenz List.entry.item ist im IG festgelegt; meta.versionId ist opak, daher sind die Zahlen nur als Beispiel zu lesen.",
+   "sicherheit": "mittel",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/design_choices.md",
+     "vorher": "[![diagram](Uebersicht_e_Medikation_Ressourcen.svg){: style=\"width: 100%\"}](Uebersicht_e_Medikation_Ressourcen.svg)",
+     "nachher": "[![diagram](Uebersicht_e_Medikation_Ressourcen.svg){: style=\"width: 100%\"}](Uebersicht_e_Medikation_Ressourcen.svg)\n\nDie Angaben *v.1* und *v.2* in der Abbildung sind Beispiele für gespeicherte Ressourcenversionen. Sie sind keine Werte von `meta.versionId`. Zur Verwendung versionierter Referenzen siehe [Versionierte Referenzen](#versionierte-referenzen)."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "Stand der Diskussion (nicht beschlossen): AKL/ASW „Versionsnummern entfernen“.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Versionsangaben erklären oder entfernen?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Ressourcendiagramm: performer 1..1 gegen Profil 1..*",
+    "fundstellen": [
+     {
+      "datei": "input/images/Uebersicht_e_Medikation_Ressourcen.svg",
+      "text": "performer 1..1</text>"
+     },
+     {
+      "datei": "input/fsh/profiles/at-elga-emed-medicationdispense-durchgefuehrteabgabe.fsh",
+      "text": "* performer 1.. MS"
+     }
+    ],
+    "grundlage": "Das Profil gilt: mindestens ein performer (dispenseGDA 0..1, referenceGDA 0..*).",
+    "aenderung": "In Uebersicht_e_Medikation_Ressourcen.svg die Beschriftung „performer 1..1“ auf „performer 1..*“ ändern."
+   }
+  ]
+ },
+ {
+  "id": 96,
+  "kurzfassung": "Die Farbkodierung im Use-Case-Diagramm soll erklärt werden.",
+  "stellen": [
+   {
+    "seite": "overview_sub_use_case.html",
+    "bild": "usecases_e_med4.drawio.svg",
+    "grund": "Kapitel 11: hellblaue und graue Ellipsen, orange Akteure, keine Legende."
+   },
+   {
+    "seite": "overview_sub_use_case.html",
+    "zitat": "Das foglende Use Case Diagramm zeigt die zentralen Anwendungsfälle der e-Medikation und die Interaktion der verschiedenen Akteure.",
+    "nth": 1,
+    "grund": "Einleitungssatz, an den die Legende anschließt (enthält auch den Tippfehler „foglende“)."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 42,
+    "art": "abhaengig",
+    "text": "Ändert sich die Palette, muss die Legende angepasst werden."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Offen ist, was die Farben bedeuten, vor allem Grau. Das muss die Stelle klären, die das Diagramm erstellt hat (laut Diskussion das Anwendungsmanagement); danach die Legende ergänzen. Unabhängig davon den Tippfehler „foglende“ im Einleitungssatz korrigieren.",
+   "begruendung": "Die Bedeutung ist im IG nirgends dokumentiert und nicht als Lösung beschlossen. Beobachtbar ist nur: UC_eMed_00.x sind grau, UC_eMed_01 bis 06 hellblau, Akteure orange.",
+   "sicherheit": "mittel",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/overview_sub_use_case.md",
+     "vorher": "Das foglende Use Case Diagramm",
+     "nachher": "Das folgende Use Case Diagramm",
+     "hinweis": "Nur Tippfehler; keine Legende ohne Klärung."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "Stand der Diskussion (nicht beschlossen): AKL/ASW will beim Anwendungsmanagement nach der Legende fragen; Notiz „Grau ist Architektur und Blau ist Standards?“ ist eine Vermutung und im Repo nicht belegt.",
+  "extern_zu_pruefen": [
+   "Die fachlichen Use Cases (dev.elga.gv.at) liegen nicht im Repo; Bedeutung von UC_eMed_00.x dort prüfen."
+  ],
+  "offene_fragen": [
+   "Was bedeuten Grau, Hellblau und Orange?"
+  ],
+  "ig_widersprueche": []
+ }
+]

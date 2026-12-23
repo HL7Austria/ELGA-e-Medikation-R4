@@ -1,0 +1,797 @@
+[
+ {
+  "id": 22,
+  "kurzfassung": "Jede Bereinigung einer historischen Medikationsplanversion soll eine neue meta.versionId erhalten.",
+  "stellen": [
+   {
+    "seite": "design_choices.html",
+    "zitat": "Wie sollen historische Medikationsplanversionen beim horizontalen Löschen bereinigt werden: unter Beibehaltung ihrer bisherigen meta.versionId oder durch bereinigte Ersatzdarstellungen mit neuer Versionskennung?",
+    "nth": 1,
+    "grund": "Diese Ballot-Frage wird beantwortet. Der Link im Kommentar zeigt irrtümlich auf Sub_UC_eMed_02."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "B: Ersatz durch eine bereinigte Version mit neuer meta.versionId",
+    "nth": 1,
+    "grund": "Der Kommentar spricht sich für Variante B aus."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Unter derselben Versionskennung wäre jedoch nach der Löschung ein anderer Inhalt verfügbar.",
+    "nth": 1,
+    "grund": "Auf diesen Nachteil von Variante A (geänderter Inhalt unter gleicher Kennung) stützt sich der Kommentar."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Entfernen der betroffenen List.entry-Elemente aus diesen Medikationsplanversionen.",
+    "nth": 1,
+    "grund": "Der Ablauf nennt keine neue Versionskennung."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 26,
+    "art": "abhaengig",
+    "text": "Beide betreffen die Versionskennung nach einer Löschung: #22 verlangt eine neue, #26 schließt die Wiederverwendung der alten aus."
+   },
+   {
+    "id": 23,
+    "art": "verwandt",
+    "text": "#23 regelt, was in der bereinigten Version sichtbar bleibt."
+   },
+   {
+    "id": 198,
+    "art": "abhaengig",
+    "text": "#198 verlangt die Operation $planentry-delete, zu deren Verhalten die Frage gehört."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "zurueckgestellt",
+   "vorschlag": "Zurückgestellt, das Löschkonzept ist noch nicht festgelegt. design_choices.md nennt zwei Optionen für betroffene historische Planversionen. A (Zeile 559): Bereinigung unter gleicher meta.versionId; Referenzen bleiben verwendbar, aber Caches und ETags müssten geregelt werden. B (Zeile 560): Ersatz mit neuer meta.versionId; dafür sind Zuordnung zum Planstand, zeitliche Einordnung und Referenzen auf die entfernte Version zu regeln, ein normales update reicht nicht (Zeile 562). Der Kommentar spricht sich für B aus; offen ist die Frage in Zeile 627.",
+   "begruendung": "Festgelegt ist nur: Ein gelöschter Plan ist weg. Ob und wie Planversionen nach einer Löschung bereinigt werden, stellt design_choices.md ausdrücklich zur Diskussion. Für normale Updates gilt die Forderung bereits: Jede inhaltliche Änderung erzeugt eine neue meta.versionId (design_choices.md, Zeile 257).",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "In der Ballot-Datei ist zu diesem Kommentar kein Lösungsvorschlag AKL/ASW, keine Leitkreisdiskussion und keine vorgeschlagene Lösung eingetragen.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 23,
+  "kurzfassung": "In der bereinigten Liste soll ein Hinweis auf gelöschte Einträge samt erkennbarer Anzahl bleiben.",
+  "stellen": [
+   {
+    "seite": "design_choices.html",
+    "zitat": "Sollen betroffene List.entry-Elemente vollständig entfernt werden oder soll ein Hinweis auf gelöschte Inhalte erhalten bleiben? Darf daraus die Anzahl gelöschter Einträge erkennbar sein?",
+    "nth": 1,
+    "grund": "Diese Ballot-Frage wird beantwortet."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Damit bliebe erkennbar, dass und gegebenenfalls wie viele Einträge gelöscht wurden.",
+    "nth": 1,
+    "grund": "Beschreibt die vom Kommentar gewünschte Alternative."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "kennzeichnet, dass die ursprüngliche Dokumentation des jeweiligen Medikationsplans aufgrund einer durch Teilnehmer:innen veranlassten Löschung nicht mehr vollständig verfügbar ist.",
+    "nth": 1,
+    "grund": "Beschreibt den im diskutierten Konzept vorgesehenen Hinweis auf Planebene, ohne Anzahl."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 22,
+    "art": "verwandt",
+    "text": "Beide betreffen die bereinigte Planversion: #22 die Versionskennung, #23 den sichtbaren Inhalt."
+   },
+   {
+    "id": 24,
+    "art": "verwandt",
+    "text": "Auch #24 stützt sich auf PatientModified als dauerhaft sichtbaren Hinweis."
+   },
+   {
+    "id": 146,
+    "art": "verwandt",
+    "text": "Spannung: #146 warnt vor zusätzlicher Offenlegung im Plan bei eingeschränkter Sichtbarkeit."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "zurueckgestellt",
+   "vorschlag": "Zurückgestellt, das Löschkonzept ist noch nicht festgelegt. design_choices.md beschreibt als Ablauf das Entfernen der List.entry-Elemente und die Kennzeichnung mit PatientModified (Zeilen 526-530). Als Alternative steht dort ein Hinweis anstelle des Eintrags (broken-link oder data-absent-reason), womit auch die Anzahl erkennbar bliebe (Zeile 564). Der Kommentar wünscht diese Alternative. Ob die Information erhalten bleiben darf, ist laut IG gesondert zu entscheiden (Zeilen 564 und 629).",
+   "begruendung": "Festgelegt ist nur: Ein gelöschter Plan ist weg. Ob gelöschte Einträge erkennbar bleiben, ist im IG als offene Frage gekennzeichnet.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "In der Ballot-Datei ist zu diesem Kommentar kein Lösungsvorschlag AKL/ASW, keine Leitkreisdiskussion und keine vorgeschlagene Lösung eingetragen.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 24,
+  "kurzfassung": "Nach dem Löschen des aktuellen Plans soll ein leerer Plan mit dauerhaft gesetztem PatientModified und emptyReason „withheld“ entstehen.",
+  "stellen": [
+   {
+    "seite": "design_choices.html",
+    "zitat": "Ist es fachlich richtig, beim Löschen der aktuellen Medikationsplanversion einen neuen leeren Plan mit der Fachanwendung als Autor und PatientModified = true bereitzustellen? Welcher Wert für List.emptyReason soll diesen Zustand beschreiben?",
+    "nth": 1,
+    "grund": "Diese Ballot-Frage wird beantwortet."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Die konkrete Belegung von List.emptyReason ist noch festzulegen.",
+    "nth": 1,
+    "grund": "Hier fehlt der Wert, für den der Kommentar „withheld“ vorschlägt."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Der neue leere Medikationsplan wird mit List.extension:PatientModified = true gekennzeichnet.",
+    "nth": 1,
+    "grund": "Der Kommentar stimmt zu und verlangt die Kennung für alle Folgeversionen."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-list-medikationsplan.html",
+    "zitat": "Boolean der angibt, ob diese Version des Plans durch Aktionen des Patienten verändert wurde",
+    "nth": 1,
+    "grund": "Das Profil bezieht die Kennung auf eine einzelne Version. Die gewünschte Vererbung würde die Bedeutung ändern."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-list-medikationsplan.html",
+    "zitat": "nilknown: Der Plan wurde vom GDA explizit als leer dokumentiert oder alle Einträge wurden abgesetzt, storniert oder gelöscht.",
+    "nth": 1,
+    "grund": "Das Profil ordnet gelöschte Einträge derzeit nilknown zu, „withheld“ ist nicht zulässig."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 9,
+    "art": "abhaengig",
+    "text": "#9 verlangt einen eigenen Leerzustand für Löschungen. Der interne Vorschlag dort lautet „unavailable“, #24 schlägt „withheld“ vor."
+   },
+   {
+    "id": 154,
+    "art": "verwandt",
+    "text": "Inhaltlich wie #9: eigener Leerzustand für Löschungen."
+   },
+   {
+    "id": 141,
+    "art": "verwandt",
+    "text": "Empfänger müssen die Gründe für einen leeren Plan unterscheiden können."
+   },
+   {
+    "id": 173,
+    "art": "verwandt",
+    "text": "nilknown nur bei ausdrücklicher Dokumentation durch einen GDA; betrifft dasselbe ValueSet."
+   },
+   {
+    "id": 230,
+    "art": "verwandt",
+    "text": "#230 will, dass $plan-read nilknown nicht automatisch setzt. Beide betreffen die Bedeutung eines leeren Plans."
+   },
+   {
+    "id": 23,
+    "art": "verwandt",
+    "text": "Beide verlangen, dass eine Löschung erkennbar bleibt."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "zurueckgestellt",
+   "vorschlag": "Zurückgestellt, das Löschkonzept ist noch nicht festgelegt. design_choices.md schlägt für das Löschen der aktuellen Planversion einen neuen leeren Plan vor, mit der Fachanwendung als Quelle und PatientModified = true (Zeilen 597-601). Dem stimmt der Kommentar zu. Der Wert von List.emptyReason ist dort ausdrücklich offen (Zeilen 603 und 630); der Kommentar schlägt „withheld“ vor. Die Weitergabe von PatientModified an alle Folgeversionen ist im IG nicht beschrieben.",
+   "begruendung": "Festgelegt ist nur: Ein gelöschter Plan ist weg. Ein leerer Folgeplan und sein emptyReason sind nicht festgelegt. Zur Information: Das ValueSet ElgaListEmptyReasonVS (required) enthält derzeit nur nilknown und notstarted.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Zu #24 selbst ist intern nichts eingetragen. Stand der Diskussion bei #9: Lösungsvorschlag AKL/ASW nennt „unavailable“ für den leeren Plan nach dem Löschen. Das ist kein Beschluss.",
+  "extern_zu_pruefen": [
+   "Genaue Definitionen von withheld und unavailable im CodeSystem list-empty-reason. Im gerenderten IG stehen nur die Definitionen von nilknown und notstarted."
+  ],
+  "offene_fragen": [
+   "Die Begründung „Recht entzogen, diese Liste zu sehen“ beschreibt eher eine Sperre als eine Löschung. Wegen Auslegungsspielraum nicht als Fehler eingestuft."
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 25,
+  "kurzfassung": "Rückfrage, wie nach einer Löschung noch eine ältere Planeintragsversion bestehen kann.",
+  "stellen": [
+   {
+    "seite": "design_choices.html",
+    "zitat": "Wie soll eine zu löschende aktuelle MedicationRequest-Version behandelt werden, wenn ältere Versionen weiterhin benötigt werden? Darf eine ältere Version wieder zur aktuellen Version werden, insbesondere im Hinblick auf unversionierte Referenzen?",
+    "nth": 1,
+    "grund": "Diese Ballot-Frage wird aufgegriffen."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Beim vertikalen Löschen kann eine MedicationRequest-Version betroffen sein, die zwar von keiner verbleibenden Medikationsplanversion mehr benötigt wird, technisch aber die aktuelle Version dieser Ressource darstellt.",
+    "nth": 1,
+    "grund": "Die Frage bezieht sich auf das vertikale Löschen."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Ein bestimmter Medikationsplaneintrag wird über alle Medikationsplanversionen hinweg einschließlich seiner gesamten Versionshistorie gelöscht.",
+    "nth": 1,
+    "grund": "Auf diese Definition des horizontalen Löschens beruft sich der Kommentar."
+   },
+   {
+    "seite": "design_choices.html",
+    "bild": "Löschen_horizontal_vertikal.png",
+    "grund": "Beispiel B zeigt den Fall: Mit Liste 2 wird Version 1_2 gelöscht, Version 1_1 bleibt in Liste 1."
+   }
+  ],
+  "fehlerstatus": "teilweise_falsch",
+  "fehler": [
+   {
+    "aussage": "Wie kann es da eine ältere Version geben, die zur aktuellen  werden könnte?",
+    "warum": "Der Kommentar bezieht die Frage auf das horizontale Löschen. Laut IG betrifft sie das vertikale Löschen. In diesem diskutierten Konzept bleiben ältere Versionen bestehen, solange eine andere Planversion sie referenziert.",
+    "beleg": "input/pagecontent/design_choices.md:570 und :608; Grafik Löschen_horizontal_vertikal.png, Beispiel B"
+   }
+  ],
+  "zusammenhaenge": [
+   {
+    "id": 169,
+    "art": "abhaengig",
+    "text": "Beide betreffen unversionierte Referenzen auf einen Planeintrag, der ganz oder teilweise gelöscht wurde."
+   },
+   {
+    "id": 24,
+    "art": "verwandt",
+    "text": "Beide betreffen, ob nach einer Löschung ein älterer Stand wieder aktuell werden kann."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "zurueckgestellt",
+   "vorschlag": "Zurückgestellt, das Löschkonzept ist noch nicht festgelegt. Zur Rückfrage: Beim horizontalen Löschen werden laut design_choices.md tatsächlich alle Versionen entfernt (Zeile 507). Die Ballot-Frage betrifft das vertikale Löschen: Dort kann die aktuelle Planeintragsversion entfallen, während ältere bestehen bleiben (Zeilen 570 und 608). Ob dann eine ältere Version wieder aktuell werden soll, ist offen, auch wegen der unversionierten Referenz basedOn (Zeilen 610-612 und 631).",
+   "begruendung": "Festgelegt ist nur: Ein gelöschter Plan ist weg. Die Rückfrage lässt sich aus dem Text erklären, ohne eine Variante festzulegen. Ob diese Variante umgesetzt wird, ist offen.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "In der Ballot-Datei ist zu diesem Kommentar kein Lösungsvorschlag AKL/ASW, keine Leitkreisdiskussion und keine vorgeschlagene Lösung eingetragen.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 26,
+  "kurzfassung": "Eine gelöschte meta.versionId darf nie wieder vergeben werden.",
+  "stellen": [
+   {
+    "seite": "design_choices.html",
+    "zitat": "Wie sollen meta.versionId, meta.lastUpdated, ETags nach einer Löschung behandelt werden?",
+    "nth": 1,
+    "grund": "Diese Ballot-Frage wird beantwortet."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "innerhalb der Versionen derselben Ressource eindeutig ist",
+    "nth": 1,
+    "grund": "Regelt die Eindeutigkeit der Kennung, sagt aber nichts über die Wiederverwendung nach einer Löschung."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Unter derselben List.id wird eine neue, leere Medikationsplanversion mit einer neuen meta.versionId bereitgestellt.",
+    "nth": 1,
+    "grund": "Diskutierter Ablauf, auf den die Forderung zutreffen würde."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 22,
+    "art": "abhaengig",
+    "text": "Beide betreffen die Versionskennung nach einer Löschung: #22 verlangt eine neue, #26 schließt die Wiederverwendung der alten aus."
+   },
+   {
+    "id": 79,
+    "art": "verwandt",
+    "text": "#79 fragt, wie der ETag bei Operationen geliefert wird. Der ETag nach einer Löschung hängt davon ab."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "zurueckgestellt",
+   "vorschlag": "Zurückgestellt, das Löschkonzept ist noch nicht festgelegt. Festgelegt ist in design_choices.md, dass die meta.versionId innerhalb der Versionen derselben Ressource eindeutig ist und nur von der Fachanwendung vergeben wird (Zeilen 265-267). Ob eine Kennung nach einer Löschung gesperrt bleibt, steht dort nicht. Der Umgang mit versionId, lastUpdated und ETags nach einer Löschung ist als Frage offen (Zeile 634). Die Forderung des Kommentars dort mitnehmen.",
+   "begruendung": "Festgelegt ist nur: Ein gelöschter Plan ist weg. Das Verhalten von versionId, lastUpdated und ETag nach einer Löschung ist im IG als offene Frage gekennzeichnet.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "In der Ballot-Datei ist zu diesem Kommentar kein Lösungsvorschlag AKL/ASW, keine Leitkreisdiskussion und keine vorgeschlagene Lösung eingetragen.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 91,
+  "kurzfassung": "Dauerhaftes Löschen soll interdisziplinär überdacht werden, weil manche Therapien lebenslang dokumentiert sein sollten.",
+  "stellen": [
+   {
+    "seite": "design_choices.html",
+    "zitat": "verfolgt hingegen das Ziel, die betroffenen Inhalte dauerhaft aus dem verfügbaren Datenbestand einschließlich der jeweils betroffenen Historie zu entfernen.",
+    "nth": 1,
+    "grund": "Das dauerhafte Löschen wird hinterfragt."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Der genaue Umfang dieser Löschung wird im Rahmen der Teilnehmerrechte festgelegt.",
+    "nth": 1,
+    "grund": "Hier verweist der IG für den Umfang der Löschung auf die Teilnehmerrechte."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Ist die Unterscheidung zwischen horizontalem Löschen eines Planeintrags einschließlich aller Versionen und vertikalem Löschen einzelner Medikationsplanversionen fachlich ausreichend?",
+    "nth": 1,
+    "grund": "Der Kommentar regt an, zusätzlich nach Situation zu unterscheiden."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 165,
+    "art": "verwandt",
+    "text": "#165 behandelt Speicherfristen und deren Rechtsgrundlage. Beides bestimmt, wie lange Medikationsdaten verfügbar sind."
+   },
+   {
+    "id": 252,
+    "art": "verwandt",
+    "text": "#252 will klarstellen, wer dauerhaft löschen darf."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "zurueckgestellt",
+   "vorschlag": "Zurückgestellt, das Löschkonzept ist noch nicht festgelegt. design_choices.md beschreibt Löschen als dauerhaftes Entfernen samt Historie (Zeile 498) und unterscheidet horizontales und vertikales Löschen (Zeilen 507-508). Der genaue Umfang wird im Rahmen der Teilnehmerrechte festgelegt (Zeile 500). Ob die Unterscheidung fachlich ausreicht, ist offen (Zeile 626). Ausnahmen für bestimmte Therapien sind nicht beschrieben; die Anregung einer Fachgruppe dort mitnehmen.",
+   "begruendung": "Festgelegt ist nur: Ein gelöschter Plan ist weg. Laut IG wird der Umfang der Löschung im Rahmen der Teilnehmerrechte festgelegt (design_choices.md, Zeile 500). Eine Ausnahme für bestimmte Arzneimittel ist nicht festgelegt.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "In der Ballot-Datei ist zu diesem Kommentar kein Lösungsvorschlag AKL/ASW, keine Leitkreisdiskussion und keine vorgeschlagene Lösung eingetragen.",
+  "extern_zu_pruefen": [
+   "Medizinische Aussage zu Therapien mit lebenslangen Auswirkungen.",
+   "Ob das geltende Recht Ausnahmen vom Löschrecht zulässt."
+  ],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 103,
+  "kurzfassung": "Das Löschkonzept soll ergänzt und die verpflichtenden Varianten der Rezeptklammer sollen festgelegt werden.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Dieser Teil der Spezifikation wird noch erarbeitet und im nächsten Ballot zur Verfügung gestellt.",
+    "nth": 1,
+    "grund": "Platzhalter für Sub_UC_eMed_02_11 (Planeintrag löschen)."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Dieser Teil der Spezifikation wird noch erarbeitet und im nächsten Ballot zur Verfügung gestellt.",
+    "nth": 2,
+    "grund": "Platzhalter für Sub_UC_eMed_02_12 (Medikationsplan löschen)."
+   },
+   {
+    "seite": "Sub_UC_eMed_04.html",
+    "zitat": "Dieser Teil der Spezifikation wird noch erarbeitet und im nächsten Ballot zur Verfügung gestellt.",
+    "nth": 1,
+    "grund": "Platzhalter für Sub_UC_eMed_04_07 (Geplante Abgabe löschen)."
+   },
+   {
+    "seite": "Sub_UC_eMed_04.html",
+    "zitat": "Exemplarisch werden drei Varianten angeführt.",
+    "nth": 1,
+    "grund": "Es steht nicht fest, welche Variante verpflichtend ist."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 198,
+    "art": "duplikat",
+    "text": "Beide verlangen, das fehlende Löschkonzept zu ergänzen."
+   },
+   {
+    "id": 234,
+    "art": "verwandt",
+    "text": "Beide betreffen das nicht spezifizierte Löschen Geplanter Abgaben (Sub_UC_eMed_04_07)."
+   },
+   {
+    "id": 177,
+    "art": "verwandt",
+    "text": "#177 merkt an, dass bei Variante B und C kein DataMatrix-Code geliefert wird. Das beeinflusst die Wahl der Variante."
+   },
+   {
+    "id": 244,
+    "art": "verwandt",
+    "text": "#244 verlangt eindeutige MUSS/SOLL-Regeln für Geplante Abgaben mit gleichem groupIdentifier."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Rezeptklammer: Das Team muss entscheiden, welche der Varianten A, B und C die zentrale Fachanwendung und die GDA-Software unterstützen müssen, abgestimmt mit der e-Rezept-Anwendung. Der Teil zum Löschen ist zurückgestellt: design_choices.md beschreibt horizontales und vertikales Löschen (Zeilen 505-508), bezeichnet beides aber als nicht umgesetzt und stellt dazu Fragen (Zeilen 624-634).",
+   "begruendung": "design_choices.md legt nur fest, dass der e-Med GroupIdentifier der Geplanten Abgabe die Rezeptklammer bildet (Zeile 108); zu den Varianten steht dort nichts. Sub_UC_eMed_04 führt die drei Varianten nur „exemplarisch“ an und nennt keine Verpflichtung. Technisch vorhanden sind $groupidentifier-create (Variante A) und ein Transaction-Bundle-Profil, das Geplante Abgaben mit und ohne groupIdentifier zulässt (Varianten B und C). Daraus folgt aber nicht, was verpflichtend ist.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "In der Ballot-Datei ist zu diesem Kommentar kein Lösungsvorschlag AKL/ASW, keine Leitkreisdiskussion und keine vorgeschlagene Lösung eingetragen.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Welche Varianten sind für Server und GDA-Software verpflichtend?",
+   "Meint der Kommentar mit „Fachanwendungen“ die zentrale Fachanwendung oder die GDA-Software?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 169,
+  "kurzfassung": "Nach dem Löschen eines Planeintrags muss eine Geplante Abgabe ohne basedOn gültig sein, samt Regeln für Historie, Clients und Hinweis an Teilnehmer:innen.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-geplanteabgabe.html",
+    "zitat": "Referenz auf die aktuelle Version des zugrundeliegenden Planeintrags, auf dem diese Geplante Abgabe basiert.",
+    "nth": 1,
+    "grund": "basedOn ist im Profil 1..1; eine Geplante Abgabe ohne basedOn ist nicht profilkonform."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Insbesondere ist zu entscheiden, wie Referenzen aus Geplanten Abgaben und Durchgeführten Abgaben behandelt werden.",
+    "nth": 1,
+    "grund": "Der IG lässt genau diese Frage offen."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Welche weiteren Referenzen, insbesondere aus Geplanten und Durchgeführten Abgaben, müssen bei der Bestimmung des Löschumfangs berücksichtigt werden?",
+    "nth": 1,
+    "grund": "Ballot-Frage, zu der der Kommentar konkrete Vorschläge macht."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Die Geplante Abgabe verweist immer auf den aktuellen Planeintrag",
+    "nth": 1,
+    "grund": "Die Referenz setzt einen bestehenden Planeintrag voraus."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 234,
+    "art": "abhaengig",
+    "text": "Gleiche Frage eine Ebene tiefer: Was geschieht mit Durchgeführten Abgaben, die auf eine gelöschte Geplante Abgabe verweisen?"
+   },
+   {
+    "id": 25,
+    "art": "abhaengig",
+    "text": "Beide betreffen Referenzen auf einen Planeintrag, der ganz oder teilweise gelöscht wurde."
+   },
+   {
+    "id": 198,
+    "art": "abhaengig",
+    "text": "#198 verlangt die Operation $planentry-delete, deren Folgen für Abgaben #169 beschreibt."
+   },
+   {
+    "id": 11,
+    "art": "verwandt",
+    "text": "#11 verlangt versionierte Referenzen auf den Planeintrag. Auch dabei ist zu klären, was beim Löschen gilt."
+   },
+   {
+    "id": 131,
+    "art": "verwandt",
+    "text": "Wie #11: versionssichere Nachvollziehbarkeit von basedOn."
+   },
+   {
+    "id": 156,
+    "art": "verwandt",
+    "text": "Wie #11."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "zurueckgestellt",
+   "vorschlag": "Zurückgestellt, das Löschkonzept ist noch nicht festgelegt. design_choices.md hält fest, dass Referenzen aus Geplanten und Durchgeführten Abgaben zu behandeln sind, lässt aber offen, wie (Zeilen 618 und 632). Festgelegt ist, dass basedOn unversioniert auf den aktuellen Planeintrag verweist (Zeile 289); zur Versionierung dieser Referenz ist ebenfalls eine Frage offen. Alle fünf Punkte des Kommentars dort mitnehmen. Bis dahin bleibt basedOn 1..1.",
+   "begruendung": "Festgelegt ist nur: Ein gelöschter Plan ist weg. Der Kommentar zeigt eine Abhängigkeit auf, die das Löschkonzept klären muss: Das Profil verlangt basedOn. Was beim Löschen eines Planeintrags mit den Abgaben geschieht, ist im IG offen (design_choices.md, Zeile 618).",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "In der Ballot-Datei ist zu diesem Kommentar kein Lösungsvorschlag AKL/ASW, keine Leitkreisdiskussion und keine vorgeschlagene Lösung eingetragen.",
+  "extern_zu_pruefen": [
+   "Aussagen aus UC_eMed_06 (4.1.6, 4.2.4, 4.3.4): Das PDF liegt nicht im Repo, nur ein Link darauf."
+  ],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 198,
+  "kurzfassung": "Die drei fehlenden OperationDefinitions und die vier technischen Use Cases zum Löschen sollen ergänzt werden.",
+  "stellen": [
+   {
+    "seite": "interactions.html",
+    "zitat": "Aktuelle oder historische Medikationsplanversion löschen",
+    "nth": 1,
+    "grund": "$history-delete ist angeführt, die OperationDefinition fehlt."
+   },
+   {
+    "seite": "interactions.html",
+    "zitat": "In historischen Medikationsplanversion(en) suchen und alle referenzierten Ressourcen inkludieren.",
+    "nth": 1,
+    "grund": "$history-search ist angeführt, die OperationDefinition fehlt."
+   },
+   {
+    "seite": "interactions.html",
+    "zitat": "Gesamte Historie eines Planeintrags löschen",
+    "nth": 1,
+    "grund": "$planentry-delete ist angeführt, die OperationDefinition fehlt."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Dieser Teil der Spezifikation wird noch erarbeitet und im nächsten Ballot zur Verfügung gestellt.",
+    "nth": 1,
+    "grund": "Platzhalter Sub_UC_eMed_02_11."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Dieser Teil der Spezifikation wird noch erarbeitet und im nächsten Ballot zur Verfügung gestellt.",
+    "nth": 2,
+    "grund": "Platzhalter Sub_UC_eMed_02_12."
+   },
+   {
+    "seite": "Sub_UC_eMed_04.html",
+    "zitat": "Dieser Teil der Spezifikation wird noch erarbeitet und im nächsten Ballot zur Verfügung gestellt.",
+    "nth": 1,
+    "grund": "Platzhalter Sub_UC_eMed_04_07."
+   },
+   {
+    "seite": "Sub_UC_eMed_05.html",
+    "zitat": "Dieser Teil der Spezifikation wird noch erarbeitet und im nächsten Ballot zur Verfügung gestellt.",
+    "nth": 1,
+    "grund": "Platzhalter Sub_UC_eMed_05_04."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 103,
+    "art": "duplikat",
+    "text": "Beide verlangen, das fehlende Löschkonzept zu ergänzen."
+   },
+   {
+    "id": 234,
+    "art": "verwandt",
+    "text": "#234 schlägt zusätzlich eine Operation $prescription-delete vor."
+   },
+   {
+    "id": 213,
+    "art": "verwandt",
+    "text": "#213 nennt dieselben drei Operationen als Beispiel für nicht spezifizierte Punkte."
+   },
+   {
+    "id": 110,
+    "art": "verwandt",
+    "text": "#110 verlangt die Business-Logik für die bestehenden Operationen."
+   },
+   {
+    "id": 22,
+    "art": "abhaengig",
+    "text": "#22 betrifft das Verhalten von $planentry-delete."
+   },
+   {
+    "id": 24,
+    "art": "abhaengig",
+    "text": "#24 betrifft das Verhalten von $history-delete bei der aktuellen Planversion."
+   },
+   {
+    "id": 169,
+    "art": "abhaengig",
+    "text": "#169 betrifft die Folgen von $planentry-delete für Abgaben."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "$history-search: Parameternamen, Datentypen und Antwortformat sind festzulegen, danach kann die OperationDefinition erstellt werden. $planentry-delete, $history-delete und die vier Use Cases zum Löschen sind zurückgestellt: design_choices.md beschreibt die beiden Operationen als vorgesehenen Weg (Zeilen 549 und 589) samt Abläufen (Zeilen 523-528, 574-579 und 595-601), aber als nicht umgesetzt (Zeile 624). Sofort zu korrigieren ist der Widerspruch zum Abruf früherer Versionen (siehe Widersprüche im IG).",
+   "begruendung": "Die Zahlen stimmen: interactions.html nennt 12 verschiedene Custom Operations, im Build gibt es 9 OperationDefinitions. Die drei übrigen FSH-Dateien enthalten nur „//TODO“. Für $history-search beschreibt Sub_UC_eMed_01_03 bereits Eingaben, Ablauf und ein searchset-Bundle als Antwort, kennzeichnet die Operation aber als „in Arbeit“.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/design_choices.md",
+     "vorher": "frühere Versionen sind für MedicationRequests und für die List Ressource über $history abrufbar",
+     "nachher": "frühere Versionen sind für Planeinträge und für die List Ressource über $history-search abrufbar",
+     "hinweis": "Behebt den Widerspruch zu interactions.md."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "In der Ballot-Datei ist zu diesem Kommentar kein Lösungsvorschlag AKL/ASW, keine Leitkreisdiskussion und keine vorgeschlagene Lösung eingetragen.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Wie heißen die Parameter von $history-search und welche Datentypen haben sie?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Abruf früherer Versionen Geplanter Abgaben",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/design_choices.md",
+      "text": "frühere Versionen sind für MedicationRequests und für die List Ressource über $history abrufbar"
+     },
+     {
+      "datei": "input/pagecontent/interactions.md",
+      "text": "Gilt ausschließlich für Planeinträge, nicht für Geplante Abgaben."
+     }
+    ],
+    "grundlage": "interactions.md gilt: design_choices.md verweist an dieser Stelle selbst auf die Seite Transaktionen. Mit MedicationRequests sind dort laut vorangehendem Satz auch Geplante Abgaben gemeint. Eine Operation $history gibt es in interactions.md nicht, sie heißt $history-search.",
+    "aenderung": "In design_choices.md, Abschnitt Versionierung, „MedicationRequests“ durch „Planeinträge“ und „$history“ durch „$history-search“ ersetzen."
+   }
+  ]
+ },
+ {
+  "id": 234,
+  "kurzfassung": "Statt DELETE auf MedicationRequest soll es eine eigene Operation $prescription-delete samt Regeln für verweisende Abgaben geben.",
+  "stellen": [
+   {
+    "seite": "interactions.html",
+    "zitat": "prescription-delete: Geplante Abgabe löschen; nur für Geplante Abgaben",
+    "nth": 1,
+    "grund": "Die Einschränkung steht nur im Text, der Endpunkt gilt für alle MedicationRequests."
+   },
+   {
+    "seite": "interactions.html",
+    "zitat": "Gesamte Historie eines Planeintrags löschen",
+    "nth": 1,
+    "grund": "Für Planeinträge ist eine eigene Operation angeführt; der Kommentar verlangt dasselbe für Geplante Abgaben."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Ein reguläres FHIR-delete ist nicht mit der vollständigen Entfernung aller Ressourcenversionen gleichzusetzen.",
+    "nth": 1,
+    "grund": "Unterscheidet DELETE vom Entfernen aller Versionen."
+   },
+   {
+    "seite": "Sub_UC_eMed_04.html",
+    "zitat": "Dieser Teil der Spezifikation wird noch erarbeitet und im nächsten Ballot zur Verfügung gestellt.",
+    "nth": 1,
+    "grund": "Sub_UC_eMed_04_07 enthält noch keine Regeln."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 198,
+    "art": "verwandt",
+    "text": "#198 verlangt die fehlenden OperationDefinitions; #234 schlägt eine weitere Operation vor."
+   },
+   {
+    "id": 169,
+    "art": "abhaengig",
+    "text": "Gleiche Frage eine Ebene höher: Was geschieht mit Abgaben, die auf eine gelöschte Ressource verweisen?"
+   },
+   {
+    "id": 103,
+    "art": "verwandt",
+    "text": "#103 nennt das fehlende Löschen der Geplanten Abgabe (Sub_UC_eMed_04_07)."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "zurueckgestellt",
+   "vorschlag": "Zurückgestellt, das Löschkonzept ist noch nicht festgelegt. design_choices.md hält fest, dass ein normales FHIR-delete nicht alle Versionen entfernt (Zeile 540), und nennt für Planeinträge die Custom Operation $planentry-delete (Zeile 549). Eine Operation für Geplante Abgaben wird dort nicht beschrieben; interactions.md führt dafür DELETE an. Wie verweisende Durchgeführte Abgaben behandelt werden, ist offen (Zeilen 618 und 632). Den Vorschlag dort mitnehmen.",
+   "begruendung": "Festgelegt ist nur: Ein gelöschter Plan ist weg. Die Operationen zum Löschen sind nicht festgelegt, Sub_UC_eMed_04_07 ist ein Platzhalter. Das Problem ist im Quelltext bereits als offen notiert (interactions.md, Zeile 220).",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "In der Ballot-Datei ist zu diesem Kommentar kein Lösungsvorschlag AKL/ASW, keine Leitkreisdiskussion und keine vorgeschlagene Lösung eingetragen.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 252,
+  "kurzfassung": "Es soll deutlich hervorgehoben werden, dass nur ELGA-Teilnehmer:innen dauerhaft löschen können und GDA nicht.",
+  "stellen": [
+   {
+    "seite": "design_choices.html",
+    "zitat": "Das fachliche Stornieren durch einen GDA ist vom Löschen auf Veranlassung von ELGA-Teilnehmer:innen zu unterscheiden.",
+    "nth": 1,
+    "grund": "Die Unterscheidung steht hier nur in einem unauffälligen Satz."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Eine reine Statusänderung oder das Ausblenden aus dem aktuellen Medikationsplan reicht dafür nicht aus.",
+    "nth": 1,
+    "grund": "Der Text sagt nicht ausdrücklich, dass GDA nicht löschen können."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Der GDA kann einen oder mehrere Planeinträge aufgrund einer falschen Eingabe stornieren.",
+    "nth": 1,
+    "grund": "Hier fehlt der Hinweis, dass Stornieren kein Löschen ist."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 91,
+    "art": "verwandt",
+    "text": "Beide betreffen, wer dauerhaft löschen darf und mit welchen Folgen."
+   },
+   {
+    "id": 146,
+    "art": "verwandt",
+    "text": "#146 verlangt, Entfernen, Absetzen, Stornieren und eingeschränkte Sichtbarkeit klar zu trennen."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Eine hervorgehobene Hinweisbox am Beginn des Abschnitts „Löschen und Stornieren von versionierten Ressourcen“ und einen fett gesetzten Satz in Sub_UC_eMed_02_07 ergänzen. Zusätzlich die Aussage korrigieren, beim Stornieren werde nur der Status geändert.",
+   "begruendung": "Das ist eine Klarstellung bestehender Regeln: Sub_UC_eMed_02, 04 und 05 führen Löschen nur bei ELGA-Teilnehmern an und Stornieren nur bei GDA. In interactions.md sind die Löschzugriffe nur der Rolle PAT zugeordnet. Wie gelöscht wird, bleibt davon unberührt.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/design_choices.md",
+     "vorher": "Das fachliche Stornieren durch einen GDA ist vom Löschen auf Veranlassung von ELGA-Teilnehmer:innen zu unterscheiden.",
+     "nachher": "<div class=\"hinweisbox\" markdown=\"1\">\n**GDA können Einträge nur stornieren, nicht löschen. Löschen können ausschließlich ELGA-Teilnehmer:innen und deren Vertretungen.**\n</div>\n\nDas fachliche Stornieren durch einen GDA ist vom Löschen auf Veranlassung von ELGA-Teilnehmer:innen zu unterscheiden."
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+     "vorher": "Der GDA kann einen oder mehrere Planeinträge aufgrund einer falschen Eingabe stornieren.",
+     "nachher": "Der GDA kann einen oder mehrere Planeinträge aufgrund einer falschen Eingabe stornieren. **Ein GDA kann Planeinträge nicht löschen.** Das Löschen ist ELGA-Teilnehmern und deren Vertretungen vorbehalten."
+    },
+    {
+     "datei": "input/pagecontent/design_choices.md",
+     "vorher": "Die betroffenen Ressourcen bleiben erhalten und es wird nur der *status* geändert,",
+     "nachher": "Die betroffenen Ressourcen bleiben erhalten. Geändert werden der *status* und die im jeweiligen Use Case angeführten Elemente (z.B. das Datum der Stornierung),",
+     "hinweis": "Behebt den ersten Widerspruch."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "In der Ballot-Datei ist zu diesem Kommentar kein Lösungsvorschlag AKL/ASW, keine Leitkreisdiskussion und keine vorgeschlagene Lösung eingetragen.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Bleibt authoredOn der Geplanten Abgabe beim Stornieren unverändert?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Beim Stornieren ändert sich nicht nur der Status",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/design_choices.md",
+      "text": "Die betroffenen Ressourcen bleiben erhalten und es wird nur der *status* geändert,"
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+      "text": "authoredOn: Datum der Stornierung"
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_04.md",
+      "text": "authoredOn: Datum des Verwerfens der Geplanten Abgabe"
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_05.md",
+      "text": "Dabei wird das Datum der Statusänderung in *extension:statusChanged* dokumentiert und *status* auf ***entered-in-error*** gesetzt."
+     }
+    ],
+    "grundlage": "Die Use Cases gelten: design_choices.md verweist für die konkrete Abbildung auf die Regeln der jeweiligen Ressource, und der Abschnitt ist als Diskussionsstand gekennzeichnet.",
+    "aenderung": "In design_choices.md „es wird nur der status geändert“ ersetzen, siehe Änderung oben."
+   },
+   {
+    "titel": "authoredOn der Geplanten Abgabe beim Stornieren",
+    "fundstellen": [
+     {
+      "datei": "input/fsh/profiles/at-elga-emed-medicationrequest-geplanteabgabe.fsh",
+      "text": "* authoredOn ^short = \"Datum der Erstellung der Geplanten Abgabe.\""
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_04.md",
+      "text": "authoredOn: Datum des Verwerfens der Geplanten Abgabe"
+     }
+    ],
+    "grundlage": "nicht festgelegt",
+    "aenderung": "Festlegen, ob authoredOn beim Stornieren unverändert bleibt oder das Stornodatum enthält. Danach entweder Sub_UC_eMed_04_03 oder den Kurztext im Profil anpassen."
+   }
+  ]
+ }
+]

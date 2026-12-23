@@ -1,0 +1,819 @@
+[
+ {
+  "id": 173,
+  "kurzfassung": "nilknown nur bei ausdrücklicher Dokumentation durch einen GDA verwenden und einen durch Beenden oder Stornieren leer gewordenen Plan davon unterscheidbar machen.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "emptyReason: nilknown // Patient soll keine Medikation einnehmen",
+    "nth": 1,
+    "grund": "Die Bedeutung weicht von der HL7-Definition ab."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "wurde von der Fachanwendung beim Ausliefern vorbereitet mit List.emptyReason = nilknown",
+    "nth": 1,
+    "grund": "Bewusst dokumentierter und automatisch leer gewordener Plan erhalten denselben Code."
+   },
+   {
+    "seite": "Sub_UC_eMed_01.html",
+    "zitat": "Sind nach der Transformation keine Planeinträge mehr vorhanden, wird List.emptyReason = nilknown gesetzt.",
+    "nth": 1,
+    "grund": "Dieselbe automatische Regel im Use Case Plan-Read."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Bleibt kein Eintrag übrig, wird List.emptyReason = nilknown gesetzt.",
+    "nth": 1,
+    "grund": "Hier setzt die Fachanwendung nilknown automatisch."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-list-medikationsplan.html",
+    "zitat": "nilknown: Der Plan wurde vom GDA explizit als leer dokumentiert oder alle Einträge wurden abgesetzt, storniert oder gelöscht.",
+    "nth": 1,
+    "grund": "Das Profil gibt einem Code zwei verschiedene Bedeutungen."
+   },
+   {
+    "seite": "ValueSet-at-elga-emed-valueset-listemptyreason-vs.html",
+    "zitat": "Note that this a positive statement by a clinical user, and not a default position asserted by a computer system in the lack of other information.",
+    "nth": 1,
+    "grund": "HL7-Definition von nilknown. Sie schließt das automatische Setzen durch ein System aus."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 9,
+    "art": "verwandt",
+    "text": "Gleiches Problem mit nilknown."
+   },
+   {
+    "id": 154,
+    "art": "verwandt",
+    "text": "Gleiches Problem, zusätzlich Sichtbarkeit des Opt-outs."
+   },
+   {
+    "id": 230,
+    "art": "verwandt",
+    "text": "Gleiches Problem mit konkretem Ersatzvorschlag."
+   },
+   {
+    "id": 141,
+    "art": "verwandt",
+    "text": "Bedeutung und Anzeige leerer Pläne (Punkt 5)."
+   },
+   {
+    "id": 188,
+    "art": "verwandt",
+    "text": "Situatives Opt-out: Auch ein ausdrücklich leerer Plan kann unvollständig sein (Punkt 4)."
+   },
+   {
+    "id": 166,
+    "art": "verwandt",
+    "text": "#166 will List.emptyReason in den Vergleich auf inhaltliche Änderungen aufnehmen."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Festgelegt (design_choices.md, „Automatische Statusänderungen der beim Plan-Read ausgelieferten Ressourcen“): $plan-read liefert ein temporäres, aufbereitetes Bundle, die persistierten Ressourcen bleiben unverändert. Einträge mit removed werden nicht ausgeliefert; bleibt keiner übrig, wird nilknown gesetzt. Diese Designentscheidung widerspricht der HL7-Definition von nilknown; (1) und (4) folgen direkt aus der Definition (siehe Widersprüche im IG). Offen ist (2): kein emptyReason oder ein anderer Wert. Im selben Abschnitt offen (Note to Balloters): aufbereiteter Zustand (aktuell; vereinfacht das Schreiben, aber der GDA sieht den Originalstatus nicht) oder persistierter Originalzustand. Beide Fragen gemeinsam mit #9, #154 und #230 entscheiden. Ebenfalls offen: (3) Abgleich mit den fachlichen Use Cases und (5) Anzeige-Regeln für Clients.",
+   "begruendung": "Der Befund stimmt: Ein automatisch leer gewordener und ein bewusst dokumentierter Plan werden beide mit nilknown ausgeliefert. Sub_UC_eMed_02_06 sieht die ausdrückliche Dokumentation durch einen GDA im IG bereits vor. Für die Entscheidung zu beachten: Die Profilseite der List verlangt derzeit, dass ein leerer Plan einen emptyReason hat; das ValueSet kennt nur nilknown und notstarted.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "Inhalt der fachlichen Use Cases UC_eMed_01 (Funk05) und UC_eMed_02 (4.1.5). Die Dokumente liegen nicht im Repo."
+  ],
+  "offene_fragen": [
+   "Soll $plan-read den aufbereiteten Zustand oder den persistierten Originalzustand liefern (Note to Balloters in design_choices.md)?",
+   "Was liefert $plan-read, wenn nach der Transformation keine Einträge übrig sind?",
+   "Soll der GDA „keine Medikation bekannt“ oder „keine Medikation vorgesehen“ dokumentieren?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "nilknown wird automatisch gesetzt, darf laut Definition aber nur eine klinische Aussage sein",
+    "fundstellen": [
+     {
+      "datei": "output/en/ValueSet-at-elga-emed-valueset-listemptyreason-vs.html",
+      "text": "Note that this a positive statement by a clinical user, and not a default position asserted by a computer system in the lack of other information."
+     },
+     {
+      "datei": "input/pagecontent/design_choices.md",
+      "text": "Bleibt kein Eintrag übrig, wird *List.emptyReason = nilknown* gesetzt."
+     },
+     {
+      "datei": "input/pagecontent/OperationDefinition-at-elga-emed-operation-plan-read-intro.md",
+      "text": "Sind nach der Transformation keine Planeinträge mehr vorhanden,\n     wird List.emptyReason = nilknown gesetzt."
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_01.md",
+      "text": "Sind nach der Transformation keine Planeinträge mehr vorhanden, wird *List.emptyReason = nilknown* gesetzt."
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+      "text": "wurde von der Fachanwendung beim Ausliefern vorbereitet mit *List.emptyReason = nilknown*"
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+      "text": "erkennt die Fachanwendung diesen Zustand und liefert den Medikationsplan mit *List.emptyReason = nilknown* aus."
+     },
+     {
+      "datei": "input/fsh/profiles/at-elga-emed-list-medikationsplan.fsh",
+      "text": "nilknown: Der Plan wurde vom GDA explizit als leer dokumentiert oder alle Einträge wurden abgesetzt, storniert oder gelöscht."
+     },
+     {
+      "datei": "plantuml/UC_eMed_01_01_plancheck.plantuml",
+      "text": ":List.emptyReason =\\nnilknown;"
+     }
+    ],
+    "grundlage": "Es gilt die HL7-Definition: Der IG verwendet den Code aus dem HL7-CodeSystem und kann dessen Bedeutung nicht ändern. Welcher Zustand stattdessen ausgeliefert wird, ist nicht festgelegt.",
+    "aenderung": "An allen genannten IG-Stellen das automatische Setzen von nilknown entfernen, sobald der Ersatz entschieden ist: design_choices.md, Intro von $plan-read, Sub_UC_eMed_01.md, Sub_UC_eMed_02.md (Punkt 1.B und Punkt 2), ^short von List.emptyReason, PlantUML UC_eMed_01_01_plancheck samt SVG."
+   },
+   {
+    "titel": "Bedeutung von nilknown: „soll keine Medikation einnehmen“ gegen „nimmt bekanntermaßen keine“",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+      "text": "emptyReason: nilknown   // Patient soll keine Medikation einnehmen"
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+      "text": "Ein GDA kann explizit dokumentieren, dass für den Patienten derzeit **keine Medikation vorgesehen** ist."
+     },
+     {
+      "datei": "output/en/ValueSet-at-elga-emed-valueset-listemptyreason-vs.html",
+      "text": "has asserted that the patient is known to be taking no medications"
+     }
+    ],
+    "grundlage": "Für die Bedeutung des Codes gilt die HL7-Definition. Ob der IG die Aussage „keine Medikation vorgesehen“ weiterhin braucht, ist nicht festgelegt; nilknown drückt sie laut Definition nicht aus.",
+    "aenderung": "In Sub_UC_eMed_02.md (Sub_UC_eMed_02_06) den Einleitungssatz und den Kommentar im Codeblock an die Definition anpassen. Vorher fachlich klären, welche Aussage der GDA treffen soll."
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "kurzfassung": "Drei Leerzustände getrennt abbilden, nilknown nur bei klinischer Aussage setzen und für Löschungen einen eigenen Leerzustand vorsehen.",
+  "stellen": [
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-plan-read.html",
+    "zitat": "Sind nach der Transformation keine Planeinträge mehr vorhanden, wird List.emptyReason = nilknown gesetzt.",
+    "nth": 1,
+    "grund": "Dieselbe automatische Regel in der Business-Logik von $plan-read."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Bleibt kein Eintrag übrig, wird List.emptyReason = nilknown gesetzt.",
+    "nth": 1,
+    "grund": "Hier setzt die Fachanwendung nilknown automatisch."
+   },
+   {
+    "seite": "Sub_UC_eMed_01.html",
+    "zitat": "Sind nach der Transformation keine Planeinträge mehr vorhanden, wird List.emptyReason = nilknown gesetzt.",
+    "nth": 1,
+    "grund": "Dieselbe automatische Regel im Use Case Plan-Read."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Die konkrete Belegung von List.emptyReason ist noch festzulegen.",
+    "nth": 1,
+    "grund": "Betrifft den Teil zu Löschungen. Der IG kennzeichnet diesen Punkt selbst als offen."
+   },
+   {
+    "seite": "ValueSet-at-elga-emed-valueset-listemptyreason-vs.html",
+    "zitat": "Note that this a positive statement by a clinical user, and not a default position asserted by a computer system in the lack of other information.",
+    "nth": 1,
+    "grund": "HL7-Definition von nilknown. Sie schließt das automatische Setzen durch ein System aus."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 154,
+    "art": "duplikat",
+    "text": "Fast wortgleich, gleiche Überschrift „M5“. #154 ergänzt die Forderung zum Opt-out."
+   },
+   {
+    "id": 173,
+    "art": "abhaengig",
+    "text": "Dort sind die Widersprüche und alle zu ändernden Stellen aufgeführt."
+   },
+   {
+    "id": 230,
+    "art": "verwandt",
+    "text": "Gleiche Forderung mit konkretem Ersatzvorschlag."
+   },
+   {
+    "id": 141,
+    "art": "verwandt",
+    "text": "Bedeutung und Anzeige leerer Pläne."
+   },
+   {
+    "id": 24,
+    "art": "verwandt",
+    "text": "#24 fragt nach List.emptyReason nach einer Löschung. Das Löschkonzept ist noch nicht festgelegt."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Festgelegt (design_choices.md, „Automatische Statusänderungen der beim Plan-Read ausgelieferten Ressourcen“): $plan-read liefert ein temporäres, aufbereitetes Bundle, die persistierten Ressourcen bleiben unverändert. Einträge mit removed werden nicht ausgeliefert; bleibt keiner übrig, wird nilknown gesetzt. Im selben Abschnitt offen (Note to Balloters): aufbereiteter Zustand (aktuell; vereinfacht das Schreiben, aber der GDA sieht den Originalstatus nicht) oder persistierter Originalzustand. Der Kommentar widerspricht dem automatischen nilknown; zu Recht, weil es der HL7-Definition widerspricht (Stellen siehe #173). Der Ersatz ist offen. „Nicht verfügbar“ ist schon getrennt: Im Fehlerfall gibt es kein Medikationsplan-Bundle, nur OperationOutcome(s). Löschen: design_choices.md beschreibt nach dem Löschen des aktuellen Plans eine neue leere Version (Fachanwendung als Quelle, PatientModified = true) als vorgeschlagenen Zielzustand; der emptyReason dafür ist dort ausdrücklich offen, daher zurückgestellt.",
+   "begruendung": "nilknown ist laut HL7-Definition eine Aussage einer klinischen Person und keine Voreinstellung eines Systems. Der Kommentar hat damit recht. Welcher Ersatz gilt, ist weder im IG noch durch einen akzeptierten Vorschlag festgelegt.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Stand der Diskussion, kein Beschluss: AKL/ASW nennt den Code unavailable, um einen Plan nach dem Löschen aller Einträge von einem explizit leer dokumentierten Plan zu unterscheiden. Zur Einordnung: Das ValueSet enthält nur nilknown und notstarted, und das Binding ist required. unavailable wäre daher derzeit nicht gültig.",
+  "extern_zu_pruefen": [
+   "Wortlaut der HL7-Definition von unavailable. Im Repo sind nur nilknown und notstarted mit Definition gerendert.",
+   "Aussage zu D6.1, Kap. 9.3.6.4. Das Dokument liegt nicht im Repo."
+  ],
+  "offene_fragen": [
+   "Soll $plan-read den aufbereiteten Zustand oder den persistierten Originalzustand liefern (Note to Balloters in design_choices.md)?",
+   "Wie wird ein Plan ausgeliefert, dessen Einträge alle beendet oder storniert wurden?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 154,
+  "kurzfassung": "Wie #9; zusätzlich soll ein Opt-out aus der e-Medikation für Ärzt:innen ersichtlich sein.",
+  "stellen": [
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-plan-read.html",
+    "zitat": "Sind nach der Transformation keine Planeinträge mehr vorhanden, wird List.emptyReason = nilknown gesetzt.",
+    "nth": 1,
+    "grund": "Dieselbe automatische Regel in der Business-Logik von $plan-read."
+   },
+   {
+    "seite": "Sub_UC_eMed_01.html",
+    "zitat": "Sind nach der Transformation keine Planeinträge mehr vorhanden, wird List.emptyReason = nilknown gesetzt.",
+    "nth": 1,
+    "grund": "Dieselbe automatische Regel im Use Case Plan-Read."
+   },
+   {
+    "seite": "Sub_UC_eMed_01.html",
+    "bild": "plantuml/UC_eMed_01_01_plancheck.svg",
+    "grund": "Das Diagramm zeigt den Schritt „List.emptyReason = nilknown“ nach der Transformation."
+   },
+   {
+    "seite": "ValueSet-at-elga-emed-valueset-listemptyreason-vs.html",
+    "zitat": "Note that this a positive statement by a clinical user, and not a default position asserted by a computer system in the lack of other information.",
+    "nth": 1,
+    "grund": "HL7-Definition von nilknown. Sie schließt das automatische Setzen durch ein System aus."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Bleibt kein Eintrag übrig, wird List.emptyReason = nilknown gesetzt.",
+    "nth": 1,
+    "grund": "Hier setzt die Fachanwendung nilknown automatisch."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Soll der GDA den aufbereiteten Zustand erhalten (aktuell), welcher den Schreibvorgang vereinfacht, bei dem er aber den Originalstatus der persistierten Ressourcen nicht sieht, oder den persistierten Originalzustand?",
+    "nth": 1,
+    "grund": "Offene Frage im IG. Von ihr hängt ab, ob $plan-read überhaupt einen automatisch geleerten Plan liefert."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 9,
+    "art": "duplikat",
+    "text": "Fast wortgleich, gleiche Überschrift „M5“."
+   },
+   {
+    "id": 173,
+    "art": "abhaengig",
+    "text": "Dort sind die Widersprüche und alle zu ändernden Stellen aufgeführt."
+   },
+   {
+    "id": 230,
+    "art": "verwandt",
+    "text": "Gleiche Forderung mit konkretem Ersatzvorschlag."
+   },
+   {
+    "id": 170,
+    "art": "abhaengig",
+    "text": "Verhalten je Operation bei Opt-out und GDA-Sperre."
+   },
+   {
+    "id": 218,
+    "art": "abhaengig",
+    "text": "Verhalten von $plan-read bei Widerspruch."
+   },
+   {
+    "id": 141,
+    "art": "verwandt",
+    "text": "Spannungsfeld: #141 will keinen unzulässigen Hinweis auf verborgene Einträge, #154 will das Opt-out sichtbar machen."
+   },
+   {
+    "id": 24,
+    "art": "verwandt",
+    "text": "#24 fragt nach List.emptyReason nach einer Löschung. Das Löschkonzept ist noch nicht festgelegt."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Festgelegt (design_choices.md, „Automatische Statusänderungen der beim Plan-Read ausgelieferten Ressourcen“): $plan-read liefert ein temporäres, aufbereitetes Bundle, die persistierten Ressourcen bleiben unverändert. Einträge mit removed werden nicht ausgeliefert; bleibt keiner übrig, wird nilknown gesetzt. Im selben Abschnitt offen (Note to Balloters): aufbereiteter Zustand (aktuell; vereinfacht das Schreiben, aber der GDA sieht den Originalstatus nicht) oder persistierter Originalzustand. Beim Originalzustand blieben die removed-Einträge in der ausgelieferten List; ein emptyReason wäre dann wegen lst-1 nicht zulässig, und nilknown würde nicht automatisch gesetzt. Der Widerspruch zur HL7-Definition und die zu ändernden Stellen stehen bei #173. Zur Sichtbarkeit eines Opt-outs enthalten design_choices.md und der übrige IG keine Festlegung und keine Optionen; fachlich und rechtlich mit #170 und #218 klären. Löschen: design_choices.md beschreibt nach dem Löschen des aktuellen Plans eine neue leere Version (Fachanwendung als Quelle, PatientModified = true) als vorgeschlagenen Zielzustand; der emptyReason dafür ist dort ausdrücklich offen, daher zurückgestellt. Unabhängig davon ist im Diagramm UC_eMed_01_01_plancheck eine falsche Kapitelnummer zu korrigieren.",
+   "begruendung": "Der Befund zu nilknown stimmt: Die Designentscheidung widerspricht der HL7-Definition. Zum Opt-out enthält der IG keine Regel, aus der sich eine Lösung ableiten lässt.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "plantuml/UC_eMed_01_01_plancheck.plantuml",
+     "vorher": "(Sub_UC_eMed_01_03)",
+     "nachher": "(Sub_UC_eMed_01_01_01)",
+     "hinweis": "Danach input/images/plantuml/UC_eMed_01_01_plancheck.svg neu erzeugen."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "Intern steht „wie #9“. Stand der Diskussion, kein Beschluss: AKL/ASW nennt den Code unavailable, um einen Plan nach dem Löschen aller Einträge von einem explizit leer dokumentierten Plan zu unterscheiden. Zur Einordnung: Das ValueSet enthält nur nilknown und notstarted, und das Binding ist required. unavailable wäre daher derzeit nicht gültig.",
+  "extern_zu_pruefen": [
+   "Wortlaut der HL7-Definition von unavailable. Im Repo sind nur nilknown und notstarted mit Definition gerendert.",
+   "Aussage zu D6.1, Kap. 9.3.6.4. Das Dokument liegt nicht im Repo."
+  ],
+  "offene_fragen": [
+   "Soll $plan-read den aufbereiteten Zustand oder den persistierten Originalzustand liefern (Note to Balloters in design_choices.md)?",
+   "Darf der GDA ein Opt-out erkennen? Rechtlich mit #170 und #218 klären."
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Diagramm verweist für die Initialerstellung auf den falschen Sub-Use-Case",
+    "fundstellen": [
+     {
+      "datei": "plantuml/UC_eMed_01_01_plancheck.plantuml",
+      "text": "Initialen Medikationsplan\n    erstellen\n    (Sub_UC_eMed_01_03)"
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_01.md",
+      "text": "#### Sub_UC_eMed_01_01_01 - Initial erstellter Medikationsplan"
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_01.md",
+      "text": "### Sub_UC_eMed_01_03 Suche und den Abruf historischer Versionen (History-Search)"
+     }
+    ],
+    "grundlage": "Es gilt die Kapitelnummer der Seite Sub_UC_eMed_01: Die Initialerstellung ist 01_01_01, 01_03 ist die History-Search.",
+    "aenderung": "In der PlantUML-Notiz Sub_UC_eMed_01_03 durch Sub_UC_eMed_01_01_01 ersetzen und das SVG neu erzeugen."
+   }
+  ]
+ },
+ {
+  "id": 230,
+  "kurzfassung": "$plan-read soll kein nilknown erzeugen, sondern eine leere List ohne emptyReason mit OperationOutcome-Hinweis liefern.",
+  "stellen": [
+   {
+    "seite": "design_choices.html",
+    "zitat": "Bleibt kein Eintrag übrig, wird List.emptyReason = nilknown gesetzt.",
+    "nth": 1,
+    "grund": "Hier setzt die Fachanwendung nilknown automatisch."
+   },
+   {
+    "seite": "Sub_UC_eMed_01.html",
+    "zitat": "Sind nach der Transformation keine Planeinträge mehr vorhanden, wird List.emptyReason = nilknown gesetzt.",
+    "nth": 1,
+    "grund": "Dieselbe automatische Regel im Use Case Plan-Read."
+   },
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-plan-read.html",
+    "zitat": "Sind nach der Transformation keine Planeinträge mehr vorhanden, wird List.emptyReason = nilknown gesetzt.",
+    "nth": 1,
+    "grund": "Dieselbe automatische Regel in der Business-Logik von $plan-read."
+   },
+   {
+    "seite": "Sub_UC_eMed_01.html",
+    "bild": "plantuml/UC_eMed_01_01_plancheck.svg",
+    "grund": "Das Diagramm zeigt den Schritt „List.emptyReason = nilknown“ nach der Transformation."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "In beiden Fällen übermittelt der GDA mit POST $plan-write eine neue Planversion mit List.emptyReason = nilknown",
+    "nth": 1,
+    "grund": "So wird der von der Fachanwendung vorbereitete Wert dauerhaft gespeichert."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 173,
+    "art": "abhaengig",
+    "text": "Dort sind die Widersprüche und alle zu ändernden Stellen aufgeführt."
+   },
+   {
+    "id": 9,
+    "art": "verwandt",
+    "text": "Gleiche Forderung ohne konkreten Ersatz."
+   },
+   {
+    "id": 154,
+    "art": "verwandt",
+    "text": "Gleiche Forderung, zusätzlich Opt-out."
+   },
+   {
+    "id": 141,
+    "art": "verwandt",
+    "text": "Bedeutung und Anzeige leerer Pläne."
+   },
+   {
+    "id": 233,
+    "art": "verwandt",
+    "text": "Falls ein OperationOutcome-Hinweis kommt: Für issue.details gibt es noch keine Codes."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Festgelegt (design_choices.md, „Automatische Statusänderungen der beim Plan-Read ausgelieferten Ressourcen“): $plan-read liefert ein temporäres, aufbereitetes Bundle, die persistierten Ressourcen bleiben unverändert. Einträge mit removed werden nicht ausgeliefert; bleibt keiner übrig, wird nilknown gesetzt. Der Kommentar widerspricht dieser Designentscheidung zu Recht (Widerspruch zur HL7-Definition, Stellen siehe #173). Sein Ersatz, eine leere List ohne emptyReason mit OperationOutcome-Hinweis, ist nicht festgelegt. Im selben Abschnitt offen (Note to Balloters): aufbereiteter Zustand (aktuell; vereinfacht das Schreiben, aber der GDA sieht den Originalstatus nicht) oder persistierter Originalzustand. Wird der Ersatz angenommen, ist auch die Regel „Ein leerer Medikationsplan muss mit einem emtptyReason gekennzeichnet sein“ auf der Profilseite der List zu ändern.",
+   "begruendung": "Der Befund stimmt: Sub_UC_eMed_02_06 (1.B) beschreibt, dass der GDA den von der Fachanwendung vorbereiteten Wert nilknown speichert. Der Ersatzvorschlag wäre mit den Profilen vereinbar: emptyReason ist 0..1, und die $plan-read-Response erlaubt OperationOutcomes mit information. FHIR empfiehlt bei leeren Listen allerdings einen emptyReason (SHOULD).",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "Übernahme der Aussage durch die Austrian Patient Summary (APS). Im Repo gibt es dazu kein Mapping."
+  ],
+  "offene_fragen": [
+   "Soll $plan-read den aufbereiteten Zustand oder den persistierten Originalzustand liefern (Note to Balloters in design_choices.md)?",
+   "Wird der Vorschlag (kein emptyReason, OperationOutcome-Hinweis) angenommen?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 141,
+  "kurzfassung": "Bedeutung und sichere Anzeige leerer Antworten beschreiben und mit vollständigen Beispielen belegen.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-list-medikationsplan.html",
+    "zitat": "nilknown: Der Plan wurde vom GDA explizit als leer dokumentiert oder alle Einträge wurden abgesetzt, storniert oder gelöscht.",
+    "nth": 1,
+    "grund": "Das Profil gibt einem Code zwei verschiedene Bedeutungen."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-list-medikationsplan.html",
+    "zitat": "Ein leerer Medikationsplan muss mit einem emtptyReason gekennzeichnet sein.",
+    "nth": 1,
+    "grund": "Diese Regel verhindert einen leeren Plan ohne emptyReason. Zusätzlich Tippfehler „emtptyReason“."
+   },
+   {
+    "seite": "Sub_UC_eMed_01.html",
+    "zitat": "Er trifft jedoch keine Aussage darüber, ob der Patient Medikamente einnimmt.",
+    "nth": 1,
+    "grund": "Dieser Hinweis steht nur bei notstarted. Bei den anderen Leerzuständen fehlt er."
+   },
+   {
+    "seite": "Sub_UC_eMed_01.html",
+    "zitat": "Sind nach der Transformation keine Planeinträge mehr vorhanden, wird List.emptyReason = nilknown gesetzt.",
+    "nth": 1,
+    "grund": "Dieselbe automatische Regel im Use Case Plan-Read."
+   },
+   {
+    "seite": "Sub_UC_eMed_03.html",
+    "zitat": "Werden keine passenden Ressourcen gefunden, enthält das zurückgelieferte Searchset Bundle keine Einträge.",
+    "nth": 1,
+    "grund": "Leere Trefferliste ohne Hinweis zur Aussagegrenze; betrifft Bundle.total."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Bleibt kein Eintrag übrig, wird List.emptyReason = nilknown gesetzt.",
+    "nth": 1,
+    "grund": "Hier setzt die Fachanwendung nilknown automatisch."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Soll der GDA den aufbereiteten Zustand erhalten (aktuell), welcher den Schreibvorgang vereinfacht, bei dem er aber den Originalstatus der persistierten Ressourcen nicht sieht, oder den persistierten Originalzustand?",
+    "nth": 1,
+    "grund": "Offene Frage im IG. Von ihr hängt ab, ob $plan-read überhaupt einen automatisch geleerten Plan liefert."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 173,
+    "art": "abhaengig",
+    "text": "Dort steht der Widerspruch bei nilknown. Davon hängt die Bedeutung leerer Pläne ab."
+   },
+   {
+    "id": 230,
+    "art": "verwandt",
+    "text": "Schlägt einen OperationOutcome-Hinweis bei leer gewordenem Plan vor."
+   },
+   {
+    "id": 9,
+    "art": "verwandt",
+    "text": "Gleiche Unterscheidung der Leerzustände."
+   },
+   {
+    "id": 154,
+    "art": "verwandt",
+    "text": "Spannungsfeld: #154 will ein Opt-out sichtbar machen, #141 will keinen unzulässigen Hinweis auf verborgene Einträge."
+   },
+   {
+    "id": 170,
+    "art": "abhaengig",
+    "text": "Nicht sichtbare Daten: Verhalten bei Opt-out und Sperre ist im IG nicht festgelegt."
+   },
+   {
+    "id": 218,
+    "art": "abhaengig",
+    "text": "Opt-out soll nicht wie notstarted aussehen."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Festgelegt (design_choices.md, „Automatische Statusänderungen der beim Plan-Read ausgelieferten Ressourcen“): $plan-read liefert ein temporäres, aufbereitetes Bundle, die persistierten Ressourcen bleiben unverändert. Einträge mit removed werden nicht ausgeliefert; bleibt keiner übrig, wird nilknown gesetzt. Ebenfalls festgelegt: notstarted trifft keine Aussage über die Medikation (Sub_UC_eMed_01), und im Fehlerfall gibt es kein Medikationsplan-Bundle. Im selben Abschnitt offen (Note to Balloters): aufbereiteter Zustand (aktuell; vereinfacht das Schreiben, aber der GDA sieht den Originalstatus nicht) oder persistierter Originalzustand. Beim Originalzustand blieben die removed-Einträge in der ausgelieferten List; ein emptyReason wäre dann wegen lst-1 nicht zulässig, und nilknown würde nicht automatisch gesetzt. Die Bedeutung leerer Antworten kann daher erst nach dieser Entscheidung und nach Klärung von #173 dokumentiert werden. Nicht geregelt sind Anzeige-Regeln für Clients und nicht sichtbare Daten (#170, #218). Sofort umsetzbar sind nur die Tippfehler.",
+   "begruendung": "Der Befund stimmt: Das ValueSet enthält nur nilknown und notstarted. Der Hinweis auf die fehlende Aussagekraft steht nur bei notstarted. Bei leeren Trefferlisten fehlt ein solcher Hinweis, und es gibt kein Beispiel mit nilknown.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/fsh/profiles/at-elga-emed-list-medikationsplan.fsh",
+     "vorher": "* emptyReason ^short = \"Begründung, welshalb der Medikationsplan leer ist. Mögliche Ausprägungen: [notstarted |  nilknown ] Bedeutung: notstarted: Intitalzustand",
+     "nachher": "* emptyReason ^short = \"Begründung, weshalb der Medikationsplan leer ist. Mögliche Ausprägungen: [notstarted | nilknown] Bedeutung: notstarted: Initialzustand",
+     "hinweis": "Nur Tippfehler. Der Text zu nilknown danach bleibt bis zur Entscheidung zu #173 unverändert."
+    },
+    {
+     "datei": "input/pagecontent/StructureDefinition-at-elga-emed-list-medikationsplan-intro.md",
+     "vorher": "`emtptyReason`",
+     "nachher": "`emptyReason`",
+     "hinweis": "Tippfehler."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Soll $plan-read den aufbereiteten Zustand oder den persistierten Originalzustand liefern (Note to Balloters in design_choices.md)?",
+   "Sollen Anzeige-Regeln für Clients im IG stehen oder in den fachlichen Use Cases?",
+   "Was darf bei nicht sichtbaren Daten (Sperre, Opt-out) angezeigt werden?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 239,
+  "kurzfassung": "m durch mo ersetzen, die Invariante dayOfMonthRequireMonthlyPeriod per obeys anwenden und das termgit-ValueSet gegen UnitsOfTime prüfen.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-dosage-standard-administration.html",
+    "zitat": "timing.repeat.periodUnit = 'd' or timing.repeat.periodUnit = 'wk' or timing.repeat.periodUnit = 'm'",
+    "nth": 1,
+    "grund": "Der Ausdruck prüft auf m statt mo."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-dosage-standard-administration.html",
+    "zitat": "timing.repeat.periodUnit den Wert mo haben.",
+    "nth": 1,
+    "grund": "Der Regeltext verlangt korrekt mo und widerspricht damit Invariante und Beispiel."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-dosage-standard-administration.html",
+    "zitat": "Dosage.timing.repeat.frequency / period / periodUnit = 1 / 1 / m",
+    "nth": 1,
+    "grund": "Beispiel mit falschem Code m."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-dosage-standard-administration.html",
+    "zitat": "periodUnit: m",
+    "nth": 1,
+    "grund": "Falscher Code in der Strukturansicht des Beispiels."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-dosage-standard-administration.html",
+    "zitat": "\"periodUnit\": \"m\"",
+    "nth": 1,
+    "grund": "Falscher Code im JSON-Beispiel."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-dosage-standard-administration.html",
+    "zitat": "periodUnit = mo, extension:DayOfMonth = 1 & 10",
+    "nth": 1,
+    "grund": "Muster mit zwei Kalendertagen. Das Timing-Profil erlaubt die Extension aber nur 0..1."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 116,
+    "art": "duplikat",
+    "text": "Gleicher Fehler in allowedPeriodUnitsForStandardAdministration, mit Prüffall."
+   },
+   {
+    "id": 107,
+    "art": "duplikat",
+    "text": "Gleicher Fehler, Kurzfassung."
+   },
+   {
+    "id": 203,
+    "art": "verwandt",
+    "text": "Weist darauf hin, dass für monatliche Schemata eine Regel zur Häufigkeit fehlt."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Hauptlösung für #107, #116 und #239. In beiden Invarianten m durch mo ersetzen und dayOfMonthRequireMonthlyPeriod per obeys anwenden. Das Beispiel „1-0-0-0 am ersten Tag jedes Monats“ an drei Stellen korrigieren. Das ValueSet auf termgit prüfen. Optional: ein Beispiel mit monatlicher Dosierung ergänzen, damit der Build solche Fehler findet.",
+   "begruendung": "FHIR R4 kennt als Zeiteinheiten s, min, h, d, wk, mo und a. Mit mo schlägt die Invariante fehl, und m ist kein Code dieser Liste; monatliche Dosierungen sind daher nicht valide abbildbar. dayOfMonthRequireMonthlyPeriod steht in Zeile 48-51, fehlt aber in den obeys-Zeilen 31-36. Die Regel selbst steht bereits in den Notes. Zum Widerspruch bei mehreren Kalendertagen ist nicht festgelegt, welche Seite gilt.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/fsh/profiles/Dosierungen/at-elga-emed-dosage-standard-administration.fsh",
+     "vorher": "* obeys allowedPeriodUnitsForStandardAdministration",
+     "nachher": "* obeys allowedPeriodUnitsForStandardAdministration\n* obeys dayOfMonthRequireMonthlyPeriod"
+    },
+    {
+     "datei": "input/fsh/profiles/Dosierungen/at-elga-emed-dosage-standard-administration.fsh",
+     "vorher": "Description: \"Extension:TimingDayOfMont kann nur dann verwendet werden, wenn periodUnit 'm' ist.\"",
+     "nachher": "Description: \"Extension:TimingDayOfMonth kann nur dann verwendet werden, wenn periodUnit 'mo' ist.\""
+    },
+    {
+     "datei": "input/fsh/profiles/Dosierungen/at-elga-emed-dosage-standard-administration.fsh",
+     "vorher": ".exists() implies timing.repeat.periodUnit = 'm'\"",
+     "nachher": ".exists() implies timing.repeat.periodUnit = 'mo'\""
+    },
+    {
+     "datei": "input/fsh/profiles/Dosierungen/at-elga-emed-dosage-standard-administration.fsh",
+     "vorher": "Expression: \"timing.repeat.periodUnit = 'd' or timing.repeat.periodUnit = 'wk' or timing.repeat.periodUnit = 'm'\"",
+     "nachher": "Expression: \"timing.repeat.periodUnit = 'd' or timing.repeat.periodUnit = 'wk' or timing.repeat.periodUnit = 'mo'\""
+    },
+    {
+     "datei": "input/pagecontent/StructureDefinition-at-elga-emed-dosage-standard-administration-notes.md",
+     "vorher": "<code>1 / 1 / m</code>",
+     "nachher": "<code>1 / 1 / mo</code>"
+    },
+    {
+     "datei": "input/pagecontent/StructureDefinition-at-elga-emed-dosage-standard-administration-notes.md",
+     "vorher": "    periodUnit: m\n    extension: timing-dayOfMonth",
+     "nachher": "    periodUnit: mo\n    extension: timing-dayOfMonth"
+    },
+    {
+     "datei": "input/pagecontent/StructureDefinition-at-elga-emed-dosage-standard-administration-notes.md",
+     "vorher": "\"periodUnit\": \"m\",",
+     "nachher": "\"periodUnit\": \"mo\","
+    }
+   ]
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "ValueSet elga-medikationfrequenz auf termgit: Enthält es mo und nur Codes aus UnitsOfTime? Das ValueSet liegt nicht im Repo und war im letzten Build nicht auflösbar (input/ignoreWarnings.txt, input-cache/txcache/vs-externals.json).",
+   "Bedeutung von m als Meter in UCUM. Im Repo ist nur die Codeliste „s | min | h | d | wk | mo | a“ belegt."
+  ],
+  "offene_fragen": [
+   "Darf eine Dosage mehrere Kalendertage enthalten (Profil 0..1, Notes „1 & 10“)?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Monatscode: m gegen mo",
+    "fundstellen": [
+     {
+      "datei": "input/fsh/profiles/Dosierungen/at-elga-emed-dosage-standard-administration.fsh",
+      "text": "timing.repeat.periodUnit = 'd' or timing.repeat.periodUnit = 'wk' or timing.repeat.periodUnit = 'm'"
+     },
+     {
+      "datei": "input/fsh/profiles/Dosierungen/at-elga-emed-dosage-standard-administration.fsh",
+      "text": ".exists() implies timing.repeat.periodUnit = 'm'"
+     },
+     {
+      "datei": "input/pagecontent/StructureDefinition-at-elga-emed-dosage-standard-administration-notes.md",
+      "text": "<code>timing.repeat.periodUnit</code> den Wert <code>mo</code> haben."
+     },
+     {
+      "datei": "input/pagecontent/StructureDefinition-at-elga-emed-dosage-standard-administration-notes.md",
+      "text": "<code>1 / 1 / m</code>"
+     },
+     {
+      "datei": "input/pagecontent/StructureDefinition-at-elga-emed-dosage-standard-administration-notes.md",
+      "text": "\"periodUnit\": \"m\","
+     },
+     {
+      "datei": "output/en/StructureDefinition-at-elga-emed-dosage-standard-administration-definitions.html",
+      "text": "s | min | h | d | wk | mo | a - unit of time (UCUM)"
+     }
+    ],
+    "grundlage": "Es gilt mo: FHIR R4 kennt für Zeiteinheiten nur s, min, h, d, wk, mo und a. Auch der Regeltext der Profilseite verlangt mo.",
+    "aenderung": "m durch mo ersetzen: in beiden Invarianten und an drei Stellen des Monatsbeispiels in den Notes."
+   },
+   {
+    "titel": "Mehrere Kalendertage im Text, nur einer im Profil",
+    "fundstellen": [
+     {
+      "datei": "input/fsh/profiles/Dosierungen/at-elga-emed-timing.fsh",
+      "text": "* repeat.extension contains TimingDayOfMonth named TimingDayOfMonth 0..1 MS"
+     },
+     {
+      "datei": "input/pagecontent/StructureDefinition-at-elga-emed-dosage-standard-administration-notes.md",
+      "text": "<code>extension:DayOfMonth = 1 & 10</code>"
+     },
+     {
+      "datei": "input/pagecontent/StructureDefinition-at-elga-emed-dosage-standard-administration-notes.md",
+      "text": "dayOfMonth Extensions und der Anzahl der Tageszeiten."
+     }
+    ],
+    "grundlage": "nicht festgelegt. Die Notes sind im IG als noch nicht final gekennzeichnet; das Profil erlaubt nur einen Kalendertag je Dosage.",
+    "aenderung": "Entscheiden, ob eine Dosage mehrere Kalendertage haben darf. Danach entweder die Kardinalität in at-elga-emed-timing.fsh oder das Muster und die Häufigkeitsregel in den Notes anpassen."
+   }
+  ]
+ },
+ {
+  "id": 116,
+  "kurzfassung": "Die Monatsalternative in der Invariante auf mo korrigieren und mit Timing.repeat.periodUnit und dem ValueSet abgleichen.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-dosage-standard-administration.html",
+    "zitat": "timing.repeat.periodUnit = 'd' or timing.repeat.periodUnit = 'wk' or timing.repeat.periodUnit = 'm'",
+    "nth": 1,
+    "grund": "Der Ausdruck prüft auf m statt mo."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-dosage-standard-administration.html",
+    "zitat": "Für Standarddosierungen im Tageszeitenschema sind nur tägliche, wöchentliche oder monatliche Wiederholungen zulässig.",
+    "nth": 1,
+    "grund": "Der Text der Invariante erlaubt monatliche Wiederholungen."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-dosage-standard-administration.html",
+    "zitat": "timing.repeat.periodUnit den Wert mo haben.",
+    "nth": 1,
+    "grund": "Der Regeltext verlangt korrekt mo und widerspricht damit Invariante und Beispiel."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-dosage-standard-administration.html",
+    "zitat": "Dosage.timing.repeat.frequency / period / periodUnit = 1 / 1 / m",
+    "nth": 1,
+    "grund": "Beispiel mit falschem Code m."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 239,
+    "art": "duplikat",
+    "text": "Dort steht die vollständige Lösung. #239 meldet zusätzlich das fehlende obeys."
+   },
+   {
+    "id": 107,
+    "art": "duplikat",
+    "text": "Gleicher Fehler, Kurzfassung."
+   },
+   {
+    "id": 203,
+    "art": "verwandt",
+    "text": "Häufigkeitsregel für monatliche Schemata."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Umsetzung wie #239. Der Prüffall aus dem Kommentar (MORN, frequency 1, period 1, mo) erfüllt danach alle Invarianten des Profils. Den Abgleich mit dem ValueSet auf termgit durchführen.",
+   "begruendung": "Der Befund stimmt: Text und Regel der Invariante widersprechen sich für den Monatscode. Beim Durchgehen der sechs angewendeten Invarianten schlägt für den Prüffall nur allowedPeriodUnitsForStandardAdministration fehl.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [
+   "ValueSet elga-medikationfrequenz auf termgit: Enthält es mo und nur Codes aus UnitsOfTime? Das ValueSet liegt nicht im Repo und war im letzten Build nicht auflösbar (input/ignoreWarnings.txt, input-cache/txcache/vs-externals.json)."
+  ],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 107,
+  "kurzfassung": "Die Invariante allowedPeriodUnitsForStandardAdministration soll mit mo statt m vergleichen.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-dosage-standard-administration.html",
+    "zitat": "timing.repeat.periodUnit = 'd' or timing.repeat.periodUnit = 'wk' or timing.repeat.periodUnit = 'm'",
+    "nth": 1,
+    "grund": "Der Ausdruck prüft auf m statt mo."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-dosage-standard-administration.html",
+    "zitat": "timing.repeat.periodUnit den Wert mo haben.",
+    "nth": 1,
+    "grund": "Der Regeltext verlangt korrekt mo und widerspricht damit Invariante und Beispiel."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 239,
+    "art": "duplikat",
+    "text": "Dort steht die vollständige Lösung."
+   },
+   {
+    "id": 116,
+    "art": "duplikat",
+    "text": "Gleicher Fehler, mit Prüffall."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Umsetzung wie #239.",
+   "begruendung": "Der Befund stimmt. FHIR R4 verwendet mo für Monat; mit dem jetzigen Ausdruck wird jede monatliche Standarddosierung abgelehnt.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ }
+]

@@ -1,0 +1,1105 @@
+[
+ {
+  "id": 51,
+  "kurzfassung": "Die Autor:innen sollen auch in der Liste der Mitwirkenden stehen (analog e-Diagnose).",
+  "stellen": [
+   {
+    "seite": "contributors.html",
+    "zitat": "Mitwirkende",
+    "nth": 2,
+    "grund": "Überschrift der Seite bzw. Tabelle ohne die Autor:innen"
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 54,
+    "art": "verwandt",
+    "text": "Beide betreffen die Nennung der beteiligten Personen."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Die Darstellung ist nicht festgelegt; das Projektteam entscheidet. Optionen: (a) Autor:innen zusätzlich in „Mitwirkende“, (b) eine gemeinsame Liste, (c) Stand belassen. AKL/ASW: an e-Diagnose anpassen; dessen Aufbau ist im Repo nicht belegt.",
+   "begruendung": "Kein Tippfehler. contributors.md führt Autoren und Mitwirkende derzeit getrennt; eine andere Regel ist nirgends festgelegt.",
+   "sicherheit": "mittel",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "AKL/ASW: „Umsetzen - an eDiagnose anpassen“ (kein Beschluss).",
+  "extern_zu_pruefen": [
+   "Wie die Seite „Mitwirkende“ im e-Diagnose IG aufgebaut ist (liegt nicht im Repo)."
+  ],
+  "offene_fragen": [
+   "Sollen die Autor:innen in beiden Tabellen stehen oder nur in einer gemeinsamen Liste (so wie bei e-Diagnose)?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 54,
+  "kurzfassung": "Redaktion, Projektleitung und Koordination sollen getrennt ausgewiesen werden, weil es nicht nur eine Person war.",
+  "stellen": [
+   {
+    "seite": "imprint.html",
+    "zitat": "Redaktion, Projektleitung, Koordination:",
+    "nth": 1,
+    "grund": "Sammelzeile im Impressum"
+   },
+   {
+    "seite": "imprint.html",
+    "zitat": "Dr. Emmanuel Helm",
+    "nth": 1,
+    "grund": "einzige genannte Person"
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 51,
+    "art": "verwandt",
+    "text": "Nennung der beteiligten Personen."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Offen ist, wer Redaktion, wer Projektleitung und wer Koordination war. Das muss das Projektteam bzw. die ELGA GmbH entscheiden. Danach die eine Zeile in input/pagecontent/imprint.md in drei Zeilen „Redaktion“, „Projektleitung“, „Koordination“ mit den jeweiligen Namen aufteilen.",
+   "begruendung": "Im Repo gibt es keine Angabe zur Rollenverteilung. Namen dürfen nicht angenommen werden.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Notiz: „zu diskutieren“.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Rollenverteilung Redaktion/Projektleitung/Koordination?",
+   "Der Link im Kommentar zeigt auf das Impressum des e-Diagnose IG. Gemeint ist vermutlich das e-Med-Impressum (gleiche Überschrift)."
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 40,
+  "kurzfassung": "Der Klammerzusatz „(mit Bezug zu einem Planeintrag)“ bei den Geplanten Abgaben soll entfallen; bei den Durchgeführten Abgaben könnte „mit und ohne Bezug“ ergänzt werden.",
+  "stellen": [
+   {
+    "seite": "scope_and_content.html",
+    "zitat": "die Geplanten Abgaben (mit Bezug zu einem Planeintrag),",
+    "nth": 1,
+    "grund": "zu streichender Zusatz"
+   },
+   {
+    "seite": "scope_and_content.html",
+    "zitat": "die Durchgeführten Abgaben,",
+    "nth": 1,
+    "grund": "Zusatz könnte ergänzt werden"
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Klammer bei den Geplanten Abgaben streichen und bei den Durchgeführten Abgaben „(mit und ohne Bezug zu einem Planeintrag)“ ergänzen.",
+   "begruendung": "basedOn ist im Profil der Geplanten Abgabe 1..1; jede Geplante Abgabe hat also einen Planeintrag. authorizingPrescription[planeintrag] ist 0..1. index.md formuliert bereits „mit und ohne Medikationsplanbezug“.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/scope_and_content.md",
+     "vorher": "* die **[Geplanten Abgaben](StructureDefinition-at-elga-emed-medicationrequest-geplanteabgabe.html)** (mit Bezug zu einem Planeintrag),\n* die **[Durchgeführten Abgaben](StructureDefinition-at-elga-emed-medicationdispense-durchgefuehrteabgabe.html)**,",
+     "nachher": "* die **[Geplanten Abgaben](StructureDefinition-at-elga-emed-medicationrequest-geplanteabgabe.html)**,\n* die **[Durchgeführten Abgaben](StructureDefinition-at-elga-emed-medicationdispense-durchgefuehrteabgabe.html)** (mit und ohne Bezug zu einem Planeintrag),"
+    }
+   ]
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 45,
+  "kurzfassung": "Das erste Kapitel soll wie bei e-Diagnose den Namen des IG („e-Medikation“) tragen; „Home“ soll nur im Menü stehen.",
+  "stellen": [
+   {
+    "seite": "index.html",
+    "zitat": "Home",
+    "nth": 1,
+    "grund": "Seitentitel des ersten Kapitels"
+   },
+   {
+    "seite": "index.html",
+    "zitat": "FHIR Implementation Guide e‑Medikation Version 4",
+    "nth": 1,
+    "grund": "zweite Überschrift darunter"
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Der Seitentitel ist nicht festgelegt; das Team entscheidet. Optionen: (a) title von index.md in sushi-config.yaml auf „e-Medikation“ (Vorschlag im Kommentar), (b) „ELGA e-Medikation“, (c) „Home“ belassen. Der Menüeintrag „Home“ ist davon unabhängig (Abschnitt menu).",
+   "begruendung": "Kein Tippfehler. Die interne Notiz fragt ausdrücklich nach dem Titel; im IG ist dazu nichts festgelegt.",
+   "sicherheit": "mittel",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Notiz: „Was soll der Titel der Home Seite sein?“ – der Titel ist intern noch offen; „e-Medikation“ ist der Vorschlag aus dem Kommentar.",
+  "extern_zu_pruefen": [
+   "Aufbau der Startseite im e-Diagnose IG."
+  ],
+  "offene_fragen": [
+   "Titel „e-Medikation“ oder „ELGA e-Medikation“ bestätigen.",
+   "Soll die Unterüberschrift entfallen, weil e-Diagnose laut Kommentar keine hat?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 94,
+  "kurzfassung": "Das Kapitel 12.0.2 „Terminology Parameters“ ist leer; es soll ausdrücklich stehen, dass nichts definiert ist.",
+  "stellen": [],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Technisch klären, woher der Abschnitt kommt. Er steht in keiner Datei unter input/ und wird vermutlich vom IG Publisher bzw. Template erzeugt. Dann entscheiden: so belassen und im Ballot beantworten, oder über Template/Konfiguration befüllen bzw. ausblenden (Template-Verantwortliche).",
+   "begruendung": "Der lokale Build enthält keinen Abschnitt „Terminology Parameters“; sushi-config.yaml definiert keine Expansion Parameters. Generierte Dateien und das Template werden nicht von Hand geändert.",
+   "sicherheit": "niedrig",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Notiz: „Ist bei e-Diagnose auch leer. Welche Inhalte wären hier zu erwarten?“",
+  "extern_zu_pruefen": [
+   "Ob und wie IG Publisher/Template den Abschnitt „Terminology Parameters“ erzeugen (im veröffentlichten Ballot-Build prüfen)."
+  ],
+  "offene_fragen": [
+   "Ist der Abschnitt im CI-Build/veröffentlichten Ballot-Stand noch vorhanden?"
+  ],
+  "ig_widersprueche": [],
+  "keine_stelle_grund": "Im lokalen Build (output/en/artifacts.html, toc.html) gibt es keinen Abschnitt „12.0.2 Terminology Parameters“; keine Quelle unter input/ erzeugt ihn."
+ },
+ {
+  "id": 49,
+  "kurzfassung": "Tippfehler: „einen Leeren Medikationsplan“ soll „einen leeren Medikationsplan“ heißen.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "einen Leeren Medikationsplan dokumentieren",
+    "nth": 1,
+    "grund": "Großschreibung des Adjektivs"
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Kleinschreiben. Die Überschrift „Sub_UC_eMed_02_06 - Leeren Medikationsplan dokumentieren“ beginnt mit dem Wort und kann bleiben.",
+   "begruendung": "Rechtschreibfehler; Stelle noch vorhanden.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+     "vorher": "einen [Leeren Medikationsplan dokumentieren]",
+     "nachher": "einen [leeren Medikationsplan dokumentieren]"
+    }
+   ]
+  },
+  "verhaeltnis_intern": "AKL/ASW: „Tippfehler ausbessern“, Ticket G01. Übereinstimmung.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 52,
+  "kurzfassung": "Im Beispiel zu Pausieren/Reaktivieren soll der Kommentar auch „reaktiviert“ nennen.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "// 1. Planeintrag wird pausiert",
+    "nth": 1,
+    "grund": "nennt nur das Pausieren"
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Kommentar im Beispiel ergänzen. Gleichartig: „Referenz auf den pausierten Planeintrag“ ergänzen, Tippfehler „reaktiverten“ korrigieren und den Widerspruch zur Begründungspflicht (siehe ig_widersprueche) beheben.",
+   "begruendung": "Der Abschnitt Sub_UC_eMed_02_05 regelt beide Fälle; das Beispiel nennt nur einen.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+     "vorher": "entry[0]:  // 1. Planeintrag wird pausiert",
+     "nachher": "entry[0]:  // 1. Planeintrag wird pausiert oder reaktiviert"
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+     "vorher": "Referenz auf den **pausierten** Planeintrag",
+     "nachher": "Referenz auf den **pausierten** bzw. **reaktivierten** Planeintrag"
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+     "vorher": "des pausierten bzw. reaktiverten Planeintrags",
+     "nachher": "des pausierten bzw. reaktivierten Planeintrags"
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+     "vorher": "Eine Begründung kann dokumentiert werden.",
+     "nachher": "Beim Pausieren ist eine Begründung anzugeben.",
+     "hinweis": "Folgt der Invariante im Planeintrag-Profil."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": [
+   {
+    "titel": "Begründung beim Pausieren: „kann“ gegen „verpflichtend“",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+      "text": "Eine Begründung kann dokumentiert werden."
+     },
+     {
+      "datei": "input/fsh/profiles/at-elga-emed-medicationrequest-planeintrag.fsh",
+      "text": "Bei Status 'stopped' oder 'on-hold' muss ein statusReason angegeben werden."
+     }
+    ],
+    "grundlage": "Die Invariante im Profil gilt; der Ablauf und das Beispiel im selben Abschnitt sagen ebenfalls „verpflichtend“.",
+    "aenderung": "In Sub_UC_eMed_02.md „Eine Begründung kann dokumentiert werden.“ durch „Beim Pausieren ist eine Begründung anzugeben.“ ersetzen."
+   }
+  ]
+ },
+ {
+  "id": 53,
+  "kurzfassung": "Der doppelte Satz zum Limit je e-Med GroupIdentifier in Sub_UC_eMed_04_01 soll oben entfernt werden.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_04.html",
+    "zitat": "Die Anzahl der Geplanten Abgaben, die mit demselben e-Med GroupIdentifier gespeichert werden können, ist durch das Limit für die Anzahl der Medikamente je e-Rezept begrenzt.",
+    "nth": 1,
+    "grund": "erste Nennung (entfernen)"
+   },
+   {
+    "seite": "Sub_UC_eMed_04.html",
+    "zitat": "Er bleibt gültig, solange mindestens eine der zugehörigen Geplanten Abgaben den Status active hat.",
+    "nth": 1,
+    "grund": "hier steht derselbe Satz nochmals (bleibt)"
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 244,
+    "art": "verwandt",
+    "text": "Dort geht es um die Formulierung der groupIdentifier-Regeln und das Limit; bei Umformulierung nur die verbleibende Stelle ändern."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Den ersten Satz streichen. Im verbleibenden Satz den Tippfehler „Groupldentifier“ (kleines L statt I) korrigieren.",
+   "begruendung": "Der Satz steht wortgleich zweimal; unter dem Punkt groupIdentifier passt er besser.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_04.md",
+     "vorher": "Die Anzahl der *Geplanten Abgaben*, die mit demselben *e-Med GroupIdentifier* gespeichert werden können, ist durch das Limit für die Anzahl der Medikamente je e-Rezept begrenzt.",
+     "nachher": "",
+     "hinweis": "Ganzen Absatz (nur diese erste Nennung) löschen."
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_04.md",
+     "vorher": "*e-Med Groupldentifier*",
+     "nachher": "*e-Med GroupIdentifier*"
+    }
+   ]
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Wo wird der Zeitpunkt der Stornierung einer Geplanten Abgabe dokumentiert?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "authoredOn beim Stornieren der Geplanten Abgabe",
+    "fundstellen": [
+     {
+      "datei": "input/fsh/profiles/at-elga-emed-medicationrequest-geplanteabgabe.fsh",
+      "text": "Datum der Erstellung der Geplanten Abgabe."
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_04.md",
+      "text": "authoredOn: Datum des Verwerfens der Geplanten Abgabe"
+     }
+    ],
+    "grundlage": "nicht festgelegt",
+    "aenderung": "Entscheidung gemeinsam mit #245 und #252 treffen, danach Use Case oder Profil anpassen."
+   }
+  ]
+ },
+ {
+  "id": 56,
+  "kurzfassung": "Die Überschriften „Inputparameter“ und „Suchparameter“ sollen angeglichen werden.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_01.html",
+    "zitat": "Suchparameter",
+    "nth": 1,
+    "grund": "Überschrift bei Planentry-Search"
+   },
+   {
+    "seite": "Sub_UC_eMed_01.html",
+    "zitat": "Inputparameter",
+    "nth": 1,
+    "grund": "Überschrift bei Plan-History-Search"
+   },
+   {
+    "seite": "Sub_UC_eMed_01.html",
+    "zitat": "Inputparameter",
+    "nth": 3,
+    "grund": "Überschrift bei Planentry-History-Search (verlinkt)"
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [],
+  "loesung": {
+   "entscheidung": "uebernehmen_mit_anpassung",
+   "vorschlag": "Beide Überschriften „Inputparameter“ auf „Suchparameter“ ändern und auf dieselbe Ebene (####) setzen. Im Fließtext darf „Inputparameter“ der Operation $history-search stehen bleiben.",
+   "begruendung": "Inhaltlich sind es in allen drei Abschnitten Suchkriterien. Die Überschriftenebene ist derzeit auch uneinheitlich (##### und ####).",
+   "sicherheit": "mittel",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_01.md",
+     "vorher": "##### Inputparameter",
+     "nachher": "#### Suchparameter"
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_01.md",
+     "vorher": "#### Inputparameter\n\nDer Abruf erfolgt mittels POST [$history-search](Sub_UC_eMed_01.html#custom-operations-1) auf den *MedicationRequest*",
+     "nachher": "#### Suchparameter\n\nDer Abruf erfolgt mittels POST [$history-search](Sub_UC_eMed_01.html#custom-operations-1) auf den *MedicationRequest*",
+     "hinweis": "Anker #inputparameter ändert sich; keine IG-interne Verlinkung darauf gefunden."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "$history-search ist laut Note to Balloters „in Arbeit“. Falls die OperationDefinition „Inputparameter“ vorgibt, die Überschriften dann gemeinsam nachziehen."
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 80,
+  "kurzfassung": "Unklar ist, worauf sich „Einnahmezeitraum einer Medikation“ als Suchkriterium bezieht.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_01.html",
+    "zitat": "Einnahmezeitraum einer Medikation",
+    "nth": 1,
+    "grund": "Suchkriterium der Plan-History-Search"
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Präzisieren, dass der Einnahmezeitraum eines im Plan enthaltenen Planeintrags gemeint ist (Element extension:effectiveDosePeriod).",
+   "begruendung": "Der Planeintrag dokumentiert den Einnahmezeitraum in effectiveDosePeriod. Die Nachbarzeile „StatusReason eines im Plan enthaltenen Planeintrags“ ist gleich aufgebaut.",
+   "sicherheit": "mittel",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_01.md",
+     "vorher": "* **Einnahmezeitraum** einer Medikation",
+     "nachher": "* **Einnahmezeitraum** (*extension:effectiveDosePeriod*) eines im Plan enthaltenen [Planeintrags](StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html)"
+    }
+   ]
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Wie wird gesucht (Überlappung oder vollständig enthalten)? $history-search ist noch in Arbeit; das ist nicht festgelegt."
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 82,
+  "kurzfassung": "„Statusdiagramm“ soll eventuell „Zustandsdiagramm“ heißen.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "(siehe Statusdiagramm)",
+    "nth": 1,
+    "grund": "Linktext in den Abläufen"
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [],
+  "loesung": {
+   "entscheidung": "nur_antwort",
+   "vorschlag": "Antwort: „Statusdiagramm“ bleibt, weil der IG durchgängig von Status spricht (List.entry.flag, MedicationRequest.status, Kapitel Workflowmanagement).",
+   "begruendung": "Beide Begriffe sind verständlich; der Kommentar ist als „ggf.“ formuliert. Eine Umbenennung nur an einer Stelle wäre uneinheitlich.",
+   "sicherheit": "mittel",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Im Sheet der Gruppe AI-02 (Verantwortung) zugeordnet; inhaltlich passt der Kommentar dort nicht. „Category“ und „answer only“ sprechen für reine Antwort.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 83,
+  "kurzfassung": "„seiner Rolle entsprechenden ELGA-Zugriff“ soll „Zugriff auf die e-Medikation Fachanwendung“ heißen.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_03.html",
+    "zitat": "Dadurch erhält der GDA einen, seiner Rolle entsprechenden ELGA-Zugriff",
+    "nth": 1,
+    "grund": "angesprochene Formulierung"
+   },
+   {
+    "seite": "Sub_UC_eMed_03.html",
+    "zitat": "eingeschränkten ELGA-Zugriff",
+    "nth": 1,
+    "grund": "gleichartige Formulierung"
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 87,
+    "art": "verwandt",
+    "text": "Gleiche Formulierung „ELGA-Zugriff“; dieselbe Linie verwenden."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Wie vorgeschlagen ändern, die beiden gleichartigen Stellen in Sub_UC_eMed_03 angleichen. Zusätzlich „um die die gesamte Medikation“ korrigieren.",
+   "begruendung": "Der Use Case beschreibt den Zugriff auf die e-Medikation; die Zugriffssteuerung ist laut Scope nicht Teil des IG.",
+   "sicherheit": "mittel",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_03.md",
+     "vorher": "Dadurch erhält der GDA einen, seiner Rolle entsprechenden ELGA-Zugriff, inkl. lesenden Zugriff",
+     "nachher": "Dadurch erhält der GDA einen, seiner Rolle entsprechenden, Zugriff auf die e-Medikation Fachanwendung, inkl. lesenden Zugriff"
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_03.md",
+     "vorher": "ausschließlich einen **eingeschränkten ELGA-Zugriff** auf die",
+     "nachher": "ausschließlich einen **eingeschränkten Zugriff** auf die"
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_03.md",
+     "vorher": "erhält ein berechtigter GDA einen eingeschränkten ELGA-Zugriff.",
+     "nachher": "erhält ein berechtigter GDA einen eingeschränkten Zugriff auf die e-Medikation Fachanwendung."
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_03.md",
+     "vorher": "um die die gesamte Medikation",
+     "nachher": "um die gesamte Medikation"
+    }
+   ]
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Ist „ELGA-Zugriff“ ein feststehender Begriff des Berechtigungssystems, der bleiben soll?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 86,
+  "kurzfassung": "„der zu dokumentierenden Abgaben“ soll auf durchgeführte Abgaben präzisiert werden.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_05.html",
+    "zitat": "Der GDA ruft zur Ermittlung und Prüfung der zu dokumentierenden Abgaben",
+    "nth": 1,
+    "grund": "unpräzise Bezeichnung"
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Wie vorgeschlagen präzisieren.",
+   "begruendung": "Schritt 2 und 3 dokumentieren genau Durchgeführte Abgaben; die Präzisierung ändert keine Regel.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_05.md",
+     "vorher": "zur Ermittlung und Prüfung der zu dokumentierenden Abgaben",
+     "nachher": "zur Ermittlung und Prüfung der zu dokumentierenden *Durchgeführten Abgaben*"
+    }
+   ]
+  },
+  "verhaeltnis_intern": "Sheet: Gruppe AI-07, „No – answer only“. Die kleine Präzisierung ist trotzdem risikolos.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 87,
+  "kurzfassung": "Bei Variante B soll statt „nicht möglich“ stehen, dass in dieser Variante kein weiterer Zugriff zulässig ist.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_05.html",
+    "zitat": "Da kein weiterer ELGA-Zugriff auf die Medikationsdaten des ELGA-Teilnehmers möglich ist",
+    "nth": 1,
+    "grund": "angesprochene Formulierung"
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 83,
+    "art": "verwandt",
+    "text": "Begriff „ELGA-Zugriff“; wird er dort ersetzt, hier ebenso entscheiden."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Wie vorgeschlagen ändern.",
+   "begruendung": "Der Abschnitt beschreibt eine Regel für den Zugriff ohne Kontaktbestätigung; „zulässig“ drückt das richtig aus.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_05.md",
+     "vorher": "Da kein weiterer ELGA-Zugriff auf die Medikationsdaten des ELGA-Teilnehmers möglich ist,",
+     "nachher": "Da in dieser Variante kein weiterer ELGA-Zugriff auf die Medikationsdaten des ELGA-Teilnehmers zulässig ist,"
+    }
+   ]
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 147,
+  "kurzfassung": "Falsche Bezeichnung bei recorded, falscher Operationsname bei $groupidentifier-search und drei „TODO“-Begründungen in der Dosierung.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationdispense-durchgefuehrteabgabe.html",
+    "zitat": "Datum und Uhrzeit, zu denen die Geplante Abgabe erfasst wurde.",
+    "nth": 1,
+    "grund": "recorded nennt die falsche Ressource"
+   },
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-groupidentifier-search.html",
+    "zitat": "Die $groupidentifier-prescription-search Operation",
+    "nth": 1,
+    "grund": "falscher Operationsname"
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-dosage-dosierung.html",
+    "zitat": "Fachliche Begründung: TODO",
+    "nth": 1,
+    "grund": "Platzhalter (site.text, route.text, method.text)"
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 207,
+    "art": "duplikat",
+    "text": "Gleiche Befunde (TODO, Operationsname); #207 nennt zusätzlich „Planteintrag“."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen_mit_anpassung",
+   "vorschlag": "recorded und Operationsname korrigieren. Die drei Begründungen zu site.text, route.text und method.text sind nirgends im IG formuliert; das Team muss sie liefern (offene Frage). Gleichartig: „Für den Medikationsplan“ im Profil der Durchgeführten Abgabe und sichtbare „TODO“-Texte in Beispielen.",
+   "begruendung": "Alle Stellen sind noch vorhanden. Das Profil legt nur coding 1..1 und text 0..0 fest, aber keine fachliche Begründung.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/fsh/profiles/at-elga-emed-medicationdispense-durchgefuehrteabgabe.fsh",
+     "vorher": "Datum und Uhrzeit, zu denen die Geplante Abgabe erfasst wurde.",
+     "nachher": "Datum und Uhrzeit, zu denen die Durchgeführte Abgabe erfasst wurde."
+    },
+    {
+     "datei": "input/fsh/operations/at-elga-emed-operation-groupidentifer-search.fsh",
+     "vorher": "Die $groupidentifier-prescription-search Operation",
+     "nachher": "Die $groupidentifier-search Operation"
+    },
+    {
+     "datei": "input/fsh/profiles/at-elga-emed-medicationdispense-durchgefuehrteabgabe.fsh",
+     "vorher": "* modifierExtension ^short = \"Fachliche Begründung: Für den Medikationsplan sind keine",
+     "nachher": "* modifierExtension ^short = \"Fachliche Begründung: Für die Durchgeführte Abgabe sind keine",
+     "hinweis": "Ebenso bei performer.modifierExtension."
+    },
+    {
+     "datei": "input/fsh/examples/journey/journey-07-03/at-emed-journey-07-03-mr-geplante-abgabe-03.fsh",
+     "vorher": "TODO: Some Narrative",
+     "nachher": "",
+     "hinweis": "Narrative wie bei den anderen Journey-Beispielen ausformulieren."
+    },
+    {
+     "datei": "input/fsh/examples/journey/Plan/Medikationsplan-v03-plan-read-response.fsh",
+     "vorher": "Description: \"TODO\"",
+     "nachher": "Description: \"Beispiel: Response von $plan-read mit dem Medikationsplan in Version 3.\""
+    },
+    {
+     "datei": "input/fsh/examples/at-emed-example-medication-magistral-01.fsh",
+     "vorher": "TODO: Beispielrezeptur",
+     "nachher": "",
+     "hinweis": "Beispielrezeptur fachlich ergänzen; ebenso at-emed-journey-medication-magistral-01.fsh."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Welche fachliche Begründung gilt für site.text, route.text und method.text = 0..0? (Denkbar wäre „nur codiert“; im IG steht das für diese Elemente nirgends, für site und method fehlt noch das ValueSet.)"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 207,
+  "kurzfassung": "„TODO“ in Dosage-Begründungen, falscher Operationsname bei $groupidentifier-search und Tippfehler „Planteintrag“.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-dosage-dosierung.html",
+    "zitat": "Fachliche Begründung: TODO",
+    "nth": 1,
+    "grund": "Platzhalter"
+   },
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-groupidentifier-search.html",
+    "zitat": "$groupidentifier-prescription-search",
+    "nth": 1,
+    "grund": "falscher Operationsname"
+   },
+   {
+    "seite": "Sub_UC_eMed_01.html",
+    "zitat": "Planteintrag",
+    "nth": 1,
+    "grund": "Tippfehler"
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 147,
+    "art": "duplikat",
+    "text": "TODO-Begründungen und Operationsname; die Änderungen dazu stehen bei #147."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen_mit_anpassung",
+   "vorschlag": "Operationsname wie bei #147 korrigieren; die TODO-Begründungen sind dort als offene Frage geführt. „Planteintrag“ und die gleichartigen Tippfehler in den Use Cases korrigieren (Liste unten).",
+   "begruendung": "Alle drei Befunde sind noch vorhanden.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_01.md",
+     "vorher": "* *MedicationRequest.category* = \"Planteintrag\"",
+     "nachher": "* *MedicationRequest.category* = \"Planeintrag\""
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_01.md",
+     "vorher": "([Plan-History-Directory-Search](Sub_UC_eMed_01.html#sub_uc_emed_01_03_03---verzeichnis-der-medikationspanversionen-lesen-plan-history-directory-search))",
+     "nachher": "([Plan-History-Directory-Search](Sub_UC_eMed_01.html#sub_uc_emed_01_03_03---verzeichnis-der-medikationsplanversionen-lesen-plan-history-directory-search))",
+     "hinweis": "Gemeinsam mit den beiden Überschriften ändern (Anker)."
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_01.md",
+     "vorher": "Verzeichnissuche der Medikationspanversionen",
+     "nachher": "Verzeichnissuche der Medikationsplanversionen"
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_01.md",
+     "vorher": "Verzeichnis der Medikationspanversionen lesen",
+     "nachher": "Verzeichnis der Medikationsplanversionen lesen"
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_01.md",
+     "vorher": "zu ermittelnt",
+     "nachher": "zu ermitteln"
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_01.md",
+     "vorher": "im Plan einthaltenen",
+     "nachher": "im Plan enthaltenen"
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+     "vorher": "gilt zusätzich",
+     "nachher": "gilt zusätzlich"
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+     "vorher": "*MedicationReqeuest.Status*",
+     "nachher": "*MedicationRequest.status*"
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+     "vorher": "Planeintrag wird hinzufgefügt",
+     "nachher": "Planeintrag wird hinzugefügt",
+     "hinweis": "Zweimal."
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+     "vorher": "veranwortlicher GDA",
+     "nachher": "verantwortlicher GDA",
+     "hinweis": "Alle Vorkommen von „veranwortlich“ in Sub_UC_eMed_02/04/05 ersetzen."
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+     "vorher": "Arznemittelverschreibungen",
+     "nachher": "Arzneimittelverschreibungen"
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+     "vorher": "Bei Aktumedikation",
+     "nachher": "Bei Akutmedikation"
+    },
+    {
+     "datei": "input/fsh/profiles/at-elga-emed-medicationrequest-planeintrag.fsh",
+     "vorher": "Bei Aktumedikation",
+     "nachher": "Bei Akutmedikation"
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+     "vorher": "zur Kennntis",
+     "nachher": "zur Kenntnis"
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+     "vorher": "welche in einen Planeintrag dokumentiert ist",
+     "nachher": "welche in einem Planeintrag dokumentiert ist"
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+     "vorher": "**verpflichend**",
+     "nachher": "**verpflichtend**"
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+     "vorher": "alle zu beendeten",
+     "nachher": "alle zu beendenden"
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+     "vorher": "Beider Planeinträge",
+     "nachher": "Beide Planeinträge"
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_03.md",
+     "vorher": "abzurufen zu können",
+     "nachher": "abrufen zu können"
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_03.md",
+     "vorher": "den zugehöigen Planeintrag (*basedOn*)",
+     "nachher": "den zugehörigen Planeintrag (*basedOn*)"
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_03.md",
+     "vorher": "den zugehöigen Planeintrag (*authorizingPrescription:planeintrag*)",
+     "nachher": "den zugehörigen Planeintrag (*authorizingPrescription:planeintrag*)"
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_03.md",
+     "vorher": "zischenzeitlich",
+     "nachher": "zwischenzeitlich"
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_04.md",
+     "vorher": "*Gelplante Abgaben*",
+     "nachher": "*Geplante Abgaben*"
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_04.md",
+     "vorher": "innerhalt von 30 Tagen",
+     "nachher": "innerhalb von 30 Tagen"
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_04.md",
+     "vorher": "*e-Med groupIdentifer*",
+     "nachher": "*e-Med GroupIdentifier*"
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_04.md",
+     "vorher": "Verknüfung",
+     "nachher": "Verknüpfung"
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_05.md",
+     "vorher": "unahängig",
+     "nachher": "unabhängig"
+    },
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_05.md",
+     "vorher": "nur die Teilabgabe dokumentert",
+     "nachher": "nur die Teilabgabe dokumentiert"
+    }
+   ]
+  },
+  "verhaeltnis_intern": "AKL/ASW: „Tippfehler ausbessern“, Ticket G01. Übereinstimmung.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 58,
+  "kurzfassung": "Die Beschreibung des ValueSets listentryflag soll das doppelte Wort verlieren und den Bezug zur e-Medikation nennen.",
+  "stellen": [
+   {
+    "seite": "ValueSet-at-elga-emed-valueset-listentryflag-vs.html",
+    "zitat": "ValueSet für zulässige Ausprägungen Ausprägungen des Flags eines List.Entries in ELGA.",
+    "nth": 1,
+    "grund": "doppeltes Wort, ungenauer Kontext"
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Beschreibung im ValueSet und gleichartig im CodeSystem anpassen.",
+   "begruendung": "Doppelung ist ein Fehler; das Flag wird nur im Medikationsplan verwendet.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/fsh/terminology/at-elga-emed-valueset-listEntryFlag.fsh",
+     "vorher": "ValueSet für zulässige Ausprägungen Ausprägungen des Flags eines List.Entries in ELGA.",
+     "nachher": "ValueSet für zulässige Ausprägungen des Flags eines List.Entries in der e-Medikation."
+    },
+    {
+     "datei": "input/fsh/terminology/at-elga-emed-valueset-listEntryFlag.fsh",
+     "vorher": "CodeSystem für zulässige Ausprägungen des Flags eines List.Entries in ELGA.",
+     "nachher": "CodeSystem für zulässige Ausprägungen des Flags eines List.Entries in der e-Medikation."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "AKL/ASW-Text wird wortgleich für das ValueSet übernommen.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 69,
+  "kurzfassung": "Die Überschrift „Abhängigkeiten der Geplanten Abgabe und der Durchgeführten Abgaben“ passe nicht, weil die Tabelle nichts zu Durchgeführten Abgaben enthalte.",
+  "stellen": [
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "Abhängigkeiten der Geplanten Abgabe und der Durchgeführten Abgaben",
+    "nth": 1,
+    "grund": "Überschrift; die Tabelle darunter beginnt mit Spalten zur Geplanten Abgabe"
+   }
+  ],
+  "fehlerstatus": "falsch",
+  "fehler": [
+   {
+    "aussage": "In der Tabelle findet sich nichts zu durchgeführten Abgaben.",
+    "warum": "Die Tabelle hat vier Spalten zur Durchgeführten Abgabe und mehrere befüllte Zeilen (completed, cancelled, entered-in-error).",
+    "beleg": "input/pagecontent/workflowmanagement.md: Tabellenkopf „<em>Durchgeführte Abgabe</em> (MedicationDispense-Status)“"
+   }
+  ],
+  "zusammenhaenge": [
+   {
+    "id": 237,
+    "art": "verwandt",
+    "text": "Andere Tabelle derselben Seite; gemeinsam überarbeiten."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen_mit_anpassung",
+   "vorschlag": "Überschrift behalten. Einen Einleitungssatz ergänzen, der die Spalten erklärt (die Spalten zur Durchgeführten Abgabe stehen rechts in der breiten Tabelle).",
+   "begruendung": "Die Tabelle enthält die Spalten „Durchgeführte Abgabe (MedicationDispense-Status)“, „Status Abgabe CDA“, „Beschreibung“ und „Use Case - Durchgeführte Abgabe“. Offenbar werden sie wegen der Breite übersehen.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/workflowmanagement.md",
+     "vorher": "#### Abhängigkeiten der *Geplanten Abgabe* und der *Durchgeführten Abgaben*",
+     "nachher": "#### Abhängigkeiten der *Geplanten Abgabe* und der *Durchgeführten Abgaben*\n\nDie Tabelle zeigt je Zeile einen Fall: links den Status von Planeintrag und *Geplanter Abgabe*, rechts den Status der *Durchgeführten Abgaben* und den zugehörigen Use Case."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "AKL/ASW: „Durchgeführte Abgaben haben eigene Spalten“ plus Formatierung/Einleitungstext. Übereinstimmung.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 236,
+  "kurzfassung": "Beim Planeintragsstatus verweist der Link auf das CodeSystem der List.entry.flags statt auf das Status-ValueSet.",
+  "stellen": [
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "siehe CodeSystem-at-elga-emed-codesystem-listentryflag-cs",
+    "nth": 2,
+    "grund": "falscher Link beim Planeintragsstatus"
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Link auf ValueSet-at-elga-emed-valueset-planeintragstatus-vs.html ändern. Im selben Abschnitt die Tippfehler „ein pausierte“, „Defintionen“ und „Stataus“ korrigieren. Der Link und die Zeile zu stopped sind bei #10 ausformuliert.",
+   "begruendung": "Das ValueSet PlaneintragStatusVS enthält genau die vier Status der Tabelle; das verlinkte CodeSystem enthält new/unchanged/changed/removed.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/workflowmanagement.md",
+     "vorher": "dokumentiert ein pausierte Medikation",
+     "nachher": "dokumentiert eine pausierte Medikation"
+    },
+    {
+     "datei": "input/pagecontent/workflowmanagement.md",
+     "vorher": "durch die Fachwendung **automatisch**",
+     "nachher": "durch die Fachanwendung **automatisch**"
+    },
+    {
+     "datei": "input/pagecontent/workflowmanagement.md",
+     "vorher": "gegebenfalls",
+     "nachher": "gegebenenfalls"
+    },
+    {
+     "datei": "input/pagecontent/workflowmanagement.md",
+     "vorher": "sind abgechlossen",
+     "nachher": "sind abgeschlossen"
+    }
+   ]
+  },
+  "verhaeltnis_intern": "Entspricht AKL/ASW.",
+  "extern_zu_pruefen": [
+   "Aussage zu FHIR R6 „ended“ in der Fußnote."
+  ],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 237,
+  "kurzfassung": "In der Zeile „Letzte Teilabgabe“ widerspricht der Status „completed“ der Beschreibung „bleibt active“.",
+  "stellen": [
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "Geplante Abgabe bleibt active, solange weitere Einlösungen möglich. Danach",
+    "nth": 1,
+    "grund": "Beschreibung der Zeile „Letzte Teilabgabe“"
+   },
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "Leerabgabe beendet Teilabgabe",
+    "nth": 1,
+    "grund": "gleichartiges Problem in der Statusspalte"
+   },
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "Leerabgabe beendet Einzelabgabe",
+    "nth": 1,
+    "grund": "gleichartiges Problem in der Statusspalte"
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 167,
+    "art": "verwandt",
+    "text": "Dort: Wirkung der Leerabgabe auf den Status der Geplanten Abgabe."
+   },
+   {
+    "id": 69,
+    "art": "verwandt",
+    "text": "Andere Tabelle derselben Seite."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Statusspalte „Letzte Teilabgabe“ auf: active, solange weitere Einlösungen möglich sind (numberOfRepeatsAllowed noch nicht ausgeschöpft), sonst completed. Die Zeilen zur Leerabgabe werden bei #167 korrigiert, die vertauschten Fußnoten bei #191.",
+   "begruendung": "Belege: Tabellenbeschreibung derselben Zeile; Status-Tabelle der Geplanten Abgabe (completed erst, wenn alle möglichen Einlösungen erfolgt sind); Sub_UC_eMed_05_01_02 (RFC schließt nur eine Einlösung; active, solange weitere zulässig); Sub_UC_eMed_04_04 (numberOfRepeatsAllowed > 0); Abgabearten-Diagramm (nach „Letzte Teilabgabe“: weitere Einlösungen möglich → active, sonst completed). Eine Invariante dazu gibt es in den Profilen nicht. Bei numberOfRepeatsAllowed = 0 (z.B. Kassenrezept) ist completed richtig; falsch ist nur die unbedingte Angabe.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/workflowmanagement.md",
+     "vorher": "<td>Letzte Teilabgabe</td>\n        <td>completed</td>",
+     "nachher": "<td>Letzte Teilabgabe</td>\n        <td>active (weitere Einlösungen möglich)<br><br>nach der letzten möglichen Einlösung: completed</td>"
+    }
+   ]
+  },
+  "verhaeltnis_intern": "AKL/ASW: Inhalt wie in Zeile „Vollständige Einzelabgabe“ setzen; Notiz: entweder active oder completed. Übereinstimmung.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Kann eine Geplante Abgabe cancelled werden, wenn vorher eine Teilabgabe (completed) erfolgt ist?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Status nach letzter Teilabgabe",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/workflowmanagement.md",
+      "text": "<td>Letzte Teilabgabe</td>\n        <td>completed</td>"
+     },
+     {
+      "datei": "input/pagecontent/workflowmanagement.md",
+      "text": "<td><em>Geplante Abgabe</em> bleibt <em>active</em>, solange weitere Einlösungen möglich."
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_05.md",
+      "text": "Der Status der *Geplanten Abgabe* bleibt *active*, solange weitere Einlösungen zulässig sind."
+     }
+    ],
+    "grundlage": "Die Beschreibung gilt: Sie deckt sich mit Sub_UC_eMed_05_01_02, Sub_UC_eMed_04_04, der Status-Tabelle und dem Abgabearten-Diagramm.",
+    "aenderung": "Statusspalte: active, solange weitere Einlösungen möglich; danach completed."
+   },
+   {
+    "titel": "Leerabgabe nach Teilabgabe: kann die Geplante Abgabe cancelled werden?",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/workflowmanagement.md",
+      "text": "<td>Leerabgabe beendet Teilabgabe</td>\n        <td>completed oder cancelled</td>"
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_04.md",
+      "text": "wenn **alle** *Durchgeführten Abgaben* (jede Einlösung) den Status *cancelled* erhalten haben"
+     }
+    ],
+    "grundlage": "nicht festgelegt: Nach einer Teilabgabe gibt es eine Durchgeführte Abgabe mit completed, also haben nicht „alle“ den Status cancelled. „(jede Einlösung)“ lässt aber offen, ob je Einlösung gezählt wird.",
+    "aenderung": "Festlegen, ob je Einlösung oder je Durchgeführter Abgabe gezählt wird; dann Statusspalte und Sub_UC_eMed_04_06 angleichen. In allen Fällen „active“ ergänzen, solange Einlösungen offen sind (folgt aus Sub_UC_eMed_05_01_04)."
+   },
+   {
+    "titel": "Verlängerung der Gültigkeit durch Teilabgaben",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_05.md",
+      "text": "Die Gültigkeit einer *Geplanten Abgabe* verlängert sich im Zuge von Teilabgaben"
+     },
+     {
+      "datei": "input/pagecontent/workflowmanagement.md",
+      "text": "<td>Keine Verlängerung möglich.</td>"
+     }
+    ],
+    "grundlage": "Die Rezeptarten-Tabelle gilt, weil Sub_UC_eMed_05 ausdrücklich auf sie verweist: Verlängerung nur beim Kassenrezept (Besorgerprozess).",
+    "aenderung": "In Sub_UC_eMed_05_01_02: „Beim Kassenrezept verlängert sich die Gültigkeit im Zuge des Besorgerprozesses (siehe …).“"
+   },
+   {
+    "titel": "Leerabgabe bei Privatrezept: Diagramm setzt immer cancelled",
+    "fundstellen": [
+     {
+      "datei": "input/images/diagram_durchgefuehrte_abgaben_abgabearten.drawio.svg",
+      "text": "Geplante Abgabe: Status: cancelled"
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_05.md",
+      "text": "d.h. sie bleibt weiterhin *active* wenn weitere Einlösungen möglich sind."
+     }
+    ],
+    "grundlage": "Der Text in Sub_UC_eMed_05_01_04 gilt; der Hinweis „Leerabgabe beendet Teilabgabe“ im Diagramm sagt ebenfalls active. Im Leerabgabe-Zweig des Diagramms steht für Privat- und Kassenrezept ohne Bedingung „Geplante Abgabe: Status: cancelled“.",
+    "aenderung": "Im Diagramm beim Leerabgabe-Zweig ergänzen: active, wenn weitere Einlösungen möglich; cancelled nur, wenn alle Einlösungen Leerabgaben waren; sonst completed."
+   }
+  ]
+ }
+]

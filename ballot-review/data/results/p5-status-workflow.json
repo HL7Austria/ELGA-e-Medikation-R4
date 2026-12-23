@@ -1,0 +1,1868 @@
+[
+ {
+  "id": 2,
+  "kurzfassung": "Die Geplante Abgabe soll beim Abruf automatisch auf stopped wechseln, wenn das Ende von effectiveDosePeriod überschritten ist.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-geplanteabgabe.html",
+    "zitat": "stopped: Geplante Abgabe zeitlich abgelaufen (automatisch durch Fachanwendung gesetzt)",
+    "nth": 1,
+    "grund": "Den automatischen Wechsel gibt es bereits."
+   },
+   {
+    "seite": "Sub_UC_eMed_04.html",
+    "zitat": "Ist der Gültigkeitszeitraum in dispenseRequest.validityPeriod der Geplanten Abgabe",
+    "nth": 1,
+    "grund": "Maßgeblich ist der Gültigkeitszeitraum, nicht der Einnahmezeitraum."
+   },
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "solange noch (Teil-)Abgaben offen sind (dh. Rezept kann noch eingelöst werden)",
+    "nth": 1,
+    "grund": "Bedeutung von active im IG."
+   }
+  ],
+  "fehlerstatus": "teilweise_falsch",
+  "fehler": [
+   {
+    "aussage": "active im Widerspruch zur Definition",
+    "warum": "active richtet sich bei der Geplanten Abgabe nach der Einlösbarkeit, nicht nach dem Einnahmezeitraum. Ein überschrittenes effectiveDosePeriod.end steht daher nicht im Widerspruch zu active. Der gewünschte automatische Wechsel existiert und hängt an validityPeriod.",
+    "beleg": "input/pagecontent/workflowmanagement.md, Tabelle „Status der Geplanten Abgabe“, Zeilen active und stopped; input/pagecontent/Sub_UC_eMed_04.md, Sub_UC_eMed_04_05"
+   }
+  ],
+  "zusammenhaenge": [
+   {
+    "id": 214,
+    "art": "verwandt",
+    "text": "Dieselbe Frage nach automatischen Statuswechseln, dort für Planeinträge."
+   },
+   {
+    "id": 164,
+    "art": "verwandt",
+    "text": "Betrifft ebenfalls aktive Geplante Abgaben, deren Planeintrag nicht mehr aktuell ist."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "nur_antwort",
+   "vorschlag": "Antwort: Ein automatischer Wechsel auf stopped ist bereits vorgesehen (Sub_UC_eMed_04_05). Auslöser ist das Ende von dispenseRequest.validityPeriod, nicht das Ende des Einnahmezeitraums. active bedeutet bei der Geplanten Abgabe, dass sie noch eingelöst werden kann. Ob die Fachanwendung den Wechsel beim Abruf oder zu einem anderen Zeitpunkt ausführt, legt der IG nicht fest.",
+   "begruendung": "Einnahmezeitraum und Einlösezeitraum sind im Profil getrennte Elemente. Das Beispiel Geplante Abgabe 2 aus Journey-01-03 zeigt den Unterschied: effectiveDosePeriod endet am 20.3.2026, validityPeriod am 27.3.2026. Bis dahin ist sie einlösbar und damit zu Recht active. Unabhängig davon sind die Fußnoten der Gültigkeitstabelle zu korrigieren.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/workflowmanagement.md",
+     "vorher": "<th>Gültigkeit<sup>[1]</sup></th>",
+     "nachher": "<th>Gültigkeit<sup>[2]</sup></th>",
+     "hinweis": "Fußnote [2] beschreibt den Gültigkeitszeitraum."
+    },
+    {
+     "datei": "input/pagecontent/workflowmanagement.md",
+     "vorher": "<th>Einlösungen<sup>[2]</sup></th>",
+     "nachher": "<th>Einlösungen<sup>[1]</sup></th>",
+     "hinweis": "Fußnote [1] beschreibt die Einlösungen."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "In der Ballot-Datei ist zu diesem Kommentar kein Lösungsvorschlag AKL/ASW, keine Leitkreisdiskussion und keine vorgeschlagene Lösung eingetragen.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Soll eine Geplante Abgabe einlösbar bleiben, wenn der darin dokumentierte Einnahmezeitraum schon vorbei ist? Dazu gibt es keine Regel."
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Fußnoten der Tabelle zur Gültigkeit sind vertauscht",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/workflowmanagement.md",
+      "text": "<th>Gültigkeit<sup>[1]</sup></th>"
+     },
+     {
+      "datei": "input/pagecontent/workflowmanagement.md",
+      "text": "[1] Die Anzahl der Einlösungen gibt an, wie oft ein Rezept eingelöst werden darf."
+     }
+    ],
+    "grundlage": "Die Fußnotentexte sind richtig, die Verweise in der Kopfzeile sind vertauscht.",
+    "aenderung": "Verweise tauschen, siehe Änderungen."
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "kurzfassung": "Das planmäßige Ablaufen soll von einer Absetzentscheidung getrennt werden. Der schreibende GDA soll dafür keine Verantwortung übernehmen.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "requester: das Ablaufen zur Kenntnis nehmender GDA",
+    "nth": 1,
+    "grund": "Der schreibende GDA wird als verantwortlicher GDA eingetragen."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Es wird keine Unterscheidung getroffen, ob die Medikation regulär abgeschlossen oder vorzeitig beendet wird.",
+    "nth": 1,
+    "grund": "Der IG trennt planmäßiges Ende und Absetzen nicht über den Status."
+   },
+   {
+    "seite": "ValueSet-at-elga-emed-valueset-planeintrag-statusreason-vs.html",
+    "zitat": "Planeintrag Abgelaufen",
+    "nth": 1,
+    "grund": "Der Grund abgl ist derzeit das einzige Unterscheidungsmerkmal."
+   },
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "Dies gilt unabhängig davon, ob der Einnahmezeitraum abgelaufen ist oder die Medikation vorzeitig abgesetzt wurde.",
+    "nth": 1,
+    "grund": "stopped gilt für beide Fälle."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 152,
+    "art": "duplikat",
+    "text": "Inhaltlich gleicher Kommentar in Kurzform."
+   },
+   {
+    "id": 180,
+    "art": "verwandt",
+    "text": "Hauptlösung zu abgelaufenen Planeinträgen."
+   },
+   {
+    "id": 214,
+    "art": "verwandt",
+    "text": "Schlägt vor, dass der GDA, der das Enddatum gesetzt hat, Autor bleibt."
+   },
+   {
+    "id": 6,
+    "art": "verwandt",
+    "text": "Gleiche Grundfrage: Verantwortung für fremde Verordnungen beim Speichern."
+   },
+   {
+    "id": 10,
+    "art": "verwandt",
+    "text": "completed für den regulären Abschluss würde die Trennung im Status abbilden."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Die Fachgruppe muss entscheiden, wer beim planmäßigen Ablaufen als verantwortlich dokumentiert wird: der GDA, der den Plan speichert (derzeitiger Stand), oder der ursprüngliche Verordner. Davon hängt ab, ob requester und authoredOn beim Ablaufen geändert werden. Die Entscheidung gemeinsam mit #180 und #214 treffen. Unterscheidbar ist das Ablaufen schon jetzt über statusReason = abgl. Aus dem Leitkreis liegt als Diskussionsstand vor, Überschrift und Codetext von abgl klarer zu formulieren. Die Frage der Verantwortung löst das allein nicht.",
+   "begruendung": "Der Kommentar gibt Sub_UC_eMed_02_09 richtig wieder. Nach dem Profil ist der requester „für den Inhalt verantwortlich“, dadurch geht die Verantwortung tatsächlich über. Zugleich verlangt die allgemeine Business-Logik, dass der schreibende GDA Autor der veränderten Ressourcen ist. Eine Ausnahme wäre neu festzulegen.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Leitkreisdiskussion (kein Beschluss): Überschrift des Use Case auf „Abgelaufenen Planeintrag weiterverordnen oder entfernen“ ändern und abgl umformulieren zu „Planeintrag abgelaufen entsprechend ursprünglicher medizinischer Verordnung“. AKL/ASW beschreibt den derzeitigen Ablauf und verlangt eine fachliche Entscheidung. Damit stimmt die Lösung überein.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Was gilt als „unklarer Fall“, der zur Klärung angezeigt werden soll?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Weiterverordnen nach removed fehlt in den Statusdiagrammen",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+      "text": "Möchte der GDA die Einnahme **weiterverordnen**, muss er entsprechende Anpassungen vornehmen"
+     },
+     {
+      "datei": "plantuml/workflow_list_flag.plantuml",
+      "text": "removed  -d-> (*)"
+     }
+    ],
+    "grundlage": "Sub_UC_eMed_02_09 gilt: Ein als removed ausgelieferter abgelaufener Eintrag darf geändert und damit auf changed gesetzt werden. Im Diagramm führt von removed nur ein Weg ins Ende. Auch der automatische Übergang nach removed beim Plan-Read fehlt. Das ist wichtig, weil $plan-write die Zustandsübergänge laut Sub_UC_eMed_02_01 prüft.",
+    "aenderung": "In workflow_list_flag.plantuml zwei Übergänge ergänzen: unchanged nach removed („Einnahmezeitraum abgelaufen, automatisch bei Plan-Read“) und removed nach changed („abgelaufenen Planeintrag weiterverordnen“). Dasselbe in input/images/Workflowmanagement_status_abhaengigkeiten.svg."
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "kurzfassung": "Regulärer Abschluss soll mit completed, vorzeitiges Absetzen mit stopped abgebildet werden.",
+  "stellen": [
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "Der Status stopped vereint die Defintionen von completed und stopped",
+    "nth": 1,
+    "grund": "Der IG weicht bewusst von der FHIR-Bedeutung ab."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Es wird keine Unterscheidung getroffen, ob die Medikation regulär abgeschlossen oder vorzeitig beendet wird.",
+    "nth": 1,
+    "grund": "Dieselbe Festlegung im Use Case Beenden."
+   },
+   {
+    "seite": "ValueSet-at-elga-emed-valueset-planeintragstatus-vs.html",
+    "zitat": "Actions implied by the prescription are to be permanently halted, before all of the administrations occurred.",
+    "nth": 1,
+    "grund": "FHIR-Definition von stopped: nur vorzeitiges Beenden."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html",
+    "zitat": "stopped: wird nicht weiter verordnet (unabhängig ob vorzeitig abgesetzt, abgeschlossen oder Behandlungszeitraum abgelaufen)",
+    "nth": 1,
+    "grund": "Dieselbe Festlegung im Profil."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 155,
+    "art": "duplikat",
+    "text": "Inhaltlich gleicher Kommentar in Kurzform."
+   },
+   {
+    "id": 214,
+    "art": "verwandt",
+    "text": "Will abgelaufene Einträge ebenfalls mit completed beenden."
+   },
+   {
+    "id": 7,
+    "art": "verwandt",
+    "text": "Will planmäßiges Ende und Absetzen trennen."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Der Kommentar widerspricht einer bestehenden Festlegung (workflowmanagement, Fußnote zu stopped): Im Planeintrag steht stopped für beide Fälle, completed ist nicht zulässig. design_choices enthält dazu keine offene Frage. Ob diese bewusste Abweichung von der FHIR-Bedeutung bleibt, muss die Fachgruppe auf Basis dieses Einwands entscheiden. Bis dahin unverändert lassen und nur den falschen Verweis sowie zwei Tippfehler korrigieren.",
+   "begruendung": "Der Kommentar trifft zu: Laut der im IG angezeigten FHIR-Definition gilt stopped nur, wenn noch nicht alle Einnahmen erfolgt sind. Ein regulärer Abschluss passt nicht dazu. Bei einer Änderung wären ValueSet, Profil, Konsistenzregeln, Diagramme, Sub_UC_eMed_02_08 und 02_09 sowie das Beispiel Dexpanthenol betroffen. Das abgelaufene Ende ist derzeit über statusReason = abgl erkennbar, ein eigener Code für „regulär abgeschlossen“ fehlt.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/workflowmanagement.md",
+     "vorher": "Im Kontext des Medikationsplans kann dieses Element folgende Statuswerte annehmen (siehe [CodeSystem-at-elga-emed-codesystem-listentryflag-cs](CodeSystem-at-elga-emed-codesystem-listentryflag-cs.html)):",
+     "nachher": "Im Kontext des Medikationsplans kann dieses Element folgende Statuswerte annehmen (siehe [ValueSet Medikationsplaneintrag Status](ValueSet-at-elga-emed-valueset-planeintragstatus-vs.html)):",
+     "hinweis": "Falscher Verweis: Das CodeSystem enthält die Flags der List, nicht die Statuswerte."
+    },
+    {
+     "datei": "input/pagecontent/workflowmanagement.md",
+     "vorher": "Der Status *stopped* vereint die Defintionen von *completed* und *stopped* und entspricht dem Stataus *ended* aus FHIR R6.",
+     "nachher": "Der Status *stopped* vereint die Definitionen von *completed* und *stopped* und entspricht dem Status *ended* aus FHIR R6.",
+     "hinweis": "Nur Tippfehler. Die Aussage zu R6 ist extern zu prüfen."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "Der eingetragene Lösungsvorschlag AKL/ASW passt nicht zu diesem Kommentar: Er behandelt List.emptyReason (unavailable) für leere Pläne, nicht completed und stopped. Vermutlich gehört er zu #9. Bitte in der Ballot-Datei prüfen.",
+  "extern_zu_pruefen": [
+   "Aussage im IG, FHIR R6 kenne für MedicationRequest den Status ended."
+  ],
+  "offene_fragen": [
+   "Welcher statusReason ist bei regulärem Abschluss vor dem Enddatum oder ohne Enddatum anzugeben?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Statuswerte des Planeintrags verweisen auf das CodeSystem der Listen-Flags",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/workflowmanagement.md",
+      "text": "Im Kontext des Medikationsplans kann dieses Element folgende Statuswerte annehmen (siehe [CodeSystem-at-elga-emed-codesystem-listentryflag-cs](CodeSystem-at-elga-emed-codesystem-listentryflag-cs.html))"
+     },
+     {
+      "datei": "input/fsh/profiles/at-elga-emed-medicationrequest-planeintrag.fsh",
+      "text": "* status from PlaneintragStatusVS (required)"
+     }
+    ],
+    "grundlage": "Das Profil gilt. Das verlinkte CodeSystem enthält new, unchanged, changed und removed.",
+    "aenderung": "Verweis auf das ValueSet des Planeintrag-Status ändern, siehe Änderungen."
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "kurzfassung": "Die zugrunde liegende Planeintragsversion soll referenziert werden. Für offene Geplante Abgaben nach einer Therapieänderung soll ein Ablauf festgelegt werden.",
+  "stellen": [
+   {
+    "seite": "design_choices.html",
+    "zitat": "hält nicht fest, welche Planeintragsversion bei der Erstellung der Geplanten Abgabe zugrunde lag",
+    "nth": 1,
+    "grund": "Der IG benennt den Nachteil selbst."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Soll basedOn versioniert werden, um die geprüfte Planeintrag-Version nachvollziehen zu können?",
+    "nth": 1,
+    "grund": "Die Versionierung ist als offene Frage gekennzeichnet."
+   },
+   {
+    "seite": "Sub_UC_eMed_04.html",
+    "zitat": "kann die Geplante Abgabe weiterhin gültig bleiben oder gegebenenfalls storniert werden",
+    "nth": 1,
+    "grund": "Einzige Regel für offene Geplante Abgaben nach einer Planänderung."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Die Geplante Abgabe verweist immer auf den aktuellen Planeintrag",
+    "nth": 1,
+    "grund": "Derzeitige Festlegung zu basedOn."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 156,
+    "art": "duplikat",
+    "text": "Inhaltlich gleicher Kommentar in Kurzform."
+   },
+   {
+    "id": 131,
+    "art": "verwandt",
+    "text": "Gleiche Forderung nach versionssicherer Nachvollziehbarkeit."
+   },
+   {
+    "id": 164,
+    "art": "verwandt",
+    "text": "Macht konkrete Vorschläge für Warnungen bei offenen Geplanten Abgaben."
+   },
+   {
+    "id": 25,
+    "art": "abhaengig",
+    "text": "Versionierte Referenzen wirken sich auf das Löschen von Planeintragsversionen aus."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Zwei Entscheidungen sind nötig. (1) Technik: design_choices („Versionierte Referenzen“) stellt zwei Varianten zur Diskussion. A, unversioniert (aktuell): zeigt immer den aktuellen Zustand, z.B. pausiert, aber nicht die zugrunde liegende Version. B, versioniert: dokumentiert die Version eindeutig, erschwert aber Löschen, Suche und das Anzeigen des aktuellen Zustands. AKL/ASW schlägt die Versionierung vor. (2) Fachlich: Wer ermittelt offene Geplante Abgaben bei Änderung oder Absetzen, wer wird gewarnt und wie wird das e-Rezept einbezogen? Bis dahin gilt der unversionierte Verweis. Die Klarstellung dazu steht bei #131.",
+   "begruendung": "Der Kommentar gibt den Stand richtig wieder. Festgelegt ist in design_choices („Abhängigkeit von Planeintrag und Geplanter Abgabe“) nur, dass Arzneimittel und Dosierung bei der Erstellung identisch sein müssen und eine spätere Planänderung die Geplante Abgabe nicht automatisch ungültig macht. Eine automatische Stornierung ist nicht vorgesehen, das entspricht dem Wunsch des Kommentars.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "AKL/ASW schlägt vor, die Referenzen zu versionieren. Das ist Diskussionsstand und kein Beschluss, daher hier keine Umsetzung.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Gilt eine Versionierung auch für MedicationDispense.authorizingPrescription?",
+   "Kann ein GDA offene Geplante Abgaben anderer GDA stornieren? Derzeit nur selbst erfasste."
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 13,
+  "kurzfassung": "Für abgeschlossene Therapien soll ein eigener Ablauf zur nachträglichen Dokumentation vorgesehen werden.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "das Einnahme-Enddatum darf nicht in der Vergangenheit liegen",
+    "nth": 1,
+    "grund": "Diese Regel verhindert die Nacherfassung beendeter Medikation."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Status muss active oder on-hold sein",
+    "nth": 1,
+    "grund": "Neue Einträge können nicht gleich als beendet erfasst werden."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "extension:effectiveDosePeriod: Einnahmezeitraum // ab sofort oder in der Zukunft",
+    "nth": 1,
+    "grund": "Widerspricht der erlaubten Nacherfassung mit Beginn in der Vergangenheit."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 158,
+    "art": "duplikat",
+    "text": "Inhaltlich gleicher Kommentar in Kurzform."
+   },
+   {
+    "id": 242,
+    "art": "verwandt",
+    "text": "Fragt nach der medizinischen Notwendigkeit und schlägt eine Zwischenlösung vor."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Festgelegt ist: Der Beginn darf in der Vergangenheit liegen, das Enddatum nicht. Neue Einträge sind active oder on-hold. Die Fachgruppe muss entscheiden, ob abgeschlossene Therapien überhaupt in den Medikationsplan gehören. AKL/ASW ging bisher davon aus, dass er nur aktuell einzunehmende Medikation enthält. Sofort zu korrigieren ist nur der Widerspruch zum Beginn des Einnahmezeitraums. Das betrifft ausschließlich Planeinträge, denn für Geplante Abgaben gibt es keine Nacherfassung.",
+   "begruendung": "Der Kommentar gibt die Regel richtig wieder. design_choices nennt die Nacherfassung nur für einen Beginn in der Vergangenheit („Vergleichsumfang“). Einnahmezeitraum (effectiveDosePeriod), Dokumentationszeitpunkt (authoredOn) und die Kennzeichnung als berichtet (reportedBoolean) sind schon jetzt getrennte Elemente. Ein eigener Ablauf für beendete Therapien würde aber die Regeln zu Enddatum, Status und Flag neuer Einträge ändern.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+     "vorher": "extension:effectiveDosePeriod: Einnahmezeitraum  // ab sofort oder in der Zukunft",
+     "nachher": "extension:effectiveDosePeriod: Einnahmezeitraum  // Beginn auch in der Vergangenheit möglich, Ende nicht in der Vergangenheit"
+    }
+   ]
+  },
+  "verhaeltnis_intern": "AKL/ASW: Bisherige Annahme war, dass der Medikationsplan nur aktuell einzunehmende Medikation enthält. Fachlich zu klären. Übereinstimmung.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Wie soll die Quelle einer nacherfassten Therapie dokumentiert werden, über reportedBoolean hinaus?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Beginn des Einnahmezeitraums bei neuen Planeinträgen",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+      "text": "Einnahme-Startdatum kann in der Zukunft oder in der Vergangenheit liegen (Nacherfassung)"
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+      "text": "extension:effectiveDosePeriod: Einnahmezeitraum  // ab sofort oder in der Zukunft"
+     }
+    ],
+    "grundlage": "Der Ablauftext gilt. Auch design_choices sagt, dass der Beginn im Planeintrag in der Vergangenheit liegen kann.",
+    "aenderung": "Kommentar im Beispielblock ändern, siehe oben."
+   }
+  ]
+ },
+ {
+  "id": 55,
+  "kurzfassung": "Sub_UC_eMed_01 soll klarstellen, dass der GDA einen abgelaufenen Planeintrag aktiv anpassen muss.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_01.html",
+    "zitat": "Anderenfalls nimmt der GDA zur Kenntnis, dass der Planeintrag mit seinem nächsten Schreibvorgang entfernt wird.",
+    "nth": 1,
+    "grund": "Klingt so, als würde der Eintrag ohne Zutun des GDA entfernt."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Der abgelaufene Planeintrag muss entsprechend angepasst werden",
+    "nth": 1,
+    "grund": "Variante 1.B verlangt, dass der GDA den Planeintrag selbst anpasst."
+   },
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-plan-read.html",
+    "zitat": "Anderenfalls wird der Planeintrag mit dem nächsten Schreibvorgang entfernt.",
+    "nth": 1,
+    "grund": "Dieselbe missverständliche Aussage in der Operation."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 180,
+    "art": "verwandt",
+    "text": "#180 enthält die Gesamtlösung und die offenen Entscheidungen."
+   },
+   {
+    "id": 214,
+    "art": "verwandt",
+    "text": "Nennt denselben Widerspruch, zusätzlich mit der Beschreibung von $plan-read."
+   },
+   {
+    "id": 7,
+    "art": "abhaengig",
+    "text": "Wird #7 angenommen, ändert sich die Regel in 1.B, auf die hier angeglichen wird."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Den Satz in Sub_UC_eMed_01 und die gleichlautende Stelle in $plan-read an Sub_UC_eMed_02_09, Variante 1.B anpassen. Entscheidet die Fachgruppe bei #180 anders, sind beide Stellen gemeinsam mit 1.B nochmals zu ändern.",
+   "begruendung": "Der Kommentar trifft zu. Sub_UC_eMed_02_09 verlangt stopped, abgl, aktuelles Datum und den zur Kenntnis nehmenden GDA. Der Satz in Sub_UC_eMed_01 liest sich dagegen so, als genüge der nächste Schreibvorgang. Laut design_choices („Automatische Statusänderungen“) liefert Plan-Read den Eintrag zwar mit removed und stopped, die gespeicherte Ressource bleibt aber unverändert. Erst der Plan-Write des GDA beendet sie.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_01.md",
+     "vorher": "Anderenfalls nimmt der GDA zur Kenntnis, dass der Planeintrag mit seinem nächsten Schreibvorgang entfernt wird.",
+     "nachher": "Wird das Arzneimittel nicht weiterverordnet, muss der GDA den Planeintrag beim nächsten Plan-Write als abgelaufen beenden (*status = stopped*, *statusReason = abgl*, siehe [Sub_UC_eMed_02_09 - Abgelaufenen Planeintrag weiterverordnen oder beenden](Sub_UC_eMed_02.html#sub_uc_emed_02_09---abgelaufenen-planeintrag-weiterverordnen-oder-beenden)). Beim darauffolgenden Plan-Read ist er nicht mehr enthalten."
+    },
+    {
+     "datei": "input/pagecontent/OperationDefinition-at-elga-emed-operation-plan-read-intro.md",
+     "vorher": "Anderenfalls\n     wird der Planeintrag mit dem nächsten Schreibvorgang entfernt.",
+     "nachher": "Anderenfalls\n     muss der GDA den Planeintrag beim nächsten Plan-Write als abgelaufen\n     beenden (siehe Sub_UC_eMed_02_09)."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "In der Ballot-Datei ist zu diesem Kommentar kein Lösungsvorschlag AKL/ASW, keine Leitkreisdiskussion und keine vorgeschlagene Lösung eingetragen. Der Kommentar selbst stammt laut Kürzel (AKL) aus dem Team.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": [
+   {
+    "titel": "Muss der GDA einen abgelaufenen Planeintrag selbst anpassen?",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+      "text": "Der abgelaufene Planeintrag muss entsprechend angepasst werden"
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_01.md",
+      "text": "Anderenfalls nimmt der GDA zur Kenntnis, dass der Planeintrag mit seinem nächsten Schreibvorgang entfernt wird."
+     },
+     {
+      "datei": "input/pagecontent/OperationDefinition-at-elga-emed-operation-plan-read-intro.md",
+      "text": "wird der Planeintrag mit dem nächsten Schreibvorgang entfernt."
+     },
+     {
+      "datei": "input/pagecontent/patient_journey.md",
+      "text": "(keine Änderung erforderlich)"
+     },
+     {
+      "datei": "input/pagecontent/patient_journey.md",
+      "text": "Statusänderung wurde bereits durch Fachanwendung vorgenommen"
+     }
+    ],
+    "grundlage": "Sub_UC_eMed_02_09 (1.B) ist die einzige Stelle mit konkreten Werten. Sie passt zu design_choices (die Auslieferung mit removed und stopped lässt die persistierten Ressourcen unverändert), zu den Regeln für das Transaction Bundle in workflowmanagement und zum Beispiel-Bundle Journey-07-02. Ob es fachlich dabei bleibt, ist wegen #7, #180 und #214 zu bestätigen.",
+    "aenderung": "Sub_UC_eMed_01 und $plan-read wie oben ändern, Journey-07 wie bei #180."
+   }
+  ]
+ },
+ {
+  "id": 85,
+  "kurzfassung": "Muss der GDA vor dem Stornieren nicht zuerst seine Geplanten Abgaben suchen?",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_04.html",
+    "zitat": "Um eine Geplante Abgabe zu stornieren, führt der GDA POST",
+    "nth": 1,
+    "grund": "Der Schritt davor fehlt."
+   },
+   {
+    "seite": "interactions.html",
+    "zitat": "Eigene Geplante Abgabe stornieren",
+    "nth": 1,
+    "grund": "Die Operation wird auf einer bestimmten Geplanten Abgabe aufgerufen (/MedicationRequest/[id])."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 252,
+    "art": "verwandt",
+    "text": "Dort ist der Widerspruch zu authoredOn beim Stornieren der Geplanten Abgabe erfasst."
+   },
+   {
+    "id": 164,
+    "art": "verwandt",
+    "text": "Betrifft offene Geplante Abgaben nach einer Planänderung."
+   },
+   {
+    "id": 245,
+    "art": "verwandt",
+    "text": "Datum beim Stornieren."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen",
+   "vorschlag": "Den Ablauf in Sub_UC_eMed_04_03 um den vorangehenden Schritt ergänzen: Der GDA braucht die id der Geplanten Abgabe. Er kennt sie aus der Response von $prescription-write oder ermittelt sie über Prescription-Search.",
+   "begruendung": "Die Frage ist berechtigt. $prescription-discard ist nur auf Instanzebene definiert (instance = true, type = false), der Aufruf braucht also die id. Beide Wege zur id sind im IG bereits beschrieben.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_04.md",
+     "vorher": "Um eine *Geplante Abgabe* zu stornieren, führt der GDA **POST** [$prescription-discard​](Sub_UC_eMed_04.html#custom-operations-2) aus.",
+     "nachher": "1. Der GDA ermittelt die zu stornierende *Geplante Abgabe*. Ist ihre *id* nicht bereits aus der Response von [$prescription-write](OperationDefinition-at-elga-emed-operation-prescription-write.html) bekannt, wird sie mittels [Prescription-Search](Sub_UC_eMed_03.html#sub_uc_emed_03_01---geplante-abgaben-lesen-prescription-search) gesucht.\n2. Der GDA führt für jede zu stornierende *Geplante Abgabe* **POST** `[base]/MedicationRequest/[id]/`[$prescription-discard](Sub_UC_eMed_04.html#custom-operations-2) aus.",
+     "hinweis": "Den folgenden Satz „Die Fachanwendung ändert dadurch …“ als Schritt 3 weiterführen."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "In der Ballot-Datei ist zu diesem Kommentar kein Lösungsvorschlag AKL/ASW, keine Leitkreisdiskussion und keine vorgeschlagene Lösung eingetragen.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Soll Prescription-Search nach dem erstellenden GDA filtern können? Der Suchparameter ist im Quelltext nur als offener Punkt vermerkt."
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 104,
+  "kurzfassung": "Es soll geprüft werden, ob der Grund beim Beenden und Pausieren optional sein kann oder welcher Standardwert zulässig ist.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Ein Absetzgrund ist verpflichtend anzugeben.",
+    "nth": 1,
+    "grund": "Pflicht beim Beenden."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html",
+    "zitat": "Bei Status 'stopped' oder 'on-hold' muss ein statusReason angegeben werden.",
+    "nth": 1,
+    "grund": "Die Invariante verlangt nur einen Code."
+   },
+   {
+    "seite": "ValueSet-at-elga-emed-valueset-planeintrag-statusreason-vs.html",
+    "zitat": "keine Aussage",
+    "nth": 1,
+    "grund": "Vorhandener Code, wenn kein Grund bekannt ist."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 148,
+    "art": "widerspruch",
+    "text": "#148 verlangt bei other zwingend einen Text. Damit kann other kein Standardwert ohne Eingabe sein. Lösung für beide: ka verwenden."
+   },
+   {
+    "id": 194,
+    "art": "verwandt",
+    "text": "#194 kritisiert, dass ka die Pflicht wirkungslos macht."
+   },
+   {
+    "id": 219,
+    "art": "verwandt",
+    "text": "#219 will die Pflicht auf das Stornieren ausweiten."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "nur_antwort",
+   "vorschlag": "Antwort: Der Grund ist beim Beenden und Pausieren verpflichtend. Führt ein System keinen Absetzgrund, kann es den vorhandenen Code ka („keine Aussage“) übermitteln. other eignet sich nicht als Standardwert, weil dazu ein Freitext verlangt wird. Einen automatisch gesetzten Standardwert sieht der IG nicht vor. AKL/ASW schlägt inhaltlich dasselbe vor (Escape-Code „Keine Aussage“).",
+   "begruendung": "Die Pflicht steht in Sub_UC_eMed_02_05 und 02_08 und wird durch eine Invariante im Profil geprüft. ka ist im lokalen CodeSystem enthalten und Teil des ValueSets.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "AKL/ASW schlägt other mit verpflichtender Extension für Freitext und einen Escape-Code „Keine Aussage“ vor. Der Code ka existiert bereits. Zur Extension gibt es keinen Beschluss. Die Notiz verweist auf die ausstehende Entscheidung in e-Diagnose.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 113,
+  "kurzfassung": "Der Grund „Unverträglichkeit“ und weitere häufige Gründe sollen als Code verfügbar sein. Außerdem ist unklar, wohin der Freitext gehört.",
+  "stellen": [
+   {
+    "seite": "ValueSet-at-elga-emed-valueset-planeintrag-statusreason-vs.html",
+    "zitat": "Suspected intolerance",
+    "nth": 1,
+    "grund": "Code sintol für Verdacht auf Unverträglichkeit ist vorhanden."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html",
+    "zitat": "Existiert kein passender Code, muss \"other\" ausgewählt werden und ein Freitext in dokumentiert werden.",
+    "nth": 1,
+    "grund": "Regel zu other. Im Satz fehlt das Element."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html",
+    "zitat": "Begründung falls der Code 'other' angegeben wurde (Freitext).",
+    "nth": 1,
+    "grund": "Hier wird der Freitext derzeit dokumentiert."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "ein Freitext in statusReason.text dokumentiert werden",
+    "nth": 1,
+    "grund": "Hier steht das Element für den Freitext."
+   }
+  ],
+  "fehlerstatus": "teilweise_falsch",
+  "fehler": [
+   {
+    "aussage": "Scheint in dieser Version nur als \"other\" und Freitext möglich zu sein",
+    "warum": "Das ValueSet enthält den Code sintol („Suspected intolerance“). Im Quelltext ist er mit „wurde vom Patient nicht vertragen“ kommentiert. Richtig ist, dass der Profil-Kurztext das Element für den Freitext nicht nennt.",
+    "beleg": "input/fsh/terminology/at-elga-emed-valueset-planeintrag-statusReason.fsh, Zeile mit #sintol; ValueSet-at-elga-emed-valueset-planeintrag-statusreason-vs.html"
+   }
+  ],
+  "zusammenhaenge": [
+   {
+    "id": 194,
+    "art": "verwandt",
+    "text": "Verlangt ebenfalls weitere Codes, z.B. Umstellung oder Beendigung durch Krankenanstalt."
+   },
+   {
+    "id": 148,
+    "art": "verwandt",
+    "text": "Pflicht zum Freitext bei other."
+   },
+   {
+    "id": 104,
+    "art": "verwandt",
+    "text": "Pflicht zur Angabe eines Grundes."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Antwort: Für Unverträglichkeit gibt es den Code sintol, für Allergie salg. Der Freitext zu other gehört derzeit in statusReason.text. Den unvollständigen Kurztext im Profil korrigieren. Die Fachgruppe muss entscheiden, ob weitere Gründe aufgenommen werden (AKL/ASW schlägt einen Code Unverträglichkeit vor) und ob die HL7-Codes für das dauerhafte Absetzen passen (siehe Widerspruch).",
+   "begruendung": "Der fehlende Verweis im Kurztext erklärt die Frage nach dem Freitext. Neue Codes sind nicht festgelegt. sintol trägt nur eine englische Anzeige und eine unpassende HL7-Definition, dadurch ist der Code schwer zu finden.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/fsh/profiles/at-elga-emed-medicationrequest-planeintrag.fsh",
+     "vorher": "muss \\\"other\\\" ausgewählt werden und ein Freitext in dokumentiert werden.\"",
+     "nachher": "muss \\\"other\\\" ausgewählt und ein Freitext in statusReason.text dokumentiert werden.\"",
+     "hinweis": "Entspricht Sub_UC_eMed_02_08. Anpassen, falls der Freitext nach der Entscheidung in e-Diagnose in ein anderes Element kommt."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "AKL/ASW schlägt vor, einen Code Unverträglichkeit zu ergänzen. Abweichung: Mit sintol gibt es bereits einen Code. Zu entscheiden ist, ob er ausreicht oder wegen seiner Definition ersetzt werden soll.",
+  "extern_zu_pruefen": [
+   "Ob die HL7-Definition von sintol (gleicher Text wie sddi) ein Fehler im CodeSystem medicationrequest-status-reason ist."
+  ],
+  "offene_fragen": [
+   "Reicht „Verdacht auf Unverträglichkeit“ oder wird auch eine gesicherte Unverträglichkeit gebraucht?",
+   "Sollen deutsche Anzeigenamen für die HL7-Codes bereitgestellt werden?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "HL7-Codes für vorübergehendes Pausieren werden auch für endgültiges Beenden angeboten",
+    "fundstellen": [
+     {
+      "datei": "output/en/ValueSet-at-elga-emed-valueset-planeintrag-statusreason-vs.html",
+      "text": "This order will be resumed when the short-term treatment is complete."
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+      "text": "**Absetzgrund** (*statusReason.coding*) muss **verpflichend** mit Code dokumentiert werden."
+     },
+     {
+      "datei": "input/pagecontent/workflowmanagement.md",
+      "text": "Die Medikation wird nicht weiter verordnet."
+     }
+    ],
+    "grundlage": "Die Definition eines Codes ist durch sein CodeSystem vorgegeben. sddi, sdupther, surg und sintol beschreiben ein Wiederaufnehmen, salg ein vorübergehendes Absetzen. Zu stopped passt das nicht. Welche Codes stattdessen gelten sollen, ist nicht festgelegt.",
+    "aenderung": "Festlegen, welche Codes nur für on-hold und welche für stopped zulässig sind, und fehlende Codes für das endgültige Beenden bestimmen."
+   }
+  ]
+ },
+ {
+  "id": 131,
+  "kurzfassung": "Es soll festgelegt werden, wie der bei Ausstellung gültige Auftrag trotz späterer Änderungen nachvollzogen werden kann.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-geplanteabgabe.html",
+    "zitat": "Referenz auf die aktuelle Version des zugrundeliegenden Planeintrags, auf dem diese Geplante Abgabe basiert.",
+    "nth": 1,
+    "grund": "Der Kurztext lässt offen, was bei späteren Änderungen gilt."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "hält nicht fest, welche Planeintragsversion bei der Erstellung der Geplanten Abgabe zugrunde lag",
+    "nth": 1,
+    "grund": "Der IG benennt den Nachteil selbst."
+   },
+   {
+    "seite": "Sub_UC_eMed_04.html",
+    "zitat": "verweist somit immer auf den aktuellen Planeintrag, auch wenn dieser zukünftig geändert wird",
+    "nth": 1,
+    "grund": "Ausdrückliche Regel im Use Case."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 11,
+    "art": "verwandt",
+    "text": "Dort die offene Entscheidung zur Versionierung."
+   },
+   {
+    "id": 156,
+    "art": "verwandt",
+    "text": "Wie #11."
+   },
+   {
+    "id": 241,
+    "art": "verwandt",
+    "text": "Fragt, ob die enthaltene Medication beim Schreiben eingefroren wird."
+   },
+   {
+    "id": 171,
+    "art": "verwandt",
+    "text": "Regeln für den Abgleich bei der Erstellung."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Den geltenden Stand klarstellen: Die Geplante Abgabe enthält Arzneimittel und Dosierung selbst. Eine spätere Dosisänderung im Planeintrag ändert sie nicht. basedOn führt immer zur aktuellen Version. Offen bleibt, ob zusätzlich die zugrunde liegende Planeintragsversion festgehalten wird. design_choices stellt dafür A (unversioniert, aktuell) und B (versioniert) gegenüber, die Entscheidung fällt bei #11.",
+   "begruendung": "Der Kurztext von basedOn sagt nur „aktuelle Version“. Man kann ihn als Version zum Zeitpunkt der Erstellung oder als jeweils aktuelle Version lesen. design_choices und Sub_UC_eMed_04_01 meinen das Zweite. Der Prüffall des Kommentars ist damit für die Dosierung beantwortet, für die Planeintragsversion nicht.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/fsh/profiles/at-elga-emed-medicationrequest-geplanteabgabe.fsh",
+     "vorher": "* basedOn ^short = \"Referenz auf die aktuelle Version des zugrundeliegenden Planeintrags, auf dem diese Geplante Abgabe basiert.\"",
+     "nachher": "* basedOn ^short = \"Unversionierte Referenz auf den zugrundeliegenden Planeintrag. Sie verweist immer auf dessen jeweils aktuelle Version. Welche Version bei der Erstellung der Geplanten Abgabe zugrunde lag, wird nicht festgehalten.\"",
+     "hinweis": "Beschreibt den geltenden Stand. Anpassen, falls die Versionierung beschlossen wird."
+    },
+    {
+     "datei": "input/pagecontent/design_choices.md",
+     "vorher": "Eine spätere Änderung des Planeintrags macht eine bereits erstellte *Geplante Abgabe* nicht automatisch ungültig.",
+     "nachher": "Eine spätere Änderung des Planeintrags macht eine bereits erstellte *Geplante Abgabe* nicht automatisch ungültig. Arzneimittel und Dosierung sind in der *Geplanten Abgabe* selbst dokumentiert und bleiben dabei unverändert."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "In der Ballot-Datei ist zu diesem Kommentar kein Lösungsvorschlag AKL/ASW, keine Leitkreisdiskussion und keine vorgeschlagene Lösung eingetragen.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": [
+   {
+    "titel": "Beispiel Geplante Abgabe Journey-07-03: Beginn liegt vor dem Erstellungsdatum",
+    "fundstellen": [
+     {
+      "datei": "input/fsh/profiles/at-elga-emed-medicationrequest-geplanteabgabe.fsh",
+      "text": "Beginn: aktuelles Datum oder in der Zukunft"
+     },
+     {
+      "datei": "input/fsh/examples/journey/journey-07-03/at-emed-journey-07-03-mr-geplante-abgabe-03.fsh",
+      "text": "* extension[effectiveDosePeriod].valuePeriod.start = \"2026-03-19\""
+     },
+     {
+      "datei": "input/fsh/examples/journey/journey-07-03/at-emed-journey-07-03-mr-geplante-abgabe-03.fsh",
+      "text": "* authoredOn = \"2026-03-22T16:10:00+00:00\""
+     }
+    ],
+    "grundlage": "Das Profil gilt. Sub_UC_eMed_04_01 enthält dieselbe Regel, und für Geplante Abgaben gibt es keine Nacherfassung.",
+    "aenderung": "Im Beispiel valuePeriod.start auf 2026-03-22 setzen."
+   },
+   {
+    "titel": "Beispiel Geplante Abgabe Journey-07-03: falscher Ersteller",
+    "fundstellen": [
+     {
+      "datei": "input/fsh/examples/journey/journey-07-03/at-emed-journey-07-03-mr-geplante-abgabe-03.fsh",
+      "text": "* requester = Reference(At-Emed-Example-Practitioner-01) \"Dr. Hausärztin\""
+     },
+     {
+      "datei": "input/pagecontent/patient_journey.md",
+      "text": "Zuletzt erstellt Dr. Urlaubsvertretung eine *Geplante Abgabe*"
+     }
+    ],
+    "grundlage": "Der Text der Journey gilt. Auch der zugehörige Planeintrag nennt die Urlaubsvertretung (OID 4613.4).",
+    "aenderung": "requester auf At-Emed-Example-Practitioner-04 (Dr. Urlaubsvertretung) ändern."
+   },
+   {
+    "titel": "Journey-07: Diagramm speichert die Geplante Abgabe mit $dispense-write",
+    "fundstellen": [
+     {
+      "datei": "plantuml/patient_journey_07.plantuml",
+      "text": "Geplante Abgabe speichern: $dispense-write"
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_04.md",
+      "text": "mittels **POST** [$prescription-write]"
+     }
+    ],
+    "grundlage": "Sub_UC_eMed_04 gilt. $dispense-write schreibt Durchgeführte Abgaben.",
+    "aenderung": "Im Diagramm $dispense-write durch $prescription-write ersetzen."
+   }
+  ]
+ },
+ {
+  "id": 146,
+  "kurzfassung": "Die Wirkung von Entfernen, Pausieren, Absetzen, Stornieren und eingeschränkter Sichtbarkeit soll getrennt beschrieben werden.",
+  "stellen": [
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "Bestehender Planeintrag wird entfernt",
+    "nth": 1,
+    "grund": "Das Flag nennt keinen Grund für das Entfernen."
+   },
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "Konsistenzregeln zwischen List.entry.flags und MedicationRequest-Status",
+    "nth": 1,
+    "grund": "Hier ist die Zuordnung festgelegt, aber nicht die Wirkung auf Plan und Historie."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-list-medikationsplan.html",
+    "zitat": "Boolean der angibt, ob diese Version des Plans durch Aktionen des Patienten verändert wurde (z.B. Einträge entfernt).",
+    "nth": 1,
+    "grund": "Vom Patienten veranlasste Änderung."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 194,
+    "art": "verwandt",
+    "text": "#194 will beendete Einträge im Plan sichtbar halten, weil fehlende und beendete sonst nicht unterscheidbar sind."
+   },
+   {
+    "id": 252,
+    "art": "verwandt",
+    "text": "#252 trennt Stornieren und Löschen."
+   },
+   {
+    "id": 188,
+    "art": "verwandt",
+    "text": "Situatives Opt-out als weiterer Grund für fehlende Einträge."
+   },
+   {
+    "id": 174,
+    "art": "verwandt",
+    "text": "Einträge, die ohne Status aus dem Plan verschwinden."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "uebernehmen_mit_anpassung",
+   "vorschlag": "In workflowmanagement nach den Konsistenzregeln eine Übersicht ergänzen, die Pausieren, Beenden und Stornieren mit ihrer Wirkung auf Plan und Historie gegenüberstellt. Der Teil zu PatientModified und zum Entfernen durch ELGA-Teilnehmer betrifft das Löschen. design_choices nennt dafür horizontales und vertikales Löschen, beides ist noch in Diskussion und nicht umgesetzt. Dieser Teil wird im Löschkonzept mitgenommen. Rechtlich eingeschränkte Sichtbarkeit ist im IG nicht festgelegt und nur zu verweisen, sobald die zuständige Spezifikation feststeht.",
+   "begruendung": "Die Übersicht fasst nur bestehende Regeln zusammen: Konsistenzregeln, Sub_UC_eMed_02_05, 02_07 und 02_08 sowie design_choices. Dort steht, dass Plan-Read Einträge mit removed nicht ausliefert, Plan-History-Search alles unverändert liefert und stornierte Ressourcen erhalten bleiben. Dass Geplante Abgaben bestehen bleiben, folgt aus design_choices („nicht automatisch ungültig“) und den dort festgelegten Auslösern ihrer Statuswechsel. Der letzte Satz der Übersicht setzt die Aussage des Kommentars um, dass Fehlen kein Absetzauftrag ist.",
+   "sicherheit": "mittel",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/workflowmanagement.md",
+     "vorher": "#### Status der Geplanten Abgabe (MedicationRequest)",
+     "nachher": "##### Wirkung der Ereignisse auf Medikationsplan, Historie und Geplante Abgaben\n\n*List.entry.flag = removed* sagt nur, dass ein Planeintrag aus dem Medikationsplan entfernt wird. Der Grund ergibt sich ausschließlich aus *MedicationRequest.status* und *statusReason*.\n\n| Ereignis | MedicationRequest.status | List.entry.flag | Aktueller Medikationsplan (Plan-Read) | Historie (Plan-History-Search) |\n|---|---|---|---|---|\n| **Pausieren** | *on-hold* | *new*, *changed* oder *unchanged* | Planeintrag bleibt enthalten und ist als pausiert erkennbar | unverändert abrufbar |\n| **Beenden** | *stopped* | *removed* | Planeintrag ist beim nächsten Plan-Read nicht mehr enthalten | unverändert abrufbar |\n| **Stornieren** | *entered-in-error* | *removed* | Planeintrag ist beim nächsten Plan-Read nicht mehr enthalten | unverändert abrufbar |\n\nBestehende *Geplante Abgaben* werden durch diese Ereignisse nicht automatisch geändert. Fehlt ein Arzneimittel im aktuellen Medikationsplan, kann daraus nicht geschlossen werden, dass es abgesetzt wurde.\n\n#### Status der Geplanten Abgabe (MedicationRequest)",
+     "hinweis": "Neuer Unterabschnitt vor der bestehenden Überschrift. Abgelaufene Planeinträge ergänzen, sobald #180 entschieden ist."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "In der Ballot-Datei ist zu diesem Kommentar kein Lösungsvorschlag AKL/ASW, keine Leitkreisdiskussion und keine vorgeschlagene Lösung eingetragen.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Welche Wirkung haben die Ereignisse auf die Weitergabe an andere Systeme? Dazu enthält der IG nichts."
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 148,
+  "kurzfassung": "Bei statusReason other soll ein Begründungstext maschinell geprüft werden.",
+  "stellen": [
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html",
+    "zitat": "Existiert kein passender Code, muss \"other\" ausgewählt werden und ein Freitext in dokumentiert werden.",
+    "nth": 1,
+    "grund": "Regel zu other. Im Satz fehlt das Element."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html",
+    "zitat": "Begründung falls der Code 'other' angegeben wurde (Freitext).",
+    "nth": 1,
+    "grund": "Hier wird der Freitext derzeit dokumentiert."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html",
+    "zitat": "Bei Status 'stopped' oder 'on-hold' muss ein statusReason angegeben werden.",
+    "nth": 1,
+    "grund": "Die Invariante verlangt nur einen Code."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 104,
+    "art": "widerspruch",
+    "text": "#104 fragt nach other als Standardwert ohne zusätzliche Eingabe. Das ist mit einer Textpflicht nicht vereinbar. Lösung für beide: ka verwenden."
+   },
+   {
+    "id": 113,
+    "art": "abhaengig",
+    "text": "Dort die Korrektur des Kurztextes."
+   },
+   {
+    "id": 219,
+    "art": "verwandt",
+    "text": "Freitext wäre laut #219 auch beim Stornieren nützlich."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Die Regel selbst steht fest: Bei other muss ein Freitext dokumentiert werden. Offen ist das Element, denn im Profil ist vermerkt, dass text eventuell durch eine Extension ersetzt wird. Auch AKL/ASW schlägt eine Extension für den Freitext vor. Sobald das entschieden ist, eine Invariante auf dieses Element ergänzen. Bleibt es bei statusReason.text, lautet die Bedingung: Ist der Code other vorhanden, muss statusReason.text vorhanden sein. Bis dahin nur den Kurztext korrigieren (siehe #113).",
+   "begruendung": "Der Kommentar trifft zu: statusReason.text ist 0..1, und die vorhandene Invariante prüft nur, ob ein Code existiert. other ohne Text würde also als gültig akzeptiert. Der Vermerk im Profil und die Notiz zu #104 (Entscheidung in e-Diagnose abwarten) sprechen dagegen, die Invariante sofort festzuschreiben.",
+   "sicherheit": "mittel",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "Übereinstimmung mit dem Vorschlag AKL/ASW im Ziel: Code verpflichtend, „keine Aussage“ als Escape-Code, Freitext verpflichtend bei other. „Keine Aussage“ ist mit ka schon vorhanden. Der Vorschlag ist kein Beschluss.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Soll umgekehrt text nur bei other erlaubt sein? Das ist im Profil als offener Punkt vermerkt."
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 152,
+  "kurzfassung": "Kurzfassung von #7: Planmäßiges Ende von der Absetzentscheidung trennen.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "requester: das Ablaufen zur Kenntnis nehmender GDA",
+    "nth": 1,
+    "grund": "Der schreibende GDA wird als verantwortlicher GDA eingetragen."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "statusReason.coding: abgl",
+    "nth": 1,
+    "grund": "Kennzeichnet das planmäßige Ende."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 7,
+    "art": "duplikat",
+    "text": "Ausführlichere Fassung mit derselben Forderung."
+   },
+   {
+    "id": 180,
+    "art": "verwandt",
+    "text": "Hauptlösung zu abgelaufenen Planeinträgen."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Siehe #7. Gemeinsam mit #7, #180 und #214 entscheiden.",
+   "begruendung": "Inhaltlich gleich mit #7. Die Wiedergabe von Sub_UC_eMed_02_09 ist richtig.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "AKL/ASW: „wie #7“. Übereinstimmung.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 155,
+  "kurzfassung": "Kurzfassung von #10: completed für regulären Abschluss, stopped für vorzeitiges Absetzen.",
+  "stellen": [
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "Der Status stopped vereint die Defintionen von completed und stopped",
+    "nth": 1,
+    "grund": "Der IG weicht bewusst von der FHIR-Bedeutung ab."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Es wird keine Unterscheidung getroffen, ob die Medikation regulär abgeschlossen oder vorzeitig beendet wird.",
+    "nth": 1,
+    "grund": "Dieselbe Festlegung im Use Case Beenden."
+   },
+   {
+    "seite": "ValueSet-at-elga-emed-valueset-planeintragstatus-vs.html",
+    "zitat": "Actions implied by the prescription are to be permanently halted, before all of the administrations occurred.",
+    "nth": 1,
+    "grund": "FHIR-Definition von stopped: nur vorzeitiges Beenden."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 10,
+    "art": "duplikat",
+    "text": "Ausführlichere Fassung."
+   },
+   {
+    "id": 214,
+    "art": "verwandt",
+    "text": "Will abgelaufene Einträge ebenfalls mit completed beenden."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Siehe #10.",
+   "begruendung": "Inhaltlich gleich mit #10. Die Aussagen zum IG und zu FHIR R4 sind richtig.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "AKL/ASW: „wie #10“. Der dort eingetragene Text behandelt aber List.emptyReason und passt nicht zum Kommentar.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 156,
+  "kurzfassung": "Kurzfassung von #11: Planeintragsversion referenzieren und Ablauf für offene Abgaben festlegen.",
+  "stellen": [
+   {
+    "seite": "design_choices.html",
+    "zitat": "hält nicht fest, welche Planeintragsversion bei der Erstellung der Geplanten Abgabe zugrunde lag",
+    "nth": 1,
+    "grund": "Der IG benennt den Nachteil selbst."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Soll basedOn versioniert werden, um die geprüfte Planeintrag-Version nachvollziehen zu können?",
+    "nth": 1,
+    "grund": "Die Versionierung ist als offene Frage gekennzeichnet."
+   },
+   {
+    "seite": "Sub_UC_eMed_04.html",
+    "zitat": "kann die Geplante Abgabe weiterhin gültig bleiben oder gegebenenfalls storniert werden",
+    "nth": 1,
+    "grund": "Einzige Regel für offene Geplante Abgaben nach einer Planänderung."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 11,
+    "art": "duplikat",
+    "text": "Ausführlichere Fassung."
+   },
+   {
+    "id": 131,
+    "art": "verwandt",
+    "text": "Gleiche Forderung nach Nachvollziehbarkeit."
+   },
+   {
+    "id": 164,
+    "art": "verwandt",
+    "text": "Konkrete Warnungen bei offenen Geplanten Abgaben."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Siehe #11.",
+   "begruendung": "Inhaltlich gleich mit #11. Die Beschreibung des Ist-Stands ist richtig.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "AKL/ASW: „wie #11“, dort Vorschlag zu versionierten Referenzen. Kein Beschluss.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 158,
+  "kurzfassung": "Kurzfassung von #13: Abgeschlossene Therapien sollen nacherfasst werden können.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "das Einnahme-Enddatum darf nicht in der Vergangenheit liegen",
+    "nth": 1,
+    "grund": "Diese Regel verhindert die Nacherfassung beendeter Medikation."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Status muss active oder on-hold sein",
+    "nth": 1,
+    "grund": "Neue Einträge können nicht gleich als beendet erfasst werden."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 13,
+    "art": "duplikat",
+    "text": "Ausführlichere Fassung."
+   },
+   {
+    "id": 242,
+    "art": "verwandt",
+    "text": "Gleiche Frage mit konkreten Beispielen."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Siehe #13.",
+   "begruendung": "Inhaltlich gleich mit #13. Die Wiedergabe von Sub_UC_eMed_02_02 ist richtig.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "AKL/ASW: „wie #13, #242“. Übereinstimmung.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 164,
+  "kurzfassung": "Beim Ändern oder Beenden eines Planeintrags und beim Lesen Geplanter Abgaben soll vor nicht mehr passenden aktiven Geplanten Abgaben gewarnt werden.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_04.html",
+    "zitat": "kann die Geplante Abgabe weiterhin gültig bleiben oder gegebenenfalls storniert werden",
+    "nth": 1,
+    "grund": "Einzige Regel für offene Geplante Abgaben nach einer Planänderung."
+   },
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "Planeintrag bleibt active, unabhängig von Status der Geplanten Abgabe (*)",
+    "nth": 1,
+    "grund": "Die Abhängigkeit ist nur in dieser Richtung beschrieben."
+   },
+   {
+    "seite": "Sub_UC_eMed_04.html",
+    "zitat": "Ein GDA kann eine selbst erfasste Geplante Abgaben aufgrund eines Fehlers",
+    "nth": 1,
+    "grund": "Nur der Ersteller kann stornieren."
+   },
+   {
+    "seite": "Sub_UC_eMed_03.html",
+    "zitat": "Dieser umfasst ausschließlich den lesenden Zugriff auf die dem e-Med GroupIdentifier zugeordneten Geplanten Abgaben und Durchgeführten Abgaben.",
+    "nth": 1,
+    "grund": "Beim Zugriff mit e-Med GroupIdentifier ist der Status des Planeintrags nicht erkennbar."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 11,
+    "art": "verwandt",
+    "text": "Gleiches Problem, allgemeiner Wunsch nach einem Ablauf."
+   },
+   {
+    "id": 156,
+    "art": "verwandt",
+    "text": "Wie #11."
+   },
+   {
+    "id": 85,
+    "art": "verwandt",
+    "text": "Ablauf beim Stornieren Geplanter Abgaben."
+   },
+   {
+    "id": 171,
+    "art": "verwandt",
+    "text": "Will eine Warnung bei Geplanten Abgaben zu pausierten Planeinträgen."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Drei Entscheidungen sind nötig. (1) Soll $plan-write auf betroffene aktive Geplante Abgaben hinweisen? Die Business-Logik dieser Operation ist noch in Arbeit und kann das aufnehmen. (2) Darf beim Zugriff mit e-Med GroupIdentifier ein Hinweis auf den Planeintrag geliefert werden, obwohl kein Zugriff auf den Medikationsplan besteht? (3) Soll ein anderer GDA eine fremde Geplante Abgabe korrigieren oder stornieren können? Derzeit ist das nicht vorgesehen.",
+   "begruendung": "Die Problembeschreibung trifft zu und passt zur Designentscheidung, dass eine Planänderung die Geplante Abgabe nicht automatisch ungültig macht (design_choices). Weder Beenden noch Pausieren oder Stornieren eines Planeintrags ändert laut IG eine Geplante Abgabe. Warnungen dieser Art und eine Stornierung durch andere GDA sind nicht festgelegt. Der unversionierte basedOn-Verweis zeigt laut design_choices zwar, ob der Planeintrag pausiert oder abgesetzt ist, das hilft aber nur mit Zugriff auf den Planeintrag.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "In der Ballot-Datei ist zu diesem Kommentar kein Lösungsvorschlag AKL/ASW, keine Leitkreisdiskussion und keine vorgeschlagene Lösung eingetragen.",
+  "extern_zu_pruefen": [
+   "Aussagen zu UC_eMed_03 (4.1.7), UC_eMed_04 (4.2.6) und UC_eMed_06 (4.3.5) sowie zum CDA-Leitfaden 2.06.6, Kap. 2.4. Die Dokumente liegen nicht im Repo.",
+   "„Ausschließlich durch Durchgeführte Abgaben beeinflusst“ (Zitat aus UC_eMed_06) stimmt für den IG nicht ganz: Dort führen auch Ablauf (stopped) und Stornierung durch den GDA (entered-in-error) zu Statuswechseln. Für das beschriebene Problem macht das keinen Unterschied."
+  ],
+  "offene_fragen": [],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 180,
+  "kurzfassung": "Die Behandlung abgelaufener Planeinträge soll an einer Stelle verbindlich festgelegt und überall gleich beschrieben werden.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Der abgelaufene Planeintrag muss entsprechend angepasst werden",
+    "nth": 1,
+    "grund": "Variante 1.B verlangt, dass der GDA den Planeintrag selbst anpasst."
+   },
+   {
+    "seite": "Sub_UC_eMed_01.html",
+    "zitat": "Anderenfalls nimmt der GDA zur Kenntnis, dass der Planeintrag mit seinem nächsten Schreibvorgang entfernt wird.",
+    "nth": 1,
+    "grund": "Klingt so, als würde der Eintrag ohne Zutun des GDA entfernt."
+   },
+   {
+    "seite": "design_choices.html",
+    "zitat": "Abgelaufene Planeinträge werden mit removed und stopped ausgeliefert.",
+    "nth": 1,
+    "grund": "Festgelegte Designentscheidung: Die Fachanwendung setzt bei der Auslieferung auch den Status."
+   },
+   {
+    "seite": "patient_journey.html",
+    "zitat": "(keine Änderung erforderlich)",
+    "nth": 1,
+    "grund": "Widerspricht Variante 1.B."
+   },
+   {
+    "seite": "patient_journey.html",
+    "zitat": "Statusänderung wurde bereits durch Fachanwendung vorgenommen",
+    "nth": 1,
+    "grund": "Stimmt nur für die ausgelieferte Darstellung. Gespeichert wird die Änderung erst durch den GDA."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 55,
+    "art": "verwandt",
+    "text": "#55 benennt denselben Widerspruch zwischen Sub_UC_eMed_01 und Sub_UC_eMed_02_09. Die Textkorrektur steht dort."
+   },
+   {
+    "id": 214,
+    "art": "verwandt",
+    "text": "Gleicher Befund. #214 will abgelaufene Einträge aber gar nicht mehr ausliefern und durch einen Batch-Job beenden, #180 will die Werte erst beim Speichern setzen lassen."
+   },
+   {
+    "id": 7,
+    "art": "verwandt",
+    "text": "#7 verlangt, dass das Ablaufen nicht dem schreibenden GDA zugerechnet wird. Das hängt an derselben Entscheidung."
+   },
+   {
+    "id": 174,
+    "art": "abhaengig",
+    "text": "Kommentar Nr. 12 desselben Teilnehmers: fehlende Einträge beim Plan-Write, auch abgelaufene."
+   },
+   {
+    "id": 168,
+    "art": "verwandt",
+    "text": "Kommentar Nr. 6 desselben Teilnehmers: Schreiben durch Assistenzpersonal im Auftrag des GDA."
+   },
+   {
+    "id": 245,
+    "art": "verwandt",
+    "text": "#245 stellt dieselbe Frage zu authoredOn bei Statusänderungen der Geplanten Abgabe."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Hauptlösung zu abgelaufenen Planeinträgen. Derzeit am genauesten beschrieben ist Sub_UC_eMed_02_09, Variante 1.B: Der GDA übermittelt den Eintrag mit stopped, abgl, neuem authoredOn und sich selbst als requester. Bis zu einer anderen Entscheidung sollen alle Stellen darauf angeglichen werden (Text in Sub_UC_eMed_01 und $plan-read: siehe #55, Journey-07 und Beispiel: siehe unten). Die Fachgruppe muss entscheiden: (1) Setzt der GDA oder die Fachanwendung beim Speichern Status, Grund, Datum und verantwortlichen GDA? (2) Wer gilt beim Ablaufen als verantwortlich? (3) Liefert $plan-read zum festgelegten stopped auch einen statusReason? Als offene Ballot-Frage steht dazu in design_choices („Automatische Statusänderungen“), ob der GDA den aufbereiteten Zustand (aktuell, erleichtert das Schreiben) oder den persistierten Originalzustand erhält. Der fehlende Eintrag im übermittelten Plan (Punkt 5) wird bei #174 behandelt.",
+   "begruendung": "Für Variante 1.B sprechen drei weitere Regeln: Zu entfernende MedicationRequests müssen im Transaction Bundle enthalten sein (workflowmanagement), der schreibende GDA muss Autor der veränderten Ressourcen sein (allgemeine Business-Logik), und $plan-read verändert die persistierten Ressourcen nicht (design_choices). Die vom Kommentar angeregte automatische Lösung wäre eine neue Designentscheidung. Dass abgelaufene Einträge mit removed und stopped ausgeliefert werden, ist in design_choices festgelegt. Zu (3) besteht eine Lücke: Bei stopped verlangt die Invariante des Profils einen statusReason. Welchen Wert die Fachanwendung dafür setzt, steht nirgends.",
+   "sicherheit": "mittel",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "<strong>abgelaufenen Planeintrag bestätigen:</strong> (keine Änderung erforderlich)",
+     "nachher": "<strong>abgelaufenen Planeintrag beenden:</strong> (siehe Sub_UC_eMed_02_09, Variante 1.B)",
+     "hinweis": "Entspricht dem bestehenden Beispiel, das stopped, abgl und den neuen requester enthält."
+    },
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "Neuer Planeintrag 2: Statusänderung wurde bereits durch Fachanwendung vorgenommen</a>",
+     "nachher": "Planeintrag 2: abgelaufen und nicht weiterverordnet (status = stopped, statusReason = abgl)</a>"
+    },
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "Abgelaufener Planeintrag: zu verlinken.  <!-- TODO Kapitel akl 21.9.2026 -->",
+     "nachher": "<a href=\"Sub_UC_eMed_02.html#sub_uc_emed_02_09---abgelaufenen-planeintrag-weiterverordnen-oder-beenden\">Sub_UC_eMed_02_09 - Abgelaufenen Planeintrag weiterverordnen oder beenden</a>",
+     "hinweis": "Der Link fehlt bisher."
+    },
+    {
+     "datei": "input/fsh/examples/journey/Planeintrag-02-Magistral-Dexpanthenol/Planeintrag-02-Magistral-Dexpanthenol-v2-tx.fsh",
+     "vorher": "* authoredOn = \"2026-02-27T08:10:00+00:00\"",
+     "nachher": "* authoredOn = \"2026-03-22T16:10:00+00:00\"",
+     "hinweis": "Datum der Bearbeitung in Journey-07, wie List.date der Planversion 5."
+    },
+    {
+     "datei": "input/fsh/examples/journey/Planeintrag-02-Magistral-Dexpanthenol/Planeintrag-02-Magistral-Dexpanthenol-v2.fsh",
+     "vorher": "* authoredOn = \"2026-02-27T08:10:00+00:00\"",
+     "nachher": "* authoredOn = \"2026-03-22T16:10:00+00:00\"",
+     "hinweis": "Dieselbe Korrektur in der persistierten Version."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "In der Ballot-Datei ist zu diesem Kommentar kein Lösungsvorschlag AKL/ASW, keine Leitkreisdiskussion und keine vorgeschlagene Lösung eingetragen.",
+  "extern_zu_pruefen": [
+   "Aussage zu UC_eMed_02, 4.1.5 („automatisch entfernt – analog zum Beenden“). Das PDF liegt nicht im Repo."
+  ],
+  "offene_fragen": [
+   "Setzt die Fachanwendung bei der Auslieferung neben stopped auch statusReason = abgl? Ohne Grund wäre die ausgelieferte Ressource laut Invariante ungültig.",
+   "Sollen authoredOn und requester des ursprünglichen Verordners erhalten bleiben, wenn ein Eintrag nur abläuft?"
+  ],
+  "ig_widersprueche": [
+   {
+    "titel": "Beispiel des abgelaufenen Planeintrags behält das alte authoredOn",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+      "text": "authoredOn: Datum der aktuellen Bearbeitung"
+     },
+     {
+      "datei": "input/fsh/examples/journey/Planeintrag-02-Magistral-Dexpanthenol/Planeintrag-02-Magistral-Dexpanthenol-v2-tx.fsh",
+      "text": "* authoredOn = \"2026-02-27T08:10:00+00:00\""
+     },
+     {
+      "datei": "input/fsh/examples/journey/Plan/Medikationsplan-v5-tx.fsh",
+      "text": "* date = \"2026-03-22T16:10:00+00:00\""
+     }
+    ],
+    "grundlage": "Sub_UC_eMed_02_09 gilt. Der Profil-Kurztext („Datum der Erstellung/Änderung des Planeintrags“) sagt dasselbe, und das Beispiel hat den requester bereits geändert.",
+    "aenderung": "authoredOn in beiden Dateien der Version 2 auf 2026-03-22T16:10:00+00:00 setzen, siehe Änderungen."
+   },
+   {
+    "titel": "Journey-01-02: Im Transaction Bundle steht ein anderer GDA als im gespeicherten Plan",
+    "fundstellen": [
+     {
+      "datei": "input/fsh/examples/journey/Plan/Medikationsplan-v02-tx.fsh",
+      "text": "* source.identifier.value = \"urn:oid:1.2.40.0.34.99.4613.4\""
+     },
+     {
+      "datei": "input/fsh/examples/journey/Plan/Medikationsplan-v02.fsh",
+      "text": "* source.identifier.value = \"urn:oid:1.2.40.0.34.99.4613.1\""
+     }
+    ],
+    "grundlage": "4613.1 (Dr. Hausärztin) gilt: Sie schreibt den Plan laut Journey-01-02, und requester muss laut Sub_UC_eMed_02_02 mit List.source übereinstimmen.",
+    "aenderung": "In Medikationsplan-v02-tx.fsh source.identifier.value auf urn:oid:1.2.40.0.34.99.4613.1 ändern."
+   }
+  ]
+ },
+ {
+  "id": 193,
+  "kurzfassung": "Beginn und Ende einer Pause sollen strukturiert erfassbar sein. Außerdem fehlt eine Regel für kalendarische Dosierungsphasen beim Reaktivieren.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Eine zukünftige geplante Unterbrechung kann nicht über den Status des list.entry.flags dokumentiert werden.",
+    "nth": 1,
+    "grund": "Geplante Pausen sind nicht abbildbar. Zusätzlich ist hier das falsche Element genannt."
+   },
+   {
+    "seite": "patient_journey.html",
+    "zitat": "Ein zukünftiger, zeitgesteuerter Statuswechsel auf on-hold ist nicht möglich.",
+    "nth": 1,
+    "grund": "Im IG als offener Punkt gekennzeichnet."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html",
+    "zitat": "Datum der Erstellung/Änderung des Planeintrags.",
+    "nth": 1,
+    "grund": "authoredOn wird bei jeder Änderung neu gesetzt."
+   },
+   {
+    "seite": "dosages.html",
+    "zitat": "Ein durch boundsPeriod angegebener Zeitraum darf nicht außerhalb von effectiveDosePeriod liegen.",
+    "nth": 1,
+    "grund": "Einzige Regel zum Verhältnis der Zeiträume, ohne Bezug zur Pause."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 247,
+    "art": "verwandt",
+    "text": "Gleicher Bedarf an geplanten Änderungen, dort für die tagesaktuelle Anzeige."
+   },
+   {
+    "id": 194,
+    "art": "verwandt",
+    "text": "Pflicht zum Grund beim Pausieren."
+   },
+   {
+    "id": 52,
+    "art": "verwandt",
+    "text": "Redaktionelle Korrektur im selben Use Case."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Zu entscheiden ist: (1) ob Beginn und geplantes Ende einer Pause erfasst werden und in welchem Element, (2) ob künftige Pausen abgebildet werden, (3) ob der GDA kalendarische Dosierungsphasen beim Reaktivieren anpassen muss. Der IG führt die geplante Pause selbst als offenen Punkt (Journey-05). Als Diskussionsstand nennt die Notiz mehrere Dosierungen mit sequence, AKL/ASW einen neuen Ansatz für künftige Änderungen. Sofort korrigieren: Die Pause wird in MedicationRequest.status dokumentiert, nicht im List.entry.flag.",
+   "begruendung": "Die Beschreibung trifft zu. Direkt nach dem Pausieren zeigt authoredOn den Beginn der Pause. Wird der pausierte Eintrag erneut geändert, geht dieses Datum in der aktuellen Version verloren. Eine Regel für boundsPeriod beim Reaktivieren gibt es nicht. Die Kategorie Dosistitration ist im Kapitel Dosierungen erst angekündigt.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+     "vorher": "Eine zukünftige geplante Unterbrechung kann nicht über den Status des list.entry.flags dokumentiert werden.",
+     "nachher": "Eine zukünftige geplante Unterbrechung kann nicht über *MedicationRequest.status* dokumentiert werden."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "AKL/ASW sieht einen neuen Ansatz für künftige Änderungen als notwendig an, die Notiz nennt mehrere Dosierungen mit sequence als Idee. Beides ist Diskussionsstand und wird hier nicht als Lösung vorgeschlagen.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [],
+  "ig_widersprueche": [
+   {
+    "titel": "Pause wird dem falschen Element zugeordnet",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+      "text": "Eine zukünftige geplante Unterbrechung kann nicht über den Status des list.entry.flags dokumentiert werden."
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+      "text": "**Status** muss beim **Pausieren** mit *on-hold* und beim **Reaktivieren** mit *active* dokumentiert werden"
+     }
+    ],
+    "grundlage": "Profil und Statusdiagramm gelten: on-hold ist ein Wert von MedicationRequest.status. Das Flag ist beim Pausieren changed.",
+    "aenderung": "Element im Einleitungssatz ändern, siehe oben."
+   }
+  ]
+ },
+ {
+  "id": 194,
+  "kurzfassung": "Beendete Einträge sollen eine Zeit lang sichtbar bleiben. Außerdem geht es um weitere Absetzgründe, den Verweis auf den Ersatz, die Pflicht zum Grund und eine Obergrenze für das Enddatum.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Eine Begründung kann dokumentiert werden.",
+    "nth": 1,
+    "grund": "Steht im Gegensatz zur Pflicht im selben Use Case."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "verpflichtender Grund für die Pausierung als Code oder Freitext",
+    "nth": 1,
+    "grund": "Pflicht im Ablauf desselben Use Case."
+   },
+   {
+    "seite": "ValueSet-at-elga-emed-valueset-planeintrag-statusreason-vs.html",
+    "zitat": "keine Aussage",
+    "nth": 1,
+    "grund": "Vorhandener Code, wenn kein Grund bekannt ist."
+   },
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "werden beim Plan-Read von der Fachanwendung entfernt",
+    "nth": 1,
+    "grund": "Beendete Einträge verschwinden aus dem aktuellen Plan."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 214,
+    "art": "widerspruch",
+    "text": "#214 will abgelaufene Einträge nicht mehr ausliefern, #194 will auch sie im Plan erkennbar halten."
+   },
+   {
+    "id": 113,
+    "art": "verwandt",
+    "text": "Weitere Codes für häufige Gründe."
+   },
+   {
+    "id": 104,
+    "art": "verwandt",
+    "text": "Fragt, ob der Grund optional sein kann."
+   },
+   {
+    "id": 146,
+    "art": "verwandt",
+    "text": "Wirkung von Entfernen und Absetzen auf den Plan."
+   },
+   {
+    "id": 188,
+    "art": "verwandt",
+    "text": "Kommentar Nr. 26 desselben Teilnehmers: situatives Opt-out."
+   },
+   {
+    "id": 16,
+    "art": "verwandt",
+    "text": "Verweis vom neuen auf den ersetzten Eintrag bei Umstellung."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Punkt 3 lösen: Die Begründung beim Pausieren ist verpflichtend, der Einleitungssatz wird angepasst. Fachlich zu entscheiden sind: (1) ob beendete Einträge für eine Zeit im Plan sichtbar bleiben, (2) weitere Codes (auch von AKL/ASW vorgeschlagen) und ein Verweis auf den ersetzenden Planeintrag, (4) eine Obergrenze für das Enddatum. Derzeit gibt es keine Obergrenze, und ka bedeutet nur, dass kein Grund angegeben wird. Der Einleitungssatz wird bei #52 korrigiert.",
+   "begruendung": "Die Pflicht ist mit dem Ablauf von Sub_UC_eMed_02_05, der Invariante und dem Profil dreifach belegt. Für die übrigen Punkte enthält der IG keine Festlegung. Zu (1) widerspricht der Kommentar design_choices: Plan-Read liefert Einträge mit removed nicht aus, sie sind nur über Plan-History-Search sichtbar. Zu (2): priorPrescription wurde mit Commit 890c36b (14.10.2026) entfernt. Ohne Must Support ignoriert die Fachanwendung das Element (design_choices, „Serverhalten bei Elementen ohne MS Markierung“).",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+     "vorher": "verpflichtender Grund für die Pausierung als Code oder Freitext",
+     "nachher": "verpflichtender Grund für die Pausierung als Code. Existiert kein passender Code, muss \"other\" ausgewählt und ein Freitext in *statusReason.text* dokumentiert werden",
+     "hinweis": "Gleiche Regel wie beim Beenden (Sub_UC_eMed_02_08)."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "AKL/ASW stellt zu (a), (b2) und (d) Fragen und schlägt zu (b1) weitere Codes vor. Zu (c) schlägt AKL/ASW die Pflicht mit Escape-Code vor. Das entspricht dem Stand im Profil, der Code ka existiert bereits.",
+  "extern_zu_pruefen": [
+   "Aussage, laut UC_eMed_02 sei beim Pausieren keine Begründung erforderlich. Das PDF liegt nicht im Repo."
+  ],
+  "offene_fragen": [],
+  "ig_widersprueche": [
+   {
+    "titel": "Begründung beim Pausieren: kann oder muss",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+      "text": "Eine Begründung kann dokumentiert werden."
+     },
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+      "text": "statusReason.coding: Grund der Pausierung (verpflichtend)"
+     },
+     {
+      "datei": "input/fsh/profiles/at-elga-emed-medicationrequest-planeintrag.fsh",
+      "text": "(status = 'stopped' or status = 'on-hold') implies statusReason.coding.code.exists()"
+     }
+    ],
+    "grundlage": "Das Profil gilt: Die Invariante verlangt bei on-hold einen Code.",
+    "aenderung": "Einleitungssatz in Sub_UC_eMed_02_05 ändern, siehe oben."
+   },
+   {
+    "titel": "Grund für die Pausierung: „Code oder Freitext“ gegen Pflicht-Code",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+      "text": "verpflichtender Grund für die Pausierung als Code oder Freitext"
+     },
+     {
+      "datei": "input/fsh/profiles/at-elga-emed-medicationrequest-planeintrag.fsh",
+      "text": "* statusReason.coding 1..1"
+     }
+    ],
+    "grundlage": "Das Profil gilt. Freitext allein ist ungültig, er ergänzt nur den Code other.",
+    "aenderung": "Formulierung wie beim Beenden verwenden, siehe oben."
+   }
+  ]
+ },
+ {
+  "id": 214,
+  "kurzfassung": "Es soll festgelegt werden, ob Server oder GDA abgelaufene Einträge beendet. Vorschlag: nicht mehr ausliefern und durch einen Server-Job beenden.",
+  "stellen": [
+   {
+    "seite": "design_choices.html",
+    "zitat": "Abgelaufene Planeinträge werden mit removed und stopped ausgeliefert.",
+    "nth": 1,
+    "grund": "Festgelegte Designentscheidung: Die Fachanwendung setzt bei der Auslieferung auch den Status."
+   },
+   {
+    "seite": "OperationDefinition-at-elga-emed-operation-plan-read.html",
+    "zitat": "Anderenfalls wird der Planeintrag mit dem nächsten Schreibvorgang entfernt.",
+    "nth": 1,
+    "grund": "Dieselbe missverständliche Aussage in der Operation."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Der abgelaufene Planeintrag muss entsprechend angepasst werden",
+    "nth": 1,
+    "grund": "Variante 1.B verlangt, dass der GDA den Planeintrag selbst anpasst."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "statusReason.coding: abgl",
+    "nth": 1,
+    "grund": "Der Grund, den laut Kommentar die Anwendung setzen soll."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 180,
+    "art": "verwandt",
+    "text": "Gleicher Befund mit anderem Lösungsweg. Hauptlösung bei #180."
+   },
+   {
+    "id": 55,
+    "art": "verwandt",
+    "text": "Dort steht die Textkorrektur."
+   },
+   {
+    "id": 194,
+    "art": "widerspruch",
+    "text": "#194 will abgelaufene und beendete Einträge länger sichtbar lassen, #214 will abgelaufene gar nicht mehr ausliefern."
+   },
+   {
+    "id": 10,
+    "art": "verwandt",
+    "text": "Beide wollen completed im Planeintrag zulassen."
+   },
+   {
+    "id": 7,
+    "art": "verwandt",
+    "text": "Beide wollen das Ablaufen nicht dem schreibenden GDA zurechnen."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Gemeinsam mit #180 entscheiden. Der Vorschlag widerspricht drei Festlegungen, die die Fachgruppe dafür ändern müsste: Abgelaufene Einträge werden mit removed und stopped ausgeliefert (design_choices, „Automatische Statusänderungen“). Planeinträge werden nur über Plan-Write gemeinsam mit dem Medikationsplan geändert (design_choices, „Optimistisches Locking“). completed ist im Planeintrag nicht zulässig (ValueSet). Offen ist laut design_choices nur, ob der GDA den aufbereiteten oder den persistierten Zustand erhält. Der Widerspruch zwischen den drei genannten Stellen wird bei #55 und #180 behoben.",
+   "begruendung": "Der beschriebene Widerspruch besteht. Der vorgeschlagene Batch-Job wäre eine neue Designentscheidung. Er berührt auch das Optimistic Locking: Laut design_choices erkennt der ETag der List Änderungen an Planeinträgen nur deshalb, weil diese ausschließlich über Plan-Write geändert werden.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "In der Ballot-Datei ist zu diesem Kommentar kein Lösungsvorschlag AKL/ASW, keine Leitkreisdiskussion und keine vorgeschlagene Lösung eingetragen.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Der Kommentar nennt einmal completed und einmal stopped als Zielstatus. Welcher ist gemeint, falls die Automatik kommt?",
+   "Wie würde ein vom Server geänderter Planeintrag in die versionierte Referenz der aktuellen List übernommen?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 219,
+  "kurzfassung": "Auch beim Stornieren eines Planeintrags soll ein Grund verpflichtend sein.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Status muss entered-in-error sein",
+    "nth": 1,
+    "grund": "Zum Grund steht hier nichts."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html",
+    "zitat": "Wenn status stopped oder on-hold, verpflichtend anzugeben.",
+    "nth": 1,
+    "grund": "Das Profil nennt entered-in-error nicht."
+   },
+   {
+    "seite": "StructureDefinition-at-elga-emed-medicationrequest-planeintrag.html",
+    "zitat": "Bei Status 'stopped' oder 'on-hold' muss ein statusReason angegeben werden.",
+    "nth": 1,
+    "grund": "Die Invariante verlangt nur einen Code."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 104,
+    "art": "widerspruch",
+    "text": "#104 möchte weniger Pflichtangaben beim Grund, #219 eine zusätzliche. Lösung für beide: derzeitigen Stand beibehalten, bis fachlich entschieden ist."
+   },
+   {
+    "id": 148,
+    "art": "verwandt",
+    "text": "Freitextpflicht bei other gilt auch hier."
+   },
+   {
+    "id": 113,
+    "art": "verwandt",
+    "text": "Passende Codes für Gründe."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Die Fachgruppe muss entscheiden, ob der Grund beim Stornieren verpflichtend wird. Bis dahin klarstellen, was gilt: Der Grund darf angegeben werden, muss aber nicht. Freitext wie „falscher Patient“ ist über other mit statusReason.text möglich.",
+   "begruendung": "Im Profil ist statusReason 0..1, und die Invariante gilt nur für stopped und on-hold. design_choices („Löschen und Stornieren“) sagt, beim Stornieren werde nur der status geändert. Ein Pflichtgrund müsste dort ergänzt werden. Der Hinweis auf die frühere Fassung stimmt: Am 16.10.2026 stand in Sub_UC_eMed_02_07 „Ein Grund ist verpflichtend anzugeben“. Mit Commit 07a60de vom 19.10.2026 wurde das entfernt. Eine Begründung dafür ist nicht dokumentiert.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/Sub_UC_eMed_02.md",
+     "vorher": "    - **Status** muss ***entered-in-error*** sein",
+     "nachher": "    - **Grund für die Stornierung** (*statusReason*): kann optional angegeben werden. Existiert kein passender Code, wird \"other\" ausgewählt und ein Freitext in *statusReason.text* dokumentiert.\n    - **Status** muss ***entered-in-error*** sein",
+     "hinweis": "Klarstellung des geltenden Profils. Wird die Pflicht beschlossen, Satz und Invariante ändern."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "AKL/ASW stellt nur die Frage, ob ein Code angegeben werden soll und ob er realistisch befüllt wird. Kein Vorschlag.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Gibt es passende Codes für Stornogründe? Die vorhandenen beschreiben Absetz- und Pausierungsgründe."
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 242,
+  "kurzfassung": "Es soll geklärt werden, ob beendete Medikation nacherfasst werden kann, zumindest bis zum Datum der letzten Planversion.",
+  "stellen": [
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "das Einnahme-Enddatum darf nicht in der Vergangenheit liegen",
+    "nth": 1,
+    "grund": "Diese Regel verhindert die Nacherfassung beendeter Medikation."
+   },
+   {
+    "seite": "Sub_UC_eMed_02.html",
+    "zitat": "Status muss active oder on-hold sein",
+    "nth": 1,
+    "grund": "Neue Einträge können nicht gleich als beendet erfasst werden."
+   },
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "Neuer Planeintrag wird erstellt und ist aktiv.",
+    "nth": 1,
+    "grund": "Die Konsistenzregeln erlauben bei new kein stopped."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 13,
+    "art": "verwandt",
+    "text": "Hauptlösung zur Nacherfassung beendeter Medikation."
+   },
+   {
+    "id": 158,
+    "art": "verwandt",
+    "text": "Wie #13."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Gemeinsam mit #13 entscheiden. Zusätzlich zu klären ist, ob ein Enddatum bis zur letzten Planversion erlaubt wird und ob beendete Medikation auch außerhalb einer Planversion dokumentiert werden kann. Beides ist derzeit nicht vorgesehen.",
+   "begruendung": "Der Kommentar zitiert die Regel richtig. Ein neuer Eintrag direkt mit removed und stopped widerspricht den geltenden Konsistenzregeln, die bei new nur active und on-hold zulassen. Planeinträge können laut design_choices nur gemeinsam mit dem Medikationsplan geschrieben werden.",
+   "sicherheit": "hoch",
+   "aenderungen": []
+  },
+  "verhaeltnis_intern": "AKL/ASW: „wie #13, #158“. Übereinstimmung.",
+  "extern_zu_pruefen": [],
+  "offene_fragen": [
+   "Der Kommentar erwähnt eine frühere Besprechung, nach der das Enddatum bis zur letzten Planversion erlaubt sein sollte. Gibt es dazu eine Unterlage?"
+  ],
+  "ig_widersprueche": []
+ },
+ {
+  "id": 247,
+  "kurzfassung": "Der Medikationsplan soll tagesaktuell zeigen, was einzunehmen ist. Geplantes Pausieren und Beenden ist derzeit kaum möglich.",
+  "stellen": [
+   {
+    "seite": "patient_journey.html",
+    "zitat": "Möglichkeit prüfen, wie der Usecase: \"Medikament soll in 2 Wochen für 1 Woche pausiert werden\", umgesetzt werden kann.",
+    "nth": 1,
+    "grund": "Im IG bereits als offener Punkt vermerkt."
+   },
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "Der Planeintrag dokumentiert eine aktuell einzunehmende Medikation.",
+    "nth": 1,
+    "grund": "Gilt nicht für Einträge mit künftigem Beginn."
+   },
+   {
+    "seite": "workflowmanagement.html",
+    "zitat": "Neuer Planeintrag wird erstellt und ist aktiv. Der Einnahmezeitraum kann in der Zukunft liegen.",
+    "nth": 1,
+    "grund": "active kann auch künftige Einnahme bedeuten."
+   }
+  ],
+  "fehlerstatus": "korrekt",
+  "fehler": [],
+  "zusammenhaenge": [
+   {
+    "id": 193,
+    "art": "verwandt",
+    "text": "Strukturierte Pause mit Beginn und Ende. Gemeinsam entscheiden."
+   },
+   {
+    "id": 214,
+    "art": "verwandt",
+    "text": "Will abgelaufene Einträge nicht mehr ausliefern, was auch die Soll-Liste betrifft."
+   }
+  ],
+  "loesung": {
+   "entscheidung": "fachlich_klaeren",
+   "vorschlag": "Antwort zum derzeitigen Stand: Wer nur die am Tag X einzunehmenden Arzneimittel anzeigen will, muss status = active und effectiveDosePeriod gemeinsam auswerten. Ein geplantes Ende ist über das Enddatum möglich. Der Eintrag wird danach mit removed gekennzeichnet ausgeliefert, bis ein GDA den Plan schreibt. Ob geplante Pausen abgebildet werden, ist gemeinsam mit #193 zu entscheiden.",
+   "begruendung": "Der Kommentar beschreibt den Stand richtig. status allein reicht für eine tagesaktuelle Soll-Liste nicht aus, weil active auch Einträge mit künftigem Beginn umfasst. Zusätzlich sind im genannten Beispiel die Datumsangaben zur Operation zu korrigieren.",
+   "sicherheit": "hoch",
+   "aenderungen": [
+    {
+     "datei": "input/pagecontent/workflowmanagement.md",
+     "vorher": "Der Planeintrag dokumentiert eine aktuell einzunehmende Medikation.",
+     "nachher": "Der Planeintrag dokumentiert eine einzunehmende Medikation. Ob sie an einem bestimmten Tag einzunehmen ist, ergibt sich zusätzlich aus dem Einnahmezeitraum (*extension:effectiveDosePeriod*), dessen Beginn in der Zukunft liegen kann.",
+     "hinweis": "Kurztext von status im Planeintrag-Profil („active: aktuell einzunehmende Medikation“) gleich anpassen."
+    },
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "Bei Herrn Mustermann steht am 24.3.2026 eine geplante Leistenbruchoperation an.",
+     "nachher": "Bei Herrn Mustermann steht am 17.3.2026 eine geplante Leistenbruchoperation an."
+    },
+    {
+     "datei": "input/pagecontent/patient_journey.md",
+     "vorher": "### Journey-06: 17.3.2026 bis 21.3.2026 - Stationärer Krankenhausaufenthalt",
+     "nachher": "### Journey-06: 17.3.2026 bis 19.3.2026 - Stationärer Krankenhausaufenthalt",
+     "hinweis": "Ebenso in patient_journey_06.plantuml und patient_journey_overview.plantuml."
+    }
+   ]
+  },
+  "verhaeltnis_intern": "AKL/ASW verweist auf #193, die Notiz nennt einen „Mechanismus für geplante Änderungen in der Zukunft“. Übereinstimmung, noch kein Beschluss.",
+  "extern_zu_pruefen": [
+   "Anforderungen des Telemonitoring-Episodenberichts. Dazu liegt nichts im Repo."
+  ],
+  "offene_fragen": [],
+  "ig_widersprueche": [
+   {
+    "titel": "Datum der Operation in der Patient Journey",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/patient_journey.md",
+      "text": "steht am 24.3.2026 eine geplante Leistenbruchoperation an"
+     },
+     {
+      "datei": "input/pagecontent/patient_journey.md",
+      "text": "#### Journey-06-01: 17.3.2026 - Geplante Operation"
+     }
+    ],
+    "grundlage": "17.3.2026 gilt: Entlassung („zwei Tage nach der Operation“) und Beispieldaten liegen auf dem 19.3.2026, Journey-07 auf dem 22.3.2026.",
+    "aenderung": "Datum in Journey-05 ändern, siehe oben."
+   },
+   {
+    "titel": "Ende des Krankenhausaufenthalts in der Patient Journey",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/patient_journey.md",
+      "text": "### Journey-06: 17.3.2026 bis 21.3.2026 - Stationärer Krankenhausaufenthalt"
+     },
+     {
+      "datei": "input/pagecontent/patient_journey.md",
+      "text": "#### Journey-06-02: 19.3.2026 - Entlassung"
+     }
+    ],
+    "grundlage": "19.3.2026 gilt, weil auch Planversion 4 dieses Datum trägt.",
+    "aenderung": "Überschrift und zwei Diagramme ändern, siehe oben."
+   },
+   {
+    "titel": "active: „aktuell einzunehmend“ gegen künftigen Einnahmebeginn",
+    "fundstellen": [
+     {
+      "datei": "input/pagecontent/workflowmanagement.md",
+      "text": "Der Planeintrag dokumentiert eine aktuell einzunehmende Medikation."
+     },
+     {
+      "datei": "input/pagecontent/workflowmanagement.md",
+      "text": "Neuer Planeintrag wird erstellt und ist aktiv. Der Einnahmezeitraum kann in der Zukunft liegen."
+     }
+    ],
+    "grundlage": "Die Konsistenzregel gilt, denn auch Sub_UC_eMed_02_02 erlaubt einen künftigen Beginn mit active.",
+    "aenderung": "Beschreibung von active anpassen, siehe oben."
+   }
+  ]
+ }
+]
